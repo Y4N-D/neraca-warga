@@ -34,6 +34,8 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 | AU-08 | Tidak ada permintaan ke luar situs sebelum interaksi | Playwright (pantau `request`) | 0 permintaan lintas asal saat memuat halaman |
 | AU-09 | Daftar *precache* lengkap | `tests/periksa-sw.mjs` | Cocok 100% (mulai NW-12) |
 | AU-10 | Anggaran kinerja (P2) | Lighthouse CI | Sesuai 04 §13 |
+| AU-11 | Naskah percakapan lengkap dan aman | `tests/periksa-naskah.mjs` | 0 temuan: setiap pilihan bertanggapan; tidak ada kartu buntu atau tak terjangkau; `buka` dan `<nw-tanya kartu>` merujuk elemen yang ada; variabel dan `{…}` hanya dari daftar terizinkan; setiap ingatan punya cadangan; kartu sensitif tidak menyimpan; setiap stasiun punya ingatan |
+| AU-12 | Ritme dua arah | `tests/periksa-naskah.mjs --ritme` | Tidak ada potongan > 150 kata tanpa tanda `potonganPanjang`; tidak ada teks naratif > 120 kata tanpa kartu di halaman siswa (teks kasus LKPD dikecualikan) |
 
 ## 4. Skenario uji penerimaan
 
@@ -88,12 +90,14 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
 - **UJ-U2** 🤖 Menjawab benar hanya nomor 1–5 → Maka nilai 50, TP 1 = 100, TP 2 = 0, rekomendasi menampilkan bagian Ruang Baca 2 dan 4 tanpa duplikat.
 - **UJ-U3** 🤖 Halaman hasil tidak memuat kata "KKTP" sebagai label capaian siswa.
 - **UJ-U4** 🤖 Riwayat setelah 6 kali percobaan hanya menyimpan 5 entri terakhir.
+- **UJ-U5** 🤖 Diberikan 3 soal belum tepat → Ketika memilih *Ulangi yang belum tepat* → Maka hanya 3 soal itu yang muncul, hasil ulangan tampil terpisah, dan nilai terbaik serta riwayat tidak berubah.
 
 ### 4.7 Renungkan dan Berkarya
 
 - **UJ-N1** 🤖 Ketika halaman dimuat → Maka lingkaran napas diam; setelah *Mulai*, fase berganti 4 dtk → 2 dtk → 6 dtk; *Jeda* menghentikan hitungan.
 - **UJ-N2** 🤖 Diberikan gerak berkurang → Maka lingkaran tidak berubah ukuran; aba-aba dan hitung mundur tetap berjalan.
 - **UJ-N3** 🤖 Refleksi a–d terisi lalu dimuat ulang → isian pulih; lencana *Perenung Bijak* didapat.
+- **UJ-N4** 🤖 Diberikan tebakan, satu LKPD, dan kuis sudah dikerjakan → Maka rekap perjalanan menampilkan tebakan dan angka 641, kasus yang diselidiki, dan nilai latihan; Diberikan data kosong → Maka baris rekap yang datanya tidak ada tidak tampil.
 - **UJ-K1** 🤖 Tombol salin BD-1 → *clipboard* berisi teks BD-1 persis dan tombol tetap dapat difokus.
 
 ### 4.8 Mode Guru
@@ -123,11 +127,25 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
 - **UJ-P3** 🤖 Versi SW dinaikkan → notifikasi "Versi baru tersedia" muncul; *Muat ulang* memuat versi baru.
 - **UJ-P4** Di Android (D4), tombol *Pasang di perangkat* muncul dan aplikasi terpasang; di peramban tanpa dukungan, tombol tidak tampil.
 
-### 4.10 Privasi
+### 4.10 Dua arah (percakapan Nara)
+
+- **UJ-D1** 🤖 Diberikan halaman siswa mana pun (Beranda, enam stasiun, Ruang Baca, LKPD) pada layar 360×740 → Ketika halaman dimuat → Maka kartu Nara berisi pertanyaan terlihat di layar pertama, tanpa *pop-up*.
+- **UJ-D2** 🤖 Ketika menjawab N-MUL-07 dengan setiap pilihan secara bergantian (memakai *Ulangi percakapan*) → Maka tampil tiga tanggapan berbeda sesuai naskah, dan kutipan modul tampil persis.
+- **UJ-D3** 🤖 Diberikan kunjungan pertama ke `baca-permasalahan.html` → Maka butir a–d belum tampil; Ketika menjawab N-RB1-01 → Maka `rb1-p0` dan `rb1-pa` terbuka dan fokus berada di gelembung tanggapan.
+- **UJ-D4** 🤖 Ketika menekan *Tampilkan semua teks* → Maka semua potongan terbuka dan kartu tetap dapat dijawab; Diberikan tautan `baca-ham.html#peta-pasal` → Maka semua teks langsung terbuka dan Peta Pasal terlihat.
+- **UJ-D5** 🤖 Diberikan tebakan 400 di Amati → Ketika sampai di N-RB1-05 → Maka tanggapan menyebut "400"; Diberikan data sudah dihapus → Maka teks cadangan tampil dan tidak ada `{…}` mentah di halaman.
+- **UJ-D6** 🤖 Ketika menjawab N-MUL-01 dan N-MUL-05 dengan pilihan apa pun → Maka `localStorage` tidak memuat jawaban itu; N-MUL-05 punya pilihan *Tidak ingin menjawab* dan tautan *Butuh bantuan?*.
+- **UJ-D7** 🤖 Di LKPD L4: tanpa pasal → tanggapan "Kalian belum memilih pasal…"; satu pasal hak → petunjuk pasal kewajiban; Pasal 28G + 28J dengan alasan → "Mantap!…". Kalimat "Aku hanya memeriksa kelengkapan…" tampil satu kali per LKPD, dan siswa tetap bisa melanjutkan di setiap keadaan.
+- **UJ-D8** 🤖 Dengan keyboard saja, semua kartu di `mulai.html` dapat dijawab memakai `Tab`, `Enter`, dan `Spasi`; fokus tidak hilang setelah kontrol diganti gelembung jawaban; *live region* tidak memuat ucapan Nara.
+- **UJ-D9** 🤖 Diberikan gerak berkurang → Maka indikator berpikir tidak tampil, lengan Nara tidak berputar, dan pose akhir sesuai nilai jawaban.
+- **UJ-D10** 🤖 Diberikan Mode kelas aktif → Maka kartu isian menampilkan tombol *Ungkap*, N-MUL-05 tampil tanpa pilihan jawaban, pita "Mode kelas aktif" terlihat, dan tidak ada jawaban percakapan yang tersimpan.
+
+### 4.11 Privasi
 
 - **UJ-V1** 🤖 Selama alur lengkap (Mulai → Berkarya), daftar kunci `localStorage` hanya `neraca-warga:v1`, dan isinya tidak memuat nama yang diketik di L0.
 - **UJ-V2** 🤖 Tidak ada cookie yang dibuat (`document.cookie === ""`).
 - **UJ-V3** 🤖 CSP aktif: menyuntikkan `<script>` *inline* lewat konsol di halaman uji gagal dieksekusi (pelanggaran CSP tercatat).
+- **UJ-V4** 🤖 Setelah alur lengkap, objek `percakapan` di `localStorage` hanya memuat daftar kartu selesai dan variabel dari daftar terizinkan (02 §15.1).
 
 ## 5. Uji aksesibilitas manual (agen, setiap fitur)
 
@@ -139,6 +157,7 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
 - [ ] Gerak berkurang: tidak ada gerak spasial; keadaan akhir benar.
 - [ ] Tidak ada informasi yang hanya disampaikan lewat warna.
 - [ ] Target sentuh ≥ 44 px pada emulasi layar sentuh.
+- [ ] Kartu percakapan: pembaca layar membacakan "Nara:" lalu tanggapan setelah menjawab; pilihan terbaca sebagai tombol dalam grup yang diberi nama oleh pertanyaan; tidak ada ucapan yang terbaca dua kali.
 
 ## 6. Verifikasi konten oleh YAN
 
@@ -152,7 +171,7 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
 - **Waktu:** setelah v0.8, satu sesi 40–80 menit.
 - **Peserta:** 5–10 siswa kelas IX dengan perangkat beragam, ditambah satu guru atau YAN sebagai pengamat.
 - **Tugas:** Mulai → Amati → satu LKPD berkelompok → Uji → Renungkan.
-- **Amati dan catat:** waktu menyelesaikan LKPD, hambatan teknis, bagian yang membingungkan, interaksi yang paling disukai.
+- **Amati dan catat:** waktu menyelesaikan LKPD, hambatan teknis, bagian yang membingungkan, interaksi yang paling disukai, apakah siswa membaca tanggapan Nara atau melewatinya, dan seberapa sering *Tampilkan semua teks* dipakai.
 - **Angket respons siswa** `[DRAF]` (skala 1 = sangat tidak setuju … 4 = sangat setuju):
   1. Tampilan situs ini menarik.
   2. Tulisan di situs ini mudah dibaca.
@@ -164,7 +183,9 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
   8. Aku merasa nyaman belajar topik perundungan dengan situs ini.
   9. Aku ingin memakai situs seperti ini lagi.
   10. Aku bisa menjelaskan mengapa hak dan kewajiban harus seimbang.
-- **Analisis:** rata-rata per butir dan keseluruhan. Target keseluruhan ≥ 3,0. Butir dengan rata-rata < 2,5 menjadi prioritas perbaikan di NW-12.
+  11. Pertanyaan Nara membuatku ikut berpikir, bukan sekadar membaca.
+  12. Tanggapan Nara sesuai dengan jawaban yang kupilih.
+- **Analisis:** rata-rata per butir dan keseluruhan. Target keseluruhan ≥ 3,0, dan rata-rata butir 11–12 ≥ 3,0 (indikator G-9). Butir dengan rata-rata < 2,5 menjadi prioritas perbaikan di NW-12.
 - **Etika:** tanpa nama pada angket; siswa boleh tidak ikut; tidak ada pertanyaan tentang pengalaman pribadi perundungan.
 
 ## 8. Format laporan uji (`docs/laporan/NW-xx-uji.md`)
@@ -178,7 +199,7 @@ Lulus/Tidak lulus, satu paragraf dalam bahasa sederhana.
 
 ## Hasil otomatis
 | Kode | Hasil | Catatan |
-(AU-01 … AU-08 yang relevan)
+(AU-01 … AU-12 yang relevan)
 
 ## Skenario penerimaan
 | Kode | Hasil | Bukti (nama berkas tangkapan layar) |
@@ -195,8 +216,8 @@ Ceklis §5 dengan catatan.
 
 ## 9. Kriteria lulus rilis 1.0
 
-- [ ] Semua AU-01 s.d. AU-09 lulus; AU-10 ≥ 90 untuk halaman kunci.
-- [ ] Semua skenario UJ bertanda 🤖 lulus di Chromium; UJ-G1–G3, UJ-S2, UJ-U1 juga lulus di Firefox dan WebKit.
+- [ ] Semua AU-01 s.d. AU-09, AU-11, dan AU-12 lulus; AU-10 ≥ 90 untuk halaman kunci.
+- [ ] Semua skenario UJ bertanda 🤖 lulus di Chromium; UJ-G1–G3, UJ-S2, UJ-U1, UJ-D3, dan UJ-D8 juga lulus di Firefox dan WebKit.
 - [ ] Uji perangkat D4 dan D6 lulus tanpa hambatan berat.
 - [ ] Uji kelas: rata-rata angket ≥ 3,0; ≥ 80% siswa menyelesaikan satu LKPD tanpa bantuan teknis.
 - [ ] Semua butir verifikasi konten diputuskan YAN; Checklist Keselarasan lengkap.

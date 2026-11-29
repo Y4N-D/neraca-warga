@@ -9,6 +9,7 @@ Dokumen ini menetapkan tampilan, tata letak, komponen, gerak, dan **katalog inte
 3. **Seimbang.** Metafora neraca menyatukan identitas visual dan interaksi. Hak dan kewajiban selalu tampil sebagai pasangan.
 4. **Inklusif dan aman.** Dapat dipakai dengan sentuhan, mouse, keyboard, dan pembaca layar. Tidak bergantung pada warna saja. Topik sensitif disajikan dengan hormat. (MWG: `accessibility`, `color`)
 5. **Ringan dan tahan luring.** Ilustrasi SVG, satu keluarga huruf, tanpa pustaka pihak ketiga. (MWG: `performance`)
+6. **Dua arah di setiap layar.** Situs bertanya, siswa menjawab, situs menanggapi jawaban itu, lalu berulang. Pertanyaan Nara tampil sebagai kartu di alur halaman, tidak pernah sebagai *pop-up*, dan selalu dapat dijawab dengan sentuhan, keyboard, maupun pembaca layar (02 §0.4). (MWG: `accessibility` §5 dan §8)
 
 ## 2. Identitas visual
 
@@ -125,6 +126,27 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 - Teknik: **SVG sprite dengan `<use>`** (`assets/ikon/sprite.svg`) yang mewarisi `currentColor`. Mesin ikon berbasis *container style queries* tidak dipakai karena fiturnya masih *Newly available* (MWG: `icons`).
 - Tombol yang hanya berisi ikon wajib punya nama aksesibel. Ikon dekoratif diberi `aria-hidden="true"`.
 
+### 2.7 Nara, pemandu dua arah
+
+- **Wujud:** neraca orisinal yang ramah. Tiang toska (`--warna-seimbang`) dengan wajah sederhana di bagian atas, lengan toska, piringan kiri jingga (kewajiban), dan piringan kanan biru (hak), sesuai §2.1. Tanpa tangan, tanpa pakaian, tanpa teks di dalam gambar.
+- **Larangan:** tidak meniru tokoh film, kartun, atau acara mana pun; tidak berekspresi marah, mengejek, atau sedih berlebihan; tidak dipakai untuk menggambarkan kekerasan.
+- **Berkas:** satu SVG `assets/gambar/nara/nara.svg` (≤ 15 KB) dengan bagian bernama memakai atribut `data-bagian`: `tiang`, `lengan`, `piring-kiri`, `piring-kanan`, `wajah`. Ekspresi wajah berupa kelompok alternatif `data-wajah="menyapa|bertanya|berpikir|seimbang|miring|empati"`. Berkas **tanpa** `<style>`, atribut `style`, `<script>`, atau atribut `on*`, karena SVG ini disisipkan ke halaman dan harus lolos CSP. Warna diatur dari `utama.css` lewat `data-bagian`.
+- **Enam pose** (dipasang lewat atribut `pose` pada `<nw-nara>`):
+
+| Pose | Lengan | Wajah | Kapan dipakai (02 §0.4) |
+| --- | --- | --- | --- |
+| menyapa | datar, sedikit bergoyang sekali | mata terbuka, senyum | sapaan, pendapat |
+| bertanya | datar | alis sedikit naik | gelembung berisi pertanyaan |
+| berpikir | bergoyang pelan ±2° (berhenti setelah 3 dtk) | mata melirik ke atas | menunggu jawaban isian atau *slider* |
+| seimbang | bergoyang kecil lalu datar | senyum lebar | jawaban tepat, penutup |
+| miring | miring ±8° ke satu sisi, lalu kembali datar | mulut lurus, tetap ramah | jawaban belum tepat |
+| empati | datar, sedikit turun | mata lembut, senyum kecil | perasaan dan topik sensitif |
+
+- **Ukuran:** 48 px di samping gelembung kartu percakapan; 160–220 px di Beranda. Semua pose harus terbaca jelas pada 48 px.
+- **Aksesibilitas:** SVG Nara dekoratif (`aria-hidden="true"`), karena maknanya selalu ada di teks gelembung. Gelembung diawali label tersembunyi "Nara:".
+- **Gerak:** lengan memakai properti `rotate` dengan `transform-origin` di poros tiang dan kurva pegas `linear()` yang ditulis langsung (§6.1). Saat gerak dikurangi, pose berganti tanpa gerak.
+- Di Beranda, Nara sekaligus menjadi neraca interaktif IM-02. Logo situs tetap neraca tanpa wajah.
+
 ## 3. Tata letak dan responsif
 
 - **Mobile-first.** Satu kolom di bawah ±48rem. Dua kolom (konten + samping) mulai ±64rem untuk Ruang Baca dan LKPD (samping: daftar langkah atau Peta Pasal mini).
@@ -168,6 +190,9 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 | Tombol salin | Ikon berganti ke centang + gelembung "Disalin!" yang juga menjadi *live region*; tidak dinonaktifkan saat umpan balik | `copy-button` |
 | Sakelar tema | Tiga status: Otomatis / Terang / Gelap; disimpan; tanpa kedip tema saat dimuat | `dark-mode-toggle` |
 | Indikator progres baca | Bilah tipis di atas halaman Ruang Baca, dekoratif, hanya bila *scroll-driven animations* didukung | `scroll-progress-indicator` |
+| Kartu percakapan (`<nw-tanya>`) | Kartu di alur halaman, bukan jendela mengambang. Gelembung Nara di kiri dengan avatar 48 px (latar `--warna-permukaan`, batas `--warna-garis`); gelembung jawaban di kanan (latar `--warna-seimbang-muda`, batas `--warna-seimbang`, teks `--warna-tinta`). Label tersembunyi "Nara:" dan "Jawabanmu:". Pertanyaan berupa teks ber-`id`; pilihan tunggal adalah `<button>` asli dalam grup `role="group"` + `aria-labelledby`; pilihan banyak memakai `fieldset` + kotak centang + tombol *Kirim jawaban*; *slider* dan isian memakai kontrol asli + *Kirim jawaban*. Setelah menjawab, kontrol diganti gelembung jawaban (bukan sekadar dinonaktifkan), lalu fokus pindah ke gelembung tanggapan (`tabindex="-1"`). Ucapan Nara **tidak** dimasukkan ke *live region*, karena fokus sudah membacakannya. Indikator berpikir (tiga titik, ≤ 600 md) diberi `aria-hidden` dan dilewati saat gerak dikurangi. Kartu draf hanya tampil dengan `?pratinjau=draf` | `accessibility` (§5 kelola fokus, §8 jangan umumkan keadaan antara), `natural-interactions`, `animate-element-entry-exit`, `forms`, `checkbox`, `slider`, `custom-elements`, `accessible-web-components` |
+| Potongan teks (baca sambil ditanya) | Potongan berikutnya diberi `hidden="until-found"` sebagai peningkatan agar tetap dapat ditemukan lewat *Cari di halaman*; pengendali `beforematch` menandai potongan itu terbuka. Jangan memberi `display`/`visibility` pada elemen bertanda; batas dan latar dipasang di pembungkus anak. Tanpa dukungan, dipakai `hidden` biasa. Tombol *Tampilkan semua teks* selalu ada di bawah judul bagian | `search-hidden-content` |
+| Rekap perjalanan | Daftar `<ol>` bernomor dengan ikon stasiun dan teks; baris tanpa data tidak dirender | `accessibility`, `motion` |
 
 ## 6. Gerak
 
@@ -199,6 +224,7 @@ Kurva pegas ditulis **langsung** di deklarasi, didahului cadangan kata kunci, da
 5. Animasi yang berjalan lebih dari 5 detik (napas STOP, timer) hanya mulai setelah diketuk dan selalu punya tombol jeda.
 6. Masuk/keluar komponen memakai `@starting-style` + `transition-behavior: allow-discrete` (ditulis terpisah dari *shorthand*) + `overlay` untuk lapisan atas (MWG: `animate-element-entry-exit`, `animate-to-from-top-layer`).
 7. Transisi antarhalaman memakai *cross-document view transitions*, hanya dalam `no-preference`; arah **maju** (ke stasiun berikutnya) bergeser ke kiri, **mundur** bergeser ke kanan (MWG: `cross-document-transitions`, `directional-navigation-transitions`, `consistent-cross-document-transitions`).
+8. Gelembung percakapan masuk dengan geser 8 px + `opacity` dalam `--durasi`. Lengan Nara hanya memakai `rotate`. Goyangan pose *berpikir* berhenti sendiri setelah 3 detik.
 
 ## 7. Suara dan getar
 
@@ -209,6 +235,7 @@ Versi 1.0 tidak memakai suara. Opsi suara (P2) bawaannya mati dan hanya untuk Mo
 - Tombol **Tampilan proyektor** menambah kelas `mode-proyektor` pada `<html>`. Huruf memakai `--proyektor`, kontras dinaikkan (teks `--warna-tinta` di atas `--warna-permukaan`), dan semua elemen dekoratif disembunyikan.
 - Timer terbaca dari belakang kelas: angka minimal setinggi `--proyektor`.
 - Dapat dikendalikan dengan keyboard: `Spasi` mulai/jeda timer, `→` segmen berikutnya, `←` segmen sebelumnya. Pintasan hanya aktif saat fokus tidak berada di kolom isian dan diumumkan di bantuan layar.
+- **Mode kelas** (sakelar di `guru.html`, disimpan di pengaturan) mengubah perilaku kartu percakapan di halaman siswa sesuai 02 §15.10: guru mengetuk jawaban kelas, kartu isian memakai tombol *Ungkap*, dan tidak ada jawaban yang disimpan. Halaman siswa menampilkan pita kecil "Mode kelas aktif: jawaban tidak disimpan" dengan tombol *Matikan*.
 
 ## 9. Cetak
 
@@ -229,9 +256,9 @@ Kolom **Gerak berkurang** menjelaskan perilaku saat `prefers-reduced-motion: red
 | ID | Interaksi & tempat | Pemicu → respons | Aksesibilitas | Gerak berkurang | MWG | P |
 | --- | --- | --- | --- | --- | --- | --- |
 | IM-01 | **Umpan balik tombol** (semua tombol & kartu) | *Hover*: bayangan naik; tekan: `scale 0.97`; fokus: cincin `outline`. Kombinasi keadaan tetap terbedakan | Cincin fokus kontras ≥ 3:1; tidak bergantung *hover* | Tanpa `scale`; warna tetap | `natural-interactions` | P0 |
-| IM-02 | **Neraca Beranda** | Ketuk/arahkan ke salah satu piringan → lengan miring ±6° ke arah itu lalu kembali seimbang dengan kurva pegas; label "Hak" atau "Kewajiban" muncul di bawah piringan | Tombol dengan nama "Miringkan ke hak" / "Miringkan ke kewajiban"; dapat dengan keyboard | Lengan tidak berputar; hanya label muncul | `physics-based-easing`, `individual-transform-properties` | P1 |
+| IM-02 | **Neraca Beranda** (Nara) | Ketuk/arahkan ke salah satu piringan Nara → lengan miring ±6° ke arah itu lalu kembali seimbang dengan kurva pegas; label "Hak" atau "Kewajiban" muncul di bawah piringan | Tombol dengan nama "Miringkan ke hak" / "Miringkan ke kewajiban"; dapat dengan keyboard | Lengan tidak berputar; hanya label muncul | `physics-based-easing`, `individual-transform-properties` | P1 |
 | IM-03 | **Cek Perasaan** (Mulai) | Pilih wajah → wajah membesar sedikit dengan pegas, respons muncul pelan di bawah | Grup radio asli; respons di `role="status"` | Tanpa membesar; respons langsung | `forms`, `physics-based-easing` | P0 |
-| IM-04 | **Kartu Hak atau Kewajiban?** (Mulai) | Pilih tombol → kartu meluncur ke arah pilihan (kanan = hak, kiri = kewajiban, atas = keduanya), token jatuh ke piringan, kartu berikutnya masuk. Benar: ikon centang + warna; belum tepat: ikon info + penjelasan. Opsional (P2): geser kartu ke kanan/kiri dengan `touch-action: pan-y` | Tiga `<button>` selalu ada; hasil diumumkan lewat `role="status"`; fokus kembali ke kartu baru | Kartu berganti tanpa meluncur; token muncul tanpa jatuh | `animate-element-entry-exit`, `physics-based-easing` | P0 |
+| IM-04 | **Kartu Hak atau Kewajiban?** (Mulai) | Pilih tombol → kartu meluncur ke arah pilihan (kanan = hak, kiri = kewajiban, atas = keduanya), token jatuh ke piringan **jawaban yang tepat** (butir keduanya: satu token ke setiap piringan), kartu berikutnya masuk. Benar: ikon centang + warna; belum tepat: ikon info + penjelasan. Opsional (P2): geser kartu ke kanan/kiri dengan `touch-action: pan-y` | Tiga `<button>` selalu ada; hasil diumumkan lewat `role="status"`; fokus kembali ke kartu baru | Kartu berganti tanpa meluncur; token muncul tanpa jatuh | `animate-element-entry-exit`, `physics-based-easing` | P0 |
 | IM-05 | **Neraca seimbang** (akhir permainan) | Setelah 14 kartu, lengan neraca bergoyang kecil lalu diam datar; teks "Seimbang!" | Ringkasan skor sebagai teks | Neraca langsung datar | `motion` | P0 |
 | IM-06 | **Tebak dulu!** (Amati) | Geser *slider* → angka tebakan berubah langsung; tekan *Lihat kenyataannya* → batang 2025 tumbuh ke 641, garis tebakan tetap terlihat sebagai pembanding, pesan muncul | *Slider* asli berlabel; pesan di `role="status"`; tabel data alternatif | Batang langsung tampil penuh | `slider`, `motion` | P0 |
 | IM-07 | **Batang tumbuh saat terlihat** (grafik JPPI & PISA) | Batang tumbuh dari 0 ketika grafik masuk layar | Nilai selalu tertulis di batang | Batang langsung penuh; peningkatan hanya bila `animation-timeline: view()` didukung | `scroll-entry-exit-effects` | P1 |
@@ -249,19 +276,25 @@ Kolom **Gerak berkurang** menjelaskan perilaku saat `prefers-reduced-motion: red
 | IM-19 | **Umpan balik kuis** (Uji) | Pilih jawaban → opsi terkunci. Benar: centang memantul + semburan kecil 8 titik toska (≤ 600 md). Belum tepat: kartu bergoyang 2 kali (≤ 300 md), jawaban benar ditandai, pembahasan terbuka | Hasil + pembahasan dibacakan lewat `role="status"`; ikon + teks, bukan warna saja | Tanpa pantul, semburan, dan goyang | `motion`, `physics-based-easing` | P0 |
 | IM-20 | **Hitung naik skor** (Uji) | Angka skor naik dari 0 ke nilai akhir (≤ 800 md), batang TP 1 & TP 2 terisi | Nilai akhir langsung tersedia sebagai teks bagi pembaca layar | Angka langsung tampil | `motion` | P1 |
 | IM-21 | **Lencana didapat** (semua stasiun) | Saat syarat terpenuhi → notifikasi kecil dengan ikon lencana "muncul"; daftar lencana di Beranda | `popover="manual"`; teks juga tampil di Beranda; ditunda bila dialog terbuka | Muncul tanpa membesar | `persistent-toast-notifications` | P1 |
-| IM-22 | **Napas STOP** (Renungkan) | Tekan *Mulai* → lingkaran membesar 4 dtk (Tarik napas), diam 2 dtk (Tahan), mengecil 6 dtk (Hembuskan), 3 siklus; tombol *Jeda* | Aba-aba teks besar berganti; tidak diumumkan berulang; tombol jeda tanpa `aria-pressed` bila label berganti | Lingkaran diam; hanya aba-aba teks dan hitung mundur | `motion` | P1 |
+| IM-22 | **Napas STOP** (Renungkan) | Tekan *Mulai* → lingkaran membesar 4 dtk (Tarik napas), diam 2 dtk (Tahan), mengecil 6 dtk (Hembuskan), 3 siklus; piringan Nara naik dan turun mengikuti napas; tombol *Jeda* | Aba-aba teks besar berganti; tidak diumumkan berulang; tombol jeda tanpa `aria-pressed` bila label berganti | Lingkaran diam; hanya aba-aba teks dan hitung mundur | `motion` | P1 |
 | IM-23 | **Catatan Tempel** (Renungkan) | Kartu bergaya kertas tempel sedikit miring (−1,5°); saat difokus menjadi lurus | Kolom berlabel; tombol salin | Tanpa rotasi | `copy-button` | P1 |
 | IM-24 | **Tombol salin** (Berkarya, Ringkasan) | Ketuk → ikon salin berubah menjadi centang + gelembung "Disalin!" ±2 dtk | Gelembung sekaligus *live region*; tombol tidak dinonaktifkan | Gelembung memudar saja | `copy-button` | P1 |
 | IM-25 | **Transisi stasiun** (antarhalaman jalur) | Maju: halaman lama bergeser ke kiri dan halaman baru masuk dari kanan; mundur sebaliknya; halaman lain memakai *cross-fade* | Judul halaman unik; fokus normal | Tanpa transisi (opt-in hanya di `no-preference`) | `cross-document-transitions`, `directional-navigation-transitions`, `consistent-cross-document-transitions` | P1 |
 | IM-26 | **Timer kelas** (Mode Guru) | Cincin menghitung mundur; 1 menit terakhir berubah jingga + ikon jam; habis: cincin berdenyut lembut 2 kali (tanpa kedip) + teks "Waktu habis" | Diumumkan hanya pada 5 menit, 1 menit, dan habis | Tanpa denyut | `progress-ring`, `motion` | P1 |
 | IM-27 | **Roda giliran** (Mode Guru) | Tekan *Acak* → empat kartu kelompok berputar urutan ±1,2 dtk lalu berhenti pada urutan presentasi | Urutan akhir tampil sebagai daftar bernomor dan diumumkan | Urutan langsung tampil | `motion` | P2 |
+| IM-28 | **Nara bertanya** (semua halaman siswa) | Kartu muncul → gelembung masuk, Nara berpose *bertanya*. Setelah menjawab: indikator berpikir ≤ 600 md → gelembung tanggapan + pose sesuai nilai jawaban | Grup tombol asli berlabel pertanyaan; fokus pindah ke gelembung tanggapan; indikator tidak diumumkan | Tanpa geser; indikator dilewati | `animate-element-entry-exit`, `accessibility` | P0 |
+| IM-29 | **Konten terbuka setelah menjawab** (Ruang Baca, stasiun) | Setelah tanggapan, potongan berikutnya terbuka dengan transisi tinggi singkat; tombol *Tampilkan semua teks* membuka semuanya | `hidden="until-found"` + `beforematch` sebagai peningkatan; isi selalu ada di DOM | Terbuka tanpa transisi | `search-hidden-content`, `animate-to-intrinsic-sizes` | P0 |
+| IM-30 | **Gema jawaban** (kartu isian, LKPD) | Setelah mengirim isian, gelembung jawaban menampilkan tulisan siswa dan Nara mengutip 80 karakter pertamanya | Selalu `textContent`; gelembung berlabel "Jawabanmu:" | Tanpa efek | `security`, `forms` | P0 |
+| IM-31 | **Lengan Nara miring/seimbang** (setiap tanggapan) | Tepat: lengan bergoyang kecil lalu datar. Belum tepat: lengan miring ±8° sesaat lalu kembali datar. Pendapat: anggukan kecil | Makna selalu juga tertulis di tanggapan | Pose berganti tanpa gerak | `physics-based-easing`, `individual-transform-properties` | P0 |
+| IM-32 | **Rekap perjalanan** (Renungkan) | Baris rekap muncul berurutan (jeda 80 md, paling banyak 5 baris), lalu Nara menanyakan bagian favorit | Daftar `<ol>`; fokus ke judul rekap | Langsung tampil | `animate-element-entry-exit`, `motion` | P1 |
+| IM-33 | **Jeda video bersegmen** (Amati, bila PRD K-12 diisi) | Segmen video berhenti di titik jeda; kartu Nara muncul; setelah menjawab, tombol *Putar bagian berikutnya* memuat ulang *iframe* dengan `start`/`end` berikutnya | Tombol berlabel; fokus ke kartu; ringkasan video tetap tersedia | Tanpa transisi | `lazy-load-video-and-audio`, `privacy` | P2 |
 
 ## 11. Wireframe teks (urutan blok di layar sempit)
 
 ### 11.1 Beranda (`index.html`)
 
 1. Kepala halaman.
-2. *Hero*: judul "Neraca Warga", tagline *Seimbangkan hak dan kewajibanmu*, subjudul "Pendidikan Pancasila Kelas IX · Tantangan Pemenuhan Hak dan Kewajiban Warga Negara", **Neraca interaktif (IM-02)**, tombol utama *Mulai Belajar* / *Lanjutkan: {stasiun}*.
+2. *Hero*: judul "Neraca Warga", tagline *Seimbangkan hak dan kewajibanmu*, subjudul "Pendidikan Pancasila Kelas IX · Tantangan Pemenuhan Hak dan Kewajiban Warga Negara", **Nara sebagai neraca interaktif (IM-02)** dengan kartu percakapan N-BER-01 atau N-BER-02, tombol utama *Mulai Belajar* / *Lanjutkan: {stasiun}*.
 3. **Jalur Belajar**: enam kartu stasiun (nomor, nama, satu kalimat, ilustrasi kecil, status).
 4. Kartu **Ruang Baca** (progres 0–4 bagian) dan **Glosarium**.
 5. Pilihan peran: *Saya siswa* (gulir ke Jalur) · *Saya guru* (ke `guru.html`).
@@ -273,39 +306,39 @@ Layar lebar: *hero* dua kolom (teks kiri, neraca kanan); Jalur Belajar 3 × 2.
 
 ### 11.2 Stasiun (pola umum)
 
-Kepala → penanda stasiun → judul + *chip* prinsip → pengantar → blok kegiatan → kotak *Butuh bantuan?* (stasiun tertentu) → tombol *Berikutnya* → bilah bawah.
+Kepala → penanda stasiun → judul + *chip* prinsip → kartu Nara pertama (masih di layar pertama) → blok kegiatan yang diselingi kartu Nara → kotak *Butuh bantuan?* (stasiun tertentu) → kartu penutup Nara + tombol *Berikutnya* → bilah bawah. Tombol *Ulangi percakapan* di kaki konten.
 
 ### 11.3 Mulai (`mulai.html`)
 
-Cek Perasaan → Hak atau Kewajiban? (kartu besar di tengah, tiga tombol di bawah: Kewajiban | Keduanya | Hak; neraca di atas kartu; penghitung 1/14) → Tujuan belajar ramah siswa → Pertanyaan pemantik (catatan keselamatan di atas) → Berikutnya: Amati.
+N-MUL-01 Cek Perasaan → N-MUL-02 ajakan → Hak atau Kewajiban? (kartu besar di tengah, tiga tombol di bawah: Kewajiban | Keduanya | Hak; neraca di atas kartu; penghitung 1/14) → N-MUL-03 → Tujuan belajar + N-MUL-04 → Pemantik N-MUL-05 s.d. N-MUL-08 (catatan keselamatan di gelembung pertama) → N-MUL-09 penutup.
 
 ### 11.4 Amati (`amati.html`)
 
-Grafik JPPI dengan *slider* tebakan → pertanyaan lanjutan → Video (fasad) + ringkasan → Rujukan Gambar 2.9 → Tanggapan awal (dua `fieldset` *chip* + kolom teks) → Data PISA (grafik + catatan) → Berikutnya: Selidiki.
+Grafik JPPI + N-AMT-01 (*slider*) → N-AMT-02, N-AMT-03 → N-AMT-04 → Video (fasad) + ringkasan → N-AMT-05 → Rujukan Gambar 2.9 + N-AMT-06 → Tanggapan awal N-AMT-07 s.d. N-AMT-09 → N-AMT-10 → Data PISA (grafik + catatan) → N-AMT-11 → N-AMT-12 penutup.
 
 ### 11.5 Ruang Baca — contoh `baca-ham.html`
 
-Bilah progres baca → judul bagian → teks → perbandingan dua kolom → kutipan UU 39/1999 (`figure` + `blockquote`) → **Peta Pasal** (cari + kotak) → paragraf pasal di luar Bab XA → *Tandai sudah dibaca* → navigasi bagian sebelumnya/berikutnya. Layar lebar: daftar isi bagian di samping.
+Bilah progres baca → judul bagian → tombol *Tampilkan semua teks* → N-RB3-01 → potongan teks dan kartu Nara bergantian (N-RB3-02 s.d. N-RB3-07): perbandingan dua kolom, kutipan UU 39/1999 (`figure` + `blockquote`), **Peta Pasal** (cari + kotak), paragraf pasal di luar Bab XA → kalimat penutup Nara → *Tandai sudah dibaca* → navigasi bagian sebelumnya/berikutnya. Layar lebar: daftar isi bagian di samping.
 
 ### 11.6 Selidiki — `kasus-n.html`
 
-Judul LKPD + tema → daftar langkah (horizontal bergulir di layar sempit, vertikal di samping pada layar lebar) → langkah aktif (judul, pertanyaan, kolom, *Butuh petunjuk?*, tautan Ruang Baca terkait) → *Sebelumnya / Lanjut* → status tersimpan → (opsional) timer diskusi. Ringkasan: dokumen siap cetak + *Cetak/Simpan PDF* + *Salin teks*.
+Judul LKPD + tema → daftar langkah (horizontal bergulir di layar sempit, vertikal di samping pada layar lebar) → langkah aktif (judul, kartu Nara bila ada, pertanyaan, kolom, *Butuh petunjuk?*, tautan Ruang Baca terkait) → *Sebelumnya / Lanjut* (kartu pemeriksaan Nara muncul di atas tombol saat *Lanjut* ditekan) → status tersimpan → (opsional) timer diskusi. Ringkasan: N-LK-11 + dokumen siap cetak + *Cetak/Simpan PDF* + *Salin teks*.
 
 ### 11.7 Uji (`uji.html`)
 
-Pengantar + catatan latihan → bilah progres soal → kartu soal (nomor, pertanyaan, 4 opsi sebagai tombol besar) → pembahasan → *Soal berikutnya* → Hasil (skor, batang TP 1 & TP 2, pesan, rekomendasi, *Ulangi kuis*).
+N-UJI-01 + catatan latihan → bilah progres soal → kartu soal (nomor, pertanyaan, 4 opsi sebagai tombol besar) → pembahasan dalam gelembung Nara (N-UJI-02) → *Soal berikutnya* → Hasil (skor, batang TP 1 & TP 2, pesan, rekomendasi) + N-UJI-03 (*Ulangi yang belum tepat* · *Ulangi kuis*).
 
 ### 11.8 Renungkan (`renungkan.html`)
 
-Simpulan → Napas STOP → Refleksi a–d → Catatan Tempel (e) → *Salin refleksi* / *Cetak*.
+N-REN-01 → N-REN-02 + simpulan → N-REN-03 Napas STOP → Refleksi a–d satu per satu (N-REN-04 s.d. N-REN-07) → Catatan Tempel (N-REN-08) → *Salin refleksi* / *Cetak* → Rekap perjalanan (N-REN-09).
 
 ### 11.9 Berkarya (`berkarya.html`)
 
-Tugas + tiga pilihan bentuk (kartu pilihan) → kriteria (tabel rubrik) → bank data & pasal (kartu dengan tombol salin) → ceklis rencana → (opsional) tautan pengayaan.
+Tugas + N-BRK-01 (bentuk karya) → kriteria (tabel rubrik) → N-BRK-02 dan N-BRK-03 + bank data & pasal (kartu dengan tombol salin) → ceklis rencana → N-BRK-04 penutup → (opsional) tautan pengayaan.
 
 ### 11.10 Mode Guru (`guru.html`, `guru-penilaian.html`)
 
-`guru.html`: tombol *Tampilan proyektor* → daftar segmen alur (aktif disorot) → timer besar → panel segmen aktif (misalnya *ice breaking* proyektor, pemantik, pembagian kelompok) → roda giliran (P2).
+`guru.html`: tombol *Tampilan proyektor* + sakelar *Mode kelas* → daftar segmen alur (aktif disorot) → timer besar → panel segmen aktif (misalnya *ice breaking* proyektor, pemantik, pembagian kelompok) → roda giliran (P2).
 `guru-penilaian.html`: tab/bagian Rubrik Sikap · Rubrik Keterampilan · Kalkulator Nilai TP · Rambu Jawaban LKPD · Cetak (LKPD kosong 1–4, soal post-test).
 
 ## 12. Keadaan khusus
@@ -315,7 +348,10 @@ Tugas + tiga pilihan bentuk (kartu pilihan) → kriteria (tabel rubrik) → bank
 | Pertama kali (belum ada progres) | Beranda menampilkan *Mulai Belajar*; kartu stasiun berstatus *Belum mulai* |
 | Luring | Pita kecil non-modal "Kamu sedang luring…"; video menampilkan pesan luring + ringkasan |
 | Penyimpanan tidak tersedia (mode privat/penuh) | Pesan sekali per halaman: "Jawaban tidak dapat disimpan di perangkat ini. Salin jawabanmu agar tidak hilang." Semua fitur tetap jalan di memori |
-| JavaScript mati | Teks bacaan dan kasus tetap terbaca; widget menampilkan pesan cadangan (`nw-*:not(:defined)`) |
+| JavaScript mati | Teks bacaan dan kasus tetap terbaca dan **semua potongan terbuka**; kartu Nara tidak tampil; widget menampilkan pesan cadangan (`nw-*:not(:defined)`) |
+| Percakapan suatu halaman sudah selesai | Semua teks terbuka; kartu yang jawabannya disimpan tampil ringkas (pertanyaan, jawaban, tanggapan); tombol *Ulangi percakapan* |
+| Mode kelas aktif | Pita kecil "Mode kelas aktif: jawaban tidak disimpan" + *Matikan* di halaman siswa |
+| Naskah kartu masih draf | Kartu tidak tampil dan halaman berperilaku seperti percakapan selesai, kecuali alamat memuat `?pratinjau=draf` |
 | Versi baru tersedia | Notifikasi "Versi baru tersedia · Muat ulang" |
 | Data dihapus | Pesan konfirmasi; progres kembali kosong |
 | Halaman tidak ada | `404.html` dengan ilustrasi neraca miring dan tombol ke Beranda |
@@ -331,3 +367,6 @@ Tugas + tiga pilihan bentuk (kartu pilihan) → kriteria (tabel rubrik) → bank
 - [ ] Tidak ada animasi otomatis > 5 dtk tanpa tombol jeda; tidak ada kedip > 3/dtk
 - [ ] Ilustrasi ≤ 30 KB, dekoratif diberi `aria-hidden`
 - [ ] Gaya cetak LKPD dan ringkasan rapi di A4
+- [ ] Setiap kartu percakapan dapat dijawab dengan sentuhan, keyboard, dan pembaca layar; fokus pindah ke gelembung tanggapan
+- [ ] Pose Nara tidak pernah menjadi satu-satunya pembawa makna; enam pose terbaca pada 48 px
+- [ ] Gelembung Nara dan gelembung jawaban memenuhi kontras di tema terang dan gelap

@@ -32,7 +32,7 @@ CARA MENYERAHKAN HASIL
 ```text
 Kamu adalah agen pengembang Jalur A (Mesin) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek.
 
-ZIP repositori terbaru terlampir. Baca dulu AGENTS.md, lalu docs/01-PRD.md sampai docs/07-PROMPT-AGEN.md. Untuk fitur ini, bagian terpenting adalah 03-DESAIN-INTERAKSI (§2–§5) dan 04-SPESIFIKASI-TEKNIS (§3–§6, §11–§14, §17).
+ZIP repositori terbaru terlampir. Baca dulu AGENTS.md, lalu docs/01-PRD.md sampai docs/07-PROMPT-AGEN.md. Untuk fitur ini, bagian terpenting adalah 03-DESAIN-INTERAKSI (§1–§5) dan 04-SPESIFIKASI-TEKNIS (§3–§6, §11–§14, §17). Pahami juga pola dua arah (02 §0.4, 03 §1 butir 6) agar tata letak setiap halaman siswa menyediakan ruang untuk kartu percakapan Nara di layar pertama; kartunya sendiri dibangun di NW-04 dan seterusnya.
 
 TUGAS: kerjakan NW-01 Kerangka & fondasi sesuai 05-RENCANA-KERJA §4.
 
@@ -55,14 +55,14 @@ ATURAN PENTING:
 ```text
 Kamu adalah agen Jalur C (Visual) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek.
 
-ZIP repositori terbaru terlampir. Baca AGENTS.md, docs/01-PRD.md, dan terutama docs/03-DESAIN-INTERAKSI.md (§2 identitas visual, §10 katalog interaksi untuk bagian SVG yang dianimasikan) serta 04-SPESIFIKASI-TEKNIS §3 (nama dan lokasi berkas aset).
+ZIP repositori terbaru terlampir. Baca AGENTS.md, docs/01-PRD.md, dan terutama docs/03-DESAIN-INTERAKSI.md (§2 identitas visual, termasuk §2.7 pemandu Nara, dan §10 katalog interaksi untuk bagian SVG yang dianimasikan) serta 04-SPESIFIKASI-TEKNIS §3 (nama dan lokasi berkas aset).
 
-TUGAS: kerjakan NW-02 Aset visual dasar sesuai 05-RENCANA-KERJA §4: logo neraca SVG dengan bagian bernama, favicon, ikon aplikasi, sprite ikon (Lucide + 3 ikon khusus), font Plus Jakarta Sans yang di-hosting sendiri, ilustrasi 6 stasiun + 4 kasus + 404 + sampul video lokal, 6 ikon wajah Cek Perasaan, dan docs/aset/README.md.
+TUGAS: kerjakan NW-02 Aset visual dasar sesuai 05-RENCANA-KERJA §4: logo neraca SVG dengan bagian bernama, pemandu Nara (assets/gambar/nara/nara.svg dengan bagian data-bagian dan enam ekspresi data-wajah, tanpa <style>, atribut style, atau <script>), favicon, ikon aplikasi, sprite ikon (Lucide + 3 ikon khusus), font Plus Jakarta Sans yang di-hosting sendiri, ilustrasi 6 stasiun + 4 kasus + 404 + sampul video lokal, 6 ikon wajah Cek Perasaan, dan docs/aset/README.md.
 
-ALUR: Gerbang 1 (rencana + contoh gaya untuk 2 ilustrasi dalam bentuk tangkapan layar) → BERHENTI. Gerbang 2 (daftar lengkap aset, ukuran, warna, teks alternatif) → BERHENTI. Lalu buat, optimalkan, uji kontras di tema terang/gelap, dan serahkan.
+ALUR: Gerbang 1 (rencana + contoh gaya untuk 2 ilustrasi dan 2 pose Nara dalam bentuk tangkapan layar) → BERHENTI. Gerbang 2 (daftar lengkap aset, ukuran, warna, teks alternatif) → BERHENTI. Lalu buat, optimalkan, uji kontras di tema terang/gelap, dan serahkan.
 
 ATURAN PENTING:
-- Ilustrasi orisinal, datar, tanpa adegan kekerasan, tanpa foto, tanpa gambar Buku Siswa atau merek nyata. Tokoh siswa SMP berseragam putih–biru tua dan beragam.
+- Ilustrasi orisinal, datar, tanpa adegan kekerasan, tanpa foto, tanpa gambar Buku Siswa atau merek nyata. Tokoh siswa SMP berseragam putih–biru tua dan beragam. Nara harus orisinal dan tidak meniru tokoh film, kartun, atau acara mana pun.
 - Warna dari token 03 §2.2 atau currentColor. Ilustrasi maksimal 30 KB, font maksimal 90 KB. Catat semua lisensi.
 - Ambil panduan Modern Web Guidance: icons, deliver-optimized-decorative-images, visually-stable-font-fallbacks, accessibility. Tutup laporan dengan "### Modern Web Guidance".
 - Hanya ubah folder milik Jalur C (05 §3).
@@ -75,17 +75,18 @@ ATURAN PENTING:
 ```text
 Kamu adalah agen Jalur B (Konten) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek.
 
-ZIP repositori terbaru terlampir. Baca AGENTS.md, docs/02-SPESIFIKASI-KONTEN.md (sumber konten satu-satunya), dan 04-SPESIFIKASI-TEKNIS §7 (skema data). Teks asli modul ada di docs/sumber/modul-ajar.txt.
+ZIP repositori terbaru terlampir. Baca AGENTS.md, docs/02-SPESIFIKASI-KONTEN.md (sumber konten satu-satunya, termasuk §0.4 dan §15 naskah percakapan Nara), dan 04-SPESIFIKASI-TEKNIS §7 (skema data, termasuk §7.6 naskah). Teks asli modul ada di docs/sumber/modul-ajar.txt.
 
 TUGAS: kerjakan NW-03 Data konten sesuai 05-RENCANA-KERJA §4:
 - Semua berkas assets/data/*.json sesuai skema 04 §7, dengan "asal": "modul" pada kutipan modul dan "status": "draf" pada butir yang belum saya setujui.
-- Skema di tests/skema/, tests/periksa-data.mjs, tests/periksa-modul.mjs.
-- docs/laporan/verifikasi-konten.md: tabel semua butir [DRAF], [VERIFIKASI-PASAL], dan [DIISI-YAN] dengan kolom Lokasi, Isi usulan, Keputusan YAN (Setuju/Ubah/Hapus), Catatan.
+- Naskah percakapan assets/data/percakapan/*.json dari 02 §15, sesuai skema 04 §7.6, semua kartu berstatus "draf".
+- Skema di tests/skema/, tests/periksa-data.mjs, tests/periksa-modul.mjs, tests/periksa-naskah.mjs (AU-11 dan AU-12 di 06-RENCANA-UJI).
+- docs/laporan/verifikasi-konten.md: tabel semua butir [DRAF], [VERIFIKASI-PASAL], dan [DIISI-YAN] dengan kolom Lokasi, Isi usulan, Keputusan YAN (Setuju/Ubah/Hapus), Catatan. Kartu naskah Nara dicantumkan per kartu agar saya bisa menyetujuinya sekaligus atau satu per satu.
 
-ALUR: Gerbang 1 (rencana) → BERHENTI. Gerbang 2 (daftar berkas dan contoh satu berkas JSON lengkap) → BERHENTI. Lalu buat, jalankan kedua pemeriksa sampai lulus, dan serahkan.
+ALUR: Gerbang 1 (rencana) → BERHENTI. Gerbang 2 (daftar berkas, contoh satu berkas JSON lengkap, dan contoh satu naskah percakapan lengkap) → BERHENTI. Lalu buat, jalankan semua pemeriksa sampai lulus, dan serahkan.
 
 ATURAN PENTING:
-- Salin teks [MODUL] persis. Jangan mengarang konten, jangan menambah rujukan pasal.
+- Salin teks [MODUL] persis. Jangan mengarang konten, jangan menambah rujukan pasal, dan jangan menambah atau mengubah ucapan Nara.
 - Ini bukan pekerjaan UI, jadi Modern Web Guidance tidak wajib. Tetap tulis satu kalimat di bagian "### Modern Web Guidance" yang menjelaskan hal itu.
 - Hanya ubah folder milik Jalur B (05 §3).
 
@@ -110,7 +111,15 @@ TUGAS: kerjakan NW-{xx} {nama fitur} sesuai 05-RENCANA-KERJA §4, termasuk krite
 
 ALUR: Gerbang 1 (Rencana) → BERHENTI. Gerbang 2 (Spesifikasi + hasil search/retrieve Modern Web Guidance untuk panduan: {daftar ID dari 05 §4}) → BERHENTI. Lalu bangun, uji sesuai 06-RENCANA-UJI, tulis laporan, dan serahkan.
 
-ATURAN PENTING: patuhi AGENTS.md, terutama aturan konten, rujukan pasal, privasi, aksesibilitas, kebijakan peramban, dan kepemilikan folder.
+ATURAN PENTING: patuhi AGENTS.md, terutama aturan konten, rujukan pasal, privasi, aksesibilitas, kebijakan peramban, kepemilikan folder, dan pola dua arah. Untuk halaman siswa, pasang kartu percakapan Nara sesuai 02 §15 dan jalankan uji UJ-D yang relevan (06 §4.10).
 
 {TEMPEL BLOK "CARA MENYERAHKAN HASIL" DARI §2}
 ```
+
+Urutan fitur setelah NW-03: **NW-04** Mesin percakapan, progres & lencana → **NW-05** Ruang Baca & Glosarium → NW-06 s.d. NW-12. Contoh isian templat untuk NW-04:
+
+- Jalur: A
+- Fitur yang sudah selesai: NW-01, NW-02, NW-03
+- Bagian dokumen: 02 §0.4, §15.0–§15.2; 03 §2.7, §5 (kartu percakapan, potongan teks), §10 (IM-28 s.d. IM-31); 04 ADR-09, §6, §7.6, §8, §11; 06 §4.10
+- Interaksi kecil: IM-28, IM-29, IM-30, IM-31
+- Panduan MWG: daftar *MWG utama* NW-04 di 05 §4

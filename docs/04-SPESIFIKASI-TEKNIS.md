@@ -2,7 +2,7 @@
 
 ## 1. Ringkasan arsitektur
 
-Neraca Warga adalah **situs statis multi-halaman (MPA)** yang ditulis dengan HTML, CSS, dan JavaScript murni (*vanilla*), tanpa *build step* dan tanpa *framework*. Teks bacaan ditulis langsung di HTML. Data terstruktur (soal, permainan, pasal, glosarium) disimpan sebagai berkas JSON dan dirender oleh *custom elements*. Progres siswa disimpan di `localStorage` perangkat. *Service worker* membuat situs bisa dipakai luring. Situs di-*hosting* gratis di GitHub Pages.
+Neraca Warga adalah **situs statis multi-halaman (MPA)** yang ditulis dengan HTML, CSS, dan JavaScript murni (*vanilla*), tanpa *build step* dan tanpa *framework*. Teks bacaan ditulis langsung di HTML. Data terstruktur (soal, permainan, pasal, glosarium, **naskah percakapan Nara**) disimpan sebagai berkas JSON dan dirender oleh *custom elements*. Percakapan dua arah dijalankan satu mesin percakapan yang membaca naskah per halaman. Progres siswa disimpan di `localStorage` perangkat. *Service worker* membuat situs bisa dipakai luring. Situs di-*hosting* gratis di GitHub Pages.
 
 ```mermaid
 flowchart TB
@@ -11,6 +11,9 @@ flowchart TB
     H --> J["app.js + modul halaman"]
     J --> K["Custom elements nw-*"]
     K --> D[("JSON di assets/data")]
+    J --> PC["Mesin percakapan percakapan.js"]
+    PC --> K
+    PC --> DP[("Naskah percakapan/*.json")]
     J --> S[("localStorage neraca-warga:v1")]
     SW["Service worker sw.js"] --> CA[("Cache Storage")]
   end
@@ -30,6 +33,7 @@ flowchart TB
 | ADR-06 | Service worker buatan sendiri (tanpa Workbox) | Tanpa *build*; logika kecil | Daftar *precache* harus diperbarui; diperiksa CI |
 | ADR-07 | GitHub Pages di subjalur `/neraca-warga/` | Gratis; terhubung dengan alur GitHub Desktop YAN | **Semua URL relatif** (tanpa `/` di depan); tidak bisa mengatur *header* HTTP, sehingga CSP dipasang lewat `<meta>` |
 | ADR-08 | Fitur inti hanya fitur *Baseline Widely available*; fitur lebih baru sebagai peningkatan progresif | Gawai siswa beragam | Ada tabel cadangan (§11); polifil hanya untuk Popover, di-*vendor* lokal dan dimuat bersyarat |
+| ADR-09 | Percakapan dua arah berbasis data: naskah JSON per halaman dijalankan satu mesin (`inti/percakapan.js`) dengan elemen `<nw-tanya>` dan `<nw-nara>`; logika pemeriksaan LKPD berupa fungsi bernama, teksnya tetap di naskah; tanpa AI dan tanpa teks buatan mesin | Ucapan Nara dapat diperiksa YAN (02 §15) dan diuji otomatis; perilaku sama di semua halaman; menambah kartu tidak perlu menulis kode baru | Setiap perubahan naskah lewat JSON; pemeriksa naskah di CI (AU-11, AU-12); halaman tetap utuh tanpa JS |
 
 ## 3. Struktur repositori
 
@@ -50,12 +54,16 @@ neraca-warga/
 │  │  ├─ app.js                ← modul global setiap halaman
 │  │  ├─ versi.js              ← export const VERSI = "0.1.0"
 │  │  ├─ inti/   penyimpanan.js  pengumuman.js  gerak.js  data.js  progres.js  polifil.js  istilah.js
+│  │  │          percakapan.js  periksa-lkpd.js
 │  │  ├─ komponen/   nw-*.js   (lihat §6.2)
 │  │  └─ halaman/    beranda.js  mulai.js  amati.js  …  (satu per halaman yang butuh widget)
 │  ├─ data/  *.json            (lihat §7)
+│  │  └─ percakapan/  beranda.json  mulai.json  amati.json  ruang-baca.json  baca-*.json
+│  │                  selidiki.json  lkpd.json  uji.json  renungkan.json  berkarya.json
 │  ├─ font/  plus-jakarta-sans-var-latin.woff2  OFL.txt
 │  ├─ ikon/  sprite.svg  favicon.svg  ikon-192.png  ikon-512.png  ikon-maskable-512.png  apple-touch-icon.png  LISENSI-LUCIDE.txt
 │  ├─ gambar/  *.svg  sampul-video.webp  og-neraca-warga.png
+│  │  └─ nara/  nara.svg       (pemandu; bagian bernama, tanpa style/script; 03 §2.7)
 │  └─ vendor/  popover-polyfill.min.js   LISENSI-popover-polyfill.txt
 ├─ docs/                        ← dokumen perencanaan (paket ini) + laporan
 │  ├─ 01-PRD.md … 07-PROMPT-AGEN.md
@@ -115,6 +123,20 @@ Ketentuan:
 - Judul unik dengan pola `{Judul halaman} | Neraca Warga`.
 - Tidak ada `<style>`, atribut `style`, `<script>` *inline*, atau `onclick` (CSP). Nilai dinamis dikirim ke CSS lewat `element.style.setProperty('--nilai', n)` dari JS.
 - Jangan pernah menonaktifkan zoom (`user-scalable=no` dilarang).
+- Halaman siswa yang memakai percakapan memberi `<body>` atribut `data-percakapan="{nama naskah}"`. Kartu ditempatkan di HTML sebagai jangkar kosong, dan potongan teks Ruang Baca dibungkus elemen ber-`data-potongan`. Teks modul tetap utuh di HTML sehingga terbaca tanpa JS:
+
+```html
+<body data-halaman="baca-permasalahan" data-percakapan="baca-permasalahan">
+  …
+  <nw-tanya kartu="N-RB1-01"></nw-tanya>
+  <div data-potongan="rb1-p0"><p data-asal="modul">Beberapa permasalahan …</p></div>
+  <div data-potongan="rb1-pa"><p data-asal="modul">…</p></div>
+  <nw-tanya kartu="N-RB1-02"></nw-tanya>
+  …
+</body>
+```
+
+- JS (bukan HTML) yang menyembunyikan potongan saat halaman dimuat, sehingga tanpa JS semua teks tetap terlihat.
 - `<meta name="text-scale" content="scale">` **opsional**. Bila dipakai, akar dokumen sama sekali tidak boleh diberi `font-size` (MWG: `respect-os-text-scale`).
 
 ## 5. Arsitektur CSS
@@ -148,6 +170,8 @@ Ketentuan:
 | `inti/progres.js` | Status stasiun, Ruang Baca, dan syarat lencana; memancarkan peristiwa `nw:lencana` |
 | `inti/polifil.js` | `if (!Object.hasOwn(HTMLElement.prototype, "popover")) await import("../../vendor/popover-polyfill.min.js")`; dipanggil sebelum komponen yang memakai `popover` |
 | `inti/istilah.js` | Mengubah `<span data-istilah="id">` pada teks menjadi tombol + `popover` definisi dari `glosarium.json` (hanya kemunculan pertama per halaman) |
+| `inti/percakapan.js` | Mesin percakapan: memuat `percakapan/{nama}.json` sesuai `data-percakapan`; menentukan kartu aktif dari daftar kartu selesai; menyembunyikan dan membuka potongan (`hidden="until-found"` bila didukung, `hidden` bila tidak; `beforematch` menandai potongan terbuka); menunggu peristiwa widget (`nw:selesai`, `nw:terungkap`); mengisi teks `{…}` dari variabel terizinkan atau detail peristiwa, dengan cadangan; *Tampilkan semua teks*, *Ulangi percakapan*, Mode kelas, pratinjau draf (`?pratinjau=draf`); membuka semua potongan bila alamat memuat jangkar; memancarkan `nw:kartu-selesai` |
+| `inti/periksa-lkpd.js` | Fungsi pemeriksaan bernama untuk kartu `periksa` (02 §15.6): `kolomKosong`, `isianTambahanKosong`, `pasalKosong`, `alasanKosong`, `tanpaPasalHak`, `tanpaPasalKewajiban`, `satuPasal`, `pihakDampakKosong`, `pihakUpayaBelum`, `tanpaPenegakanHukum`. Fungsi hanya mengembalikan hasil dan data pengisi (misalnya daftar pihak); teks tanggapan diambil dari naskah |
 
 ### 6.2 *Custom elements*
 
@@ -178,12 +202,14 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 | `<nw-roda>` | Mode Guru (P2) | — | — |
 | `<nw-kalkulator-tp>` | Mode Guru | `rubrik.json` (parameter KKTP) | — ; **tidak menyimpan apa pun** |
 | `<nw-glosarium>` | Glosarium | `glosarium.json` | — |
+| `<nw-nara>` | Beranda, stasiun, Ruang Baca, LKPD | `assets/gambar/nara/nara.svg` (diambil sekali, diurai dengan `DOMParser` sebagai `image/svg+xml`, lalu `importNode`; tanpa `innerHTML`) | — ; atribut `pose` (enam pose 03 §2.7) |
+| `<nw-tanya>` | Semua halaman siswa | naskah lewat `inti/percakapan.js`; atribut `kartu` | `nw:kartu-selesai` `{kartu, nilai}` |
 
 ### 6.3 Konvensi kode
 
 - ES2022+ modul (`type="module"`). Tanpa dependensi *runtime*.
 - Pengait JS memakai atribut `data-*`, bukan kelas gaya.
-- Teks dari siswa **selalu** ditampilkan dengan `textContent`. Tidak memakai `innerHTML` dengan data apa pun. Struktur dibangun dengan `<template>` + `cloneNode` atau `document.createElement` (MWG: `security` §1.2).
+- Teks dari siswa **selalu** ditampilkan dengan `textContent`. Tidak memakai `innerHTML` dengan data apa pun. Struktur dibangun dengan `<template>` + `cloneNode` atau `document.createElement` (MWG: `security` §1.2). Ucapan Nara dari naskah juga disisipkan sebagai teks; penekanan (*miring* untuk kutipan modul) dibangun dengan elemen, bukan dengan menafsirkan HTML dari JSON.
 - Tugas berat (> 50 md) dipecah dengan `scheduler.yield()` berpenggantian `setTimeout` (MWG: `performance`, `break-up-long-tasks`). Dalam praktik, semua data kecil; jangan menambah kerja yang tidak perlu.
 - Pembacaan dan penulisan *layout* dikelompokkan (hindari *layout thrashing*).
 - Deteksi fitur, bukan *user-agent* (MWG: `privacy` §6).
@@ -278,6 +304,49 @@ Validasi: 10 butir; `tp` = 1 untuk no 1–5 dan 2 untuk no 6–10; kunci = C, A,
 | `alur-guru.json` | 7 segmen + durasi + prinsip + kegiatan | 02 §10.1 |
 | `rubrik.json` | Rubrik sikap, keterampilan, produk + parameter KKTP + interval | 02 §8.2, §10.3–10.5 |
 | `lencana.json` | 8 lencana + syarat | 02 §12 |
+| `percakapan/*.json` | Naskah kartu per halaman (§7.6) | 02 §15 |
+
+### 7.6 `percakapan/{nama}.json`
+
+```json
+{
+  "versi": 1,
+  "sumber": "02-SPESIFIKASI-KONTEN §15.3",
+  "halaman": "mulai",
+  "kartu": [
+    {
+      "id": "N-MUL-07", "p": 0, "status": "draf",
+      "langkah": [
+        { "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Apa yang akan terjadi apabila setiap orang hanya menuntut haknya tanpa melaksanakan kewajibannya?", "asal": "modul" }],
+          "pilihan": [
+            { "id": "senang", "label": "Semua orang jadi lebih senang", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Bayangkan semua orang menuntut, tetapi tidak ada yang mau menjalankan kewajiban." }] },
+            { "id": "konflik", "label": "Muncul pertikaian dan konflik", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat!" },
+                            { "syarat": "selesai:N-BER-01", "teks": "Seperti aku tadi di Beranda: kalau satu sisi terus diisi, aku miring.",
+                              "cadangan": "Seperti neraca: kalau satu sisi terus diisi, neraca miring." }] },
+            { "id": "sama", "label": "Tidak ada bedanya", "nilai": "belum",
+              "tanggapan": [{ "teks": "Hmm, belum pas. Hak seseorang hanya terjaga bila orang lain menjalankan kewajibannya." }] }
+          ],
+          "tanggapanBersama": [{ "teks": "Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan.", "asal": "modul", "gaya": "kutipan" }] }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-08"
+    }
+  ]
+}
+```
+
+Ketentuan:
+
+- `jenis` langkah: `info`, `tanya-pilih`, `tanya-banyak`, `tanya-geser`, `tanya-teks`, `periksa`, `tunggu`. Langkah `tunggu` berisi `{"elemen": "nw-pasangan", "peristiwa": "nw:selesai"}`.
+- `nilai` pilihan: `tepat`, `sebagian`, `belum`, `pendapat`; pose Nara diturunkan dari nilai (02 §0.4), kecuali ditimpa `"pose"`.
+- `tanya-banyak` dan `periksa` memakai daftar `aturan` yang dibaca berurutan; aturan pertama yang cocok dipakai. Kosakata syarat `tanya-banyak` tetap: `semua-tepat`, `semua`, `memilih:<id>`, `tidak-memilih:<id>`, `lainnya`. Syarat `periksa` berupa nama fungsi di `inti/periksa-lkpd.js`.
+- `tanya-geser` memakai daftar rentang `{"min": 591, "max": 691, "tanggapan": […]}`.
+- Teks `{nama}` hanya boleh merujuk variabel terizinkan (02 §15.1), data progres yang disebut di naskah, atau detail peristiwa widget. Setiap teks yang memuat `{…}` dari ingatan wajib punya `cadangan`.
+- `simpan` berisi nama variabel terizinkan atau `null`. Kartu dengan `"sensitif": true` tidak pernah menyimpan jawaban.
+- `buka` berisi ID `data-potongan` di halaman yang sama. Potongan yang memang panjang (tabel rujukan) diberi tanda di naskah: `"potonganPanjang": ["rb4-lembaga"]`.
+- `status`: `draf` atau `disetujui`. Kartu `draf` tidak dirender, kecuali alamat memuat `?pratinjau=draf` (dengan label **Draf**). Bila tidak ada kartu yang dirender, semua potongan terbuka.
 
 ## 8. Penyimpanan di perangkat
 
@@ -286,7 +355,7 @@ Satu kunci: **`neraca-warga:v1`** berisi objek JSON:
 ```json
 {
   "versi": 1,
-  "pengaturan": { "tema": "otomatis" },
+  "pengaturan": { "tema": "otomatis", "modeKelas": false },
   "progres": {
     "stasiun": { "mulai": "selesai", "amati": "sedang", "selidiki": "belum", "uji": "belum", "renungkan": "belum", "berkarya": "belum" },
     "ruangBaca": { "permasalahan": true, "upaya": false, "ham": false, "penegakanHukum": false },
@@ -299,18 +368,24 @@ Satu kunci: **`neraca-warga:v1`** berisi objek JSON:
   "lkpd": { "1": { "langkah": "L4", "jawaban": { "L2": "…", "L3": "…", "L4": { "pasal": ["28G"], "alasan": { "28G": "…" } } }, "diperbarui": "2026-11-24T09:00:00+08:00" } },
   "kuis": { "terbaik": 90, "riwayat": [{ "tanggal": "2026-11-24", "skor": 80, "tp1": 80, "tp2": 80 }] },
   "renungkan": { "a": "…", "b": "…", "c": "…", "d": "…", "e": "…" },
-  "berkarya": { "bentuk": "poster", "ceklis": [true, true, false, false, false, false] }
+  "berkarya": { "bentuk": "poster", "ceklis": [true, true, false, false, false, false] },
+  "percakapan": {
+    "selesai": ["N-BER-01", "N-MUL-01", "N-MUL-02"],
+    "ingat": { "misiMenantang": "misi1", "ideKampanye": "poster", "masalahDekat": "b", "peran": "notulis",
+               "bagianTersulit": "pasal", "jawabanPelajar": { "hak": "…", "kewajiban": "…" } }
+  }
 }
 ```
 
 Aturan:
 
-1. **Tidak pernah disimpan:** nama siswa/anggota kelompok, kelas, pilihan Cek Perasaan, masukan kalkulator nilai TP. Isian kelompok/kelas/nama di LKPD hanya hidup di memori untuk dicetak dan diberi `data-jangan-simpan`.
+1. **Tidak pernah disimpan:** nama siswa/anggota kelompok, kelas, pilihan Cek Perasaan, masukan kalkulator nilai TP, jawaban kartu bertanda `sensitif` (N-MUL-05), jawaban pertanyaan perasaan (N-REN-03), dan semua jawaban percakapan saat Mode kelas aktif. Isian kelompok/kelas/nama di LKPD hanya hidup di memori untuk dicetak dan diberi `data-jangan-simpan`.
 2. Riwayat kuis dibatasi 5 entri terakhir.
 3. Semua akses dibungkus `try/catch` (mode privat, kuota penuh). Bila gagal, gunakan memori dan tampilkan pesan sekali per halaman.
 4. **Hapus data** menghapus kunci `neraca-warga:v1` (pengaturan tema ikut terhapus) lalu memuat ulang halaman.
 5. Perubahan skema menaikkan `versi` dan menambah fungsi migrasi. Data yang tidak dikenali dibuang dengan aman.
 6. Penulisan memakai *debounce* ±800 md agar tidak membebani *main thread*.
+7. Percakapan hanya menyimpan daftar ID kartu selesai dan variabel di daftar terizinkan (02 §15.1). Kartu yang jawabannya tersimpan ditampilkan ulang dari variabel itu; kartu lain tidak ditampilkan lagi setelah selesai. Variabel yang sudah punya tempat (`amati.tebakan2025`, `amati.tanggapan`, `renungkan.*`, `berkarya.bentuk`) dibaca dari tempat itu, tidak disalin. *Ulangi percakapan* menghapus daftar kartu selesai dan jawaban pilihan halaman itu, tetapi tidak menghapus isian teks.
 
 ## 9. Service worker dan manifest
 
@@ -360,6 +435,7 @@ Tombol **Pasang di perangkat** disembunyikan secara bawaan. Tombol muncul hanya 
 - Tidak ada permintaan ke pihak ketiga sebelum tombol diketuk (MWG: `privacy` §4, pola *façade*).
 - Setelah diketuk: `<iframe src="https://www.youtube-nocookie.com/embed/uG8lYTLmUBk?autoplay=1" title="Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin">`, dibuat dengan `createElement`, lalu fokus dipindah ke *iframe*.
 - Saat luring (`navigator.onLine === false`), tombol diganti pesan luring dan ringkasan teks tetap tampil.
+- **Segmen video (P2, bila PRD K-12 diisi YAN):** naskah `amati.json` memuat `"segmenVideo": [{"mulai": 0, "akhir": 95, "kartu": "N-AMT-04a"}, …]`. Setiap segmen memuat *iframe* baru dengan parameter `start` dan `end` (detik). Karena IFrame API YouTube adalah skrip pihak ketiga dan tidak dipakai, situs tidak tahu kapan segmen berakhir: siswa mengetuk *Aku sudah menonton bagian ini*, kartu Nara muncul, lalu *Putar bagian berikutnya* memuat segmen berikutnya. Tanpa `segmenVideo`, video diputar utuh.
 
 ## 11. Kebijakan dukungan peramban
 
@@ -395,6 +471,8 @@ Status di bawah ini mengikuti panduan MWG (repo `GoogleChrome/modern-web-guidanc
 | *Scroll-state container queries* | Limited | Kepala tersembunyi saat menggulir | Kepala tetap tampil |
 | `beforeinstallprompt` / `navigator.install()` | Limited / belum didukung | Tombol pasang | Tombol disembunyikan |
 | `<meta name="text-scale">` | Limited | Opsional | — |
+| `hidden="until-found"` + `beforematch` | Limited (Chrome/Edge 102, Firefox 148; belum di Safari) | Potongan Ruang Baca yang belum terbuka tetap dapat ditemukan lewat *Cari di halaman* | `hidden` biasa + tombol *Tampilkan semua teks*. Catatan: panduan menyarankan cadangan yang membuka semua isi; di sini sengaja tidak, karena urutan baca sambil ditanya adalah inti pedagogi. Semua potongan tetap dibuka bila halaman dibuka dengan jangkar atau bila JS mati |
+| `DOMParser` (`image/svg+xml`) | Widely | Memuat SVG Nara tanpa `innerHTML` | — |
 
 ## 12. Alur wajib *Modern Web Guidance*
 
@@ -426,6 +504,7 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | Privasi & keamanan | `privacy`, `security`, `sanitize-untrusted-html` |
 | JavaScript | `js` |
 | Gestur seret (P2) | `drag-and-drop` (pola *pointer capture*, `Escape`, alternatif keyboard) |
+| Percakapan dua arah | `accessibility` (§5 kelola fokus, §8 *live region*), `natural-interactions`, `animate-element-entry-exit`, `forms`, `checkbox`, `slider`, `custom-elements`, `accessible-web-components`, `search-hidden-content`, `physics-based-easing`, `individual-transform-properties` |
 
 ## 13. Anggaran kinerja
 
@@ -438,6 +517,8 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | Font WOFF2 | ≤ 90 KB (satu berkas variabel, di-*preload*) |
 | Gambar per halaman | ≤ 60 KB; SVG ilustrasi ≤ 30 KB per berkas |
 | Total *precache* | ≤ 2 MB |
+| Naskah percakapan per halaman (JSON) | ≤ 20 KB |
+| SVG Nara | ≤ 15 KB |
 | LCP / INP / CLS (lab, HP menengah 4G) | ≤ 2,5 dtk / ≤ 200 md / ≤ 0,1 |
 | Lighthouse seluler | Performance, Accessibility, Best Practices ≥ 90 |
 
@@ -456,6 +537,7 @@ Target WCAG 2.2 AA. Ringkasan wajib dari MWG `accessibility`, `forms`, `motion`:
 - Grafik punya `<figcaption>` dan tabel data alternatif; video punya ringkasan teks; ilustrasi informatif punya teks alternatif.
 - Gestur geser/seret selalu punya tombol alternatif; `touch-action: pan-y` (bukan `none`) pada kartu yang bisa digeser.
 - `prefers-reduced-motion` dihormati per kasus; tidak ada animasi otomatis > 5 dtk tanpa jeda; tidak ada kedip > 3/dtk.
+- Kartu percakapan: pilihan berupa tombol asli dalam grup yang diberi nama oleh teks pertanyaan; setelah menjawab, fokus pindah ke gelembung tanggapan (`tabindex="-1"`); ucapan Nara tidak dimasukkan ke *live region* agar tidak terbaca dua kali; indikator berpikir `aria-hidden`; tidak ada batas waktu menjawab (WCAG 2.2.1).
 - Uji manual: keyboard saja, TalkBack (Android/Chrome), NVDA (Windows/Firefox), zoom 200%, lebar 320 px, *forced colors*.
 
 ## 15. Privasi dan keamanan
@@ -465,6 +547,7 @@ Target WCAG 2.2 AA. Ringkasan wajib dari MWG `accessibility`, `forms`, `motion`:
 - CSP lewat `<meta>` (§4); `frame-ancestors` dan `Permissions-Policy` tidak bisa diatur di GitHub Pages (keterbatasan yang diterima). HTTPS dipaksa oleh GitHub Pages.
 - Data di perangkat mengikuti §8. Halaman Tentang menjelaskan secara jelas apa yang disimpan, di mana, dan cara menghapusnya (MWG: `privacy` §2, transparansi).
 - Tidak ada konten HTML dari luar yang disisipkan. Jika kelak perlu, wajib memakai `setHTML()`/Sanitizer sesuai `sanitize-untrusted-html`.
+- Percakapan tidak memakai AI dan tidak mengirim jawaban ke mana pun. Nara tidak menanyakan identitas. Variabel ingatan dibatasi daftar terizinkan (02 §15.1), dan halaman Tentang menjelaskan apa saja yang diingat Nara.
 
 ## 16. Hosting dan rilis
 
@@ -485,6 +568,8 @@ Target WCAG 2.2 AA. Ringkasan wajib dari MWG `accessibility`, `forms`, `motion`:
 | Data | `tests/periksa-data.mjs` (Ajv + aturan §7) | Skema tidak cocok; jumlah butir/kunci/TP salah |
 | Kesetiaan konten | `tests/periksa-modul.mjs` | Teks di dalam elemen ber-`data-asal="modul"` dan medan JSON ber-`"asal": "modul"` tidak ditemukan di `docs/sumber/modul-ajar.txt` (urutan baca) maupun `docs/sumber/modul-ajar-tata-letak.txt`. Bandingkan setelah dinormalisasi: buang baris kepala/kaki halaman PDF, huruf kecil, lalu sisakan hanya huruf dan angka (tahan terhadap spasi, tanda kutip, dan tanda hubung yang rusak saat ekstraksi PDF). Potongan yang memang rusak di ekstraksi (misalnya tabel dua kolom) dicatat di `tests/pengecualian-modul.json` beserta alasannya |
 | *Precache* | `tests/periksa-sw.mjs` | Ada berkas situs yang tidak tercantum di `ASET`, atau sebaliknya |
+| Naskah percakapan | `tests/periksa-naskah.mjs` | Ada pilihan tanpa tanggapan; kartu tidak terjangkau atau buntu; `buka` merujuk `data-potongan` yang tidak ada di HTML; `<nw-tanya kartu>` merujuk kartu yang tidak ada; `simpan` atau `{…}` di luar daftar terizinkan; teks ingatan tanpa `cadangan`; kartu `sensitif` menyimpan jawaban; stasiun tanpa ingatan; kutipan `"asal": "modul"` tidak cocok (dicek bersama pemeriksa kesetiaan konten) |
+| Ritme | `tests/periksa-naskah.mjs --ritme` | Potongan berisi > 150 kata tanpa tanda `potonganPanjang`; teks naratif > 120 kata tanpa kartu di antaranya pada halaman siswa (tidak termasuk teks kasus LKPD) |
 | Uji asap & aksesibilitas | Playwright + `@axe-core/playwright` (Chromium) | Galat konsol; halaman gagal dimuat; pelanggaran axe *serious/critical*; skenario kunci gagal (06 §4) |
 | Anggaran (P2) | Lighthouse CI | Melewati §13 |
 

@@ -29,6 +29,7 @@ Neraca Warga adalah website media ajar interaktif Pendidikan Pancasila Kelas IX,
 12. **Keamanan.** Patuhi CSP di templat (04 §4): tanpa `<style>`, atribut `style`, skrip *inline*, atau `onclick`. Teks dari siswa hanya lewat `textContent`.
 13. **Kepemilikan folder.** Ubah hanya folder milik jalurmu (05 §3). Temuan di folder jalur lain dicatat, tidak diperbaiki sendiri.
 14. **Keselamatan konten.** Tanpa gambar kekerasan atau foto siswa. Jangan meminta siswa menulis pengalaman pribadi sebagai korban. Kotak *Butuh bantuan?* tetap ada di halaman yang ditentukan.
+15. **Dua arah.** Setiap halaman siswa memakai siklus Tanya–Jawab–Tanggap bersama Nara sesuai `docs/02-SPESIFIKASI-KONTEN.md` §0.4 dan §15. Semua ucapan Nara hanya dari §15; jangan menambah pertanyaan atau tanggapan sendiri. Nara bukan chatbot AI: tidak ada teks buatan mesin. Jawaban kartu sensitif dan pertanyaan perasaan tidak pernah disimpan.
 
 ## 3. Alur kerja per fitur
 
@@ -36,7 +37,7 @@ Gerbang 1 (Rencana) → berhenti → Gerbang 2 (Spesifikasi) → berhenti → Ba
 
 ## 4. *Definition of Done*
 
-Lihat `docs/05-RENCANA-KERJA.md` §6. Ringkasnya: kriteria terima terpenuhi, CI hijau, uji keyboard/gerak berkurang/tema gelap/320 px dilakukan, tanpa konten atau pasal baru yang belum disetujui, dokumen diperbarui, dan laporan memuat bagian Modern Web Guidance.
+Lihat `docs/05-RENCANA-KERJA.md` §6. Ringkasnya: kriteria terima terpenuhi, CI hijau, uji keyboard/gerak berkurang/tema gelap/320 px dilakukan, pola dua arah lulus (AU-11, AU-12, UJ-D yang relevan), tanpa konten atau pasal baru yang belum disetujui, dokumen diperbarui, dan laporan memuat bagian Modern Web Guidance.
 
 ## 5. Perintah yang dijalankan agen (bukan YAN)
 

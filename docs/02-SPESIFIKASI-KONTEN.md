@@ -10,7 +10,7 @@ Dokumen ini adalah **satu-satunya sumber konten** situs. Agen tidak boleh menamb
 | --- | --- | --- |
 | `[MODUL]` | Kutipan dari modul ajar; hanya pemenggalan baris yang dirapikan | Tidak. Salin persis |
 | `[ADAPTASI]` | Dari modul, disesuaikan untuk layar (misalnya "peserta didik" menjadi "kamu") tanpa mengubah makna | Hanya perbaikan ejaan; perubahan makna perlu izin YAN |
-| `[DRAF]` | Tulisan baru untuk kebutuhan situs (umpan balik, petunjuk, pembahasan) | Boleh dipoles bahasanya; perubahan isi perlu izin YAN |
+| `[DRAF]` | Tulisan baru untuk kebutuhan situs (umpan balik, petunjuk, pembahasan, ucapan Nara) | Boleh dipoles bahasanya; perubahan isi perlu izin YAN |
 | `[VERIFIKASI-PASAL]` | Rujukan pasal yang **tidak** tertulis di modul | **Tidak tampil** sebelum YAN menyetujuinya |
 | `[DIISI-YAN]` | Isi yang hanya bisa ditulis YAN | Agen menulis penanda `TODO-YAN` dan melaporkannya |
 
@@ -25,6 +25,49 @@ Dokumen ini adalah **satu-satunya sumber konten** situs. Agen tidak boleh menamb
 ### 0.3 Rujukan Buku Siswa
 
 Buku Siswa yang dimaksud adalah Prahara, Y. D., Khoiriyaningsih, & Afriansyah, A. (2023). *Pendidikan Pancasila untuk SMP/MTs Kelas IX* (Cet. ke-2, ed. revisi). Pusat Perbukuan. Situs **tidak menyalin gambar atau teks Buku Siswa** selain yang sudah dikutip modul. Situs hanya menyebut nomor halamannya.
+
+### 0.4 Pola dua arah: Nara dan siklus Tanya–Jawab–Tanggap `[DRAF]`
+
+**Inti.** Situs ini berbicara dengan siswa, bukan hanya menampilkan bacaan. Pemandu bernama **Nara** bertanya, siswa menjawab, Nara menanggapi jawaban yang benar-benar dipilih atau ditulis siswa, lalu perjalanan berlanjut. Siklus ini berulang di semua halaman siswa. Naskah lengkapnya ada di §15.
+
+**Siapa Nara.** Namanya diambil dari kata *neraca*. Wujudnya neraca orisinal yang ramah: tiang toska dengan wajah sederhana, piringan kiri jingga (kewajiban), dan piringan kanan biru (hak). Nara bukan tiruan tokoh film atau acara mana pun. Nara juga **bukan chatbot AI**: setiap ucapannya ditulis di §15 dan disetujui YAN, tidak ada teks yang dibuat mesin. Nama dan wujud Nara menunggu keputusan YAN (PRD K-11).
+
+**Aturan percakapan**
+
+| ID | Aturan |
+| --- | --- |
+| R1 | **Ritme.** Tidak ada lebih dari ±120 kata teks naratif tanpa satu pertanyaan. Pengecualian: teks kasus LKPD dan tabel rujukan yang memang dibaca utuh |
+| R2 | **Satu pertanyaan per gelembung**, diletakkan di akhir gelembung |
+| R3 | **Setiap pilihan punya tanggapan.** Pertanyaan yang punya jawaban tepat tidak boleh ditanggapi dengan kalimat umum seperti "Terima kasih" |
+| R4 | **Tanggapan belum tepat** selalu berisi penanda netral, jawaban yang tepat atau penunjuk ke teks, dan alasan singkat. Tidak memakai kata *salah* |
+| R5 | **Tanpa materi baru.** Tanggapan tidak menambah fakta di luar modul. Untuk jawaban keliru, Nara menunjuk ke teks modul |
+| R6 | **Pertanyaan pendapat** tidak dinilai. Tanggapannya menggemakan pilihan siswa lalu menghubungkannya ke langkah berikutnya |
+| R7 | **Ingatan.** Setiap stasiun memuat minimal satu tanggapan yang merujuk jawaban siswa sebelumnya. Setiap ingatan punya teks cadangan bila jawaban itu tidak ada |
+| R8 | **Keselamatan.** Nara tidak menanyakan nama, alamat, atau identitas, dan tidak meminta cerita pengalaman pribadi sebagai korban. Pertanyaan sensitif selalu punya pilihan *Tidak ingin menjawab*, jawabannya tidak disimpan, dan tanggapannya menautkan kotak *Butuh bantuan?* (§11) |
+| R9 | **Jujur soal pemeriksaan.** Untuk jawaban isian, Nara hanya memeriksa kelengkapan, bukan kebenaran isi, dan mengatakannya terus terang |
+| R10 | **Tanpa batas waktu.** Siswa boleh berhenti kapan saja dan melanjutkan nanti |
+
+**Suara Nara**
+
+- Kalimat pendek (sebaiknya ≤ 15 kata), aktif, menyapa *kamu*. Di LKPD, karena perangkat dipakai berkelompok, Nara menyapa *kalian*.
+- Nara menyebut dirinya *aku*. Nara tidak berpura-pura menjadi manusia.
+- Ramah tetapi tidak kekanak-kanakan. Tanpa emoji. Paling banyak satu tanda seru per gelembung.
+- Pujian spesifik, misalnya "Tepat, kamu menemukan pasal tentang kewajiban", bukan sekadar "Hebat".
+- Netral: tidak menghakimi pelaku atau korban dalam kasus dan tidak menyebut tokoh nyata.
+
+**Penanda tanggapan.** Dipakai bergiliran sesuai urutan pertanyaan agar tidak monoton.
+
+| Jenis tanggapan | Penanda | Pose Nara |
+| --- | --- | --- |
+| Tepat | "Tepat!" · "Seimbang!" · "Betul sekali." · "Kamu jeli!" | seimbang |
+| Sebagian | "Ada benarnya." · "Hampir lengkap." | berpikir |
+| Belum tepat | "Belum tepat." · "Neracaku miring sedikit." · "Hmm, belum pas." | miring |
+| Pendapat | (tanpa penanda nilai) | menyapa |
+| Perasaan atau topik sensitif | (tanpa penanda nilai) | empati |
+
+**Gema.** Untuk isian, Nara mengutip jawaban siswa: `Kamu menulis: "{80 karakter pertama}…"`. Kutipan dipotong di batas kata dan selalu ditampilkan sebagai teks biasa.
+
+**Ingatan.** Pola kalimatnya: `Di stasiun {nama}, kamu {tindakan}: {nilai}.` Variabel yang boleh diingat tercantum di §15.1.
 
 ---
 
@@ -108,6 +151,7 @@ Melalui pembelajaran tentang tantangan pemenuhan hak dan kewajiban warga negara,
 ## 2. Stasiun 1 — Mulai (`mulai.html`)
 
 **Label prinsip:** Berkesadaran · Menggembirakan
+**Percakapan Nara:** §15.3 (N-MUL-01 s.d. N-MUL-09). Teks di bagian ini tetap menjadi sumber; naskah menunjukkan kapan dan bagaimana Nara menyampaikannya.
 
 ### 2.1 Pembuka `[DRAF]`
 
@@ -162,6 +206,7 @@ Komposisi: 6 Hak, 6 Kewajiban, 2 Keduanya. Di akhir permainan neraca harus tampa
 - Belum tepat: "Belum tepat. *{pernyataan}* termasuk **{jawaban}**. {dasar}."
 - Akhir: "Kamu menjawab {benar} dari 14 pernyataan dengan tepat. Lihat neracanya: hak dan kewajiban selalu berpasangan." Lalu kutipan `[MODUL]`: *Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.*
 - Tombol: **Main lagi** (urutan diacak) · **Lanjut ke Tujuan Belajar**
+- Token selalu jatuh ke piringan **jawaban yang tepat** (butir *Keduanya* menjatuhkan satu token ke setiap piringan), sehingga neraca pasti seimbang di akhir. Kalimat akhir di atas disampaikan Nara lewat N-MUL-03.
 
 ### 2.4 Tujuan belajar ramah siswa `[DRAF]`
 
@@ -189,6 +234,7 @@ Tautan kecil: *Lihat rumusan resmi tujuan pembelajaran* → `tentang.html#tujuan
 ## 3. Stasiun 2 — Amati (`amati.html`)
 
 **Label prinsip:** Berkesadaran
+**Percakapan Nara:** §15.4 (N-AMT-01 s.d. N-AMT-12).
 
 ### 3.1 Pembuka `[DRAF]`
 
@@ -267,6 +313,7 @@ Pengantar: "Tidak ada jawaban benar atau salah di sini. Tanggapanmu akan kamu uj
 
 **Judul hub:** **Ruang Baca: Tantangan Pemenuhan Hak dan Kewajiban Warga Negara**
 **Pengantar hub** `[DRAF]`: "Ruang Baca berisi bahan bacaan modul. Buka kapan saja, terutama saat kelompokmu menyelidiki kasus."
+**Percakapan Nara:** §15.5. Setiap bagian dibaca sambil ditanya: teks modul dibagi menjadi potongan yang terbuka setelah siswa menjawab pertanyaan Nara. Pembagian potongan tidak mengubah satu kata pun teks modul.
 
 | Bagian | Berkas | Estimasi baca |
 | --- | --- | --- |
@@ -459,6 +506,7 @@ Komisi Yudisial: menjaga dan menegakkan kehormatan, keluhuran martabat, serta pe
 ## 5. Stasiun 3 — Selidiki (`selidiki.html`, `kasus-1…4.html`)
 
 **Label prinsip:** Bermakna
+**Percakapan Nara:** §15.6 (N-SEL-01, N-LK-01 s.d. N-LK-11).
 
 ### 5.1 Pembuka `[DRAF]`
 
@@ -577,7 +625,7 @@ Label kolom jawaban: (1) Hak yang dituntut, hak yang terganggu, kewajiban yang d
 | L3 | Pertanyaan 1b: Kewajiban yang diabaikan | Teks | Pertanyaan 1 |
 | L4 | Pertanyaan 1c: Pasal UUD NRI Tahun 1945 | Pemilih pasal (*chip* dari `pasal.json`) + alasan singkat per pasal | Pertanyaan 1 |
 | L5 | Pertanyaan 2: Dampak | Satu kolom per pihak (§5.4) | Pertanyaan 2 |
-| L6 | Pertanyaan 3: Upaya | Daftar upaya, minimal 2. Setiap upaya punya kolom "Siapa yang melakukan?" (pilihan pihak §5.4) dan centang "Mendukung penegakan hukum" | Pertanyaan 3 |
+| L6 | Pertanyaan 3: Upaya | Daftar upaya, minimal 2. Setiap upaya punya kolom "Siapa yang melakukan?" (pilihan pihak §5.4; boleh lebih dari satu pihak) dan centang "Mendukung penegakan hukum" | Pertanyaan 3 |
 | L7 | Cek mandiri | Ceklis §5.8 | Rubrik keterampilan |
 | L8 | Kerangka poster | Isian §5.9 | Langkah PBL 4 |
 | L9 | Evaluasi proses | Isian §5.10 | Langkah PBL 5 |
@@ -646,6 +694,7 @@ Rambu ini adalah **kemungkinan jawaban**, bukan kunci tunggal. Seluruh isi harus
 ## 6. Stasiun 4 — Uji (`uji.html`)
 
 **Label prinsip:** Menggembirakan
+**Percakapan Nara:** §15.7 (N-UJI-01 s.d. N-UJI-03).
 
 ### 6.1 Pembuka `[DRAF]`
 
@@ -709,12 +758,14 @@ Pembahasan: Setiap warga berhak menggunakan fasilitas umum sekaligus berkewajiba
   - 0–60: "Tidak apa-apa. Baca lagi bagian Ruang Baca yang disarankan, lalu coba lagi."
 - **Rekomendasi**: daftar bagian Ruang Baca dari butir yang belum tepat (tautan di setiap pembahasan), tanpa duplikat.
 - Catatan kecil: "Nilai ketercapaian TP ditentukan guru dengan memadukan nilai post-test dan rubrik."
+- **Ulangi yang belum tepat** (P1): hanya soal yang belum tepat ditampilkan lagi sebagai latihan. Hasilnya ditampilkan terpisah dan **tidak** mengubah nilai terbaik maupun riwayat kuis (lihat N-UJI-03).
 
 ---
 
 ## 7. Stasiun 5 — Renungkan (`renungkan.html`)
 
 **Label prinsip:** Berkesadaran
+**Percakapan Nara:** §15.8 (N-REN-01 s.d. N-REN-09).
 
 ### 7.1 Simpulan `[ADAPTASI]`
 
@@ -747,6 +798,7 @@ Keterangan `[DRAF]`: "Jawabanmu hanya tersimpan di perangkat ini. Salin atau tun
 ## 8. Stasiun 6 — Berkarya (`berkarya.html`)
 
 **Label prinsip:** Bermakna
+**Percakapan Nara:** §15.9 (N-BRK-01 s.d. N-BRK-04).
 
 ### 8.1 Tugas `[ADAPTASI]`
 
@@ -934,6 +986,17 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | 404 | Halaman tidak ditemukan. Mungkin tautannya keliru. · **Ke Beranda** |
 | Privasi singkat (Beranda) | Neraca Warga tidak memakai akun dan tidak melacakmu. Jawabanmu hanya tersimpan di perangkat ini. |
 | Pasang aplikasi | Pasang di perangkat |
+| Percakapan: label bagi pembaca layar | Nara: · Jawabanmu: |
+| Percakapan: tombol | Kirim jawaban · Lewati (hanya untuk isian opsional) · Lanjut |
+| Ruang Baca: buka semua potongan | Tampilkan semua teks |
+| Ulangi percakapan — tombol | Ulangi percakapan |
+| Ulangi percakapan — dialog | Mulai lagi percakapan di halaman ini? Jawaban isianmu tetap tersimpan. · **Batal** (fokus awal) · **Mulai lagi** |
+| Video (setelah menonton) | Aku sudah menonton · Aku sudah membaca ringkasannya |
+| Pemeriksaan kelengkapan LKPD (sekali per LKPD) | Aku hanya memeriksa kelengkapan, bukan ketepatan isi. Ketepatan dibahas bersama gurumu. |
+| Mode kelas — sakelar di Mode Guru | Mode kelas · keterangan: "Untuk proyektor. Kelas menjawab bersama, guru mengetuk jawaban. Jawaban tidak disimpan." |
+| Mode kelas — pita di halaman siswa | Mode kelas aktif: jawaban tidak disimpan. · **Matikan** |
+| Mode kelas — kartu isian | Diskusikan bersama, lalu ketuk **Ungkap**. |
+| Pratinjau naskah draf (pengembangan) | Label kecil **Draf** pada kartu, hanya bila alamat memuat `?pratinjau=draf` |
 
 **Lencana** (`lencana.json`):
 
@@ -997,3 +1060,980 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 - [ ] Glosarium 19 istilah sama persis
 - [ ] Daftar pustaka lengkap
 - [ ] Semua butir `[VERIFIKASI-PASAL]` dan `[DIISI-YAN]` sudah diputuskan YAN
+- [ ] Setiap halaman siswa memakai siklus Tanya–Jawab–Tanggap sesuai §15, dan aturan R1–R10 (§0.4) terpenuhi
+- [ ] Kutipan modul di dalam ucapan Nara sama persis dengan modul
+- [ ] Pertanyaan sensitif (N-MUL-05) punya pilihan *Tidak ingin menjawab*, tidak disimpan, dan menautkan *Butuh bantuan?*
+- [ ] Tidak ada ucapan Nara di luar §15, dan naskah sudah disetujui YAN
+
+---
+
+## 15. Naskah percakapan Nara `[DRAF]`
+
+Seluruh ucapan Nara berstatus `[DRAF]`, kecuali kalimat yang ditandai `[MODUL]` atau `[ADAPTASI]`. Kutipan modul ditulis *miring* dan wajib sama persis. Agen tidak boleh menambah, mengurangi, atau mengganti ucapan Nara tanpa izin YAN.
+
+### 15.0 Cara membaca naskah
+
+- Setiap **kartu** adalah satu siklus Tanya–Jawab–Tanggap. ID kartu: `N-{kode}-{nomor}`. Kode: BER (Beranda), MUL (Mulai), AMT (Amati), RBH (hub Ruang Baca), RB1–RB4 (bagian Ruang Baca), SEL (Selidiki), LK (langkah LKPD, sama untuk keempat kasus), UJI, REN (Renungkan), BRK (Berkarya).
+- **P** adalah prioritas kartu (P0 wajib, P1 sebaiknya ada, P2 bila waktu cukup).
+- **Letak** menyebut tempat kartu di halaman. **Jenis**: `tanya-pilih` (satu pilihan), `tanya-banyak` (boleh lebih dari satu, lalu *Kirim jawaban*), `tanya-geser` (*slider*), `tanya-teks` (isian), `periksa` (pemeriksaan kelengkapan LKPD), `tunggu` (menunggu permainan atau widget yang sudah ada selesai).
+- Kolom **Nilai** pada tabel pilihan: *tepat*, *sebagian*, *belum*, atau *pendapat*. Pose Nara mengikuti nilai itu (§0.4).
+- Untuk `tanya-banyak` dan `periksa`, aturan tanggapan dibaca **berurutan dari atas**. Aturan pertama yang cocok yang dipakai.
+- **Tanggapan bersama** tampil setelah tanggapan pilihan, apa pun pilihannya.
+- **Ingat** berisi kalimat yang merujuk jawaban sebelumnya. **Cadangan** dipakai bila jawaban itu tidak ada. Teks `{…}` tidak boleh pernah tampil mentah.
+- **Simpan** menyebut variabel yang disimpan di perangkat (`—` berarti tidak disimpan). **Buka** menyebut potongan teks yang terbuka setelah tanggapan. Bila tidak disebut, kartu berikutnya langsung muncul.
+- Kartu yang sudah selesai tetap tampil ringkas (pertanyaan, jawabanmu, tanggapan Nara) saat halaman dibuka lagi, kecuali kartu yang jawabannya tidak disimpan.
+- Tautan *Butuh bantuan?* di tanggapan Nara menuju kotak §11 di halaman yang sama bila ada; bila tidak ada, menuju kotak yang sama di `tentang.html`.
+
+### 15.1 Variabel ingatan (daftar terizinkan)
+
+Hanya variabel di tabel ini yang boleh disimpan oleh percakapan. Selain itu, percakapan hanya menyimpan daftar ID kartu yang sudah selesai.
+
+| Variabel | Diisi di | Dipakai di | Nilai |
+| --- | --- | --- | --- |
+| `tebakan2025` | N-AMT-01 (sudah ada: `amati.tebakan2025`) | N-RB1-05, N-REN-09 | angka 0–1000 |
+| `tanggapanAwal` | N-AMT-07 s.d. N-AMT-09 (sudah ada: `amati.tanggapan`) | N-LK-03, N-REN-01 | *chip* hak, *chip* kewajiban, teks |
+| `misiMenantang` | N-MUL-04 | N-UJI-01, N-UJI-03 | `misi1` · `misi2` · `keduanya` · `belum-tahu` |
+| `ideKampanye` | N-AMT-06 | N-BRK-01 | `poster` · `pamflet` · `video` · `belum-tahu` |
+| `masalahDekat` | N-RB1-06 | N-SEL-01 | `a` · `b` · `c` · `d` |
+| `peran` | N-LK-01 | N-LK-09 | `ketua` · `notulis` · `penyaji` · `pencari-informasi` |
+| `bagianTersulit` | N-LK-10 | N-REN-08 | `hak-kewajiban` · `pasal` · `dampak` · `upaya` · `kerja-sama` |
+| `jawabanPelajar` | N-RB2-04 | — (dipulihkan saat halaman dibuka lagi) | teks hak dan teks kewajiban |
+
+**Tidak pernah disimpan:** jawaban N-MUL-01 (Cek Perasaan), N-MUL-05 (pemantik sensitif), pertanyaan perasaan di N-REN-03, dan semua jawaban saat **Mode kelas** aktif. Jawaban yang hanya dipakai di halaman yang sama (misalnya tebakan sebelum video di N-AMT-04) disimpan di memori halaman saja.
+
+### 15.2 Beranda (`index.html`)
+
+Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
+
+#### N-BER-01 · Sapaan pertama · P0
+
+- **Letak:** *hero*, di samping neraca. Tampil bila belum ada progres.
+- **Jenis:** tanya-pilih.
+- **Nara:** "Halo, aku Nara. Namaku berasal dari kata neraca. Aku akan menemanimu belajar hak dan kewajiban." Lalu: "Coba tebak dulu: kalau satu piringanku terus diisi, sedangkan piringan lain kosong, apa yang terjadi?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Neracanya jadi miring | tepat | Tepat! Aku akan miring. Hak dan kewajiban juga begitu: kalau hanya hak yang dituntut, keadaannya tidak seimbang. |
+| Neracanya tetap seimbang | belum | Coba lihat aku. *(lengan miring)* Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu: keduanya harus diisi agar seimbang. |
+| Aku belum tahu | pendapat | Tidak apa-apa. Lihat aku. *(lengan miring)* Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu. |
+
+- **Tanggapan bersama:** "Di Neraca Warga, kita belajar menjaga keduanya tetap seimbang. Kalau siap, ketuk *Mulai Belajar*."
+- **Simpan:** — · **Lanjut:** tombol *Mulai Belajar*.
+
+#### N-BER-02 · Kunjungan kembali · P1
+
+- **Letak:** *hero*, menggantikan N-BER-01 bila sudah ada progres.
+- **Jenis:** tanya-pilih (tanggapan berupa tindakan).
+- **Nara:** "Selamat datang kembali! Terakhir kamu berada di stasiun {stasiunTerakhir}. Mau lanjut dari sana?" (Nilai `{stasiunTerakhir}` diambil dari progres, bukan dari variabel ingatan.)
+
+| Pilihan | Tanggapan |
+| --- | --- |
+| Lanjutkan: {stasiunTerakhir} | Membuka stasiun itu |
+| Lihat semua stasiun | "Silakan pilih stasiun mana saja di bawah." lalu menggulir ke Jalur Belajar |
+
+### 15.3 Mulai (`mulai.html`)
+
+#### N-MUL-01 · Cek Perasaan · P0
+
+- **Letak:** awal halaman, setelah judul. Memakai komponen Cek Perasaan (§2.2).
+- **Jenis:** tanya-pilih (enam wajah).
+- **Nara:** "Sebelum belajar, aku ingin tahu kabarmu. Bagaimana perasaanmu hari ini?" Keterangan kecil: *Pilihanmu tidak disimpan dan tidak dikirim ke mana pun.*
+- **Tanggapan:** respons P-01 s.d. P-06 di §2.2, diucapkan Nara. Pose *menyapa* untuk P-01 dan P-02, *empati* untuk P-03 s.d. P-06. P-04 s.d. P-06 menautkan *Butuh bantuan?*.
+- **Simpan:** — (R8) · **Lanjut:** N-MUL-02.
+
+#### N-MUL-02 · Ajakan pemanasan · P0
+
+- **Jenis:** tanya-pilih, lalu `tunggu` permainan *Hak atau Kewajiban?* (§2.3).
+- **Nara:** "Kita pemanasan dulu. Aku sebut satu hal, kamu tentukan: hak, kewajiban, atau keduanya. Siap?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Siap! | pendapat | Ayo mulai! Ingat aturan tangan: kanan untuk hak, kiri untuk kewajiban, kedua tangan untuk keduanya. |
+| Bagaimana caranya? | pendapat | Baca pernyataannya, lalu ketuk satu tombol. Hak di kanan, kewajiban di kiri, keduanya di tengah. Sama seperti angkat tangan di kelas. |
+
+- Setelah tanggapan, permainan terbuka. Umpan balik per kartu tetap mengikuti §2.3.
+- **Lanjut:** N-MUL-03 setelah permainan selesai.
+
+#### N-MUL-03 · Mengamati neraca · P0
+
+- **Letak:** setelah permainan selesai. Menerima `{benar}` dari permainan.
+- **Jenis:** tanya-pilih.
+- **Nara:** "Kamu menjawab {benar} dari 14 pernyataan dengan tepat. Sekarang lihat neracanya. Bagaimana keadaannya?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Seimbang | tepat | Tepat! Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. Hak dan kewajiban selalu berpasangan. |
+| Miring ke hak | belum | Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. |
+| Miring ke kewajiban | belum | Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. |
+
+- **Tanggapan bersama:** *Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.* `[MODUL]`
+- Tombol setelahnya: *Main lagi* · *Lanjut*.
+- **Lanjut:** N-MUL-04.
+
+#### N-MUL-04 · Dua misi · P0
+
+- **Letak:** bagian Tujuan Belajar (§2.4). Daftar dua tujuan tampil sebagai "Misi 1" dan "Misi 2".
+- **Jenis:** tanya-pilih.
+- **Nara:** "Hari ini ada dua misi untukmu." *(daftar §2.4)* "Misi mana yang menurutmu paling menantang?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Misi 1: membedah kasus | pendapat | Membedah kasus memang butuh ketelitian. Tenang, ada petunjuk di setiap langkah. |
+| Misi 2: mengusulkan upaya | pendapat | Mengusulkan upaya yang adil memang menantang. Kita akan berlatih bersama kelompokmu. |
+| Dua-duanya | pendapat | Berarti kamu siap ditantang. Kita kerjakan satu per satu. |
+| Belum tahu | pendapat | Tidak apa-apa. Kamu akan tahu setelah mencobanya. |
+
+- **Tanggapan bersama:** "Aku catat pilihanmu. Di stasiun Uji, kita lihat lagi hasilnya." Lalu tampil kalimat *Yang akan kamu lakukan* dan tautan rumusan resmi (§2.4).
+- **Simpan:** `misiMenantang` · **Lanjut:** N-MUL-05.
+
+#### N-MUL-05 · Pemantik 1a (sensitif) · P0
+
+- **Jenis:** tanya-pilih.
+- **Nara:** "Sekarang ada tiga pertanyaan dari gurumu. Satu hal penting dulu:" lalu catatan keselamatan §2.5 `[ADAPTASI]`. Kemudian: "Pernahkah kamu melihat atau mendengar peristiwa perundungan, baik di sekolah maupun di media sosial?" `[MODUL]`
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Pernah | pendapat | Terima kasih sudah jujur. Kamu tidak perlu menceritakan siapa atau di mana. Kalau peristiwa itu masih mengganggumu, ceritakan kepada guru atau guru BK. *(tautan Butuh bantuan?)* |
+| Belum pernah | pendapat | Syukurlah. Perundungan bisa terjadi di mana saja, termasuk di media sosial. Jadi, kita perlu mengenalinya. |
+| Tidak ingin menjawab | pendapat | Tidak apa-apa. Kamu boleh tidak menjawab. *(tautan Butuh bantuan?)* |
+
+- Pose: *empati* untuk ketiga pilihan.
+- **Simpan:** — (R8). Kartu ini selalu tampil baru saat halaman dibuka lagi, tanpa menampilkan jawaban sebelumnya. · **Lanjut:** N-MUL-06.
+
+#### N-MUL-06 · Pemantik 1b · P0
+
+- **Jenis:** tanya-pilih.
+- **Nara:** "Bayangkan sebuah peristiwa perundungan." Lalu: "Hak siapa yang terganggu dalam peristiwa itu?" `[MODUL]`
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Hak korban | tepat | Tepat. Korban kehilangan rasa aman dan martabatnya direndahkan. |
+| Hak semua orang di sekitarnya | sebagian | Ada benarnya. Teman yang melihat pun bisa merasa tidak aman. Namun, yang paling terganggu adalah hak korban atas rasa aman dan martabatnya. |
+| Tidak ada, itu hanya bercanda | belum | Neracaku miring sedikit. Candaan yang membuat orang lain malu dan tertekan bukan lagi candaan. Hak korban atas rasa aman dan martabatnya terganggu. |
+
+- **Tanggapan bersama:** *Perundungan merupakan tindakan tidak terpuji dan termasuk pelanggaran hak asasi manusia.* `[MODUL]`
+- Kolom catatan opsional §2.5 tampil di bawah kartu ini, N-MUL-07, dan N-MUL-08.
+- **Simpan:** — · **Lanjut:** N-MUL-07.
+
+#### N-MUL-07 · Pemantik 2 · P0
+
+- **Jenis:** tanya-pilih.
+- **Nara:** "Apa yang akan terjadi apabila setiap orang hanya menuntut haknya tanpa melaksanakan kewajibannya?" `[MODUL]`
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Semua orang jadi lebih senang | belum | Belum tepat. Bayangkan semua orang menuntut, tetapi tidak ada yang mau menjalankan kewajiban. |
+| Muncul pertikaian dan konflik | tepat | Tepat! {ingat} |
+| Tidak ada bedanya | belum | Hmm, belum pas. Hak seseorang hanya terjaga bila orang lain menjalankan kewajibannya. |
+
+- **Ingat** (pilihan kedua, bila N-BER-01 sudah selesai): "Seperti aku tadi di Beranda: kalau satu sisi terus diisi, aku miring." · **Cadangan:** "Seperti neraca: kalau satu sisi terus diisi, neraca miring."
+- **Tanggapan bersama:** *Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan.* `[MODUL]`
+- **Lanjut:** N-MUL-08.
+
+#### N-MUL-08 · Pemantik 3 · P0
+
+- **Jenis:** tanya-banyak. Pilihan: Diri sendiri · Teman · Guru · Orang tua · Pemerintah · Aparat penegak hukum.
+- **Nara:** "Siapa saja yang berperan agar hak setiap warga negara dapat terpenuhi?" `[MODUL]` "Boleh pilih lebih dari satu."
+
+| Urutan | Jika | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Semua dipilih | Lengkap! Semua pihak berperan, termasuk dirimu sendiri. |
+| 2 | *Diri sendiri* tidak dipilih | Jangan lupakan dirimu sendiri! *Kita sebagai warga negara dapat berpartisipasi menegakkan hak dan kewajiban dengan berusaha menaati norma dan peraturan yang berlaku dalam masyarakat.* `[MODUL]` |
+| 3 | *Pemerintah* atau *Aparat penegak hukum* tidak dipilih | Pilihan bagus. Negara juga berperan, misalnya lewat lembaga dan aparat penegak hukum. Kita akan membacanya di Ruang Baca bagian 4. |
+| 4 | Lainnya | Pilihan bagus. Kamu memilih {gema pilihan}. Semakin banyak pihak yang berperan, semakin mudah hak setiap orang terpenuhi. |
+
+- **Lanjut:** N-MUL-09.
+
+#### N-MUL-09 · Penutup stasiun · P0
+
+- **Jenis:** tanya-pilih (tanggapan berupa tindakan).
+- **Nara:** "Pemanasan selesai! Berikutnya kita amati apa yang terjadi di sekitar kita. Mau langsung ke Amati, atau membaca Ruang Baca dulu?"
+
+| Pilihan | Tanggapan |
+| --- | --- |
+| Ayo, ke Amati! | Membuka `amati.html` |
+| Aku mau membaca Ruang Baca dulu | Membuka `ruang-baca.html` (sesuai diferensiasi bagi siswa yang perlu pendampingan) |
+
+### 15.4 Amati (`amati.html`)
+
+#### N-AMT-01 · Tebak kasus 2025 · P0
+
+- **Letak:** grafik JPPI (§3.2). Memakai *slider* yang sudah ada.
+- **Jenis:** tanya-geser (0–1.000, langkah 10, nilai awal 100).
+- **Nara:** "Pada 2020 tercatat 91 kasus. Menurutmu, berapa kasus pada 2025?" (teks §3.2)
+- **Tanggapan:** tiga respons ambang §3.2, diucapkan Nara. Pose *seimbang* untuk tebakan sangat dekat, *berpikir* untuk yang lain.
+- **Tanggapan bersama:** "Ingat, angka ini mencakup seluruh kasus kekerasan di satuan pendidikan, tidak hanya perundungan."
+- **Simpan:** `tebakan2025` · **Lanjut:** N-AMT-02.
+
+#### N-AMT-02 · Kenaikan paling tajam · P0
+
+- **Jenis:** tanya-pilih. Pilihan: 2021 · 2022 · 2023 · 2024 · 2025.
+- **Nara:** "Sekarang perhatikan batangnya. Pada tahun berapa kenaikannya paling tajam?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| 2024 | tepat | Kamu jeli! Dari 285 kasus pada 2023 menjadi 573 kasus pada 2024, sekitar dua kali lipat. |
+| Pilihan lain | belum | Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat. |
+
+- **Lanjut:** N-AMT-03.
+
+#### N-AMT-03 · Mengapa naik? · P1
+
+- **Jenis:** tanya-pilih.
+- **Nara:** "Menurutmu, mengapa jumlah kasus yang tercatat terus naik?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Kekerasan makin sering terjadi | pendapat | Itu kemungkinan yang masuk akal. |
+| Makin banyak orang berani melapor | pendapat | Bisa jadi. Melapor adalah langkah yang berani. |
+| Mungkin keduanya | pendapat | Pemikiran yang cermat. Bisa saja keduanya terjadi. |
+
+- **Tanggapan bersama:** "Apa pun sebabnya, setiap angka berarti ada seseorang yang haknya terganggu."
+- **Lanjut:** N-AMT-04.
+
+#### N-AMT-04 · Tebakan sebelum video · P0
+
+- **Letak:** sebelum fasad video (§3.3).
+- **Jenis:** tanya-pilih.
+- **Nara:** "Sebelum menonton, tebak dulu: menurutmu, apa kunci agar hak setiap orang terpenuhi?"
+- **Pilihan:** (A) Setiap orang menuntut haknya · (B) Hak dan kewajiban dijalankan seimbang · (C) Cukup pemerintah yang bertanggung jawab.
+- **Tanggapan** (sama untuk semua pilihan, karena dibahas di N-AMT-05): "Aku simpan tebakanmu. Tonton videonya, lalu kita cek bersama." Pose *berpikir*.
+- **Simpan:** memori halaman saja (`tebakanVideo`).
+- **Luring:** Nara berkata "Videonya tidak bisa diputar karena kamu sedang luring. Baca ringkasannya di bawah, lalu jawab pertanyaanku."
+- **Titik jeda video (P2, bila YAN mengisi PRD K-12):** kartu N-AMT-04a dan N-AMT-04b `[DIISI-YAN]`, masing-masing satu pertanyaan pilihan beserta tanggapan, tampil di titik jeda yang ditentukan YAN. Tanpa isian YAN, video diputar utuh.
+- **Lanjut:** tombol *Aku sudah menonton* atau *Aku sudah membaca ringkasannya*, lalu N-AMT-05.
+
+#### N-AMT-05 · Setelah video · P0
+
+- **Jenis:** tanya-pilih, dengan pilihan yang sama seperti N-AMT-04.
+- **Nara:** "Sekarang, pernyataan mana yang paling tepat?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| (B) Hak dan kewajiban dijalankan seimbang | tepat | {ingat} Hak dan kewajiban harus dijalankan seimbang. |
+| (A) Setiap orang menuntut haknya | belum | Belum tepat. Kalau semua orang hanya menuntut, neraca miring. Kuncinya: hak dan kewajiban dijalankan seimbang. |
+| (C) Cukup pemerintah yang bertanggung jawab | belum | Belum tepat. Pemerintah memang berperan, tetapi setiap warga negara juga punya kewajiban. Kuncinya: hak dan kewajiban dijalankan seimbang. |
+
+- **Ingat** (pilihan B): bila tebakan sebelum menonton juga B: "Tepat, dan tebakanmu sebelum menonton juga tepat!" Bila berbeda: "Tepat! Jawabanmu berubah setelah menonton. Itu tanda kamu belajar." · **Cadangan:** "Tepat!"
+- Catatan untuk YAN: pastikan pernyataan B sesuai isi video saat menulis ringkasan video (PRD K-09).
+- **Lanjut:** N-AMT-06.
+
+#### N-AMT-06 · Ide kampanye · P0
+
+- **Letak:** rujukan Gambar 2.9 (§3.4). Gambar Buku Siswa tidak disalin.
+- **Jenis:** tanya-pilih.
+- **Nara:** "Di Buku Siswa hlm. 50 ada Gambar 2.9 *Kampanye Antiperundungan*. Kalau kamu membuat kampanye seperti itu, bentuk apa yang ingin kamu coba?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Poster | pendapat | Poster bisa menyampaikan pesan dengan cepat. |
+| Pamflet atau tulisan | pendapat | Tulisan bisa menjelaskan lebih lengkap. |
+| Video pendek | pendapat | Video pendek mudah dibagikan. Jangan lupa menjaga privasi orang lain, ya. |
+| Belum tahu | pendapat | Tidak apa-apa. Kamu bisa memutuskannya nanti. |
+
+- **Tanggapan bersama:** "Aku catat. Kita bahas lagi di stasiun Berkarya."
+- **Simpan:** `ideKampanye` · **Lanjut:** N-AMT-07.
+
+#### N-AMT-07 · Tanggapan awal: hak · P0
+
+- **Letak:** Tanggapan awal (§3.5), *fieldset* A.
+- **Jenis:** tanya-banyak (*chip* §3.5 A).
+- **Nara:** "Sekarang giliran tanggapanmu. Tidak ada jawaban benar atau salah di sini." Lalu: "Menurutmu, hak siapa yang terganggu ketika kekerasan terjadi di sekolah? Pilih hak yang terganggu. Boleh lebih dari satu."
+- **Tanggapan:** "Kamu memilih: {gema pilihan}. Pilihanmu akan kamu uji lagi saat menyelidiki kasus." (pendapat)
+- **Simpan:** `tanggapanAwal` (hak) · **Lanjut:** N-AMT-08.
+
+#### N-AMT-08 · Tanggapan awal: kewajiban · P0
+
+- **Jenis:** tanya-banyak (*chip* §3.5 B).
+- **Nara:** "Lalu, kewajiban apa yang diabaikan?"
+- **Tanggapan:** "Kamu memilih: {gema pilihan}. Hak dan kewajiban memang selalu berpasangan." (pendapat)
+- **Simpan:** `tanggapanAwal` (kewajiban) · **Lanjut:** N-AMT-09.
+
+#### N-AMT-09 · Tanggapan awal: tulisanmu · P0
+
+- **Jenis:** tanya-teks, opsional (tombol *Kirim jawaban* dan *Lewati*).
+- **Nara:** "Terakhir, tulis tanggapanmu dalam satu atau dua kalimat. Boleh dilewati."
+- **Tanggapan:** bila diisi: "Kamu menulis: "{gema}". Aku akan menanyakannya lagi di stasiun Renungkan." Bila dilewati: "Tidak apa-apa. Kamu bisa menulisnya nanti."
+- **Simpan:** `tanggapanAwal` (teks) · **Lanjut:** N-AMT-10.
+
+#### N-AMT-10 · Tebak bentuk perundungan · P1
+
+- **Letak:** sebelum grafik PISA (§3.6). Grafik berada di potongan `amt-pisa` yang terbuka setelah tanggapan.
+- **Jenis:** tanya-pilih.
+- **Nara:** "Riset PISA 2018 mencatat tujuh bentuk perundungan. Coba tebak: bentuk mana yang proporsinya paling besar?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Dihina atau diolok-olok | tepat | Tepat! Dihina atau diolok-olok 20%, sama besar dengan barang dicuri dan dirusak. |
+| Dipukul dan didorong | belum | Banyak yang menduga begitu. Dipukul dan didorong 15%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%. |
+| Diancam | belum | Belum tepat. Diancam justru yang terkecil, 6%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%. |
+| Dikucilkan | belum | Belum tepat. Dikucilkan 13%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%. |
+
+- **Buka:** `amt-pisa` (grafik dan sumber) · **Lanjut:** N-AMT-11.
+
+#### N-AMT-11 · Membaca proporsi · P1
+
+- **Jenis:** tanya-pilih.
+- **Nara:** "Satu pertanyaan jebakan. Angka 20% itu artinya apa?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Dari semua bentuk perundungan yang tercatat, 20% berupa hinaan atau olok-olok | tepat | Kamu jeli! Kamu membaca datanya dengan cermat. |
+| 20% siswa pernah dihina atau diolok-olok | belum | Ini memang mudah terkecoh. Coba jumlahkan ketujuh angkanya: hasilnya 100%. |
+
+- **Tanggapan bersama:** *Ketujuh angka berjumlah 100% sehingga menunjukkan proporsi antarbentuk perundungan, bukan persentase peserta didik yang mengalami setiap bentuk perundungan.* `[MODUL]`
+- **Lanjut:** N-AMT-12.
+
+#### N-AMT-12 · Penutup stasiun · P0
+
+- **Jenis:** tanya-pilih (tanggapan berupa tindakan).
+- **Nara:** "Kamu sudah mengamati data, video, dan riset. Berikutnya, kelompokmu menyelidiki satu kasus. Mau langsung, atau membaca Ruang Baca dulu?"
+
+| Pilihan | Tanggapan |
+| --- | --- |
+| Ke Selidiki | Membuka `selidiki.html` |
+| Buka Ruang Baca dulu | Membuka `ruang-baca.html` |
+
+### 15.5 Ruang Baca (`ruang-baca.html`, `baca-*.html`)
+
+**Aturan baca sambil ditanya**
+
+1. Pada kunjungan pertama, setiap bagian dibuka bertahap. Potongan teks berikutnya terbuka setelah siswa menjawab kartu sebelumnya, apa pun jawabannya.
+2. Tombol **Tampilkan semua teks** selalu ada di bawah judul bagian. Tombol ini membuka semua potongan sekaligus, dan kartu tetap bisa dijawab.
+3. Bila semua kartu suatu bagian sudah selesai, kunjungan berikutnya langsung menampilkan semua teks beserta tombol **Ulangi percakapan**.
+4. Bila halaman dibuka dengan jangkar (misalnya `baca-ham.html#peta-pasal` dari LKPD), semua teks langsung terbuka agar siswa langsung menemukan bagian yang dicari.
+5. Pembagian potongan hanya memotong teks modul di batas paragraf atau kalimat. Tidak ada kata yang diubah. Potongan yang memuat tabel rujukan ditandai *potongan panjang* dan dikecualikan dari batas kata AU-12.
+6. Di akhir setiap bagian, Nara berkata: "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya."
+
+#### N-RBH-01 · Hub Ruang Baca · P0
+
+- **Letak:** hub, setelah pengantar §4.0. Tidak menutup apa pun.
+- **Jenis:** tanya-pilih (tanggapan berupa tindakan).
+- **Nara:** "Ruang Baca punya empat bagian. Mau mulai dari mana?"
+- **Ingat** (bila sudah ada bagian yang dibaca): "Kamu sudah membaca {n} dari 4 bagian. Mau lanjut ke bagian mana?" · **Cadangan:** kalimat pertama.
+
+| Pilihan | Tanggapan |
+| --- | --- |
+| Empat judul bagian | Membuka halaman bagian itu |
+| Nanti saja | "Baik. Ruang Baca selalu terbuka saat kamu butuh." |
+
+#### Bagian 1 — `baca-permasalahan.html`
+
+| Potongan | Isi (§4.1) |
+| --- | --- |
+| `rb1-p0` | Paragraf pembuka "Beberapa permasalahan…" |
+| `rb1-pa` | Butir a |
+| `rb1-pb` | Butir b |
+| `rb1-pc` | Butir c |
+| `rb1-pd` | Butir d |
+| `rb1-tutup` | Paragraf "Permasalahan tersebut…", Kotak Fakta Terkini, dan tabel PISA (potongan panjang: memuat tabel rujukan) |
+| `rb1-kartu` | Kartu Masalah (IM-10) |
+
+**N-RB1-01 · Kapan negara terasa aman? · P0** — Letak: di bawah judul, sebelum `rb1-p0`. Jenis: tanya-pilih.
+Nara: "Sebelum membaca, coba pikirkan: kapan sebuah negara terasa aman?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Saat warganya menjalankan hak dan kewajiban sesuai ketentuan | tepat | Tepat! |
+| Saat warganya bebas berbuat apa saja | belum | Neracaku miring sedikit. Bebas berbuat apa saja bisa mengganggu hak orang lain. |
+| Saat semua urusan diserahkan kepada polisi | belum | Belum tepat. Polisi memang penting, tetapi setiap warga juga berperan. |
+
+Tanggapan bersama: *Kondisi negara juga akan terasa aman apabila warga negaranya melaksanakan hak dan kewajiban sesuai dengan ketentuan.* `[MODUL]` "Sekarang kita lihat masalah yang mengganggunya." · Buka: `rb1-p0`, `rb1-pa`.
+
+**N-RB1-02 · Etika bermedia sosial · P0** — Letak: setelah butir a. Jenis: tanya-pilih.
+Nara: "Menurut butir a, apa contoh pelanggaran etika berkomunikasi di media sosial?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Saling menghujat dan saling menyudutkan | tepat | Tepat! Itu terjadi ketika seseorang berekspresi tanpa menghormati hak dan martabat orang lain. |
+| Membagikan informasi tugas | belum | Belum tepat. Itu justru contoh bermedia sosial yang baik. Butir a menyebut saling menghujat dan saling menyudutkan. |
+| Mengunggah foto kegiatan kelas | belum | Belum tepat. Itu justru contoh bermedia sosial yang baik. Butir a menyebut saling menghujat dan saling menyudutkan. |
+
+Buka: `rb1-pb`.
+
+**N-RB1-03 · Contoh tindak kekerasan · P0** — Letak: setelah butir b. Jenis: tanya-banyak. Pilihan: Tawuran antarpelajar · Perundungan di sekolah · Konflik yang mengganggu keamanan · Lomba futsal antarsekolah.
+Nara: "Pilih contoh tindak kekerasan yang disebut di butir b."
+
+| Urutan | Jika | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Tiga contoh modul dipilih, tanpa *Lomba futsal* | Lengkap! Ketiganya mengabaikan pemenuhan hak dan kewajiban warga negara. |
+| 2 | *Lomba futsal* dipilih | Lomba futsal sendiri bukan kekerasan. Namun, persaingan yang tidak sehat bisa berujung tawuran, seperti kasus di LKPD 2. Butir b menyebut tawuran antarpelajar, perundungan di sekolah, dan konflik yang mengganggu keamanan. |
+| 3 | Lainnya | Hampir lengkap. Butir b menyebut tawuran antarpelajar, perundungan di sekolah, dan konflik yang mengganggu keamanan. |
+
+Buka: `rb1-pc`.
+
+**N-RB1-04 · Dilema sekolah yang jauh · P0** — Letak: setelah butir c. Jenis: tanya-pilih.
+Nara: "Sekolah sebagian pelajar memang jauh. Bolehkah mereka mengendarai motor tanpa SIM agar tetap bisa bersekolah?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Tidak boleh, karena tetap membahayakan orang lain | tepat | Tepat. Hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
+| Boleh, karena pendidikan adalah hak | belum | Hak atas pendidikan memang penting. Namun, hak itu tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
+| Aku masih ragu | pendapat | Wajar ragu, karena ini dilema. Satu hal yang pasti: hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
+
+Tanggapan bersama: "Dilema seperti ini dibahas di LKPD 3." · Buka: `rb1-pd`.
+
+**N-RB1-05 · Hak di hutan lindung · P0** — Letak: setelah butir d. Jenis: tanya-pilih.
+Nara: "Menurut butir d, hak apa yang dirugikan oleh alih fungsi hutan lindung?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Hak atas lingkungan hidup yang baik dan sehat | tepat | Tepat! Hak itu dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
+| Hak memeluk agama | belum | Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
+| Hak berserikat dan berkumpul | belum | Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
+
+Ingat (setelah tanggapan): "Di stasiun Amati, kamu menebak {tebakan2025} kasus untuk 2025. Kotak berikut memuat angka sebenarnya." · Cadangan: "Kotak berikut memuat data yang juga ada di stasiun Amati." · Buka: `rb1-tutup`.
+
+**N-RB1-06 · Masalah terdekat · P0** — Letak: sebelum Kartu Masalah. Jenis: tanya-pilih (empat judul kartu KM-a s.d. KM-d).
+Nara: "Dari empat masalah tadi, mana yang paling dekat dengan lingkunganmu?"
+Tanggapan (pendapat): "{judul kartu}. Terima kasih sudah berbagi. Masalah ini dibahas lebih dalam di LKPD {n}. Ketuk kartunya untuk membaca lagi." Bila memilih KM-b, tambahkan: "Kalau kamu atau temanmu mengalaminya, kamu bisa mencari bantuan." *(tautan Butuh bantuan?)*
+Simpan: `masalahDekat` · Buka: `rb1-kartu`.
+
+#### Bagian 2 — `baca-upaya.html`
+
+| Potongan | Isi (§4.2) |
+| --- | --- |
+| `rb2-p1a` | Paragraf pertama, kalimat 1–2 (keterkaitan hak dan kewajiban; pengertian menurut Notonegoro) |
+| `rb2-p1b` | Paragraf pertama, kalimat 3 ("Hak seseorang selalu disertai…") |
+| `rb2-p1c` | Paragraf pertama, kalimat 4–5, dan paragraf kedua |
+| `rb2-p3` | Paragraf "Sebagai seorang anak…" |
+| `rb2-contoh` | Paragraf "Contoh keseimbangan…", daftar a–f, dan permainan Pasangan Seimbang (IM-11) |
+| `rb2-p5` | Paragraf "Upaya menghormati hak dan kewajiban tersebut…" |
+
+**N-RB2-01 · Apa itu hak? · P0** — Letak: di bawah judul. Jenis: tanya-pilih.
+Nara: "Menurutmu, hak itu lebih dekat dengan yang mana?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Sesuatu yang semestinya kita terima atau lakukan | tepat | Tepat! Paragraf berikut memuat pengertian hak menurut Notonegoro. |
+| Beban untuk memberikan sesuatu kepada pihak lain | belum | Itu justru pengertian kewajiban. Baca paragraf berikut untuk melihat bedanya. |
+| Hadiah yang diberikan teman | belum | Belum tepat. Hak bukan pemberian sukarela. Baca pengertiannya di paragraf berikut. |
+
+Buka: `rb2-p1a`.
+
+**N-RB2-02 · Siapa yang menghormati hakku? · P0** — Jenis: tanya-pilih.
+Nara: "Kalau kamu punya hak, siapa yang wajib menghormatinya?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Orang lain | tepat | Seimbang! Kalimat berikut menegaskannya. |
+| Hanya diriku sendiri | belum | Belum tepat. Hakmu baru terjaga bila orang lain menghormatinya. Baca kalimat berikut. |
+| Tidak ada | belum | Belum tepat. Hakmu baru terjaga bila orang lain menghormatinya. Baca kalimat berikut. |
+
+Buka: `rb2-p1b`.
+
+**N-RB2-03 · Hak tanpa batas? · P0** — Jenis: tanya-pilih.
+Nara: "Kalau begitu, bolehkah kita memakai hak sebebas-bebasnya?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Tidak, ada batasnya | tepat | Tepat! Kalimat berikut menyebut pasal yang mengatur batasnya. |
+| Boleh, namanya juga hak | belum | Neracaku miring sedikit. Hak kita berbatasan dengan hak orang lain. Kalimat berikut menyebut pasalnya. |
+| Tergantung siapa orangnya | belum | Belum tepat. Batas itu berlaku untuk setiap orang. Kalimat berikut menyebut pasalnya. |
+
+Buka: `rb2-p1c`.
+
+**N-RB2-04 · Hak dan kewajibanku sebagai pelajar · P0** — Letak: sebelum `rb2-p3`. Jenis: tanya-teks (dua kolom: *Hakku* dan *Kewajibanku*), lalu tanya-pilih.
+Nara: "Kamu seorang pelajar. Tulis satu hakmu dan satu kewajibanmu di sekolah."
+Tanggapan pertama: "Hakmu: "{gema hak}". Kewajibanmu: "{gema kewajiban}"." · Buka: `rb2-p3`.
+Lalu Nara: "Bandingkan dengan paragraf tadi. Apakah jawabanmu mirip?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Mirip | pendapat | Kamu sudah memahami hak dan kewajiban pelajar. |
+| Berbeda, tapi tetap benar | pendapat | Bagus. Hak dan kewajiban pelajar memang banyak. Yang penting, keduanya berpasangan. |
+| Aku ingin memperbaikinya | pendapat | Silakan perbaiki jawabanmu di atas. Begitulah cara belajar. *(kolom tetap dapat disunting)* |
+
+Simpan: `jawabanPelajar`.
+
+**N-RB2-05 · Pasangan hak hidup sehat · P0** — Letak: sebelum `rb2-contoh`. Jenis: tanya-pilih.
+Nara: "Coba tebak: hak untuk hidup sehat diimbangi kewajiban apa?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Menjaga lingkungan, misalnya membuang sampah pada tempatnya | tepat | Tepat! Itu contoh pertama di daftar berikut. |
+| Rajin berolahraga | sebagian | Itu kebiasaan baik untuk dirimu. Modul memasangkannya dengan kewajiban menjaga lingkungan, misalnya membuang sampah pada tempatnya. |
+| Pergi ke dokter setiap bulan | belum | Belum tepat. Modul memasangkannya dengan kewajiban menjaga lingkungan, misalnya membuang sampah pada tempatnya. |
+
+Buka: `rb2-contoh`. Lalu `tunggu` permainan Pasangan Seimbang selesai (umpan baliknya tetap §4.2).
+
+**N-RB2-06 · Kewajiban terhadap jalan · P0** — Letak: setelah Pasangan Seimbang selesai, sebelum `rb2-p5`. Jenis: tanya-banyak. Pilihan: Merawatnya · Membayar pajak · Mencoret-coret pembatas jalan · Tidak ada, itu urusan pemerintah.
+Nara: "Pemerintah membangun jalan untuk warga. Apa kewajiban kita? Pilih semua yang tepat."
+
+| Urutan | Jika | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | *Merawatnya* dan *Membayar pajak* dipilih, tanpa pilihan lain | Tepat! Kita berhak memakai jalan dan berkewajiban merawatnya. Membayar pajak juga bentuk partisipasi membangun bangsa. |
+| 2 | *Tidak ada, itu urusan pemerintah* dipilih | Neracaku miring sedikit. Jalan dibangun untuk kita, jadi kita juga ikut merawatnya. |
+| 3 | *Mencoret-coret pembatas jalan* dipilih | Hmm, belum pas. Mencoret-coret justru merusak fasilitas umum. |
+| 4 | Lainnya | Hampir lengkap. Merawat jalan dan membayar pajak sama-sama kewajiban kita. |
+
+Tanggapan bersama: "Baca paragraf terakhir berikut." · Buka: `rb2-p5`.
+
+#### Bagian 3 — `baca-ham.html`
+
+| Potongan | Isi (§4.3) |
+| --- | --- |
+| `rb3-p1` | Paragraf "Globalisasi…" dan paragraf kedua, kalimat 1–3 |
+| `rb3-p2b` | Paragraf kedua, kalimat 4–5, dan tabel Perbandingan |
+| `rb3-kutipan` | Kutipan Pasal 1 angka 1 Undang-Undang Nomor 39 Tahun 1999 |
+| `rb3-p3` | Paragraf "Hak asasi harus berjalan beriringan…" |
+| `rb3-peta` | Peta Pasal (IM-12) |
+| `rb3-p4` | Paragraf tentang pasal di luar Bab XA dan tabelnya (potongan panjang: memuat tabel rujukan) |
+
+**N-RB3-01 · HAM berlaku di mana? · P0** — Letak: di bawah judul. Jenis: tanya-pilih.
+Nara: "Menurutmu, apakah HAM hanya berlaku di negara tertentu?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Tidak, HAM berlaku di seluruh dunia | tepat | Tepat! Paragraf berikut menyebut HAM sebagai nilai yang bersifat universal. |
+| Ya, hanya di negara maju | belum | Belum tepat. Paragraf berikut memakai satu kata kunci: universal. |
+| Aku belum tahu | pendapat | Tidak apa-apa. Cari kata *universal* di paragraf berikut. |
+
+Buka: `rb3-p1`.
+
+**N-RB3-02 · Ciri HAM di Indonesia · P0** — Jenis: tanya-pilih.
+Nara: "Menurut paragraf tadi, apa ciri khas HAM di Indonesia?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Gotong royong dan musyawarah | tepat | Tepat! Bandingkan dengan demokrasi liberal pada tabel berikut. |
+| Lebih mementingkan kepentingan individu | belum | Itu ciri HAM dalam demokrasi liberal. Indonesia mengedepankan gotong royong dan musyawarah. |
+| Kebebasan tanpa batas | belum | Neracaku miring sedikit. Kalimat berikut menjelaskan batas kebebasan individu. |
+
+Buka: `rb3-p2b`.
+
+**N-RB3-03 · Siapa wajib menghormati HAM? · P0** — Jenis: tanya-banyak. Pilihan: Negara · Hukum · Pemerintah · Setiap orang · Hanya orang dewasa.
+Nara: "Menurutmu, siapa saja yang wajib menghormati HAM? Pilih semua yang tepat."
+
+| Urutan | Jika | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Empat pilihan pertama dipilih, tanpa *Hanya orang dewasa* | Lengkap! Undang-undang berikut menyebut keempatnya. |
+| 2 | *Hanya orang dewasa* dipilih | Belum tepat. HAM bukan hanya urusan orang dewasa. Setiap orang, termasuk kamu, wajib menghormatinya. |
+| 3 | *Setiap orang* tidak dipilih | Hampir lengkap. Jangan lupa: setiap orang, termasuk kamu, juga wajib menghormati HAM. |
+| 4 | Lainnya | Hampir lengkap. Undang-undang berikut menyebut empat pihak: negara, hukum, Pemerintah, dan setiap orang. |
+
+Buka: `rb3-kutipan`.
+
+**N-RB3-04 · Kewajiban asasi · P0** — Jenis: tanya-pilih.
+Nara: "Kalau ada hak asasi, apakah ada juga kewajiban asasi?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Ada | tepat | Tepat! Paragraf berikut menjelaskan artinya. |
+| Tidak ada | belum | Ternyata ada. Paragraf berikut menjelaskannya. |
+| Aku belum tahu | pendapat | Ayo cari tahu di paragraf berikut. |
+
+Buka: `rb3-p3`.
+
+**N-RB3-05 · Tebak Pasal · P0** — Letak: sebelum Peta Pasal. Jenis: tiga tanya-pilih berurutan dalam satu kartu.
+
+| No | Pertanyaan Nara | Pilihan | Tepat |
+| --- | --- | --- | --- |
+| 1 | Pasal mana yang mengatur kewajiban menghormati HAM orang lain? | 28A · 28E · 28J · 28H | 28J |
+| 2 | Pasal mana yang menjamin hak atas lingkungan hidup yang baik dan sehat? | 28C · 28F · 28H · 28J | 28H |
+| 3 | Pasal mana yang menjamin kebebasan mengeluarkan pendapat? | 28B · 28E · 28G · 28I | 28E |
+
+Tanggapan per soal: tepat → penanda tepat bergiliran; belum → "Belum tepat. Jawabannya Pasal {tepat}."
+Tanggapan bersama: "Kamu menebak {n} dari 3 dengan tepat. Sekarang jelajahi Peta Pasal untuk melihat semuanya." · Simpan: memori halaman saja · Buka: `rb3-peta`.
+
+**N-RB3-06 · Pasal lain · P0** — Letak: setelah Peta Pasal (muncul dengan tombol *Lanjut* di bawah peta). Jenis: tanya-pilih.
+Nara: "Apakah hak dan kewajiban warga negara hanya diatur dalam Pasal 28A sampai dengan 28J?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Tidak, ada pasal lain | tepat | Tepat! Paragraf berikut menyebut pasal-pasal lainnya. |
+| Ya | belum | Ternyata masih ada. Paragraf berikut menyebutnya. |
+
+Buka: `rb3-p4`.
+
+**N-RB3-07 · Pasal 31 · P0** — Letak: setelah `rb3-p4`. Jenis: tanya-pilih.
+Nara: "Menurut paragraf tadi, Pasal 31 mengatur tentang apa?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Pendidikan | tepat | Tepat! Ayat (1) tentang hak mendapat pendidikan dan ayat (2) tentang kewajiban mengikuti pendidikan dasar. Satu pasal memuat hak sekaligus kewajiban. |
+| Lingkungan hidup | belum | Belum tepat. Pasal 31 mengatur pendidikan: ayat (1) hak mendapat pendidikan dan ayat (2) kewajiban mengikuti pendidikan dasar. |
+| Pertahanan negara | belum | Belum tepat. Pasal 31 mengatur pendidikan: ayat (1) hak mendapat pendidikan dan ayat (2) kewajiban mengikuti pendidikan dasar. |
+
+#### Bagian 4 — `baca-penegakan-hukum.html`
+
+| Potongan | Isi (§4.4) |
+| --- | --- |
+| `rb4-p1` | Paragraf pembuka |
+| `rb4-lembaga` | Tabel lembaga dan aparat penegak hukum serta kalimat lembaga lain (potongan panjang: tabel rujukan) |
+| `rb4-peradilan` | Paragraf lembaga peradilan, tabel lingkungan peradilan, dan Pohon Peradilan (IM-13) (potongan panjang: memuat tabel rujukan) |
+| `rb4-siapa` | Permainan Siapa yang Menangani? (IM-14) |
+| `rb4-tutup` | Kotak penutup |
+
+**N-RB4-01 · Cukupkah ditulis saja? · P0** — Letak: di bawah judul. Jenis: tanya-pilih.
+Nara: "Hak dan kewajiban sudah diatur dalam UUD NRI Tahun 1945. Menurutmu, apakah itu sudah cukup?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Belum, perlu ada yang menegakkannya | tepat | Tepat! Paragraf berikut menyebut siapa saja yang dibutuhkan. |
+| Sudah cukup | belum | Aturan saja belum cukup bila tidak ditegakkan. Paragraf berikut menjelaskannya. |
+| Aku belum tahu | pendapat | Ayo cari tahu di paragraf berikut. |
+
+Buka: `rb4-p1`.
+
+**N-RB4-02 · Siapa yang mengadili? · P0** — Jenis: tanya-pilih. Pilihan: Polisi · Jaksa · Hakim · Advokat.
+Nara: "Coba tebak: siapa yang memeriksa, mengadili, dan memutus perkara di pengadilan?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Hakim | tepat | Tepat! Lihat tabel berikut untuk peran yang lain. |
+| Polisi, Jaksa, atau Advokat | belum | Belum tepat. Yang mengadili adalah hakim. Bandingkan peran {pilihan} di tabel berikut. |
+
+Buka: `rb4-lembaga`.
+
+**N-RB4-03 · Kekuasaan kehakiman · P0** — Jenis: tanya-pilih.
+Nara: "Menurutmu, siapa yang melakukan kekuasaan kehakiman di Indonesia?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Mahkamah Agung dan Mahkamah Konstitusi | tepat | Tepat! Itu tertulis dalam Pasal 24 ayat (2) UUD NRI Tahun 1945. |
+| Presiden | belum | Belum tepat. Paragraf berikut menyebut pemegangnya. |
+| Kepolisian | belum | Belum tepat. Kepolisian bertugas memelihara keamanan dan ketertiban masyarakat. Paragraf berikut menyebut pemegang kekuasaan kehakiman. |
+
+Buka: `rb4-peradilan`.
+
+**N-RB4-04 · Cabang peradilan · P0** — Letak: setelah Pohon Peradilan. Jenis: tanya-pilih. Pilihan: 2 · 3 · 4 · 5.
+Nara: "Lihat Pohon Peradilan. Berapa lingkungan peradilan yang berada di bawah Mahkamah Agung?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| 4 | tepat | Tepat! Ada empat: peradilan umum, agama, militer, dan tata usaha negara. Sekarang uji dirimu dengan permainan berikut. |
+| 2, 3, atau 5 | belum | Belum tepat. Hitung lagi cabangnya: peradilan umum, agama, militer, dan tata usaha negara. Jumlahnya empat. |
+
+Buka: `rb4-siapa`, lalu `tunggu` permainan selesai.
+
+**N-RB4-05 · Peran kita · P0** — Letak: setelah permainan, sebelum `rb4-tutup`. Jenis: tanya-pilih.
+Nara: "Terakhir: setelah ada semua lembaga ini, apa peran kita sebagai warga negara?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Menghormati dan menaati peraturan serta hukum | tepat | Tepat! Kotak berikut menegaskannya. |
+| Tidak ada, semua sudah diurus aparat | belum | Neracaku miring sedikit. Aparat bekerja, tetapi kita tetap wajib menaati hukum. Baca kotak berikut. |
+| Menghukum sendiri orang yang bersalah | belum | Neracaku miring sedikit. Menghukum sendiri bisa melanggar hak orang lain. Memeriksa dan memutus perkara adalah tugas hakim di pengadilan. |
+
+Buka: `rb4-tutup`.
+
+### 15.6 Selidiki (`selidiki.html`, `kasus-1…4.html`)
+
+#### N-SEL-01 · Kasus kelompokmu · P0
+
+- **Letak:** `selidiki.html`, di atas empat kartu kasus. Kartu kasus tetap bisa diketuk langsung.
+- **Jenis:** tanya-pilih (tanggapan berupa tindakan: membuka `kasus-n.html`).
+- **Ingat:** "Di Ruang Baca, kamu memilih masalah {judul kartu} sebagai yang paling dekat dengan lingkunganmu. Masalah itu dibahas di LKPD {n}." · **Cadangan:** kalimat ini tidak ditampilkan.
+- **Nara:** "Setiap kelompok mendapat satu kasus dari gurumu. Kelompokmu mendapat kasus nomor berapa?"
+- **Pilihan:** LKPD 1 … LKPD 4, masing-masing dengan temanya (§5.4).
+
+#### N-LK-01 · Peran di kelompok · P0
+
+- **Letak:** langkah L0, setelah isian kelompok (isian itu tetap tidak disimpan).
+- **Jenis:** tanya-pilih.
+- **Nara:** "Selamat datang di kasus {n}: {tema}. Apa peranmu di kelompok?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Ketua | pendapat | Sebagai ketua, tugasmu memimpin diskusi, membagi tugas, dan menjaga waktu. Pastikan setiap anggota mendapat giliran berbicara. |
+| Notulis | pendapat | Sebagai notulis, tugasmu menuliskan jawaban kelompok di LKPD. Tulis jawaban kalian di langkah-langkah berikut. |
+| Penyaji | pendapat | Sebagai penyaji, tugasmu mempresentasikan poster dan hasil diskusi. Ikuti diskusi baik-baik, ya. |
+| Pencari informasi | pendapat | Sebagai pencari informasi, tugasmu mencari bahan di Ruang Baca dan Buku Siswa. Peta Pasal adalah alat utamamu. |
+
+- **Simpan:** `peran` · **Lanjut:** L1.
+
+#### N-LK-02 · Setelah membaca kasus · P0
+
+- **Letak:** L1, setelah tombol *Sudah dibaca*.
+- **Jenis:** tanya-pilih.
+- **Nara:** "Coba ceritakan ulang kasusnya dalam satu kalimat kepada teman sekelompokmu. Sudah?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Sudah | pendapat | Bagus! Kalian siap menganalisis. |
+| Masih ada yang belum jelas | pendapat | Baca sekali lagi pelan-pelan. Bagi tugas: setiap anggota membaca satu paragraf, lalu ceritakan kembali. |
+
+#### N-LK-03 · Menguji tanggapan awal · P0
+
+- **Letak:** awal L2, sebelum kolom jawaban.
+- **Jenis:** tanya-pilih.
+- **Ingat:** "Di stasiun Amati, kamu memilih hak yang terganggu: {daftar chip hak}." · **Cadangan:** "Di stasiun Amati, kamu sudah memikirkan hak yang terganggu dalam peristiwa kekerasan."
+- **Nara:** "Apakah pilihan itu cocok untuk kasus ini?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Cocok | pendapat | Bagus, jadikan titik awal jawaban kalian. |
+| Sebagian cocok | pendapat | Kasus ini mungkin melibatkan hak lain juga. Pertimbangkan semua pihak yang dirugikan. |
+| Tidak cocok | pendapat | Wajar, setiap kasus berbeda. Itulah gunanya menyelidiki. Cari hak lainnya di Peta Pasal 28A–28J. |
+
+#### N-LK-04 · Memeriksa L2 · P0
+
+- **Letak:** saat menekan *Lanjut* di L2. Jenis: `periksa`, lalu tanya-pilih.
+
+| Urutan | Pemeriksaan | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Kolom hak yang terganggu kosong | Kolom hak yang terganggu masih kosong. Mau mengisinya dulu? *(Isi dulu · Lanjut saja)* |
+| 2 | LKPD 3 atau 4: isian tambahan kosong | Isian {label isian tambahan} masih kosong. Mau mengisinya dulu? *(Isi dulu · Lanjut saja)* |
+| 3 | Lainnya | Kalian menulis: "{gema}". Sudahkah kalian menyebut siapa pemilik hak itu? *(Sudah · Belum)* |
+
+- Tanggapan *Sudah*: "Bagus! Lanjut ke kewajiban." · *Belum*: "Tambahkan pemilik haknya, misalnya korban atau warga."
+- Kalimat kejujuran (sekali per LKPD, pada pemeriksaan pertama): "Aku hanya memeriksa kelengkapan, bukan ketepatan isi. Ketepatan dibahas bersama gurumu." (R9)
+
+#### N-LK-05 · Memeriksa L3 · P0
+
+- **Letak:** saat menekan *Lanjut* di L3. Jenis: `periksa`, lalu tanya-pilih.
+
+| Urutan | Pemeriksaan | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Kolom kewajiban kosong | Kolom kewajiban yang diabaikan masih kosong. Mau mengisinya dulu? *(Isi dulu · Lanjut saja)* |
+| 2 | Lainnya | Kalian menulis: "{gema}". Apakah kewajiban itu berpasangan dengan hak yang kalian tulis tadi? *(Ya · Belum yakin)* |
+
+- Tanggapan *Ya*: "Seimbang! Begitulah hak dan kewajiban: selalu berpasangan." · *Belum yakin*: "Ingat: *Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.* `[MODUL]` Kewajiban siapa yang seharusnya menjaga hak itu?"
+
+#### N-LK-06 · Memeriksa L4 (pasal) · P0
+
+- **Letak:** saat menekan *Lanjut* di L4. Jenis: `periksa`. Jenis pasal diambil dari `pasal.json`; pasal berjenis *keduanya* dihitung sebagai hak sekaligus kewajiban.
+
+| Urutan | Pemeriksaan | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Belum ada pasal dipilih | Kalian belum memilih pasal. Buka Peta Pasal, lalu pilih pasal yang paling sesuai. *(Buka Peta Pasal · Lanjut saja)* |
+| 2 | Ada pasal tanpa alasan | Pasal {daftar} belum diberi alasan. Tulis satu kalimat alasan untuk setiap pasal. |
+| 3 | Belum ada pasal berjenis hak | Pertanyaan petunjuk: pasal mana yang menjamin hak pihak yang dirugikan? Lihat Pasal 28A sampai dengan 28I. |
+| 4 | Belum ada pasal berjenis kewajiban | Pertanyaan petunjuk: pasal mana yang mengatur kewajiban menghormati hak orang lain? Baca lagi Pasal 28J. |
+| 5 | Baru satu pasal | Satu pasal sudah bagus. Rubrik memberi nilai lebih tinggi bila kalian mengaitkan dua pasal atau lebih. Mau menambah satu? *(Tambah pasal · Cukup)* |
+| 6 | Lainnya | Mantap! {n} pasal, ada yang tentang hak dan ada yang tentang kewajiban. |
+
+- Petunjuk aturan 3 dan 4 berasal dari pertanyaan penuntun L4 (§5.7). Pemeriksaan tidak pernah menghalangi siswa melanjutkan.
+
+#### N-LK-07 · Memeriksa L5 (dampak) · P0
+
+- **Letak:** saat menekan *Lanjut* di L5. Jenis: `periksa`, lalu tanya-pilih.
+
+| Urutan | Pemeriksaan | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Ada kolom pihak yang kosong | Dampak bagi {daftar pihak} belum diisi. *(Isi dulu · Lanjut saja)* |
+| 2 | Lainnya | Semua pihak sudah kalian pikirkan. Satu pertanyaan lagi: apa yang terjadi jika masalah ini dibiarkan? *(Sudah kami bahas · Belum)* |
+
+- Tanggapan *Sudah kami bahas*: "Bagus! Kalian memikirkan akibatnya." · *Belum*: "Ingat: *Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan.* `[MODUL]` Tambahkan bila perlu."
+
+#### N-LK-08 · Memeriksa L6 (upaya) · P0
+
+- **Letak:** saat menekan *Lanjut* di L6, setelah syarat minimal dua upaya terpenuhi. Jenis: `periksa`, lalu tanya-pilih.
+
+| Urutan | Pemeriksaan | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Ada pihak upaya (§5.4) yang belum punya upaya | Upaya untuk {daftar pihak} belum ada. Pertanyaan meminta upaya dari {semua pihak upaya}. |
+| 2 | Tidak ada upaya yang dicentang *Mendukung penegakan hukum* | Belum ada upaya yang mendukung penegakan hukum. Lihat peran lembaga dan aparat di Ruang Baca bagian 4. |
+| 3 | Lainnya | Lengkap! {n} upaya, semua pihak tercakup, dan ada dukungan penegakan hukum. Apakah upaya kalian adil bagi semua pihak, termasuk korban dan pelaku? *(Ya · Belum yakin)* |
+
+- Tanggapan *Ya*: "Seimbang! Upaya yang adil menjaga hak semua orang." · *Belum yakin*: "Diskusikan sebentar: apa yang dirasakan setiap pihak jika upaya itu dijalankan?"
+
+#### N-LK-09 · Judul poster · P0
+
+- **Letak:** L8, setelah kolom *Judul poster* diisi dan *Lanjut* ditekan.
+- **Ingat** (bila `peran` = penyaji): "Kamu penyajinya. Waktu presentasi 4 menit dan tanggapan 2 menit." · **Cadangan:** "Penyaji kelompokmu akan mempresentasikan poster ini."
+- **Jenis:** tanya-pilih.
+- **Nara:** "Judul postermu: "{gema}". Apakah judul itu singkat dan mengajak?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Ya | pendapat | Mantap! Ajakan yang singkat mudah diingat. |
+| Perlu diperbaiki | pendapat | Coba mulai dengan kata ajakan, misalnya *Ayo* atau *Mari*. |
+
+#### N-LK-10 · Bagian tersulit · P0
+
+- **Letak:** L9, sebelum isian evaluasi proses.
+- **Jenis:** tanya-pilih.
+- **Nara:** "Dari semua langkah, bagian mana yang paling sulit bagi kelompokmu?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Menemukan hak dan kewajiban | pendapat | Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 1–5 stasiun Uji. |
+| Memilih pasal | pendapat | Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 1–5 stasiun Uji. |
+| Menjelaskan dampak | pendapat | Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 1–5 stasiun Uji. |
+| Merumuskan upaya | pendapat | Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 6–10 stasiun Uji. |
+| Bekerja sama | pendapat | Kerja sama memang butuh latihan. Coba bagi tugas sesuai peran masing-masing. |
+
+- **Tanggapan bersama:** "Tuliskan juga di kolom kendala di bawah ini."
+- **Simpan:** `bagianTersulit`.
+
+#### N-LK-11 · Ringkasan · P0
+
+- **Letak:** L10.
+- **Jenis:** tanya-pilih (tanggapan berupa tindakan).
+- **Nara:** "Kerja bagus, Detektif Kasus! Ringkasan siap dicetak atau disalin. Mau lanjut ke Uji sekarang?"
+
+| Pilihan | Tanggapan |
+| --- | --- |
+| Ke Uji | Membuka `uji.html` |
+| Nanti saja | "Baik. Ringkasan kalian tersimpan di perangkat ini." |
+
+### 15.7 Uji (`uji.html`)
+
+#### N-UJI-01 · Pembuka · P0
+
+- **Ingat:** "Di stasiun Mulai, kamu memilih {misi} sebagai misi paling menantang. Soal 1–5 melatih Misi 1, soal 6–10 melatih Misi 2." · **Cadangan:** "Soal 1–5 melatih Misi 1, soal 6–10 melatih Misi 2."
+- **Jenis:** tanya-pilih.
+- **Nara:** "Ada sepuluh soal, dan aku akan menanggapi setiap jawabanmu. Siap?" Keterangan latihan §6.1 tetap tampil.
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Siap! | pendapat | Ayo mulai! Baca setiap soal dengan teliti. *(kuis dimulai)* |
+| Aku mau membaca ulang dulu | pendapat | Silakan. Ruang Baca selalu terbuka. Kembali ke sini kapan saja. *(tautan Ruang Baca)* |
+
+#### N-UJI-02 · Tanggapan setiap soal · P0
+
+- Setelah siswa memilih jawaban, pembahasan §6.2 tampil sebagai ucapan Nara, didahului penanda.
+- Penanda tepat bergiliran sesuai nomor soal: "Tepat!" (1, 5, 9) · "Seimbang!" (2, 6, 10) · "Betul sekali." (3, 7) · "Kamu jeli!" (4, 8).
+- Penanda belum tepat bergiliran: "Belum tepat." (1, 4, 7, 10) · "Neracaku miring sedikit." (2, 5, 8) · "Hmm, belum pas." (3, 6, 9), lalu "Jawaban yang tepat: {opsi}." dan pembahasan.
+
+#### N-UJI-03 · Hasil · P0 (pilihan ulang: P1)
+
+- **Letak:** halaman hasil, setelah skor dan pesan §6.3.
+- **Ingat:** bila `misiMenantang` = misi1 atau misi2: "Misi yang kamu anggap paling menantang adalah {misi}. Di soal misi itu, kamu menjawab {n} dari 5 dengan tepat." · **Cadangan** (keduanya, belum tahu, atau tidak ada): "Misi 1: {a} dari 5 tepat. Misi 2: {b} dari 5 tepat."
+- **Jenis:** tanya-pilih (tanggapan berupa tindakan).
+- **Nara** (bila ada soal yang belum tepat): "Mau mengulangi soal yang belum tepat?"
+
+| Pilihan | Tanggapan |
+| --- | --- |
+| Ulangi yang belum tepat | Hanya soal yang belum tepat ditampilkan lagi. Setelah selesai: "Dari {k} soal yang tadi belum tepat, sekarang {m} kamu jawab dengan tepat. Nilai latihanmu tetap dari percobaan pertama." |
+| Lihat bacaan yang disarankan | Menggulir ke daftar rekomendasi Ruang Baca |
+| Lanjut ke Renungkan | Membuka `renungkan.html` |
+
+- **Nara** (bila semua tepat): "Sempurna! Mau langsung ke Renungkan?" Pilihan: *Ke Renungkan* · *Ulangi kuis*.
+
+### 15.8 Renungkan (`renungkan.html`)
+
+#### N-REN-01 · Pendapatmu sekarang · P0
+
+- **Ingat:** bila ada teks tanggapan awal: "Di stasiun Amati, kamu menulis: "{gema}"." Bila hanya ada *chip*: "Di stasiun Amati, kamu memilih hak yang terganggu: {daftar}." · **Cadangan:** "Ingat tanggapan awalmu di stasiun Amati?"
+- **Jenis:** tanya-pilih.
+- **Nara:** "Setelah menyelidiki kasus, apakah pendapatmu berubah?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Tidak berubah | pendapat | Berarti dugaan awalmu sudah kuat. |
+| Berubah sedikit | pendapat | Itu tanda kamu belajar dari kasus dan bacaan. |
+| Berubah banyak | pendapat | Hebat, kamu berani mengubah pendapat karena menemukan alasan baru. |
+
+#### N-REN-02 · Satu kata · P0
+
+- **Jenis:** tanya-pilih.
+- **Nara:** "Kalau pelajaran hari ini dirangkum dalam satu kata, kata apa yang paling tepat?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Seimbang | tepat | Seimbang! |
+| Menuntut | belum | Neracaku miring sedikit. Menuntut hak saja tidak cukup. |
+| Bebas | belum | Belum tepat. Kebebasan tetap ada batasnya. |
+
+- **Tanggapan bersama:** simpulan §7.1 `[ADAPTASI]`.
+
+#### N-REN-03 · Teknik STOP · P1
+
+- **Jenis:** tanya-pilih, lalu napas terpandu (§7.2), lalu tanya-pilih.
+- **Nara:** "Sebelum refleksi, kita tenangkan diri dengan teknik STOP. Mau mencoba bersamaku?"
+- *Mulai* → napas dimulai; piringan Nara naik saat tarik napas dan turun saat hembuskan (diam bila gerak dikurangi). *Lewati* → "Baik. Kamu bisa mencobanya kapan saja."
+- Setelah tiga siklus, Nara: "Apa yang kamu rasakan sekarang?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Lebih tenang | pendapat | Senang mendengarnya. |
+| Biasa saja | pendapat | Tidak apa-apa. Setiap orang berbeda. |
+| Masih gelisah | pendapat | Terima kasih sudah jujur. Kalau ada yang mengganggu pikiranmu, ceritakan kepada guru atau guru BK. *(tautan Butuh bantuan?)* |
+
+- **Simpan:** — (perasaan tidak disimpan).
+
+#### N-REN-04 s.d. N-REN-07 · Refleksi a–d · P0
+
+- **Letak:** bagian Refleksi 4P (§7.3). Pengantar 4P `[MODUL]` tampil sebelum N-REN-04. Satu pertanyaan per kartu.
+- **Jenis:** tanya-teks (tombol *Kirim jawaban* dan *Lewati*). Pertanyaan a–d `[MODUL]` dari §7.3.
+
+| Kartu | Pertanyaan | Tanggapan Nara bila diisi |
+| --- | --- | --- |
+| N-REN-04 | a. Peristiwa | Kamu menulis: "{gema}". Kenangan itu bisa menjadi pengingat yang baik. |
+| N-REN-05 | b. Perasaan | Terima kasih sudah berbagi perasaanmu. *(tanpa gema)* |
+| N-REN-06 | c. Pembelajaran | Kamu menulis: "{gema}". Itu bekal penting sebagai warga negara. |
+| N-REN-07 | d. Penerapan | Kamu menulis: "{gema}". Rencana yang bagus. Mulailah dari langkah kecil. |
+
+- Bila dilewati: "Tidak apa-apa. Kamu bisa mengisinya nanti."
+- **Simpan:** isian a–d (sudah ada: `renungkan.a` s.d. `renungkan.d`).
+
+#### N-REN-08 · Catatan Tempel (e) · P0
+
+- **Ingat:** "Saat menyelidiki, kelompokmu merasa {bagianTersulit} paling sulit." · **Cadangan:** kalimat ini tidak ditampilkan.
+- **Jenis:** tanya-teks. Pertanyaan e `[MODUL]` dari §7.3.
+- **Tanggapan bila diisi:** "Kamu menulis: "{gema}". Tunjukkan catatan ini kepada gurumu, ya. Bertanya itu tanda berani." Bila dilewati: "Tidak apa-apa."
+- **Simpan:** `renungkan.e` (sudah ada).
+
+#### N-REN-09 · Rekap perjalanan · P1
+
+- **Letak:** akhir halaman (IM-32).
+- **Nara:** "Lihat perjalanan kita hari ini:" lalu daftar berikut. Baris yang datanya tidak ada tidak ditampilkan.
+  1. Mulai: misi paling menantang menurutmu, {misi}.
+  2. Amati: tebakanmu {tebakan2025} kasus, kenyataannya 641 kasus.
+  3. Selidiki: kasus {n}, {tema}.
+  4. Uji: nilai latihan {skor}.
+  5. Renungkan: {jumlah} dari 4 refleksi terisi.
+- **Jenis:** tanya-pilih. **Nara:** "Dari semua itu, bagian mana yang paling kamu sukai?" Pilihan: Mulai · Amati · Ruang Baca · Selidiki · Uji · Renungkan.
+- **Tanggapan:** "{pilihan}! Terima kasih sudah memberitahuku. Tinggal satu langkah lagi: Berkarya."
+- **Simpan:** —
+
+### 15.9 Berkarya (`berkarya.html`)
+
+#### N-BRK-01 · Bentuk karya · P1
+
+- **Ingat:** bila `ideKampanye` = poster, pamflet, atau video: "Di stasiun Amati, kamu ingin mencoba {bentuk}. Masih ingin?" *(Ya · Ganti bentuk)*. · **Cadangan:** langsung bertanya "Bentuk karya apa yang ingin kamu buat?"
+- **Jenis:** tanya-pilih. Pilihan: Poster · Pamflet atau tulisan · Video pendek.
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Poster | pendapat | Tips: satu pesan utama, huruf besar, dan satu data pendukung. |
+| Pamflet atau tulisan | pendapat | Tips: judul yang mengajak, paragraf pendek, dan sebutkan sumber datamu. |
+| Video pendek | pendapat | Tips: singkat dan jelas. Jangan menampilkan wajah atau nama asli korban. |
+
+- **Simpan:** `berkarya.bentuk` (sudah ada).
+
+#### N-BRK-02 · Data pendukung · P1
+
+- **Jenis:** tanya-pilih. Pilihan: BD-1 · BD-2 · BD-3 (§8.3, dengan ringkasan isinya).
+- **Nara:** "Data atau fakta apa yang ingin kamu pakai?"
+
+| Pilihan | Tanggapan Nara |
+| --- | --- |
+| BD-1 | Pilihan tepat. Ingat: angka itu mencakup seluruh kasus kekerasan di satuan pendidikan, tidak hanya perundungan. Salin teksnya dengan tombol di kartu BD-1, lengkap dengan sumbernya. |
+| BD-2 | Pilihan tepat. Ingat: angka itu proporsi antarbentuk perundungan, bukan persentase siswa. Salin teksnya dengan tombol di kartu BD-2, lengkap dengan sumbernya. |
+| BD-3 | Pilihan tepat. Salin teksnya dengan tombol di kartu BD-3. |
+
+#### N-BRK-03 · Pasal pendukung · P1
+
+- **Jenis:** tanya-banyak. Pilihan: Pasal 28B (BD-4) · Pasal 28G (BD-5) · Pasal 28J (BD-6).
+- **Nara:** "Pasal mana yang ingin kamu cantumkan? Boleh lebih dari satu."
+
+| Urutan | Jika | Tanggapan Nara |
+| --- | --- | --- |
+| 1 | Pasal 28J dan minimal satu pasal hak dipilih | Seimbang! Ada pasal tentang hak dan ada pasal tentang kewajiban. |
+| 2 | Hanya pasal hak dipilih | Bagus. Mau menambah Pasal 28J tentang kewajiban agar pesannya seimbang? |
+| 3 | Hanya Pasal 28J dipilih | Bagus. Mau menambah pasal tentang hak korban, misalnya Pasal 28G? |
+
+#### N-BRK-04 · Penutup perjalanan · P1
+
+- **Letak:** setelah semua butir ceklis rencana karya dicentang.
+- **Jenis:** tanya-pilih.
+- **Nara:** "Rencanamu lengkap! Bagaimana neracamu sekarang?"
+
+| Pilihan | Nilai | Tanggapan Nara |
+| --- | --- | --- |
+| Seimbang! | pendapat | Seimbang! Terima kasih sudah belajar bersamaku. Sampai jumpa di pelajaran berikutnya. |
+| Masih belajar menyeimbangkan | pendapat | Tidak apa-apa. Menyeimbangkan hak dan kewajiban adalah latihan sepanjang hidup. Terima kasih sudah belajar bersamaku. |
+
+### 15.10 Mode kelas (diaktifkan di Mode Guru) · P1
+
+Mode kelas dipakai saat guru menayangkan halaman siswa di proyektor.
+
+1. Guru membacakan pertanyaan Nara, kelas menjawab bersama (misalnya angkat tangan atau menjawab lisan), lalu guru mengetuk jawaban terbanyak. Nara menanggapi seperti biasa.
+2. Kartu isian diganti ajakan "Diskusikan bersama, lalu ketuk **Ungkap**." Setelah *Ungkap*, Nara menampilkan bahan pembanding bila ada (misalnya paragraf `rb2-p3` pada N-RB2-04) atau melanjutkan.
+3. N-MUL-01 tampil tanpa mencatat apa pun. N-MUL-05 tampil tanpa pilihan jawaban: Nara berkata "Renungkan dalam hati saja. Kamu tidak perlu menjawab." lalu tombol *Lanjut*. N-REN-03 tidak menanyakan perasaan.
+4. Kartu `periksa` di LKPD tidak dipakai, karena LKPD dikerjakan di perangkat kelompok.
+5. Tidak ada jawaban percakapan yang disimpan selama Mode kelas aktif.

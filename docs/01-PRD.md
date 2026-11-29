@@ -6,8 +6,8 @@ Bab 2 Hak dan Kewajiban Warga Negara · Subbab D *Tantangan Pemenuhan Hak dan Ke
 | Butir | Isi |
 | --- | --- |
 | Dokumen | Product Requirements Document (PRD) |
-| Versi | 0.1 (draf Gerbang 0, menunggu persetujuan) |
-| Tanggal | 23 November 2026 |
+| Versi | 0.2 (draf Gerbang 0b: pola dua arah, menunggu persetujuan) |
+| Tanggal | 29 November 2026 |
 | Pemilik produk | I Wayan Gede Griyawana (YAN) |
 | Sumber konten | Modul Ajar Pendidikan Pancasila Kelas IX: Tantangan Pemenuhan Hak dan Kewajiban Warga Negara (Revisi) |
 | Nama situs | **Neraca Warga** (nama kerja; lihat Keputusan Terbuka K-01) |
@@ -27,6 +27,8 @@ Bahan bacaan modul (Lampiran 2) hadir sebagai **Ruang Baca** yang bisa dibuka ka
 
 Metafora utamanya adalah **neraca (timbangan)**. Pesan inti modul, yaitu *hak dan kewajiban harus dilaksanakan secara seimbang*, diwujudkan sebagai interaksi kecil yang berulang di seluruh situs. Situs ini ringan, bisa dipasang seperti aplikasi, tetap jalan tanpa internet setelah kunjungan pertama, tanpa akun, dan tanpa pelacakan.
 
+Situs ini **dua arah**. Pemandu bernama **Nara**, sebuah neraca yang bisa berbicara, terus bertanya kepada siswa. Siswa menjawab dengan mengetuk, menggeser, atau menulis. Nara lalu menanggapi jawaban yang benar-benar diberikan siswa, mengingat sebagian jawaban untuk dirujuk kembali di stasiun berikutnya, dan membuka langkah selanjutnya. Siklus **Tanya → Jawab → Tanggap** ini berulang dari Beranda sampai Berkarya, termasuk saat membaca Ruang Baca. Semua ucapan Nara ditulis dalam naskah (02-SPESIFIKASI-KONTEN §15); Nara bukan chatbot AI.
+
 ## 2. Latar belakang dan masalah
 
 1. **Bahan ajar tersebar.** Modul memakai PPT, video YouTube, LKPD kertas, bahan bacaan, Quizizz/Wayground, dan kertas tempel. Guru harus berpindah-pindah alat. Website menyatukan semuanya dalam satu alur.
@@ -34,6 +36,7 @@ Metafora utamanya adalah **neraca (timbangan)**. Pesan inti modul, yaitu *hak da
 3. **Prinsip pembelajaran mendalam.** Kegiatan modul diberi label *berkesadaran*, *bermakna*, dan *menggembirakan*. Bacaan statis saja tidak cukup *menggembirakan*. Perlu interaksi kecil yang bermakna, bukan hiasan.
 4. **Keterbatasan perangkat dan jaringan.** Gawai siswa beragam, kuota terbatas, dan internet sekolah tidak selalu stabil. Sebagian siswa tidak punya gawai, sehingga modul menyediakan lembar cetak. Situs harus ringan, bisa luring, dan punya versi cetak.
 5. **Topik sensitif.** Perundungan dan kekerasan di sekolah menyentuh pengalaman pribadi. Modul menegaskan bahwa siswa **tidak diminta menceritakan pengalaman pribadi sebagai korban di depan kelas**. Situs harus mewarisi kehati-hatian ini.
+6. **Interaktif harus berarti dua arah.** Inti media pembelajaran interaktif adalah percakapan antara media dan pembacanya: media bertanya, pembaca menjawab, media menanggapi, lalu berulang. Tombol dan animasi saja belum cukup bila situs tidak pernah "mendengar" jawaban siswa. Di kelas, peran ini dijalankan guru lewat apersepsi dan pertanyaan penuntun; di gawai, peran itu dibawa oleh Nara.
 
 ## 3. Tujuan dan indikator keberhasilan
 
@@ -54,6 +57,7 @@ Metafora utamanya adalah **neraca (timbangan)**. Pesan inti modul, yaitu *hak da
 | G-6 | Setia pada modul | 100% butir pada *Checklist Keselarasan* (02-SPESIFIKASI-KONTEN §14) tercentang; semua rujukan pasal baru diverifikasi YAN |
 | G-7 | Dibangun dengan praktik web modern | Setiap fitur melewati alur *Modern Web Guidance* dan laporan serah terima memuat bagian `### Modern Web Guidance` |
 | G-8 | Disukai siswa | Angket kepraktisan uji coba terbatas: rata-rata ≥ 3,0 dari skala 4 |
+| G-9 | Benar-benar dua arah | Setiap halaman siswa menampilkan pertanyaan Nara di layar pertama; tidak ada lebih dari ±120 kata teks naratif tanpa pertanyaan; 100% pilihan jawaban di naskah punya tanggapan; setiap stasiun memuat minimal satu ingatan (diperiksa AU-11 dan AU-12); butir angket tentang Nara rata-rata ≥ 3,0 |
 
 ## 4. Pengguna
 
@@ -104,6 +108,7 @@ Metafora utamanya adalah **neraca (timbangan)**. Pesan inti modul, yaitu *hak da
 | Asesmen, rubrik, KKTP, remedial, pengayaan | Mode Guru: rubrik, kalkulator nilai TP, predikat sikap, tindak lanjut | `guru-penilaian.html` |
 | Diferensiasi konten/proses/produk | Penuntun bertahap, multimodal, pengayaan, pilihan bentuk produk | Semua stasiun |
 | Glosarium | Halaman glosarium + istilah bertitik di teks | `glosarium.html` + semua halaman bacaan |
+| Apersepsi dan pertanyaan guru sepanjang pembelajaran (termasuk pertanyaan penuntun saat guru berkeliling) | Percakapan dua arah bersama Nara: siklus Tanya–Jawab–Tanggap, ingatan jawaban, pemeriksaan kelengkapan LKPD | Semua halaman siswa |
 | Daftar pustaka | Daftar sumber | `tentang.html` |
 
 ### 6.2 Sintaks PBL dan prinsip pembelajaran mendalam
@@ -131,13 +136,16 @@ Prioritas: **P0** = wajib ada saat rilis, **P1** = sebaiknya ada, **P2** = bila 
 | Termasuk | Prioritas |
 | --- | --- |
 | Beranda, enam stasiun, Ruang Baca 4 bagian, Glosarium, Tentang (+ privasi) | P0 |
+| Pemandu Nara dan percakapan dua arah sesuai naskah (mesin percakapan, baca sambil ditanya, ingatan, pemeriksaan kelengkapan LKPD) | P0 (kartu P1 mengikuti prioritasnya di naskah) |
+| Mode kelas untuk percakapan, *Ulangi yang belum tepat* di kuis, rekap perjalanan | P1 |
+| Titik jeda video dengan pertanyaan (bila YAN mengisi K-12) | P2 |
 | Permainan Hak atau Kewajiban?, grafik JPPI "Tebak dulu!", Pasangan Seimbang, Peta Pasal, LKPD digital 1–4, Kuis 10 soal, Refleksi 4P | P0 |
 | Progres tersimpan di perangkat, hapus data, mode gelap otomatis, luring (service worker), versi cetak LKPD | P0 |
 | Mode Guru (alur & timer, *ice breaking* proyektor, rubrik, kalkulator KKTP, versi cetak) | P1 |
 | Berkarya (tugas + bank data salin), Siapa yang Menangani?, Pohon Peradilan, grafik PISA, Kartu Masalah, STOP napas, lencana, transisi halaman, tombol pasang aplikasi, popover glosarium, sakelar tema 3 status | P1 |
 | Roda giliran presentasi, gestur geser/seret sebagai alternatif ketuk, suara (bawaan mati) | P2 |
 
-**Tidak termasuk versi 1.0:** akun/login, server/basis data, papan skor atau permainan *real-time* (ranah mode Jejak Setara di Ruang Setara), chatbot AI, unggah berkas, analitik/pelacakan, multibahasa, pengiriman jawaban ke guru secara daring.
+**Tidak termasuk versi 1.0:** akun/login, server/basis data, papan skor atau permainan *real-time* (ranah mode Jejak Setara di Ruang Setara), chatbot AI (Nara adalah percakapan bernaskah, bukan AI), unggah berkas, analitik/pelacakan, multibahasa, pengiriman jawaban ke guru secara daring.
 
 ## 8. Arsitektur informasi
 
@@ -194,6 +202,21 @@ flowchart LR
 ## 9. Kebutuhan fungsional
 
 Kriteria terima rinci ada di 05-RENCANA-KERJA dan 06-RENCANA-UJI. Isi konten ada di 02-SPESIFIKASI-KONTEN.
+
+### 9.0 Percakapan dua arah (berlaku di semua halaman siswa)
+
+| ID | Kebutuhan | P |
+| --- | --- | --- |
+| FR-D1 | Pemandu Nara tampil di Beranda, enam stasiun, hub dan empat bagian Ruang Baca, serta LKPD. Nara tidak tampil di Mode Guru, Glosarium, dan Tentang | P0 |
+| FR-D2 | Setiap halaman siswa menampilkan pertanyaan Nara di layar pertama, sebagai kartu di alur halaman (bukan *pop-up*) | P0 |
+| FR-D3 | Siklus Tanya–Jawab–Tanggap: siswa menjawab lewat tombol pilihan, pilihan banyak, *slider*, atau isian; tanggapan bergantung pada jawaban itu; semua ucapan berasal dari 02 §15 dan mengikuti aturan R1–R10 (02 §0.4) | P0 |
+| FR-D4 | Konten berikutnya terbuka setelah siswa menjawab (potongan teks Ruang Baca atau blok kegiatan stasiun), apa pun jawabannya; tanpa batas waktu | P0 |
+| FR-D5 | Tombol *Tampilkan semua teks* di setiap bagian Ruang Baca; kunjungan ulang setelah percakapan selesai dan tautan berjangkar langsung menampilkan semua teks | P0 |
+| FR-D6 | Ingatan: jawaban tertentu dirujuk kembali di halaman lain, minimal satu kali per stasiun, selalu dengan teks cadangan; hanya variabel di daftar terizinkan (02 §15.1) yang disimpan | P0 |
+| FR-D7 | Pemeriksaan kelengkapan LKPD (pasal, alasan, pihak, jumlah upaya, dukungan penegakan hukum) yang tidak menghalangi siswa melanjutkan, disertai pernyataan jujur bahwa yang diperiksa hanya kelengkapan | P0 |
+| FR-D8 | Keselamatan: pertanyaan sensitif punya pilihan *Tidak ingin menjawab*, jawabannya tidak disimpan, dan tanggapannya menautkan *Butuh bantuan?*; Nara tidak pernah menanyakan nama atau identitas | P0 |
+| FR-D9 | Tombol *Ulangi percakapan* di setiap halaman; percakapan berlanjut dari kartu terakhir setelah halaman dimuat ulang | P1 |
+| FR-D10 | Mode kelas di Mode Guru: guru mengetuk jawaban kelas, kartu isian memakai tombol *Ungkap*, kartu sensitif tidak meminta jawaban, dan tidak ada jawaban yang disimpan | P1 |
 
 ### 9.1 Global
 
@@ -271,6 +294,7 @@ Kriteria terima rinci ada di 05-RENCANA-KERJA dan 06-RENCANA-UJI. Isi konten ada
 | FR-61 | Hasil: nilai total (10/butir), nilai kuis per TP (20/butir; butir 1–5 = TP 1, 6–10 = TP 2), rekomendasi bagian Ruang Baca yang perlu diulang. **Tidak** memberi label "mencapai KKTP" karena KKTP butuh nilai rubrik | P0 |
 | FR-62 | Ulangi kuis; nilai terbaik disimpan di perangkat | P0 |
 | FR-63 | Keterangan: kuis ini latihan; post-test resmi mengikuti keputusan guru (Quizizz/Wayground atau lembar cetak) | P0 |
+| FR-64 | *Ulangi yang belum tepat*: hanya soal yang belum tepat ditampilkan lagi sebagai latihan; tidak mengubah nilai terbaik dan riwayat | P1 |
 
 ### 9.8 Stasiun 5 — Renungkan (`renungkan.html`)
 
@@ -279,6 +303,7 @@ Kriteria terima rinci ada di 05-RENCANA-KERJA dan 06-RENCANA-UJI. Isi konten ada
 | FR-70 | Simpulan pembelajaran (dari penutup modul) | P0 |
 | FR-71 | Teknik STOP terpandu (napas), mulai hanya setelah diklik, bisa dijeda | P1 |
 | FR-72 | Refleksi 4P (a–d) + pertanyaan e sebagai Catatan Tempel; bisa disalin/dicetak | P0 |
+| FR-73 | Rekap perjalanan: ringkasan jawaban siswa dari setiap stasiun (hanya data yang ada), lalu Nara menanyakan bagian favorit | P1 |
 
 ### 9.9 Stasiun 6 — Berkarya (`berkarya.html`)
 
@@ -313,16 +338,39 @@ Kriteria terima rinci ada di 05-RENCANA-KERJA dan 06-RENCANA-UJI. Isi konten ada
 | --- | --- | --- |
 | FR-110 | Identitas modul, CP, TP, dimensi profil lulusan, pendekatan/model/metode, pengembang, daftar pustaka, lisensi aset, catatan privasi, versi situs | P0 |
 
-## 10. Interaksi kecil (ringkasan)
+## 10. Interaksi dua arah dan interaksi kecil (ringkasan)
 
-Situs harus terasa hidup tanpa melelahkan. Setiap interaksi kecil wajib **bermakna** (memperkuat konsep), **cepat** (umpan balik seketika), **dapat dipakai tanpa mouse**, dan **menghormati preferensi gerak berkurang**. Katalog lengkap (IM-01 s.d. IM-27) ada di 03-DESAIN-INTERAKSI §10. Interaksi khas:
+### 10.1 Pola dua arah
 
-- **Neraca hidup.** Neraca di Beranda bergoyang lembut saat disentuh. Di permainan *Hak atau Kewajiban?*, setiap jawaban benar menjatuhkan token ke piringan yang tepat. Kanan untuk hak, kiri untuk kewajiban, sama seperti aturan angkat tangan di modul. Di akhir, neraca menjadi seimbang.
+Polanya mirip tayangan anak-anak yang tokohnya bertanya kepada penonton, menunggu, lalu melanjutkan cerita. Bedanya, tokoh di layar televisi hanya **berpura-pura mendengar**: apa pun jawaban penonton, ceritanya sama. Di Neraca Warga, Nara **benar-benar menanggapi** jawaban siswa:
+
+1. **Tanya.** Nara mengajukan satu pertanyaan pendek. Pertanyaan bisa berupa tebakan sebelum membaca, pemeriksaan pemahaman setelah membaca, dilema, atau pendapat.
+2. **Jawab.** Siswa mengetuk pilihan, memilih beberapa *chip*, menggeser *slider*, atau menulis jawaban singkat. Tidak ada batas waktu.
+3. **Tanggap.** Tanggapan Nara berbeda untuk setiap jawaban: memuji secara spesifik, meluruskan dengan alasan, menggemakan tulisan siswa, atau menunjuk ke teks modul. Lengan Nara ikut miring atau seimbang.
+4. **Lanjut.** Potongan bacaan atau kegiatan berikutnya terbuka, lalu Nara bertanya lagi.
+
+Nara juga **mengingat**. Misalnya, tebakan jumlah kasus di stasiun Amati muncul lagi saat siswa membaca data yang sama di Ruang Baca, dan misi yang dianggap paling menantang di stasiun Mulai dibahas lagi di hasil kuis.
+
+| Sebelum (versi 0.1) | Sesudah (versi 0.2) |
+| --- | --- |
+| Ruang Baca berupa teks panjang yang dibaca sendiri | Teks dibaca sambil ditanya: potongan berikutnya terbuka setelah siswa menjawab |
+| Pertanyaan pemantik berupa daftar dengan kolom catatan | Nara mengajukan pemantik satu per satu dan menanggapi setiap jawaban |
+| LKPD hanya memvalidasi jumlah upaya | Nara memeriksa kelengkapan pasal, pihak, dan dukungan penegakan hukum, lalu mengajukan pertanyaan petunjuk |
+| Refleksi berupa empat kolom sekaligus | Nara menanyakan refleksi satu per satu dan menggemakan jawaban |
+| Tidak ada hubungan antarstasiun | Jawaban di satu stasiun dirujuk kembali di stasiun lain |
+
+### 10.2 Interaksi kecil
+
+Situs harus terasa hidup tanpa melelahkan. Setiap interaksi kecil wajib **bermakna** (memperkuat konsep), **cepat** (umpan balik seketika), **dapat dipakai tanpa mouse**, dan **menghormati preferensi gerak berkurang**. Katalog lengkap (IM-01 s.d. IM-33) ada di 03-DESAIN-INTERAKSI §10. Interaksi khas:
+
+- **Nara bertanya dan menanggapi.** Gelembung pertanyaan muncul, lalu tanggapan yang sesuai dengan jawaban siswa. Lengan Nara miring saat jawaban belum tepat dan kembali seimbang saat tepat.
+- **Neraca hidup.** Neraca di Beranda (Nara) bergoyang lembut saat disentuh. Di permainan *Hak atau Kewajiban?*, setiap jawaban menjatuhkan token ke piringan yang tepat. Kanan untuk hak, kiri untuk kewajiban, sama seperti aturan angkat tangan di modul. Di akhir, neraca menjadi seimbang.
 - **Tebak dulu, baru lihat.** Siswa menebak jumlah kasus 2025 sebelum batang grafik tumbuh ke 641.
+- **Baca sambil ditanya.** Potongan teks Ruang Baca terbuka setelah siswa menjawab pertanyaan Nara.
 - **Pasangan Seimbang.** Ketuk satu hak, lalu ketuk kewajibannya. Pasangan yang benar menyatu dan neraca tetap datar.
 - **Petunjuk bertahap.** Pertanyaan penuntun LKPD terbuka satu per satu, tidak sekaligus.
-- **Umpan balik kuis.** Centang yang "memantul" saat benar. Saat salah, kartu bergoyang pelan lalu pembahasan muncul.
-- **Napas STOP.** Lingkaran mengembang dan mengempis mengikuti aba-aba napas.
+- **Umpan balik kuis.** Centang yang "memantul" saat benar. Saat salah, kartu bergoyang pelan lalu Nara menjelaskan pembahasannya.
+- **Napas STOP.** Lingkaran dan piringan Nara mengembang dan mengempis mengikuti aba-aba napas.
 - **Transisi antarstasiun.** Halaman bergeser maju atau mundur sesuai arah jalur.
 
 ## 11. Kebutuhan non-fungsional
@@ -348,6 +396,8 @@ Situs harus terasa hidup tanpa melelahkan. Setiap interaksi kecil wajib **bermak
 4. Tokoh dan kasus bersifat fiktif. Tanpa foto siswa nyata dan tanpa nama sekolah nyata pada kasus.
 5. Bahasa tidak menstigma. Misalnya, gunakan "siswa yang melakukan perundungan", bukan "anak nakal". Umpan balik salah tidak mempermalukan.
 6. Data perasaan tidak disimpan sama sekali. Isi refleksi hanya di perangkat siswa.
+7. Nara tidak menanyakan nama, alamat, atau identitas, dan tidak menggali pengalaman pribadi. Pertanyaan sensitif selalu punya pilihan *Tidak ingin menjawab* dan tidak disimpan. Tanggapan atas tanda kesedihan atau kegelisahan menautkan *Butuh bantuan?*.
+8. Nara bukan AI. Semua ucapannya ditulis dalam naskah dan disetujui YAN, sehingga tidak ada kalimat yang muncul di luar kendali penyusun.
 
 ## 13. Asumsi, ketergantungan, dan risiko
 
@@ -363,6 +413,10 @@ Situs harus terasa hidup tanpa melelahkan. Setiap interaksi kecil wajib **bermak
 | Peramban lama | Fitur tidak jalan | Kebijakan Baseline + peningkatan progresif + uji di HP lama |
 | Lingkup membengkak | Tidak selesai | Prioritas P0/P1/P2 + gerbang persetujuan per fitur |
 | Animasi berlebihan | Mengganggu, memicu mabuk gerak | Katalog interaksi terbatas; gerak berkurang dihormati; tidak ada animasi otomatis > 5 dtk tanpa tombol jeda |
+| Percakapan terasa bertele-tele atau menghambat | Siswa bosan, waktu kelas habis | Ritme R1; satu ketukan per jawaban; *Tampilkan semua teks*; kunjungan ulang tanpa pertanyaan; butir angket tentang Nara pada uji kelas |
+| Siswa menebak asal agar konten terbuka | Pertanyaan kehilangan makna | Konten terbuka apa pun jawabannya; tanggapan selalu menjelaskan alasan; kartu Nara tidak diberi skor sehingga tidak ada dorongan menebak |
+| Naskah tidak konsisten atau membengkak | Ucapan Nara bertentangan dengan modul | Naskah hanya di 02 §15; aturan R5 (tanpa materi baru); pemeriksa naskah otomatis (AU-11) |
+| Pemeriksaan otomatis jawaban isian disangka penilaian | Siswa merasa dinilai mesin | Aturan R9: Nara selalu menyatakan hanya memeriksa kelengkapan, bukan ketepatan isi |
 
 ## 14. Keputusan terbuka (perlu jawaban YAN)
 
@@ -378,9 +432,12 @@ Situs harus terasa hidup tanpa melelahkan. Setiap interaksi kecil wajib **bermak
 | K-08 | Kotak bantuan dengan SAPA 129? | Ya |
 | K-09 | Ringkasan isi video YouTube | Ditulis YAN setelah menonton (agen tidak dapat menonton video) |
 | K-10 | Lisensi | Kode MIT; teks dan ilustrasi CC BY-NC-SA 4.0; font OFL; ikon Lucide ISC |
+| K-11 | Nama dan wujud pemandu: **Nara**, neraca orisinal berwajah ramah (03 §2.7)? | Ya. Naskah percakapan (02 §15) diperiksa YAN sebelum NW-06 dimulai |
+| K-12 | Titik jeda video dan pertanyaan di setiap jeda (paling banyak 2) | Diisi YAN setelah menonton video; tanpa isian, video diputar utuh dengan pertanyaan sebelum dan sesudah menonton |
 
 ## 15. Riwayat versi
 
 | Versi | Tanggal | Perubahan |
 | --- | --- | --- |
 | 0.1 | 23 Nov 2026 | Draf pertama paket dokumen (Gerbang 0) |
+| 0.2 | 29 Nov 2026 | Pola dua arah (Gerbang 0b): pemandu Nara, siklus Tanya–Jawab–Tanggap, latar belakang butir 6, G-9, FR-D1–FR-D10, FR-64, FR-73, §10 ditulis ulang, keselamatan butir 7–8, risiko baru, K-11–K-12 |

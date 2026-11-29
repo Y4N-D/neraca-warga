@@ -13,17 +13,20 @@ Pekerjaan dipecah menjadi fitur **NW-01 s.d. NW-12**. Awalan *NW* (Neraca Warga)
 
 Fitur berukuran **S** boleh menggabungkan Gerbang 1 dan 2 bila YAN setuju.
 
+**Persetujuan naskah.** Ucapan Nara (02 §15) berstatus draf. YAN memeriksa naskah lewat `docs/laporan/verifikasi-konten.md` hasil NW-03, paling lambat sebelum NW-06 dimulai. Kartu yang belum disetujui tidak tampil di situs (kecuali pratinjau `?pratinjau=draf`), sehingga pembangunan tetap bisa diuji.
+
 ## 2. Peta fitur dan ketergantungan
 
 ```mermaid
 flowchart LR
-  NW01["NW-01 Kerangka"] --> NW04["NW-04 Ruang Baca dan Glosarium"]
-  NW01 --> NW05["NW-05 Progres dan Lencana"]
-  NW02["NW-02 Aset Visual"] --> NW06["NW-06 Mulai dan Amati"]
-  NW03["NW-03 Data Konten"] --> NW04
-  NW03 --> NW06
-  NW05 --> NW06
-  NW04 --> NW07["NW-07 Interaktif Ruang Baca"]
+  NW01["NW-01 Kerangka"] --> NW04["NW-04 Mesin Percakapan, Progres, Lencana"]
+  NW02["NW-02 Aset Visual dan Nara"] --> NW04
+  NW03["NW-03 Data Konten dan Naskah"] --> NW04
+  NW04 --> NW05["NW-05 Ruang Baca dan Glosarium"]
+  NW03 --> NW05
+  NW04 --> NW06["NW-06 Mulai dan Amati"]
+  NW02 --> NW06
+  NW05 --> NW07["NW-07 Interaktif Ruang Baca"]
   NW06 --> NW07
   NW07 --> NW08["NW-08 Selidiki LKPD"]
   NW08 --> NW09["NW-09 Uji"]
@@ -39,19 +42,19 @@ Agar tiga sesi bisa bekerja bersamaan tanpa saling menimpa berkas, **setiap fold
 | Jalur | Fokus | Fitur | Folder milik jalur |
 | --- | --- | --- | --- |
 | **A — Mesin** | HTML, CSS, JS, *service worker*, uji | NW-01, NW-04 s.d. NW-12 | `*.html`, `assets/css/`, `assets/js/`, `assets/vendor/`, `sw.js`, `manifest.webmanifest`, `tests/` (kecuali milik B), `.github/`, `package.json` |
-| **B — Konten** | Data JSON, pemeriksa konten, laporan verifikasi | NW-03 (lalu pemeliharaan konten) | `assets/data/`, `tests/skema/`, `tests/periksa-data.mjs`, `tests/periksa-modul.mjs`, `docs/laporan/verifikasi-konten.md` |
-| **C — Visual** | Logo, ikon, ilustrasi, font | NW-02 (lalu ilustrasi tambahan) | `assets/gambar/`, `assets/ikon/`, `assets/font/`, `docs/aset/` |
+| **B — Konten** | Data JSON, naskah percakapan, pemeriksa konten, laporan verifikasi | NW-03 (lalu pemeliharaan konten dan naskah) | `assets/data/` (termasuk `assets/data/percakapan/`), `tests/skema/`, `tests/periksa-data.mjs`, `tests/periksa-modul.mjs`, `tests/periksa-naskah.mjs`, `docs/laporan/verifikasi-konten.md` |
+| **C — Visual** | Logo, ikon, ilustrasi, font, Nara | NW-02 (lalu ilustrasi tambahan) | `assets/gambar/` (termasuk `assets/gambar/nara/`), `assets/ikon/`, `assets/font/`, `docs/aset/` |
 
 Aturan koordinasi:
 
-1. Kontrak bersama adalah **skema data** (04 §7), **nama berkas aset** (§4 NW-02), dan **token desain** (03 §2). Perubahan kontrak harus disetujui YAN dan dicatat di dokumen terkait.
+1. Kontrak bersama adalah **skema data dan naskah** (04 §7, termasuk §7.6), **nama berkas aset** (§4 NW-02, termasuk bagian bernama SVG Nara), dan **token desain** (03 §2). Perubahan kontrak harus disetujui YAN dan dicatat di dokumen terkait.
 2. Jalur A tidak mengubah isi JSON; bila menemukan kesalahan konten, A mencatatnya untuk B. Jalur B tidak mengubah HTML; teks bacaan di HTML disalin A dari 02-SPESIFIKASI-KONTEN.
 3. Setiap sesi dimulai dari **ZIP repositori terbaru** yang dilampirkan YAN. Bila ZIP tampak bukan versi terbaru (misalnya tidak memuat hasil fitur yang sudah di-*commit*), agen bertanya dulu.
 4. YAN meng-*commit* hasil satu jalur dalam satu waktu. Karena foldernya terpisah, urutan *commit* antarjalur tidak menimbulkan konflik.
 
 ## 4. Rincian fitur
 
-Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih.
+Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkiraan total ±30 sesi, belum termasuk waktu menunggu persetujuan gerbang.
 
 ### NW-01 — Kerangka & fondasi · Jalur A · M
 
@@ -68,78 +71,86 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih.
 
 ### NW-02 — Aset visual dasar · Jalur C · M
 
-- **Cakupan:** logo neraca SVG dengan bagian bernama (`#lengan`, `#piring-kiri`, `#piring-kanan`); `favicon.svg`; ikon aplikasi 192, 512, *maskable* 512, `apple-touch-icon`; `sprite.svg` (±30 ikon Lucide + ikon hak, kewajiban, neraca); font Plus Jakarta Sans variabel *subset* Latin WOFF2 + OFL; ilustrasi 6 stasiun, 4 kasus, 404, dan sampul video lokal (ilustrasi orisinal dengan ikon putar, bukan gambar dari YouTube); 6 ikon wajah Cek Perasaan; `docs/aset/README.md` (daftar berkas, ukuran, lisensi, saran teks alternatif).
-- **Kriteria terima:** semua SVG valid dan dioptimalkan (SVGO); ilustrasi ≤ 30 KB, font ≤ 90 KB; warna memakai token atau `currentColor` dan terbaca di tema terang/gelap; tanpa adegan kekerasan, foto, atau gambar Buku Siswa; lisensi tercatat.
+- **Cakupan:** logo neraca SVG dengan bagian bernama (`#lengan`, `#piring-kiri`, `#piring-kanan`); **Nara** `assets/gambar/nara/nara.svg` sesuai 03 §2.7 (bagian `data-bagian`, enam ekspresi `data-wajah`, tanpa `<style>`/`style`/`<script>`) beserta lembar pose di `docs/aset/`; `favicon.svg`; ikon aplikasi 192, 512, *maskable* 512, `apple-touch-icon`; `sprite.svg` (±30 ikon Lucide + ikon hak, kewajiban, neraca); font Plus Jakarta Sans variabel *subset* Latin WOFF2 + OFL; ilustrasi 6 stasiun, 4 kasus, 404, dan sampul video lokal (ilustrasi orisinal dengan ikon putar, bukan gambar dari YouTube); 6 ikon wajah Cek Perasaan; `docs/aset/README.md` (daftar berkas, ukuran, lisensi, saran teks alternatif).
+- **Kriteria terima:** semua SVG valid dan dioptimalkan (SVGO); ilustrasi ≤ 30 KB, Nara ≤ 15 KB, font ≤ 90 KB; enam pose Nara terbaca pada 48 px dan 200 px dan tidak meniru tokoh mana pun; warna memakai token atau `currentColor` dan terbaca di tema terang/gelap; tanpa adegan kekerasan, foto, atau gambar Buku Siswa; lisensi tercatat.
 - **MWG utama:** `icons`, `deliver-optimized-decorative-images`, `optimize-image-priority`, `visually-stable-font-fallbacks`, `accessibility` §6.
 
-### NW-03 — Data konten · Jalur B · M
+### NW-03 — Data konten & naskah · Jalur B · L
 
-- **Cakupan:** semua berkas `assets/data/*.json` (04 §7) dari 02-SPESIFIKASI-KONTEN; skema JSON di `tests/skema/`; `tests/periksa-data.mjs`; `tests/periksa-modul.mjs`; `docs/laporan/verifikasi-konten.md` yang mendaftar setiap butir `[DRAF]`, `[VERIFIKASI-PASAL]`, `[DIISI-YAN]` beserta lokasinya dan kotak centang untuk keputusan YAN.
-- **Kriteria terima:** pemeriksa data lulus (jumlah butir, komposisi, kunci, pemetaan TP); semua medan `"asal": "modul"` cocok dengan `docs/sumber/modul-ajar.txt`; tidak ada konten di luar 02; butir berstatus `draf` tercantum di laporan verifikasi.
+- **Cakupan:** semua berkas `assets/data/*.json` (04 §7) dari 02-SPESIFIKASI-KONTEN; **naskah percakapan** `assets/data/percakapan/*.json` dari 02 §15 sesuai skema 04 §7.6; skema JSON di `tests/skema/`; `tests/periksa-data.mjs`; `tests/periksa-modul.mjs`; `tests/periksa-naskah.mjs` (AU-11, AU-12; pemeriksaan HTML dijalankan setelah halaman tersedia); `docs/laporan/verifikasi-konten.md` yang mendaftar setiap butir `[DRAF]`, `[VERIFIKASI-PASAL]`, `[DIISI-YAN]` beserta lokasinya, termasuk daftar kartu naskah, dan kotak centang untuk keputusan YAN.
+- **Kriteria terima:** pemeriksa data lulus (jumlah butir, komposisi, kunci, pemetaan TP); semua medan `"asal": "modul"` cocok dengan `docs/sumber/modul-ajar.txt`; pemeriksa naskah lulus untuk bagian JSON (setiap pilihan bertanggapan, tidak ada kartu buntu, variabel terizinkan, cadangan ingatan lengkap); tidak ada konten di luar 02; butir berstatus `draf` tercantum di laporan verifikasi.
 - **MWG:** tidak ada (bukan kode UI), tetapi patuhi skema 04 §7.
 
-### NW-04 — Ruang Baca & Glosarium · Jalur A · M
+### NW-04 — Mesin percakapan, progres & lencana · Jalur A · L
 
-- **Cakupan:** `ruang-baca.html` + 4 halaman `baca-*.html` (teks 02 §4, `data-asal="modul"`, `data-istilah`); `glosarium.html` + `<nw-glosarium>` (cari, 19 istilah); `inti/istilah.js` (definisi lewat `popover`, polifil bersyarat); tombol *Tandai sudah dibaca*; bilah progres baca (peningkatan); tabel responsif; gaya cetak bacaan.
-- **Kriteria terima:** pemeriksa kesetiaan konten lulus; pencarian glosarium menyaring dan mengumumkan jumlah hasil dengan *debounce*; definisi istilah terbuka dengan ketuk/`Enter`, tertutup dengan `Esc`, fokus kembali; tabel bertumpuk rapi di 320 px; status *sudah dibaca* tersimpan.
-- **MWG utama:** `html`, `accessibility`, `responsive-table`, `interest-triggered-tooltips`, `content-first-noise-reduction`, `scroll-progress-indicator`, `typography`, `improve-text-layout-and-legibility`.
+- **Tujuan:** pola dua arah tersedia untuk semua halaman sebelum halaman-halaman siswa dibangun.
+- **Cakupan:** `inti/percakapan.js` (04 §6.1, ADR-09), `<nw-tanya>` (kartu percakapan, 03 §5), `<nw-nara>` (enam pose, 03 §2.7); langkah `info`, `tanya-pilih`, `tanya-banyak`, `tanya-geser`, `tanya-teks`, `tunggu`, dan dukungan `periksa` (fungsi pemeriksaannya dibuat di NW-08); potongan teks (`hidden="until-found"` + cadangan), *Tampilkan semua teks*, *Ulangi percakapan*, pratinjau draf, pembukaan semua potongan bila ada jangkar; ingatan dengan daftar terizinkan; Beranda: N-BER-01 dan N-BER-02 bersama Nara sebagai neraca IM-02. Ditambah cakupan progres lama: `inti/progres.js`; kartu status stasiun dan tombol *Lanjutkan* di Beranda; notifikasi lencana (`popover="manual"`) dan daftar lencana; dialog **Hapus data**; pesan bila penyimpanan tidak tersedia; `inti/polifil.js`; interaksi IM-28 s.d. IM-31.
+- **Kriteria terima:**
+  - UJ-D1 (Beranda), UJ-D2 (memakai halaman uji dengan naskah contoh), UJ-D5, UJ-D6, UJ-D8, UJ-D9 lulus.
+  - Kartu dapat dijawab hanya dengan keyboard; fokus pindah ke gelembung tanggapan; tidak ada pengumuman ganda.
+  - Kartu draf tidak tampil tanpa `?pratinjau=draf`; tanpa kartu, semua potongan terbuka.
+  - Teks `{…}` tidak pernah tampil mentah; cadangan dipakai bila data tidak ada.
+  - Kriteria progres lama: progres bertahan setelah muat ulang; *Hapus data* mengosongkan progres dan ingatan; uji memastikan tidak ada nama di `localStorage`; notifikasi tidak muncul saat dialog modal terbuka; situs tetap berfungsi saat `localStorage` diblokir (disimulasikan).
+- **MWG utama:** `accessibility`, `natural-interactions`, `animate-element-entry-exit`, `forms`, `checkbox`, `slider`, `custom-elements`, `accessible-web-components`, `search-hidden-content`, `physics-based-easing`, `individual-transform-properties`, `persistent-toast-notifications`, `dialog`, `privacy`.
 
-### NW-05 — Progres, lencana, notifikasi · Jalur A · S
+### NW-05 — Ruang Baca & Glosarium · Jalur A · M
 
-- **Cakupan:** `inti/progres.js`; kartu status stasiun dan tombol *Lanjutkan* di Beranda; notifikasi lencana (`popover="manual"`) dan daftar lencana; dialog **Hapus data**; pesan bila penyimpanan tidak tersedia; `inti/polifil.js`.
-- **Kriteria terima:** progres bertahan setelah muat ulang; *Hapus data* mengosongkan progres; uji memastikan tidak ada nama di `localStorage`; notifikasi tidak muncul saat dialog modal terbuka; situs tetap berfungsi saat `localStorage` diblokir (disimulasikan).
-- **MWG utama:** `persistent-toast-notifications`, `dialog`, `privacy`, `accessibility` §8.
+- **Cakupan:** `ruang-baca.html` + 4 halaman `baca-*.html` (teks 02 §4, `data-asal="modul"`, `data-istilah`, pembungkus `data-potongan` sesuai 02 §15.5); kartu N-RBH-01 dan kartu Ruang Baca yang tidak bergantung pada widget (N-RB1-01 s.d. N-RB1-05, N-RB2-01 s.d. N-RB2-04, N-RB3-01 s.d. N-RB3-04, N-RB3-06, N-RB3-07, N-RB4-01 s.d. N-RB4-03); `glosarium.html` + `<nw-glosarium>` (cari, 19 istilah); `inti/istilah.js` (definisi lewat `popover`, polifil bersyarat); tombol *Tandai sudah dibaca*; bilah progres baca (peningkatan); tabel responsif; gaya cetak bacaan.
+- **Kriteria terima:** pemeriksa kesetiaan konten lulus; pemeriksa naskah dan ritme (AU-11, AU-12) lulus untuk halaman Ruang Baca; UJ-D3 dan UJ-D4 lulus; pencarian glosarium menyaring dan mengumumkan jumlah hasil dengan *debounce*; definisi istilah terbuka dengan ketuk/`Enter`, tertutup dengan `Esc`, fokus kembali; tabel bertumpuk rapi di 320 px; status *sudah dibaca* tersimpan.
+- **MWG utama:** `html`, `accessibility`, `search-hidden-content`, `responsive-table`, `interest-triggered-tooltips`, `content-first-noise-reduction`, `scroll-progress-indicator`, `typography`, `improve-text-layout-and-legibility`.
 
 ### NW-06 — Stasiun Mulai & Amati · Jalur A (+ ilustrasi C) · L
 
-- **Cakupan:** `<nw-neraca>`, `<nw-cek-perasaan>`, `<nw-hak-kewajiban>`, tujuan belajar ramah siswa, pemantik + `<nw-simpan>`; `<nw-grafik-tebak>`, `<nw-grafik-batang>`, `<nw-video>`, tanggapan awal (*chip*), kotak *Butuh bantuan?*; interaksi IM-02 s.d. IM-09.
+- **Cakupan:** `<nw-neraca>`, `<nw-cek-perasaan>`, `<nw-hak-kewajiban>`, tujuan belajar ramah siswa, pemantik + `<nw-simpan>`; `<nw-grafik-tebak>`, `<nw-grafik-batang>`, `<nw-video>`, tanggapan awal (*chip*), kotak *Butuh bantuan?*; kartu percakapan N-MUL-01 s.d. N-MUL-09 dan N-AMT-01 s.d. N-AMT-12; interaksi IM-02 s.d. IM-09 (IM-33 bila K-12 diisi).
 - **Kriteria terima:**
   - Permainan: 14 butir, urutan tombol **Kewajiban | Keduanya | Hak**, umpan balik memuat dasar, neraca seimbang di akhir, *Main lagi* mengacak urutan; dapat dimainkan dengan keyboard saja; hasil diumumkan.
   - Cek Perasaan tidak menulis apa pun ke penyimpanan (diuji).
   - Grafik: pesan tebakan sesuai ambang 02 §3.2; tabel data alternatif tersedia.
   - Video: **tidak ada permintaan jaringan ke luar** sebelum tombol putar diketuk (diuji dengan Playwright); pesan luring tampil saat luring.
   - Gerak berkurang: tidak ada gerak spasial, keadaan akhir benar.
+  - Percakapan: N-MUL-01 dan N-MUL-05 tidak menyimpan apa pun (UJ-D6); N-MUL-07 memberi tiga tanggapan berbeda (UJ-D2); N-AMT-05 membandingkan jawaban dengan tebakan sebelum video; `misiMenantang`, `tebakan2025`, `ideKampanye`, dan `tanggapanAwal` tersimpan untuk ingatan.
 - **MWG utama:** `physics-based-easing`, `individual-transform-properties`, `animate-element-entry-exit`, `motion`, `slider`, `checkbox`, `scroll-entry-exit-effects`, `lazy-load-video-and-audio`, `privacy`, `custom-elements`, `accessible-web-components`.
 
 ### NW-07 — Interaktif Ruang Baca · Jalur A · L
 
-- **Cakupan:** Kartu Masalah, `<nw-pasangan>`, `<nw-peta-pasal mode="jelajah">`, Pohon Peradilan, `<nw-siapa>`; interaksi IM-10 s.d. IM-14.
-- **Kriteria terima:** Pasangan Seimbang 7 pasangan, petunjuk muncul setelah 2 kali keliru pada hak yang sama; Peta Pasal memuat 17 entri (28A–28J, 27 ayat (1)–(3), 30 ayat (1), 31 ayat (1)–(2), 24 ayat (2)), pencarian menyaring, dialog menampilkan pokok pengaturan dan jenis; Siapa yang Menangani? 10 situasi dalam 2 babak; semua dapat dipakai dengan keyboard dan pembaca layar.
+- **Cakupan:** Kartu Masalah, `<nw-pasangan>`, `<nw-peta-pasal mode="jelajah">`, Pohon Peradilan, `<nw-siapa>`; kartu percakapan yang menunggu atau membuka widget (N-RB1-06, N-RB2-05, N-RB2-06, N-RB3-05, N-RB4-04, N-RB4-05); interaksi IM-10 s.d. IM-14.
+- **Kriteria terima:** kartu yang menunggu widget baru muncul setelah peristiwa `nw:selesai`; Pasangan Seimbang 7 pasangan, petunjuk muncul setelah 2 kali keliru pada hak yang sama; Peta Pasal memuat 17 entri (28A–28J, 27 ayat (1)–(3), 30 ayat (1), 31 ayat (1)–(2), 24 ayat (2)), pencarian menyaring, dialog menampilkan pokok pengaturan dan jenis; Siapa yang Menangani? 10 situasi dalam 2 babak; semua dapat dipakai dengan keyboard dan pembaca layar.
 - **MWG utama:** `dialog`, `animate-to-from-top-layer`, `accordion`, `animate-to-intrinsic-sizes`, `html` (`<search>`), `physics-based-easing`.
 
 ### NW-08 — Selidiki: LKPD digital · Jalur A · L
 
-- **Cakupan:** `selidiki.html` (kartu 4 kasus, peran); `kasus-1…4.html` (teks kasus 02 §5.5 dengan `data-asal="modul"`); `<nw-lkpd>` langkah L0–L10, penuntun bertahap, `<nw-peta-pasal mode="pilih">`, simpan otomatis, cek mandiri, kerangka poster, evaluasi proses, ringkasan cetak/salin; `<nw-timer>` (P1); interaksi IM-16 s.d. IM-18.
+- **Cakupan:** `selidiki.html` (kartu 4 kasus, peran, N-SEL-01); `kasus-1…4.html` (teks kasus 02 §5.5 dengan `data-asal="modul"`); `<nw-lkpd>` langkah L0–L10, penuntun bertahap, `<nw-peta-pasal mode="pilih">`, simpan otomatis, cek mandiri, kerangka poster, evaluasi proses, ringkasan cetak/salin; kartu N-LK-01 s.d. N-LK-11 dan `inti/periksa-lkpd.js`; `<nw-timer>` (P1); interaksi IM-16 s.d. IM-18 dan IM-30.
 - **Kriteria terima:**
   - Teks kasus, pertanyaan, dan halaman Buku Siswa sama persis dengan modul.
   - Isian L0 (kelompok/kelas/nama) **tidak** tersimpan (diuji); isian lain tersimpan dan pulih setelah muat ulang.
   - L6 memerlukan minimal 2 upaya; pesan muncul setelah interaksi, bukan sebelum.
   - Fokus berpindah ke judul langkah saat berganti langkah.
   - Ringkasan tercetak rapi di A4 (diperiksa lewat PDF dari Playwright); tombol salin berfungsi.
+  - Pemeriksaan kelengkapan mengikuti urutan aturan 02 §15.6, tidak pernah menghalangi siswa melanjutkan, dan kalimat kejujuran tampil sekali per LKPD (UJ-D7).
 - **MWG utama:** `forms`, `validate-input-after-interaction`, `required-field-feedback`, `form-fields-automatically-fit-contents`, `accessible-error-announcement`, `progress`, `copy-button`, `html` §6.
 
 ### NW-09 — Uji: kuis · Jalur A · M
 
-- **Cakupan:** `<nw-kuis>`; satu soal per layar; umpan balik + pembahasan; skor total dan per TP; rekomendasi tanpa duplikat; riwayat 5 terakhir; interaksi IM-19, IM-20.
-- **Kriteria terima:** soal, opsi, dan kunci sama persis dengan modul; nilai TP 1 dari butir 1–5 dan TP 2 dari butir 6–10 (20 per butir); hasil diumumkan dan fokus pindah ke judul hasil; tidak ada label "mencapai KKTP"; gerak berkurang dihormati.
+- **Cakupan:** `<nw-kuis>`; satu soal per layar; umpan balik + pembahasan dalam suara Nara (N-UJI-02); kartu N-UJI-01 dan N-UJI-03; *Ulangi yang belum tepat* (P1); skor total dan per TP; rekomendasi tanpa duplikat; riwayat 5 terakhir; interaksi IM-19, IM-20.
+- **Kriteria terima:** soal, opsi, dan kunci sama persis dengan modul; nilai TP 1 dari butir 1–5 dan TP 2 dari butir 6–10 (20 per butir); hasil diumumkan dan fokus pindah ke judul hasil; tidak ada label "mencapai KKTP"; gerak berkurang dihormati; ingatan `misiMenantang` tampil di pembuka dan hasil; *Ulangi yang belum tepat* tidak mengubah nilai terbaik dan riwayat (UJ-U5).
 - **MWG utama:** `motion`, `physics-based-easing`, `progress`, `accessibility` §8, `forms`.
 
 ### NW-10 — Renungkan & Berkarya · Jalur A · M
 
-- **Cakupan:** simpulan; `<nw-napas>` (STOP); refleksi a–e + Catatan Tempel + salin/cetak; halaman Berkarya (tugas, tabel rubrik, bank data dengan `<nw-salin>`, ceklis); interaksi IM-22 s.d. IM-24.
-- **Kriteria terima:** napas mulai hanya setelah diketuk, dapat dijeda, 3 siklus dengan durasi 4–2–6 detik, mode gerak berkurang hanya teks + hitung mundur; refleksi dan ceklis tersimpan; tombol salin memberi umpan balik yang juga dibacakan; lencana terkait terpicu.
+- **Cakupan:** simpulan; `<nw-napas>` (STOP); refleksi a–e + Catatan Tempel + salin/cetak; halaman Berkarya (tugas, tabel rubrik, bank data dengan `<nw-salin>`, ceklis); kartu N-REN-01 s.d. N-REN-09 dan N-BRK-01 s.d. N-BRK-04; rekap perjalanan; interaksi IM-22 s.d. IM-24 dan IM-32.
+- **Kriteria terima:** napas mulai hanya setelah diketuk, dapat dijeda, 3 siklus dengan durasi 4–2–6 detik, mode gerak berkurang hanya teks + hitung mundur; jawaban perasaan setelah STOP tidak disimpan; refleksi ditanyakan satu per satu dan tetap tersimpan; rekap hanya menampilkan baris yang datanya ada (UJ-N4); ceklis tersimpan; tombol salin memberi umpan balik yang juga dibacakan; lencana terkait terpicu.
 - **MWG utama:** `motion`, `copy-button`, `forms`, `responsive-table`.
 
 ### NW-11 — Mode Guru · Jalur A · L
 
-- **Cakupan:** `guru.html`: `<nw-alur-guru>` + `<nw-timer>` per segmen, tampilan proyektor, pintasan keyboard, *ice breaking* proyektor (`<nw-hak-kewajiban mode="proyektor">`), pemantik, kelompok–LKPD–peran, `<nw-roda>` (P2). `guru-penilaian.html`: rubrik sikap & keterampilan, `<nw-kalkulator-tp>`, rambu jawaban (hanya butir disetujui), versi cetak LKPD kosong 1–4 dan soal post-test (tanpa/dengan kunci).
-- **Kriteria terima:** durasi segmen sesuai modul (15, 10, 5, 25, 35, 10, 20 menit); timer bisa dimulai, dijeda, diulang, dan dilanjutkan dengan keyboard; kalkulator menghasilkan nilai tepat untuk kasus A–C (02 §10.5: 78/100, 53/43, 22/35) beserta kategori, tindak lanjut, dan aturan pengayaan; kalkulator tidak menyimpan apa pun; hasil cetak rapi.
+- **Cakupan:** `guru.html`: `<nw-alur-guru>` + `<nw-timer>` per segmen, tampilan proyektor, pintasan keyboard, *ice breaking* proyektor (`<nw-hak-kewajiban mode="proyektor">`), pemantik, kelompok–LKPD–peran, sakelar **Mode kelas** (02 §15.10) beserta pita di halaman siswa, `<nw-roda>` (P2). `guru-penilaian.html`: rubrik sikap & keterampilan, `<nw-kalkulator-tp>`, rambu jawaban (hanya butir disetujui), versi cetak LKPD kosong 1–4 dan soal post-test (tanpa/dengan kunci).
+- **Kriteria terima:** durasi segmen sesuai modul (15, 10, 5, 25, 35, 10, 20 menit); timer bisa dimulai, dijeda, diulang, dan dilanjutkan dengan keyboard; kalkulator menghasilkan nilai tepat untuk kasus A–C (02 §10.5: 78/100, 53/43, 22/35) beserta kategori, tindak lanjut, dan aturan pengayaan; kalkulator tidak menyimpan apa pun; Mode kelas memenuhi UJ-D10; hasil cetak rapi.
 - **MWG utama:** `progress-ring`, `motion`, `forms`, `responsive-table`, `accessibility`.
 
 ### NW-12 — PWA, transisi & rilis 1.0 · Jalur A · M
 
 - **Cakupan:** `sw.js` (04 §9), `offline.html`, manifest final, tombol pasang, notifikasi pembaruan; transisi antardokumen berarah (IM-25); `tests/periksa-sw.mjs`; audit anggaran kinerja; audit aksesibilitas manual; uji perangkat; verifikasi konten akhir oleh YAN; README, CHANGELOG, `v1.0.0`.
-- **Kriteria terima:** uji mode pesawat lulus untuk semua halaman setelah satu kunjungan; Lighthouse seluler ≥ 90 untuk Performance, Accessibility, dan Best Practices di Beranda, Mulai, `kasus-1`, Uji; checklist 02 §14 lengkap; semua butir `draf` sudah diputuskan; YAN menandatangani laporan rilis.
+- **Kriteria terima:** uji mode pesawat lulus untuk semua halaman setelah satu kunjungan; naskah `percakapan/*.json` ikut di-*precache*; semua kartu naskah berstatus `disetujui`; Lighthouse seluler ≥ 90 untuk Performance, Accessibility, dan Best Practices di Beranda, Mulai, `kasus-1`, Uji; checklist 02 §14 lengkap; semua butir `draf` sudah diputuskan; YAN menandatangani laporan rilis.
 - **MWG utama:** `install-web-app`, `performance`, `improve-next-page-load-performance`, `cross-document-transitions`, `consistent-cross-document-transitions`, `directional-navigation-transitions`.
 
 ## 5. Tonggak rilis
@@ -147,7 +158,7 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih.
 | Versi | Isi | Setelah fitur |
 | --- | --- | --- |
 | v0.1 | Kerangka tampil di GitHub Pages | NW-01, NW-02, NW-03 |
-| v0.3 | Ruang Baca, glosarium, progres | NW-04, NW-05 |
+| v0.3 | Mesin percakapan + Nara, progres, Ruang Baca dibaca sambil ditanya, glosarium | NW-04, NW-05 |
 | v0.6 | Alur siswa lengkap (6 stasiun) | NW-06 s.d. NW-10 |
 | v0.8 | Mode Guru | NW-11 |
 | v1.0 | Luring, transisi, audit, verifikasi konten | NW-12 |
@@ -160,6 +171,7 @@ Uji coba kelas terbatas (06 §7) sebaiknya dilakukan pada v0.8 agar masukan sisw
 - [ ] CI hijau (HTML, kerangka, data, konten, uji asap, axe).
 - [ ] Diuji dengan keyboard saja, gerak berkurang, tema gelap, lebar 320 px.
 - [ ] Tidak ada konten baru di luar 02-SPESIFIKASI-KONTEN; butir baru ditandai dan dilaporkan.
+- [ ] Halaman siswa yang disentuh memenuhi pola dua arah: AU-11, AU-12, dan UJ-D yang relevan lulus; tidak ada ucapan Nara di luar 02 §15.
 - [ ] Tidak ada rujukan pasal baru tanpa persetujuan YAN.
 - [ ] Tidak ada dependensi *runtime*, CDN, atau skrip pihak ketiga baru.
 - [ ] Daftar *precache* diperbarui bila ada berkas baru (mulai NW-12).
