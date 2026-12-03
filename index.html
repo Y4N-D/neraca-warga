@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Beranda | Neraca Warga</title>
+  <meta name="description" content="Media ajar interaktif Pendidikan Pancasila Kelas IX tentang tantangan pemenuhan hak dan kewajiban warga negara.">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
+  <script src="assets/js/tema-awal.js"></script>
+  <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/cetak.css" media="print">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body data-halaman="beranda">
+  <a class="lewati" href="#judul">Lewati ke konten utama</a>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="logo" href="index.html" aria-current="page">Neraca Warga</a>
+      <nav class="kepala-nav" aria-label="Utama">
+        <ul role="list">
+          <li><a href="index.html#jalur">Jalur Belajar</a></li>
+          <li><a href="ruang-baca.html">Ruang Baca</a></li>
+          <li><a href="glosarium.html">Glosarium</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="laci">Menu</button>
+    </div>
+    <dialog class="laci" id="laci" aria-label="Menu">
+      <div class="laci-gulir">
+        <div class="laci-lembar">
+          <button type="button" class="tombol tombol-kedua laci-tutup" autofocus>Tutup</button>
+          <nav class="laci-nav" aria-label="Semua halaman">
+            <ul role="list">
+              <li><a href="index.html" aria-current="page">Beranda</a></li>
+              <li><span class="laci-kelompok">Jalur Belajar</span>
+                <ol role="list">
+                  <li><a href="mulai.html">1. Mulai</a></li>
+                  <li><a href="amati.html">2. Amati</a></li>
+                  <li><a href="selidiki.html">3. Selidiki</a>
+                    <ul role="list">
+                      <li><a href="kasus-1.html">LKPD 1 — Kebebasan Berekspresi di Media Sosial</a></li>
+                      <li><a href="kasus-2.html">LKPD 2 — Perundungan dan Tawuran Pelajar</a></li>
+                      <li><a href="kasus-3.html">LKPD 3 — Pelanggaran Lalu Lintas oleh Pelajar</a></li>
+                      <li><a href="kasus-4.html">LKPD 4 — Alih Fungsi Hutan Lindung</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="uji.html">4. Uji</a></li>
+                  <li><a href="renungkan.html">5. Renungkan</a></li>
+                  <li><a href="berkarya.html">6. Berkarya</a></li>
+                </ol>
+              </li>
+              <li><a href="ruang-baca.html">Ruang Baca</a>
+                <ul role="list">
+                  <li><a href="baca-permasalahan.html">Bagian 1</a></li>
+                  <li><a href="baca-upaya.html">Bagian 2</a></li>
+                  <li><a href="baca-ham.html">Bagian 3</a></li>
+                  <li><a href="baca-penegakan-hukum.html">Bagian 4</a></li>
+                </ul>
+              </li>
+              <li><a href="glosarium.html">Glosarium</a></li>
+              <li><span class="laci-kelompok">Mode Guru</span>
+                <ul role="list">
+                  <li><a href="guru.html">Alur 120 menit</a></li>
+                  <li><a href="guru-penilaian.html">Penilaian</a></li>
+                </ul>
+              </li>
+              <li><a href="tentang.html">Tentang</a></li>
+            </ul>
+          </nav>
+          <fieldset class="pilihan-tema">
+            <legend>Tema</legend>
+            <label><input type="radio" name="tema" value="otomatis" checked> Otomatis <span class="tema-sistem-terang">(ikut perangkat: terang)</span><span class="tema-sistem-gelap">(ikut perangkat: gelap)</span></label>
+            <label><input type="radio" name="tema" value="terang"> Terang</label>
+            <label><input type="radio" name="tema" value="gelap"> Gelap</label>
+          </fieldset>
+          <!-- NW-04: tombol "Hapus data di perangkat ini" diletakkan di sini. -->
+        </div>
+      </div>
+    </dialog>
+  </header>
+  <main class="wadah">
+    <section class="hero" aria-labelledby="judul">
+      <div class="hero-isi">
+        <h1 id="judul" tabindex="-1">Neraca Warga</h1>
+        <p class="tagline">Seimbangkan hak dan kewajibanmu</p>
+        <p class="subjudul">Pendidikan Pancasila Kelas IX · Tantangan Pemenuhan Hak dan Kewajiban Warga Negara</p>
+    <!-- NW-04: kartu Nara pertama (<nw-tanya>) diletakkan tepat di sini, di layar pertama. Jaga anggaran layar pertama (docs/spek/NW-01.md S4.4). -->
+        <a class="tombol tombol-utama" href="mulai.html">Mulai Belajar</a>
+      </div>
+    </section>
+
+    <section class="bagian-beranda" id="jalur" aria-labelledby="judul-jalur">
+      <h2 id="judul-jalur">Jalur Belajar</h2>
+      <ol class="kisi-kartu kisi-jalur" role="list">
+          <li>
+            <article class="kartu kartu-tautan">
+              <p class="kartu-nomor">Stasiun 1</p>
+              <h3 class="kartu-judul"><a href="mulai.html">Mulai</a></h3>
+              <p>Siapkan diri</p>
+              <!-- NW-04: status progres (teks + ikon) -->
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-tautan">
+              <p class="kartu-nomor">Stasiun 2</p>
+              <h3 class="kartu-judul"><a href="amati.html">Amati</a></h3>
+              <p>Apa yang sedang terjadi?</p>
+              <!-- NW-04: status progres (teks + ikon) -->
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-tautan">
+              <p class="kartu-nomor">Stasiun 3</p>
+              <h3 class="kartu-judul"><a href="selidiki.html">Selidiki</a></h3>
+              <p>Bedah kasus bersama kelompokmu</p>
+              <!-- NW-04: status progres (teks + ikon) -->
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-tautan">
+              <p class="kartu-nomor">Stasiun 4</p>
+              <h3 class="kartu-judul"><a href="uji.html">Uji</a></h3>
+              <p>Seberapa paham kamu?</p>
+              <!-- NW-04: status progres (teks + ikon) -->
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-tautan">
+              <p class="kartu-nomor">Stasiun 5</p>
+              <h3 class="kartu-judul"><a href="renungkan.html">Renungkan</a></h3>
+              <p>Apa yang kamu pelajari hari ini?</p>
+              <!-- NW-04: status progres (teks + ikon) -->
+            </article>
+          </li>
+          <li>
+            <article class="kartu kartu-tautan">
+              <p class="kartu-nomor">Stasiun 6</p>
+              <h3 class="kartu-judul"><a href="berkarya.html">Berkarya</a></h3>
+              <p>Buat kampanye antiperundungan</p>
+              <!-- NW-04: status progres (teks + ikon) -->
+            </article>
+          </li>
+      </ol>
+    </section>
+
+    <ul class="kisi-kartu" role="list">
+      <li>
+        <article class="kartu kartu-tautan">
+          <h2 class="kartu-judul"><a href="ruang-baca.html">Ruang Baca</a></h2>
+          <p>Ruang Baca berisi bahan bacaan modul. Buka kapan saja, terutama saat kelompokmu menyelidiki kasus.</p>
+          <!-- NW-04: progres 0–4 bagian -->
+        </article>
+      </li>
+      <li>
+        <article class="kartu kartu-tautan">
+          <h2 class="kartu-judul"><a href="glosarium.html">Glosarium</a></h2>
+          <p>19 istilah dari modul.</p>
+        </article>
+      </li>
+    </ul>
+
+    <p class="pilihan-peran">
+      <a class="tombol tombol-kedua" href="#jalur">Saya siswa</a>
+      <a class="tombol tombol-kedua" href="guru.html">Saya guru</a>
+    </p>
+
+    <section class="kotak-info" aria-labelledby="judul-privasi">
+      <h2 id="judul-privasi">Privasi</h2>
+      <p>Neraca Warga tidak memakai akun dan tidak melacakmu. Jawabanmu hanya tersimpan di perangkat ini.</p>
+      <p><a href="tentang.html#privasi">Baca selengkapnya</a></p>
+      <!-- NW-04: tombol "Hapus data di perangkat ini". NW-12: tombol "Pasang di perangkat". -->
+    </section>
+  </main>
+  <footer class="kaki">
+    <div class="wadah">
+      <p>Neraca Warga · Versi <span data-versi>0.1.0</span></p>
+      <ul role="list">
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="tentang.html#lisensi">Lisensi</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="pengumuman" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

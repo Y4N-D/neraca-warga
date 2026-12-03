@@ -1,0 +1,54 @@
+# Pemeriksaan otomatis Neraca Warga (docs/04-SPESIFIKASI-TEKNIS.md §17).
+# Berjalan setiap push dan pull request ke main. Tanda ✓/✗ terlihat di tab Actions.
+name: Periksa
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: periksa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  periksa:
+    name: HTML, kerangka, dan uji peramban
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Ambil isi repositori
+        uses: actions/checkout@v7
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Pasang alat uji
+        run: npm ci
+
+      - name: Pemeriksaan statis (AU-01, AU-02, dan pemeriksa Jalur B bila ada)
+        run: npm run periksa
+
+      - name: Pasang peramban uji
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Uji peramban (Chromium semua; Firefox dan WebKit @lintas)
+        run: npx playwright test
+        env:
+          CI: "true"
+
+      - name: Simpan laporan uji bila gagal
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: laporan-playwright
+          path: playwright-report/
+          retention-days: 7

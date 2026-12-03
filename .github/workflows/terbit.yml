@@ -1,0 +1,46 @@
+# Uji asap ke situs yang sudah terbit di GitHub Pages (docs/spek/NW-01.md S11.6).
+# Berjalan setiap kali GitHub Pages selesai membangun situs (peristiwa page_build),
+# atau dijalankan manual dari tab Actions.
+name: Uji situs terbit
+
+on:
+  page_build:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terbit
+  cancel-in-progress: true
+
+jobs:
+  terbit:
+    name: Situs di GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALAMAT_SITUS: https://y4n-d.github.io/neraca-warga/
+    steps:
+      - name: Ambil isi repositori
+        uses: actions/checkout@v7
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Pasang alat uji
+        run: npm ci
+
+      - name: Tunggu situs diperbarui (paling lama 15 menit)
+        run: node tests/tunggu-terbit.mjs
+
+      - name: Pasang peramban uji
+        run: npx playwright install --with-deps chromium
+
+      - name: Uji asap situs terbit
+        run: npx playwright test --project=terbit
+        env:
+          CI: "true"

@@ -1,0 +1,10 @@
+{
+  "extends": ["html-validate:recommended"],
+  "elements": ["html5"],
+  "rules": {
+    "no-inline-style": "error",
+    "require-csp-nonce": "off",
+    "no-redundant-role": "off",
+    "long-title": ["error", { "maxlength": 110 }]
+  }
+}

@@ -1,0 +1,76 @@
+/* Neraca Warga · cetak.css (dimuat dengan media="print")
+   Gaya cetak dasar. Aturan cetak LKPD, kuis, dan rubrik ditambahkan NW-08, NW-09, NW-11. */
+
+@page {
+  size: A4;
+  margin: 2cm;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+body {
+  display: block;
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+h1 { font-size: 20pt; }
+h2 { font-size: 15pt; }
+h3 { font-size: 12.5pt; }
+
+.lewati,
+.kepala,
+.laci,
+.bilah-bawah,
+.tombol-menu,
+.penanda-titik,
+.pilihan-peran,
+.isi-halaman,
+.kaki ul {
+  display: none !important;
+}
+
+main.wadah {
+  max-inline-size: none;
+  padding: 0;
+}
+
+a {
+  color: #000;
+}
+
+.kartu,
+.kotak-info,
+.kotak-bantuan,
+.tabel,
+tr,
+.daftar-bagian li {
+  break-inside: avoid;
+  box-shadow: none !important;
+  background: #fff !important;
+  border-color: #000 !important;
+}
+
+.chip-prinsip {
+  border-color: #000;
+  background: #fff;
+  color: #000;
+}
+
+h1, h2, h3 {
+  break-after: avoid;
+}
+
+/* Alamat tautan luar ditulis bila teks tautannya bukan alamat itu sendiri */
+.pustaka a[href^="http"]:not([data-alamat])::after,
+.sumber-belajar a[href^="http"]:not([data-alamat])::after {
+  content: " (" attr(href) ")";
+}

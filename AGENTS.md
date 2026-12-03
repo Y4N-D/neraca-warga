@@ -45,7 +45,7 @@ Lihat `docs/05-RENCANA-KERJA.md` §6. Ringkasnya: kriteria terima terpenuhi, CI 
 npm ci                                   # pasang alat uji
 npm run periksa                          # html-validate + kerangka + data + konten (+ sw)
 npx playwright test                      # uji asap, skenario, axe
-npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_11_16-268fb9ea
+npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_11_26-0b45137d
 npx -y modern-web-guidance@latest retrieve "<id>"
 ```
 
@@ -54,7 +54,7 @@ Untuk melihat situs secara lokal, jalankan server statis apa pun dari akar repos
 ## 6. Cara menyerahkan hasil
 
 1. Setelah semua uji lulus, buat **satu ZIP** yang berisi **hanya berkas baru atau berubah**, dengan struktur folder persis seperti repositori. Sertakan `docs/spek/NW-xx.md`, `docs/laporan/NW-xx-uji.md`, dan dokumen lain yang ikut diperbarui.
-2. Tentukan berkas yang berubah dengan membandingkan terhadap ZIP repositori yang dilampirkan YAN. Jika ZIP tampak bukan versi terbaru, **tanyakan dulu** sebelum bekerja.
+2. Ambil isi repositori langsung dari GitHub (`Y4N-D/neraca-warga`, cabang `main`) di awal sesi, lalu tentukan berkas yang berubah dengan membandingkan terhadap isi itu. ZIP dari YAN hanya cadangan bila GitHub tidak bisa diakses. Jika ada tanda bahwa repositori belum memuat hasil terbaru YAN, **tanyakan dulu** sebelum bekerja.
 3. Tulis daftar berkas: tandai **baru** dan **lama yang diubah**. Untuk setiap berkas lama yang diubah, sebutkan alasannya.
 4. Tampilkan **tangkapan layar** hasil di balasan sebelum YAN meng-*commit* (HP dan laptop; terang dan gelap bila relevan).
 5. Berikan **pesan commit** untuk GitHub Desktop: *Summary* ≤ 72 karakter diawali `NW-xx:` dan *Description* singkat.

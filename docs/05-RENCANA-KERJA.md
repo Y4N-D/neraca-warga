@@ -49,7 +49,7 @@ Aturan koordinasi:
 
 1. Kontrak bersama adalah **skema data dan naskah** (04 §7, termasuk §7.6), **nama berkas aset** (§4 NW-02, termasuk bagian bernama SVG Nara), dan **token desain** (03 §2). Perubahan kontrak harus disetujui YAN dan dicatat di dokumen terkait.
 2. Jalur A tidak mengubah isi JSON; bila menemukan kesalahan konten, A mencatatnya untuk B. Jalur B tidak mengubah HTML; teks bacaan di HTML disalin A dari 02-SPESIFIKASI-KONTEN.
-3. Setiap sesi dimulai dari **ZIP repositori terbaru** yang dilampirkan YAN. Bila ZIP tampak bukan versi terbaru (misalnya tidak memuat hasil fitur yang sudah di-*commit*), agen bertanya dulu.
+3. Setiap sesi dimulai dari **isi repositori GitHub terbaru** (`Y4N-D/neraca-warga`, cabang `main`) yang diambil agen sendiri. ZIP dari YAN hanya cadangan bila GitHub tidak bisa diakses. Bila isi repositori tampak bukan versi terbaru (misalnya tidak memuat hasil fitur yang sudah di-*commit*), agen bertanya dulu.
 4. YAN meng-*commit* hasil satu jalur dalam satu waktu. Karena foldernya terpisah, urutan *commit* antarjalur tidak menimbulkan konflik.
 
 ## 4. Rincian fitur

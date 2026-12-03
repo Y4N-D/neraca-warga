@@ -11,7 +11,9 @@ Situs ini **dua arah**. Pemandu bernama **Nara** (neraca yang bisa berbicara) be
 
 ## Status
 
-**Gerbang 0b: paket dokumen perencanaan dengan pola dua arah.** Kode situs belum dibuat. Pembangunan dimulai dari fitur NW-01 (lihat `docs/05-RENCANA-KERJA.md`).
+**NW-01 Kerangka & fondasi selesai (versi 0.1.0).** Ke-22 halaman sudah ada dan saling terhubung, dengan tema terang/gelap, menu, dan pemeriksaan otomatis di GitHub Actions. Isi kegiatan (percakapan Nara, permainan, kuis, LKPD) dibangun mulai NW-04. Rincian: `docs/spek/NW-01.md` dan `docs/laporan/NW-01-uji.md`.
+
+Alamat situs: <https://y4n-d.github.io/neraca-warga/> (setelah GitHub Pages diaktifkan, lihat bagian *Mengaktifkan GitHub Pages*).
 
 ## Isi paket
 
@@ -26,6 +28,8 @@ Situs ini **dua arah**. Pemandu bernama **Nara** (neraca yang bisa berbicara) be
 | `docs/07-PROMPT-AGEN.md` | Prompt siap tempel untuk memulai setiap fitur |
 | `docs/sumber/` | Modul ajar asli (PDF) dan teksnya untuk pemeriksaan otomatis |
 | `AGENTS.md`, `CLAUDE.md` | Aturan kerja untuk agen pengembang |
+| `*.html`, `assets/` | Halaman situs, CSS, dan JavaScript (Jalur A); aset visual dan data menyusul dari Jalur C dan B |
+| `tests/`, `.github/workflows/`, `package.json` | Pemeriksa dan uji otomatis; hanya dipakai agen dan GitHub Actions, tidak dimuat situs |
 
 ## Langkah memasukkan paket ini ke GitHub (GitHub Desktop, Windows)
 
@@ -50,10 +54,20 @@ Situs ini **dua arah**. Pemandu bernama **Nara** (neraca yang bisa berbicara) be
 3. Salin seluruh isi folder hasil ekstrak ke folder yang terbuka. Bila muncul pertanyaan, pilih **Replace the files in the destination**.
 4. Kembali ke GitHub Desktop, isi *Summary* sesuai pesan commit yang diberikan, klik **Commit to main**, lalu **Push origin**.
 
+## Mengaktifkan GitHub Pages (sekali saja)
+
+1. Buka <https://github.com/Y4N-D/neraca-warga> di peramban, lalu klik **Settings** (tab paling kanan).
+2. Di menu kiri, klik **Pages**.
+3. Pada **Build and deployment** → **Source**, pilih **Deploy from a branch**.
+4. Pada **Branch**, pilih **main** dan folder **/ (root)**, lalu klik **Save**.
+5. Tunggu 1–3 menit, lalu muat ulang halaman Settings → Pages. Bila muncul tulisan *Your site is live at https://y4n-d.github.io/neraca-warga/*, situs sudah bisa dibuka.
+
+Setiap kali GitHub Pages selesai memperbarui situs, alur *Uji situs terbit* di tab **Actions** memeriksa ke-22 halaman di alamat aslinya.
+
 ## Memulai pembangunan
 
-1. Jawab keputusan terbuka di `docs/01-PRD.md` §14, termasuk K-11 (Nara) dan K-12 (titik jeda video). Cukup tulis jawaban di sesi Claude berikutnya.
-2. Buka `docs/07-PROMPT-AGEN.md`, salin prompt **NW-01**, lampirkan ZIP repositori terbaru, lalu kirim ke sesi Claude baru.
+1. Jawab keputusan terbuka di `docs/01-PRD.md` §14 bila ingin mengubah usulan bawaan, termasuk K-11 (Nara) dan K-12 (titik jeda video). Cukup tulis jawaban di sesi Claude berikutnya.
+2. Pastikan hasil terakhir sudah di-*commit* dan di-*push*. Buka `docs/07-PROMPT-AGEN.md`, salin prompt fitur berikutnya, lalu kirim ke sesi Claude baru. Agen mengambil isi repositori langsung dari GitHub; ZIP hanya cadangan bila GitHub tidak bisa diakses.
 3. Bila ingin bekerja paralel, jalankan juga prompt **NW-02** (visual) dan **NW-03** (konten) di sesi lain.
 
 ## Kredit

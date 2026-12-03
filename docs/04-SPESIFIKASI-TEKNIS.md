@@ -87,13 +87,15 @@ Setiap halaman memakai kerangka yang sama. Bagian `<header>` dan `<footer>` iden
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <!-- hanya 404.html: <base href="/neraca-warga/"> -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Amati: Apa yang sedang terjadi? | Neraca Warga</title>
   <meta name="description" content="Stasiun 2: amati data kasus kekerasan di satuan pendidikan dan video materi.">
+  <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
@@ -137,7 +139,10 @@ Ketentuan:
 ```
 
 - JS (bukan HTML) yang menyembunyikan potongan saat halaman dimuat, sehingga tanpa JS semua teks tetap terlihat.
-- `<meta name="text-scale" content="scale">` **opsional**. Bila dipakai, akar dokumen sama sekali tidak boleh diberi `font-size` (MWG: `respect-os-text-scale`).
+- `<meta name="text-scale" content="scale">` dipakai di semua halaman (sejak NW-01), sehingga akar dokumen sama sekali tidak boleh diberi `font-size` (MWG: `respect-os-text-scale`).
+- CSP berada sebelum `<base>` dan sebelum skrip pertama. `tema-awal.js` berada tepat setelah ketiga `<meta>` tema karena mengubah isinya.
+- Hanya `404.html` memakai `<base href="/neraca-warga/">`, agar halaman 404 tetap bergaya pada alamat salah di "subfolder" GitHub Pages. Bila nama repositori berubah, baris ini ikut diubah.
+- `manifest`, `icon`, `apple-touch-icon`, dan `preload` huruf baru dipasang setelah berkas aset NW-02 ada (urutan lengkap: docs/spek/NW-01.md S2.1).
 
 ## 5. Arsitektur CSS
 
@@ -161,7 +166,7 @@ Ketentuan:
 
 | Berkas | Tanggung jawab |
 | --- | --- |
-| `tema-awal.js` | Skrip klasik < 1 KB di `<head>`: membaca preferensi tema dari `localStorage` dan memasang `data-tema` pada `<html>` sebelum render (tanpa kedip). Dibungkus `try/catch` |
+| `tema-awal.js` | Skrip klasik < 1 KB di `<head>`: memasang atribut `data-js` pada `<html>`, membaca preferensi tema dari `localStorage`, lalu mengisi `<meta name="color-scheme">` (`light`/`dark`) dan kedua `theme-color` sebelum render (tanpa kedip). CSS memetakan isi `<meta>` itu ke properti `color-scheme` (MWG: `dark-mode-toggle`). Dibungkus `try/catch` |
 | `app.js` | Dijalankan di setiap halaman: menu laci, sakelar tema, penanda stasiun, bilah bawah, status luring, pendaftaran *service worker*, notifikasi pembaruan, lencana, istilah glosarium, pemuat polifil |
 | `inti/penyimpanan.js` | Pembungkus `localStorage` (§8): `baca(jalur)`, `tulis(jalur, nilai)`, `hapusSemua()`, `tersedia()`; cadangan di memori bila penyimpanan diblokir |
 | `inti/pengumuman.js` | Satu *live region* `polite` per halaman: `umumkan(teks, {tunda})` dengan *debounce* dan jeda kecil agar tidak bertabrakan dengan pengumuman fokus; menahan pengumuman saat dialog modal terbuka |
@@ -479,7 +484,7 @@ Status di bawah ini mengikuti panduan MWG (repo `GoogleChrome/modern-web-guidanc
 Untuk setiap fitur yang menyentuh HTML/CSS/JS sisi klien, agen **wajib**:
 
 1. **Cari** panduan dengan kueri bahasa Inggris 2–5 kata untuk satu kemampuan:
-   `npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_11_16-268fb9ea`
+   `npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_11_26-0b45137d`
 2. **Ambil** panduan yang cocok beserta panduan disiplin umumnya (`html`, `css`, `accessibility`, `performance`, …):
    `npx -y modern-web-guidance@latest retrieve "<id>,<id>"`
 3. **Terapkan dan cocokkan** kode dengan aturan panduan, termasuk cadangan sesuai §11.

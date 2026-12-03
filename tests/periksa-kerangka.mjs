@@ -1,0 +1,256 @@
+/* AU-02 · Pemeriksa kerangka halaman (docs/spek/NW-01.md S11.4).
+   Menjalankan: node tests/periksa-kerangka.mjs
+   Keluar dengan kode 1 bila ada temuan. Tanpa dependensi. */
+import { readFile, readdir, stat } from "node:fs/promises";
+import { resolve, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { HALAMAN, NAMA_STASIUN } from "./halaman.mjs";
+
+const AKAR = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const temuan = [];
+const catat = (berkas, pesan) => temuan.push(`${berkas}: ${pesan}`);
+
+const URUTAN_HEAD = [
+  /^<meta charset="utf-8">$/,
+  /^<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">$/,
+  /^<meta http-equiv="Content-Security-Policy" content="[^"]+">$/,
+  /^<meta name="referrer" content="strict-origin-when-cross-origin">$/,
+  /^<title>[^<]+<\/title>$/,
+  /^<meta name="description" content="[^"]+">$/,
+  /^<meta name="text-scale" content="scale">$/,
+  /^<meta name="color-scheme" content="light dark">$/,
+  /^<meta name="theme-color" content="#FBF8F3" media="\(prefers-color-scheme: light\)">$/,
+  /^<meta name="theme-color" content="#0F1720" media="\(prefers-color-scheme: dark\)">$/,
+  /^<script src="assets\/js\/tema-awal\.js"><\/script>$/,
+  /^<link rel="stylesheet" href="assets\/css\/utama\.css">$/,
+  /^<link rel="stylesheet" href="assets\/css\/cetak\.css" media="print">$/,
+  /^<script type="module" src="assets\/js\/app\.js"><\/script>$/,
+];
+
+function teksPolos(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function ambil(html, pola) {
+  const m = html.match(pola);
+  return m ? m[0] : null;
+}
+
+function semua(html, pola) {
+  return [...html.matchAll(pola)];
+}
+
+async function ada(jalur) {
+  try {
+    return (await stat(jalur)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+const isi = new Map();
+for (const h of HALAMAN) {
+  try {
+    isi.set(h.berkas, await readFile(join(AKAR, h.berkas), "utf-8"));
+  } catch {
+    catat(h.berkas, "berkas tidak ada");
+  }
+}
+
+// 1. Tidak ada berkas .html lain di akar repositori.
+const daftarAkar = (await readdir(AKAR)).filter((n) => n.endsWith(".html"));
+for (const n of daftarAkar) {
+  if (!HALAMAN.some((h) => h.berkas === n)) catat(n, "halaman tidak terdaftar di tests/halaman.mjs");
+}
+
+const versiJs = (await readFile(join(AKAR, "assets/js/versi.js"), "utf-8")).match(/VERSI\s*=\s*"([^"]+)"/)?.[1];
+const idPerBerkas = new Map();
+for (const [berkas, html] of isi) {
+  idPerBerkas.set(berkas, new Set(semua(html, /\sid="([^"]+)"/g).map((m) => m[1])));
+}
+
+let kepalaAcuan = null;
+let kakiAcuan = null;
+let cspAcuan = null;
+const judulTab = new Map();
+let jumlahTodo = 0;
+
+for (const h of HALAMAN) {
+  const html = isi.get(h.berkas);
+  if (!html) continue;
+  const b = h.berkas;
+
+  // 2. Bahasa dan judul tab.
+  if (!html.startsWith("<!DOCTYPE html>\n<html lang=\"id\">")) catat(b, 'harus diawali <!DOCTYPE html> dan <html lang="id">');
+  const judul = semua(html, /<title>([^<]*)<\/title>/g);
+  if (judul.length !== 1) catat(b, `harus ada tepat satu <title> (ada ${judul.length})`);
+  else {
+    const t = teksPolos(judul[0][1]);
+    if (t !== h.judulTab) catat(b, `judul tab "${t}" seharusnya "${h.judulTab}"`);
+    if (judulTab.has(t)) catat(b, `judul tab sama dengan ${judulTab.get(t)}`);
+    judulTab.set(t, b);
+  }
+
+  // 3. Urutan <head>, CSP, <base>, zoom.
+  const head = ambil(html, /<head>[\s\S]*?<\/head>/);
+  const barisHead = head.split("\n").map((l) => l.trim()).filter((l) => l && l !== "<head>" && l !== "</head>");
+  const tanpaBase = barisHead.filter((l) => !l.startsWith("<base "));
+  if (tanpaBase.length !== URUTAN_HEAD.length || !tanpaBase.every((l, i) => URUTAN_HEAD[i].test(l))) {
+    catat(b, "urutan atau isi <head> tidak sesuai S2.1");
+  }
+  const base = barisHead.filter((l) => l.startsWith("<base "));
+  if (b === "404.html") {
+    if (base.length !== 1 || base[0] !== '<base href="/neraca-warga/">') catat(b, '404.html harus memuat tepat satu <base href="/neraca-warga/">');
+    else if (barisHead.indexOf(base[0]) !== 3) catat(b, "<base> harus tepat setelah CSP");
+  } else if (base.length) {
+    catat(b, "<base> hanya boleh ada di 404.html");
+  }
+  const csp = ambil(head, /<meta http-equiv="Content-Security-Policy" content="[^"]+">/);
+  cspAcuan ??= csp;
+  if (csp !== cspAcuan) catat(b, "CSP berbeda dari halaman lain");
+  if (/user-scalable|maximum-scale/.test(head)) catat(b, "zoom tidak boleh dinonaktifkan");
+
+  // 4. Kepala (termasuk laci) dan kaki identik setelah aria-current dibuang.
+  const kepala = ambil(html, /<header class="kepala">[\s\S]*?<\/header>/);
+  const kaki = ambil(html, /<footer class="kaki">[\s\S]*?<\/footer>/);
+  if (!kepala) catat(b, '<header class="kepala"> tidak ditemukan');
+  if (!kaki) catat(b, '<footer class="kaki"> tidak ditemukan');
+  const normalKepala = kepala?.replace(/ aria-current="page"/g, "");
+  kepalaAcuan ??= normalKepala;
+  if (kepala && normalKepala !== kepalaAcuan) catat(b, "kepala halaman berbeda dari halaman lain");
+  kakiAcuan ??= kaki;
+  if (kaki && kaki !== kakiAcuan) catat(b, "kaki halaman berbeda dari halaman lain");
+
+  // 5. Tautan lewati paling awal; tepat satu <h1 id="judul" tabindex="-1">.
+  const body = ambil(html, /<body[^>]*>[\s\S]*<\/body>/);
+  const pertama = ambil(body.replace(/^<body[^>]*>/, ""), /<(a|button|input|select|textarea|summary)\b[^>]*>/);
+  if (pertama !== '<a class="lewati" href="#judul">') catat(b, "elemen pertama yang dapat difokus harus tautan lewati ke #judul");
+  const h1 = semua(html, /<h1\b([^>]*)>([\s\S]*?)<\/h1>/g);
+  if (h1.length !== 1) catat(b, `harus ada tepat satu <h1> (ada ${h1.length})`);
+  else {
+    if (!/\bid="judul"/.test(h1[0][1]) || !/\btabindex="-1"/.test(h1[0][1])) catat(b, '<h1> harus id="judul" dan tabindex="-1"');
+    if (teksPolos(h1[0][2]) !== h.judul) catat(b, `<h1> "${teksPolos(h1[0][2])}" seharusnya "${h.judul}"`);
+  }
+
+  // 6. Landmark dan live region.
+  for (const [tag, n] of [["header", 1], ["main", 1], ["footer", 1]]) {
+    const jml = semua(html, new RegExp(`<${tag}\\b`, "g")).length;
+    if (jml !== n) catat(b, `harus ada ${n} <${tag}> (ada ${jml})`);
+  }
+  const pengumuman = semua(html, /id="pengumuman"/g).length;
+  if (pengumuman !== 1 || !html.includes('<div id="pengumuman" class="visually-hidden" role="status" aria-live="polite"></div>')) {
+    catat(b, 'harus ada tepat satu #pengumuman role="status" aria-live="polite"');
+  }
+
+  // 7. Tanpa gaya/skrip inline dan atribut on*.
+  if (/<style[\s>]/i.test(html)) catat(b, "ada elemen <style>");
+  if (/\sstyle="/i.test(html)) catat(b, "ada atribut style");
+  for (const m of semua(html, /<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (!/\bsrc="/.test(m[1]) || m[2].trim()) catat(b, "ada skrip inline");
+  }
+  if (/<[a-z][^>]*\son[a-z]+=/i.test(html)) catat(b, "ada atribut on*");
+
+  // 8. Tanpa URL absolut ke situs sendiri (<base> di 404.html sudah diperiksa di butir 3).
+  const htmlTanpaBase = html.replace(/<base [^>]*>/, "");
+  for (const m of semua(htmlTanpaBase, /\s(?:href|src|action)="([^"]+)"/g)) {
+    const u = m[1];
+    if (u.startsWith("/") || u.includes("y4n-d.github.io")) catat(b, `URL absolut ke situs sendiri: ${u}`);
+  }
+
+  // 9. Tautan dan sumber lokal menuju berkas dan jangkar yang ada.
+  for (const m of semua(htmlTanpaBase, /\s(href|src)="([^"]+)"/g)) {
+    const u = m[2];
+    if (/^(https?:|mailto:|tel:|data:)/.test(u)) continue;
+    const [jalur, jangkar] = u.split("#");
+    const tujuan = jalur === "" ? b : jalur;
+    const lengkap = resolve(dirname(join(AKAR, b)), tujuan);
+    if (!(await ada(lengkap))) {
+      catat(b, `tautan ke berkas yang tidak ada: ${u}`);
+      continue;
+    }
+    if (jangkar !== undefined && jangkar !== "") {
+      const ids = idPerBerkas.get(tujuan);
+      if (!ids) catat(b, `jangkar ke halaman yang tidak diperiksa: ${u}`);
+      else if (!ids.has(jangkar)) catat(b, `jangkar tidak ditemukan: ${u}`);
+    }
+  }
+
+  // 10. aria-current="page" hanya pada tautan ke halaman itu sendiri.
+  for (const m of semua(html, /<a\b[^>]*aria-current="page"[^>]*>/g)) {
+    const href = m[0].match(/href="([^"]+)"/)?.[1];
+    if (href !== b) catat(b, `aria-current="page" pada tautan ke ${href}`);
+  }
+  const tautanDiri = semua(kepala ?? "", new RegExp(`<a\\b[^>]*href="${b.replace(".", "\\.")}"[^>]*>`, "g"));
+  for (const m of tautanDiri) {
+    if (!m[0].includes('aria-current="page"')) catat(b, "tautan ke halaman sendiri di kepala/laci harus aria-current=\"page\"");
+  }
+
+  // 11. Atribut body, penanda, label prinsip, bilah bawah.
+  const tagBody = ambil(html, /<body[^>]*>/);
+  if (!tagBody.includes(`data-halaman="${h.dataHalaman}"`)) catat(b, `<body> harus data-halaman="${h.dataHalaman}"`);
+  const stasiunAttr = tagBody.match(/data-stasiun="(\d)"/)?.[1];
+  if (String(stasiunAttr ?? "") !== String(h.stasiun ?? "")) catat(b, `data-stasiun seharusnya ${h.stasiun ?? "(tidak ada)"}`);
+  const teksPenanda = html.match(/<p class="penanda-teks">([^<]*)<\/p>/)?.[1];
+  if (h.stasiun) {
+    if (teksPenanda !== `Stasiun ${h.stasiun} dari 6`) catat(b, `penanda seharusnya "Stasiun ${h.stasiun} dari 6"`);
+    const titik = ambil(html, /<ol class="penanda-titik"[\s\S]*?<\/ol>/) ?? "";
+    const li = semua(titik, /<li([^>]*)><span class="visually-hidden">([^<]+)<\/span><\/li>/g);
+    if (li.length !== 6 || li.some((m, i) => m[2] !== NAMA_STASIUN[i])) catat(b, "titik penanda harus enam, bernama Mulai…Berkarya");
+    const aktif = li.findIndex((m) => m[1].includes('aria-current="step"'));
+    if (aktif !== h.stasiun - 1 || li.filter((m) => m[1].includes("aria-current")).length !== 1) catat(b, "titik aktif penanda tidak sesuai");
+  } else if (teksPenanda) {
+    catat(b, "halaman ini tidak boleh memuat penanda stasiun");
+  }
+  const chip = semua(html, /<span class="chip-prinsip">([^<]+)<\/span>/g).map((m) => m[1]);
+  if (chip.join("|") !== h.prinsip.join("|")) catat(b, `label prinsip "${chip.join(", ")}" seharusnya "${h.prinsip.join(", ")}"`);
+
+  const bilah = ambil(html, /<nav class="bilah-bawah"[\s\S]*?<\/nav>/);
+  if (!h.kiri && !h.kanan) {
+    if (bilah) catat(b, "halaman ini tidak boleh memuat bilah bawah");
+  } else if (!bilah) {
+    catat(b, "bilah bawah tidak ditemukan");
+  } else {
+    for (const [sisi, data] of [["kiri", h.kiri], ["kanan", h.kanan]]) {
+      const a = bilah.match(new RegExp(`<a class="bilah-${sisi}" href="([^"]+)"[^>]*>([\\s\\S]*?)</a>`));
+      if (!data) {
+        if (a) catat(b, `bilah bawah sisi ${sisi} seharusnya kosong`);
+        continue;
+      }
+      if (!a) {
+        catat(b, `bilah bawah sisi ${sisi} tidak ditemukan`);
+        continue;
+      }
+      const teks = teksPolos(a[2]);
+      const harap = `${data.arah}: ${data.tujuan}`;
+      if (a[1] !== data.href || teks !== harap) catat(b, `bilah ${sisi} "${teks}" → ${a[1]} seharusnya "${harap}" → ${data.href}`);
+    }
+  }
+
+  // 12. Komentar tempat kartu Nara.
+  const adaTempat = html.includes("<!-- NW-04: kartu Nara pertama");
+  if (h.siswa && !adaTempat) catat(b, "komentar tempat kartu Nara tidak ditemukan");
+  if (!h.siswa && adaTempat) catat(b, "halaman non-siswa tidak boleh memuat tempat kartu Nara");
+
+  // 13. Versi di kaki sama dengan versi.js.
+  const versiKaki = html.match(/<span data-versi>([^<]+)<\/span>/)?.[1];
+  if (versiKaki !== versiJs) catat(b, `versi di kaki (${versiKaki}) berbeda dari assets/js/versi.js (${versiJs})`);
+
+  // 14. Hitung TODO-YAN.
+  jumlahTodo += semua(html, /TODO-YAN/g).length;
+}
+
+if (temuan.length) {
+  console.error(`AU-02 gagal: ${temuan.length} temuan`);
+  for (const t of temuan) console.error(`  ✗ ${t}`);
+  process.exit(1);
+}
+console.log(`AU-02 lulus: ${HALAMAN.length} halaman, kerangka konsisten. Penanda TODO-YAN: ${jumlahTodo}.`);

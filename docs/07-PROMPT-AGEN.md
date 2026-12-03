@@ -4,8 +4,8 @@ Prompt siap tempel untuk memulai setiap fitur di sesi Claude baru. Ganti bagian 
 
 ## 1. Cara memakai (untuk YAN)
 
-1. Buka sesi Claude baru di Project **WEBSITE AJAR**.
-2. Lampirkan **ZIP repositori terbaru**. Cara membuatnya: di GitHub Desktop pilih *Repository → Show in Explorer*, naik satu folder, klik kanan folder `neraca-warga` → *Send to → Compressed (zipped) folder*.
+1. Buka sesi Claude baru di Project **WEB BELAJAR**.
+2. Pastikan hasil terakhir sudah di-*commit* dan di-*push* lewat GitHub Desktop. Agen mengambil isi repositori langsung dari GitHub (`Y4N-D/neraca-warga`, cabang `main`), jadi ZIP tidak perlu dilampirkan. ZIP hanya cadangan bila agen melaporkan bahwa GitHub tidak bisa diakses. Cara membuatnya: di GitHub Desktop pilih *Repository → Show in Explorer*, naik satu folder, klik kanan folder `neraca-warga` → *Send to → Compressed (zipped) folder*.
 3. Salin salah satu prompt di bawah, isi bagian `{…}`, lalu kirim.
 4. Agen akan berhenti di **Gerbang 1 (Rencana)**. Baca rencananya, lalu balas dengan salah satu pesan di §6.
 
@@ -18,7 +18,7 @@ Blok ini sudah termasuk dalam setiap prompt di bawah.
 ```text
 CARA MENYERAHKAN HASIL
 1. Setelah semua uji lulus, buat SATU berkas ZIP yang berisi HANYA berkas baru atau berubah, dengan struktur folder persis seperti repositori. Sertakan docs/spek/NW-xx.md, docs/laporan/NW-xx-uji.md, dan dokumen lain yang ikut diperbarui.
-2. Tentukan berkas yang berubah dengan membandingkan terhadap ZIP repositori yang saya lampirkan. Jika ZIP itu tampak bukan versi terbaru, tanyakan dulu sebelum bekerja.
+2. Tentukan berkas yang berubah dengan membandingkan terhadap isi repositori GitHub (cabang main) yang kamu ambil di awal sesi. Jika ada tanda bahwa repositori belum memuat hasil terbaru saya, tanyakan dulu sebelum bekerja.
 3. Tulis daftar berkas: tandai berkas BARU dan berkas LAMA YANG DIUBAH. Untuk setiap berkas lama yang diubah, tulis alasannya.
 4. Tampilkan tangkapan layar hasil di balasan sebelum saya commit (tampilan HP dan laptop; tema terang dan gelap bila relevan).
 5. Berikan pesan commit untuk GitHub Desktop: Summary (maksimal 72 karakter, diawali "NW-xx:") dan Description singkat.
@@ -32,7 +32,7 @@ CARA MENYERAHKAN HASIL
 ```text
 Kamu adalah agen pengembang Jalur A (Mesin) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek.
 
-ZIP repositori terbaru terlampir. Baca dulu AGENTS.md, lalu docs/01-PRD.md sampai docs/07-PROMPT-AGEN.md. Untuk fitur ini, bagian terpenting adalah 03-DESAIN-INTERAKSI (§1–§5) dan 04-SPESIFIKASI-TEKNIS (§3–§6, §11–§14, §17). Pahami juga pola dua arah (02 §0.4, 03 §1 butir 6) agar tata letak setiap halaman siswa menyediakan ruang untuk kartu percakapan Nara di layar pertama; kartunya sendiri dibangun di NW-04 dan seterusnya.
+Ambil isi repositori langsung dari GitHub (Y4N-D/neraca-warga, cabang main) di awal sesi; jika repositori tidak bisa diakses, beri tahu saya agar saya melampirkan ZIP. Baca dulu AGENTS.md, lalu docs/01-PRD.md sampai docs/07-PROMPT-AGEN.md. Untuk fitur ini, bagian terpenting adalah 03-DESAIN-INTERAKSI (§1–§5) dan 04-SPESIFIKASI-TEKNIS (§3–§6, §11–§14, §17). Pahami juga pola dua arah (02 §0.4, 03 §1 butir 6) agar tata letak setiap halaman siswa menyediakan ruang untuk kartu percakapan Nara di layar pertama; kartunya sendiri dibangun di NW-04 dan seterusnya.
 
 TUGAS: kerjakan NW-01 Kerangka & fondasi sesuai 05-RENCANA-KERJA §4.
 
@@ -55,7 +55,7 @@ ATURAN PENTING:
 ```text
 Kamu adalah agen Jalur C (Visual) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek.
 
-ZIP repositori terbaru terlampir. Baca AGENTS.md, docs/01-PRD.md, dan terutama docs/03-DESAIN-INTERAKSI.md (§2 identitas visual, termasuk §2.7 pemandu Nara, dan §10 katalog interaksi untuk bagian SVG yang dianimasikan) serta 04-SPESIFIKASI-TEKNIS §3 (nama dan lokasi berkas aset).
+Ambil isi repositori langsung dari GitHub (Y4N-D/neraca-warga, cabang main) di awal sesi; jika repositori tidak bisa diakses, beri tahu saya agar saya melampirkan ZIP. Baca AGENTS.md, docs/01-PRD.md, dan terutama docs/03-DESAIN-INTERAKSI.md (§2 identitas visual, termasuk §2.7 pemandu Nara, dan §10 katalog interaksi untuk bagian SVG yang dianimasikan) serta 04-SPESIFIKASI-TEKNIS §3 (nama dan lokasi berkas aset).
 
 TUGAS: kerjakan NW-02 Aset visual dasar sesuai 05-RENCANA-KERJA §4: logo neraca SVG dengan bagian bernama, pemandu Nara (assets/gambar/nara/nara.svg dengan bagian data-bagian dan enam ekspresi data-wajah, tanpa <style>, atribut style, atau <script>), favicon, ikon aplikasi, sprite ikon (Lucide + 3 ikon khusus), font Plus Jakarta Sans yang di-hosting sendiri, ilustrasi 6 stasiun + 4 kasus + 404 + sampul video lokal, 6 ikon wajah Cek Perasaan, dan docs/aset/README.md.
 
@@ -75,7 +75,7 @@ ATURAN PENTING:
 ```text
 Kamu adalah agen Jalur B (Konten) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek.
 
-ZIP repositori terbaru terlampir. Baca AGENTS.md, docs/02-SPESIFIKASI-KONTEN.md (sumber konten satu-satunya, termasuk §0.4 dan §15 naskah percakapan Nara), dan 04-SPESIFIKASI-TEKNIS §7 (skema data, termasuk §7.6 naskah). Teks asli modul ada di docs/sumber/modul-ajar.txt.
+Ambil isi repositori langsung dari GitHub (Y4N-D/neraca-warga, cabang main) di awal sesi; jika repositori tidak bisa diakses, beri tahu saya agar saya melampirkan ZIP. Baca AGENTS.md, docs/02-SPESIFIKASI-KONTEN.md (sumber konten satu-satunya, termasuk §0.4 dan §15 naskah percakapan Nara), dan 04-SPESIFIKASI-TEKNIS §7 (skema data, termasuk §7.6 naskah). Teks asli modul ada di docs/sumber/modul-ajar.txt.
 
 TUGAS: kerjakan NW-03 Data konten sesuai 05-RENCANA-KERJA §4:
 - Semua berkas assets/data/*.json sesuai skema 04 §7, dengan "asal": "modul" pada kutipan modul dan "status": "draf" pada butir yang belum saya setujui.
@@ -97,7 +97,7 @@ ATURAN PENTING:
 
 - **Setuju:** "Gerbang {1/2} NW-{xx} disetujui. Lanjutkan."
 - **Setuju dengan perubahan:** "Gerbang {1/2} NW-{xx} disetujui dengan perubahan: {daftar perubahan}. Lanjutkan."
-- **Setelah commit:** "Hasil NW-{xx} sudah saya commit dan push. ZIP repositori terbaru terlampir. Hasil GitHub Actions: {✓ lulus / ✗ gagal, tempel pesannya}."
+- **Setelah commit:** "Hasil NW-{xx} sudah saya commit dan push. Hasil GitHub Actions: {✓ lulus / ✗ gagal, tempel pesannya}."
 - **Ada masalah di situs:** "Di halaman {nama halaman}, saat saya {tindakan}, yang terjadi {hasil}. Seharusnya {harapan}. Tangkapan layar terlampir."
 
 ## 7. Templat prompt fitur berikutnya (NW-04 s.d. NW-12)
@@ -105,7 +105,7 @@ ATURAN PENTING:
 ```text
 Kamu adalah agen Jalur {A/B/C} untuk proyek Neraca Warga. Saya YAN, pemilik proyek.
 
-ZIP repositori terbaru terlampir. Fitur yang sudah selesai: {NW-01, NW-02, …}. Baca AGENTS.md dan dokumen docs/ yang relevan, terutama {bagian dokumen}.
+Ambil isi repositori langsung dari GitHub (Y4N-D/neraca-warga, cabang main) di awal sesi; jika repositori tidak bisa diakses, beri tahu saya agar saya melampirkan ZIP. Fitur yang sudah selesai: {NW-01, NW-02, …}. Baca AGENTS.md dan dokumen docs/ yang relevan, terutama {bagian dokumen}.
 
 TUGAS: kerjakan NW-{xx} {nama fitur} sesuai 05-RENCANA-KERJA §4, termasuk kriteria terimanya dan interaksi kecil {IM-xx} di 03-DESAIN-INTERAKSI §10.
 
