@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240">
+<!-- Ilustrasi Kasus 4: bukit berhutan, mata air, dan sungai menuju desa. Neraca Warga, CC BY-NC-SA 4.0. -->
+<g id="gambar" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="360" height="240" rx="20" fill="var(--warna-hak-muda, #E7EEFB)"/>
+  <g fill="var(--warna-permukaan, #FFFFFF)">
+    <path d="M252 44a10 10 0 0 1 19-4 8 8 0 0 1 13 6 7 7 0 0 1-1 14h-30a8 8 0 0 1-1-16z"/>
+    <path d="M34 36a8 8 0 0 1 15-3 6 6 0 0 1 10 5 5 5 0 0 1-1 10H35a6 6 0 0 1-1-12z"/>
+  </g>
+  <path d="M0 168C34 146 62 78 128 62C180 50 222 102 262 122C292 137 330 148 360 154V220A20 20 0 0 1 340 240H20A20 20 0 0 1 0 220Z" fill="var(--warna-seimbang-muda, #E2F1EF)"/>
+  <g stroke="var(--warna-tinta, #1F2328)" stroke-width="2.5" fill="none">
+    <path d="M0 168C34 146 62 78 128 62C180 50 222 102 262 122C292 137 330 148 360 154"/>
+    <path d="M199 94C216 104 238 117 259 125L251 150C232 151 212 148 196 142C190 125 191 107 199 94Z" fill="var(--warna-kewajiban-muda, #FCEFE3)"/>
+    <path d="M200 108C216 116 232 123 252 130M197 123C212 130 228 136 248 141" stroke="var(--warna-kewajiban, #A64B0A)" stroke-width="2"/>
+    <path d="M211 106l2-4 2 4M225 113l2-4 2 4M220 127l2-4 2 4M234 133l2-4 2 4M224 143l2-4 2 4M238 146l2-4 2 4" stroke="var(--warna-seimbang, #0E6B68)" stroke-width="2"/>
+    <g fill="var(--warna-kewajiban, #A64B0A)" stroke-width="2">
+      <path d="M241 114v6a4 2 0 0 0 8 0v-6"/><ellipse cx="245" cy="114" rx="4" ry="2" fill="var(--warna-kewajiban-muda, #FCEFE3)"/>
+      <path d="M205 132v6a4 2 0 0 0 8 0v-6"/><ellipse cx="209" cy="132" rx="4" ry="2" fill="var(--warna-kewajiban-muda, #FCEFE3)"/>
+    </g>
+    <path d="M44 150v10M70 140v10M98 128v10M128 118v10M158 116v10M182 104v8" stroke-width="3"/>
+    <g fill="var(--warna-seimbang, #0E6B68)">
+      <circle cx="110" cy="78" r="16"/><circle cx="140" cy="72" r="16"/><circle cx="168" cy="80" r="14"/>
+      <circle cx="86" cy="96" r="16"/><circle cx="186" cy="94" r="12"/>
+      <circle cx="122" cy="100" r="16"/><circle cx="154" cy="102" r="15"/>
+      <circle cx="62" cy="118" r="15"/><circle cx="96" cy="120" r="14"/><circle cx="130" cy="116" r="11"/>
+      <circle cx="40" cy="140" r="13"/><circle cx="70" cy="138" r="12"/>
+    </g>
+    <g fill="var(--warna-garis-halus, #E4DED4)">
+      <path d="M140 142q2-9 11-9t11 9z"/><path d="M160 144q1-7 9-7t9 7z"/>
+    </g>
+    <ellipse cx="156" cy="146" rx="13" ry="4.5" fill="var(--warna-hak, #1F4FA3)"/>
+    <path d="M150 128l-2-4M158 126v-4M166 128l2-4" stroke="var(--warna-hak, #1F4FA3)" stroke-width="2.2"/>
+    <path d="M146 148C132 158 126 168 130 178C134 190 118 198 96 204" stroke="var(--warna-hak, #1F4FA3)" stroke-width="7"/>
+    <path d="M146 148C132 158 126 168 130 178C134 190 118 198 96 204" stroke="var(--warna-hak-muda, #E7EEFB)" stroke-width="1.6" stroke-dasharray="4 7"/>
+    <path d="M0 206C40 198 80 198 110 202C160 210 200 214 250 210C290 206 330 200 360 202V220A20 20 0 0 1 340 240H20A20 20 0 0 1 0 220Z" fill="var(--warna-hak, #1F4FA3)" stroke="none"/>
+    <path d="M0 206C40 198 80 198 110 202C160 210 200 214 250 210C290 206 330 200 360 202"/>
+    <path d="M28 220h24M112 224h30M200 226h24M282 220h30M66 232h18M246 233h20" stroke="var(--warna-hak-muda, #E7EEFB)" stroke-width="2"/>
+    <path d="M214 184 316 179 330 201 226 207Z" fill="var(--warna-seimbang, #0E6B68)" fill-opacity=".22"/>
+    <path d="M220 195 323 190M266 182 276 205" stroke-width="2"/>
+    <path d="M228 191v-4M240 191v-4M252 190v-4M286 188v-4M298 188v-4M310 187v-4M234 203v-4M246 202v-4M258 202v-4M290 200v-4M302 199v-4M314 199v-4" stroke="var(--warna-seimbang, #0E6B68)" stroke-width="2"/>
+    <g>
+      <path d="M268 160v-17h22v17z" fill="var(--warna-permukaan, #FFFFFF)"/>
+      <path d="M263 146l16-14 16 14z" fill="var(--warna-kewajiban, #A64B0A)"/>
+      <path d="M276 160v-8h6v8" stroke-width="2"/>
+      <path d="M306 166v-15h19v15z" fill="var(--warna-permukaan, #FFFFFF)"/>
+      <path d="M302 153l13-11 14 11z" fill="var(--warna-kewajiban, #A64B0A)"/>
+      <path d="M313 166v-7h5v7" stroke-width="2"/>
+      <path d="M326 172v-12h17v12z" fill="var(--warna-permukaan, #FFFFFF)"/>
+      <path d="M322 162l12-10 13 10z" fill="var(--warna-kewajiban, #A64B0A)"/>
+    </g>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">
+  <!-- Sumber ikon khusus dan wajah Cek Perasaan Neraca Warga (CC BY-NC-SA 4.0).
+       Hanya elemen symbol yang diambil buat-sprite.mjs; elemen rect dan use di bawah hanya untuk pratinjau. -->
+  <rect width="200" height="200" fill="#FBF8F3"/>
+  <symbol id="ikon-hak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8C14.6 4.4 17 5.2 19.5 5.4V11.2C19.5 15.9 16.4 19.4 12 21.2 7.6 19.4 4.5 15.9 4.5 11.2V5.4C7 5.2 9.4 4.4 12 2.8Z"/><path d="M12 7.5V16.5"/></symbol>
+  <symbol id="ikon-kewajiban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11.6C9.4 9.9 8.2 8.4 8.2 6.9A2 2 0 0 1 12 5.9 2 2 0 0 1 15.8 6.9C15.8 8.4 14.6 9.9 12 11.6Z"/><path d="M2.5 14.5H6V21H2.5"/><path d="M6 15.2 9.2 13.8C10 13.4 10.9 13.4 11.7 13.8L14.3 15C15 15.3 15.3 16.1 15 16.8 14.7 17.4 14 17.7 13.4 17.5L10.5 16.7"/><path d="M6 20H13.6C14.5 20 15.3 19.7 16 19.1L20.6 15.3C21.2 14.8 21.3 13.9 20.8 13.3 20.3 12.7 19.4 12.6 18.8 13L15.3 15.4"/></symbol>
+  <symbol id="ikon-neraca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3.6" r="1.6"/><path d="M12 5.2V19.5M4.5 8H19.5M8.5 21C8.5 19.6 10 19 12 19S15.5 19.6 15.5 21Z"/><path d="M4.5 8 2.2 14M4.5 8 6.8 14M19.5 8 17.2 14M19.5 8 21.8 14"/><path d="M1.8 14H7.2A2.7 2.2 0 0 1 1.8 14ZM16.8 14H22.2A2.7 2.2 0 0 1 16.8 14Z"/></symbol>
+  <symbol id="ikon-wajah-senang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="M8 10Q9 8.6 10 10M14 10Q15 8.6 16 10"/><path d="M7.8 13.4H16.2A4.2 4.2 0 0 1 7.8 13.4Z" fill="currentColor"/></symbol>
+  <symbol id="ikon-wajah-biasa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><circle cx="9" cy="9.9" r=".9" fill="currentColor"/><circle cx="15" cy="9.9" r=".9" fill="currentColor"/><path d="M9 15.2H15"/></symbol>
+  <symbol id="ikon-wajah-lelah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="M7.6 10.4Q9 11.6 10.4 10.4M13.6 10.4Q15 11.6 16.4 10.4"/><ellipse cx="12" cy="15.6" rx="1.4" ry="1.7"/></symbol>
+  <symbol id="ikon-wajah-cemas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="M7.6 8.9 10.2 7.8M16.4 8.9 13.8 7.8"/><circle cx="9" cy="11" r=".9" fill="currentColor"/><circle cx="15" cy="11" r=".9" fill="currentColor"/><path d="M8.6 15.8Q9.5 14.6 10.3 15.8T12 15.8 13.7 15.8 15.4 15.8"/></symbol>
+  <symbol id="ikon-wajah-sedih" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/><path d="M8.8 16.2Q12 13.4 15.2 16.2"/></symbol>
+  <symbol id="ikon-wajah-kesal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="M7.6 7.9 10.2 9M16.4 7.9 13.8 9"/><circle cx="9" cy="11" r=".9" fill="currentColor"/><circle cx="15" cy="11" r=".9" fill="currentColor"/><path d="M9.2 15.6 14.8 15"/></symbol>
+  <use href="#ikon-hak" x="8" y="8" width="48" height="48" color="#1F4FA3"/>
+  <use href="#ikon-kewajiban" x="72" y="8" width="48" height="48" color="#A64B0A"/>
+  <use href="#ikon-neraca" x="136" y="8" width="48" height="48" color="#0E6B68"/>
+  <use href="#ikon-wajah-senang" x="8" y="72" width="48" height="48" color="#1F2328"/>
+  <use href="#ikon-wajah-biasa" x="72" y="72" width="48" height="48" color="#1F2328"/>
+  <use href="#ikon-wajah-lelah" x="136" y="72" width="48" height="48" color="#1F2328"/>
+  <use href="#ikon-wajah-cemas" x="8" y="136" width="48" height="48" color="#1F2328"/>
+  <use href="#ikon-wajah-sedih" x="72" y="136" width="48" height="48" color="#1F2328"/>
+  <use href="#ikon-wajah-kesal" x="136" y="136" width="48" height="48" color="#1F2328"/>
+</svg>
