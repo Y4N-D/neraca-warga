@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <g id="logo" stroke-linecap="round" stroke-linejoin="round">
+    <g id="lengan" data-bagian="lengan" fill="var(--warna-seimbang, #0E6B68)" stroke="var(--warna-seimbang, #0E6B68)">
+      <rect x="10" y="40" width="100" height="10" rx="5" stroke="none"/>
+      <g id="piring-kiri" data-bagian="piring-kiri">
+        <path d="M19 45 8 76M19 45 30 76" fill="none" stroke-width="4"/>
+        <path d="M2 75H36A17 12 0 0 1 2 75Z" fill="var(--warna-kewajiban, #A64B0A)" stroke="none"/>
+      </g>
+      <g id="piring-kanan" data-bagian="piring-kanan">
+        <path d="M101 45 90 76M101 45 112 76" fill="none" stroke-width="4"/>
+        <path d="M84 75H118A17 12 0 0 1 84 75Z" fill="var(--warna-hak, #1F4FA3)" stroke="none"/>
+      </g>
+    </g>
+    <g id="tiang" data-bagian="tiang" fill="var(--warna-seimbang, #0E6B68)">
+      <rect x="55" y="20" width="10" height="86" rx="5"/>
+      <path d="M34 114C34 105 45 100 60 100S86 105 86 114Z"/>
+      <circle cx="60" cy="45" r="8"/>
+      <circle cx="60" cy="17" r="10"/>
+    </g>
+  </g>
+</svg>
