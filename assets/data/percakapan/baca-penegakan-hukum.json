@@ -1,0 +1,143 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.5 Bagian 4", "halaman": "baca-penegakan-hukum", "bagian": 4,
+  "potongan": ["rb4-p1", "rb4-lembaga", "rb4-peradilan", "rb4-siapa", "rb4-tutup"],
+  "potonganPanjang": ["rb4-lembaga", "rb4-peradilan"],
+  "penutup": {
+    "kode": "RB-PENUTUP", "status": "draf",
+    "isian": { "n": "naskah.bagian" },
+    "nara": [{ "teks": "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya." }]
+  },
+  "kartu": [
+    {
+      "id": "N-RB4-01", "judul": "Cukupkah ditulis saja?", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Hak dan kewajiban sudah diatur dalam UUD NRI Tahun 1945. Menurutmu, apakah itu sudah cukup?" }],
+          "pilihan": [
+            {
+              "id": "perlu-ditegakkan", "label": "Belum, perlu ada yang menegakkannya", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Paragraf berikut menyebut siapa saja yang dibutuhkan." }]
+            },
+            {
+              "id": "sudah-cukup", "label": "Sudah cukup", "nilai": "belum",
+              "tanggapan": [{ "teks": "Aturan saja belum cukup bila tidak ditegakkan. Paragraf berikut menjelaskannya." }]
+            },
+            {
+              "id": "belum-tahu", "label": "Aku belum tahu", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Ayo cari tahu di paragraf berikut." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb4-p1"], "lanjut": "N-RB4-02"
+    },
+    {
+      "id": "N-RB4-02", "judul": "Siapa yang mengadili?", "p": 0, "status": "draf",
+      "isian": { "pilihan": "pilihan.label" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Coba tebak: siapa yang memeriksa, mengadili, dan memutus perkara di pengadilan?" }],
+          "pilihan": [
+            {
+              "id": "polisi", "label": "Polisi", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Yang mengadili adalah hakim. Bandingkan peran {pilihan} di tabel berikut." }]
+            },
+            {
+              "id": "jaksa", "label": "Jaksa", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Yang mengadili adalah hakim. Bandingkan peran {pilihan} di tabel berikut." }]
+            },
+            {
+              "id": "hakim", "label": "Hakim", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Lihat tabel berikut untuk peran yang lain." }]
+            },
+            {
+              "id": "advokat", "label": "Advokat", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Yang mengadili adalah hakim. Bandingkan peran {pilihan} di tabel berikut." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb4-lembaga"], "lanjut": "N-RB4-03"
+    },
+    {
+      "id": "N-RB4-03", "judul": "Kekuasaan kehakiman", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurutmu, siapa yang melakukan kekuasaan kehakiman di Indonesia?" }],
+          "pilihan": [
+            {
+              "id": "ma-mk", "label": "Mahkamah Agung dan Mahkamah Konstitusi", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Itu tertulis dalam Pasal 24 ayat (2) UUD NRI Tahun 1945." }]
+            },
+            {
+              "id": "presiden", "label": "Presiden", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Paragraf berikut menyebut pemegangnya." }]
+            },
+            {
+              "id": "kepolisian", "label": "Kepolisian", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Kepolisian bertugas memelihara keamanan dan ketertiban masyarakat. Paragraf berikut menyebut pemegang kekuasaan kehakiman." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb4-peradilan"], "lanjut": "N-RB4-04"
+    },
+    {
+      "id": "N-RB4-04", "judul": "Cabang peradilan", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Lihat Pohon Peradilan. Berapa lingkungan peradilan yang berada di bawah Mahkamah Agung?" }],
+          "pilihan": [
+            {
+              "id": "2", "label": "2", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Hitung lagi cabangnya: peradilan umum, agama, militer, dan tata usaha negara. Jumlahnya empat." }]
+            },
+            {
+              "id": "3", "label": "3", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Hitung lagi cabangnya: peradilan umum, agama, militer, dan tata usaha negara. Jumlahnya empat." }]
+            },
+            {
+              "id": "4", "label": "4", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Ada empat: peradilan umum, agama, militer, dan tata usaha negara. Sekarang uji dirimu dengan permainan berikut." }]
+            },
+            {
+              "id": "5", "label": "5", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Hitung lagi cabangnya: peradilan umum, agama, militer, dan tata usaha negara. Jumlahnya empat." }]
+            }
+          ],
+          "buka": ["rb4-siapa"]
+        },
+        { "jenis": "tunggu", "elemen": "nw-siapa", "peristiwa": "nw:selesai" }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-RB4-05"
+    },
+    {
+      "id": "N-RB4-05", "judul": "Peran kita", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Terakhir: setelah ada semua lembaga ini, apa peran kita sebagai warga negara?" }],
+          "pilihan": [
+            {
+              "id": "menaati", "label": "Menghormati dan menaati peraturan serta hukum", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Kotak berikut menegaskannya." }]
+            },
+            {
+              "id": "diurus-aparat", "label": "Tidak ada, semua sudah diurus aparat", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Aparat bekerja, tetapi kita tetap wajib menaati hukum. Baca kotak berikut." }]
+            },
+            {
+              "id": "menghukum-sendiri", "label": "Menghukum sendiri orang yang bersalah", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Menghukum sendiri bisa melanggar hak orang lain. Memeriksa dan memutus perkara adalah tugas hakim di pengadilan." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb4-tutup"], "lanjut": null
+    }
+  ]
+}

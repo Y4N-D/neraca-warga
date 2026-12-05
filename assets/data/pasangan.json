@@ -1,0 +1,36 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §4.2",
+  "petunjuk": { "kode": "PS-PETUNJUK", "status": "draf", "teks": "Ketuk satu **hak**, lalu ketuk **kewajiban** yang menyeimbangkannya. Jika pasangannya tepat, neraca tetap seimbang." },
+  "pasangan": [
+    {
+      "id": "PS-1", "asal": "modul", "hak": "Hak untuk hidup sehat",
+      "kewajiban": "Menjaga lingkungan, misalnya membuang sampah pada tempatnya"
+    },
+    {
+      "id": "PS-2", "asal": "modul", "hak": "Hak memperoleh pendidikan dan pengajaran",
+      "kewajiban": "Belajar dengan giat dan sungguh-sungguh"
+    },
+    {
+      "id": "PS-3", "asal": "modul", "hak": "Hak beribadah dengan tenang",
+      "kewajiban": "Menghargai teman yang berbeda agama dan keyakinan dengan tidak mengganggu ibadah mereka"
+    },
+    {
+      "id": "PS-4", "asal": "modul", "hak": "Hak menikmati kehidupan yang tertib dan aman",
+      "kewajiban": "Menaati peraturan dan hukum yang berlaku"
+    },
+    {
+      "id": "PS-5", "asal": "modul", "hak": "Hak untuk dihargai oleh teman",
+      "kewajiban": "Menghargai dan menolong teman yang membutuhkan"
+    },
+    {
+      "id": "PS-6", "asal": "modul", "hak": "Hak memperoleh kasih sayang orang tua dan keluarga",
+      "kewajiban": "Patuh, taat, dan membantu orang tua di rumah"
+    },
+    { "id": "PS-7", "asal": "adaptasi", "hak": "Hak menggunakan fasilitas umum", "kewajiban": "Merawat fasilitas umum" }
+  ],
+  "umpanBalik": {
+    "kode": "PS-UB", "status": "draf", "tepat": "Seimbang!", "belum": "Neracanya miring. Coba pasangan lain.",
+    "batasKeliru": 2, "petunjuk": "Pikirkan: apa yang harus kamu lakukan agar hak itu tetap terjaga?",
+    "selesai": "Semua pasangan seimbang. Begitulah seharusnya hak dan kewajiban dijalankan."
+  }
+}

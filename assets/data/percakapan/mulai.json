@@ -1,0 +1,301 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.3 (dengan §2.2, §2.4, §2.5)", "halaman": "mulai", "potongan": [],
+  "kartu": [
+    {
+      "id": "N-MUL-01", "judul": "Cek Perasaan", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih", "komponen": "nw-cek-perasaan", "perasaan": true,
+          "nara": [
+            { "teks": "Sebelum belajar, aku ingin tahu kabarmu. Bagaimana perasaanmu hari ini?" },
+            { "teks": "Pilihanmu tidak disimpan dan tidak dikirim ke mana pun.", "gaya": "keterangan" }
+          ],
+          "pilihan": [
+            {
+              "id": "P-01", "label": "Senang", "nilai": "pendapat", "pose": "menyapa",
+              "tanggapan": [{ "teks": "Asyik! Bawa semangat itu ke stasiun berikutnya." }]
+            },
+            {
+              "id": "P-02", "label": "Biasa saja", "nilai": "pendapat", "pose": "menyapa",
+              "tanggapan": [{ "teks": "Tidak apa-apa. Siapa tahu kegiatan hari ini membuatmu penasaran." }]
+            },
+            {
+              "id": "P-03", "label": "Lelah", "nilai": "pendapat", "pose": "empati",
+              "tanggapan": [{ "teks": "Terima kasih sudah jujur. Tarik napas sebentar; kamu boleh belajar pelan-pelan." }]
+            },
+            {
+              "id": "P-04", "label": "Cemas", "nilai": "pendapat", "pose": "empati",
+              "tanggapan": [
+                { "teks": "Wajar merasa cemas. Kalau ada yang mengganggu pikiranmu, kamu bisa bercerita kepada guru atau guru BK." },
+                { "tautan": { "label": "Butuh bantuan?", "href": "#butuh-bantuan" } }
+              ]
+            },
+            {
+              "id": "P-05", "label": "Sedih", "nilai": "pendapat", "pose": "empati",
+              "tanggapan": [
+                { "teks": "Terima kasih sudah memberi tahu. Kamu tidak sendirian; ceritakan kepada guru, guru BK, atau orang tua jika kamu mau." },
+                { "tautan": { "label": "Butuh bantuan?", "href": "#butuh-bantuan" } }
+              ]
+            },
+            {
+              "id": "P-06", "label": "Kesal", "nilai": "pendapat", "pose": "empati",
+              "tanggapan": [
+                { "teks": "Perasaan kesal itu wajar. Coba tarik napas pelan tiga kali. Jika perlu, bicarakan dengan orang dewasa yang kamu percaya." },
+                { "tautan": { "label": "Butuh bantuan?", "href": "#butuh-bantuan" } }
+              ]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-02"
+    },
+    {
+      "id": "N-MUL-02", "judul": "Ajakan pemanasan", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kita pemanasan dulu. Aku sebut satu hal, kamu tentukan: hak, kewajiban, atau keduanya. Siap?" }],
+          "pilihan": [
+            {
+              "id": "siap", "label": "Siap!", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Ayo mulai! Ingat aturan tangan: kanan untuk hak, kiri untuk kewajiban, kedua tangan untuk keduanya." }]
+            },
+            {
+              "id": "caranya", "label": "Bagaimana caranya?", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Baca pernyataannya, lalu ketuk satu tombol. Hak di kanan, kewajiban di kiri, keduanya di tengah. Sama seperti angkat tangan di kelas." }]
+            }
+          ]
+        },
+        { "jenis": "tunggu", "elemen": "nw-hak-kewajiban", "peristiwa": "nw:selesai" }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-03"
+    },
+    {
+      "id": "N-MUL-03", "judul": "Mengamati neraca", "p": 0, "status": "draf",
+      "isian": { "benar": "peristiwa.benar" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kamu menjawab {benar} dari 14 pernyataan dengan tepat. Sekarang lihat neracanya. Bagaimana keadaannya?" }],
+          "pilihan": [
+            {
+              "id": "seimbang", "label": "Seimbang", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. Hak dan kewajiban selalu berpasangan." }]
+            },
+            {
+              "id": "miring-hak", "label": "Miring ke hak", "nilai": "belum",
+              "tanggapan": [{ "teks": "Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya." }]
+            },
+            {
+              "id": "miring-kewajiban", "label": "Miring ke kewajiban", "nilai": "belum",
+              "tanggapan": [{ "teks": "Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.", "asal": "modul", "gaya": "kutipan" }]
+        }
+      ],
+      "tombol": [
+        { "label": "Main lagi", "tindakan": { "jenis": "mulai", "elemen": "nw-hak-kewajiban" } },
+        { "label": "Lanjut", "tindakan": { "jenis": "lanjut" } }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-04"
+    },
+    {
+      "id": "N-MUL-04", "judul": "Dua misi", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "teks": "Hari ini ada dua misi untukmu." },
+            {
+              "daftar": [
+                { "label": "Misi 1", "teks": "membedah sebuah kasus: hak siapa yang terganggu, kewajiban apa yang diabaikan, dan pasal UUD NRI Tahun 1945 mana yang terkait;" },
+                { "label": "Misi 2", "teks": "mengusulkan minimal dua upaya yang adil bagi semua pihak, termasuk mendukung penegakan hukum." }
+              ]
+            },
+            { "teks": "Misi mana yang menurutmu paling menantang?" }
+          ],
+          "pilihan": [
+            {
+              "id": "misi1", "label": "Misi 1: membedah kasus", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Membedah kasus memang butuh ketelitian. Tenang, ada petunjuk di setiap langkah." }]
+            },
+            {
+              "id": "misi2", "label": "Misi 2: mengusulkan upaya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Mengusulkan upaya yang adil memang menantang. Kita akan berlatih bersama kelompokmu." }]
+            },
+            {
+              "id": "keduanya", "label": "Dua-duanya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Berarti kamu siap ditantang. Kita kerjakan satu per satu." }]
+            },
+            {
+              "id": "belum-tahu", "label": "Belum tahu", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tidak apa-apa. Kamu akan tahu setelah mencobanya." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Aku catat pilihanmu. Di stasiun Uji, kita lihat lagi hasilnya." }]
+        }
+      ],
+      "simpan": "misiMenantang", "buka": [], "lanjut": "N-MUL-05"
+    },
+    {
+      "id": "N-MUL-05", "judul": "Pemantik 1a (sensitif)", "p": 0, "status": "draf", "sensitif": true,
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "teks": "Sekarang ada tiga pertanyaan dari gurumu. Satu hal penting dulu:" },
+            { "teks": "Kamu tidak perlu menceritakan pengalaman pribadi sebagai korban, baik di sini maupun di depan kelas. Jika ingin bercerita, sampaikan secara pribadi kepada guru atau guru BK.", "asal": "adaptasi" },
+            { "teks": "Pernahkah kamu melihat atau mendengar peristiwa perundungan, baik di sekolah maupun di media sosial?", "asal": "modul" }
+          ],
+          "pilihan": [
+            {
+              "id": "pernah", "label": "Pernah", "nilai": "pendapat", "pose": "empati",
+              "tanggapan": [
+                { "teks": "Terima kasih sudah jujur. Kamu tidak perlu menceritakan siapa atau di mana. Kalau peristiwa itu masih mengganggumu, ceritakan kepada guru atau guru BK." },
+                { "tautan": { "label": "Butuh bantuan?", "href": "#butuh-bantuan" } }
+              ]
+            },
+            {
+              "id": "belum-pernah", "label": "Belum pernah", "nilai": "pendapat", "pose": "empati",
+              "tanggapan": [{ "teks": "Syukurlah. Perundungan bisa terjadi di mana saja, termasuk di media sosial. Jadi, kita perlu mengenalinya." }]
+            },
+            {
+              "id": "tidak-menjawab", "label": "Tidak ingin menjawab", "nilai": "pendapat", "pose": "empati",
+              "tanggapan": [
+                { "teks": "Tidak apa-apa. Kamu boleh tidak menjawab." },
+                { "tautan": { "label": "Butuh bantuan?", "href": "#butuh-bantuan" } }
+              ]
+            }
+          ],
+          "modeKelas": {
+            "jenis": "info",
+            "naraTambahan": [{ "teks": "Renungkan dalam hati saja. Kamu tidak perlu menjawab." }],
+            "tombol": "Lanjut"
+          }
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-06"
+    },
+    {
+      "id": "N-MUL-06", "judul": "Pemantik 1b", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "teks": "Bayangkan sebuah peristiwa perundungan." },
+            { "teks": "Hak siapa yang terganggu dalam peristiwa itu?", "asal": "modul" }
+          ],
+          "pilihan": [
+            {
+              "id": "korban", "label": "Hak korban", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat. Korban kehilangan rasa aman dan martabatnya direndahkan." }]
+            },
+            {
+              "id": "sekitar", "label": "Hak semua orang di sekitarnya", "nilai": "sebagian",
+              "tanggapan": [{ "teks": "Ada benarnya. Teman yang melihat pun bisa merasa tidak aman. Namun, yang paling terganggu adalah hak korban atas rasa aman dan martabatnya." }]
+            },
+            {
+              "id": "bercanda", "label": "Tidak ada, itu hanya bercanda", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Candaan yang membuat orang lain malu dan tertekan bukan lagi candaan. Hak korban atas rasa aman dan martabatnya terganggu." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Perundungan merupakan tindakan tidak terpuji dan termasuk pelanggaran hak asasi manusia.", "asal": "modul", "gaya": "kutipan" }]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-07"
+    },
+    {
+      "id": "N-MUL-07", "judul": "Pemantik 2", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Apa yang akan terjadi apabila setiap orang hanya menuntut haknya tanpa melaksanakan kewajibannya?", "asal": "modul" }],
+          "pilihan": [
+            {
+              "id": "senang", "label": "Semua orang jadi lebih senang", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Bayangkan semua orang menuntut, tetapi tidak ada yang mau menjalankan kewajiban." }]
+            },
+            {
+              "id": "konflik", "label": "Muncul pertikaian dan konflik", "nilai": "tepat",
+              "tanggapan": [
+                { "teks": "Tepat!" },
+                { "syarat": "selesai:N-BER-01", "teks": "Seperti aku tadi di Beranda: kalau satu sisi terus diisi, aku miring.", "cadangan": "Seperti neraca: kalau satu sisi terus diisi, neraca miring." }
+              ]
+            },
+            {
+              "id": "sama", "label": "Tidak ada bedanya", "nilai": "belum",
+              "tanggapan": [{ "teks": "Hmm, belum pas. Hak seseorang hanya terjaga bila orang lain menjalankan kewajibannya." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan.", "asal": "modul", "gaya": "kutipan" }]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-08"
+    },
+    {
+      "id": "N-MUL-08", "judul": "Pemantik 3", "p": 0, "status": "draf",
+      "isian": { "gema pilihan": { "sumber": "jawaban", "ubah": "daftar" } },
+      "langkah": [
+        {
+          "jenis": "tanya-banyak",
+          "nara": [
+            { "teks": "Siapa saja yang berperan agar hak setiap warga negara dapat terpenuhi?", "asal": "modul" },
+            { "teks": "Boleh pilih lebih dari satu." }
+          ],
+          "pilihan": [
+            { "id": "diri-sendiri", "label": "Diri sendiri" },
+            { "id": "teman", "label": "Teman" },
+            { "id": "guru", "label": "Guru" },
+            { "id": "orang-tua", "label": "Orang tua" },
+            { "id": "pemerintah", "label": "Pemerintah" },
+            { "id": "aparat", "label": "Aparat penegak hukum" }
+          ],
+          "aturan": [
+            { "syarat": "semua", "tanggapan": [{ "teks": "Lengkap! Semua pihak berperan, termasuk dirimu sendiri." }] },
+            {
+              "syarat": "tidak-memilih:diri-sendiri",
+              "tanggapan": [
+                { "teks": "Jangan lupakan dirimu sendiri!" },
+                { "teks": "Kita sebagai warga negara dapat berpartisipasi menegakkan hak dan kewajiban dengan berusaha menaati norma dan peraturan yang berlaku dalam masyarakat.", "asal": "modul", "gaya": "kutipan" }
+              ]
+            },
+            {
+              "syarat": "tidak-memilih:pemerintah",
+              "tanggapan": [{ "teks": "Pilihan bagus. Negara juga berperan, misalnya lewat lembaga dan aparat penegak hukum. Kita akan membacanya di Ruang Baca bagian 4." }]
+            },
+            {
+              "syarat": "tidak-memilih:aparat",
+              "tanggapan": [{ "teks": "Pilihan bagus. Negara juga berperan, misalnya lewat lembaga dan aparat penegak hukum. Kita akan membacanya di Ruang Baca bagian 4." }]
+            },
+            {
+              "syarat": "lainnya",
+              "tanggapan": [{ "teks": "Pilihan bagus. Kamu memilih {gema pilihan}. Semakin banyak pihak yang berperan, semakin mudah hak setiap orang terpenuhi." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-MUL-09"
+    },
+    {
+      "id": "N-MUL-09", "judul": "Penutup stasiun", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Pemanasan selesai! Berikutnya kita amati apa yang terjadi di sekitar kita. Mau langsung ke Amati, atau membaca Ruang Baca dulu?" }],
+          "pilihan": [
+            {
+              "id": "amati", "label": "Ayo, ke Amati!", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "amati.html" }
+            },
+            {
+              "id": "ruang-baca", "label": "Aku mau membaca Ruang Baca dulu", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "ruang-baca.html" }
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

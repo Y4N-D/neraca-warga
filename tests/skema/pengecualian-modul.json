@@ -1,0 +1,20 @@
+{
+  "versi": 1,
+  "pengecualian": [
+    {
+      "teks": "Perkelahian massal antarkelompok, misalnya antarpelajar, yang mengganggu keamanan dan ketertiban.",
+      "alasan": "Tabel glosarium: kata 'tawuran' di kolom kiri tersisip ke tengah kalimat pada kedua teks ekstraksi.",
+      "halamanPdf": 38, "diperiksa": "2026-12-04"
+    },
+    {
+      "teks": "Bagian materi mana yang masih sulit kamu pahami dan bantuan apa yang kamu perlukan?",
+      "alasan": "Tabel refleksi dua kolom: pertanyaan e untuk guru tersisip ke tengah kalimat pada kedua teks ekstraksi.",
+      "halamanPdf": 12, "diperiksa": "2026-12-04"
+    },
+    {
+      "teks": "Mengidentifikasi hak yang terganggu dan kewajiban yang diabaikan dalam kasus secara tepat",
+      "alasan": "Tabel KKTP tiga kolom: teks kolom Tujuan Pembelajaran dan Bukti dan Instrumen tersisip ke tengah kalimat pada kedua teks ekstraksi.",
+      "halamanPdf": 11, "diperiksa": "2026-12-05"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §12",
+  "lencana": [
+    {
+      "id": "siap-belajar", "kode": "LCN-siap-belajar", "status": "draf", "nama": "Siap Belajar",
+      "syaratTeks": "Menyelesaikan permainan Hak atau Kewajiban?", "pemicu": ["selesai:nw-hak-kewajiban"]
+    },
+    {
+      "id": "pengamat-jeli", "kode": "LCN-pengamat-jeli", "status": "draf", "nama": "Pengamat Jeli",
+      "syaratTeks": "Mengungkap grafik dan mengisi tanggapan awal",
+      "pemicu": ["terungkap:nw-grafik-tebak", "isi:amati.tanggapan"]
+    },
+    {
+      "id": "detektif-kasus", "kode": "LCN-detektif-kasus", "status": "draf", "nama": "Detektif Kasus",
+      "syaratTeks": "Menyelesaikan ringkasan satu LKPD", "pemicu": ["selesai:nw-lkpd"]
+    },
+    {
+      "id": "penguji-diri", "kode": "LCN-penguji-diri", "status": "draf", "nama": "Penguji Diri",
+      "syaratTeks": "Menyelesaikan kuis", "pemicu": ["selesai:nw-kuis"]
+    },
+    {
+      "id": "perenung-bijak", "kode": "LCN-perenung-bijak", "status": "draf", "nama": "Perenung Bijak",
+      "syaratTeks": "Mengisi refleksi a–d",
+      "pemicu": ["isi:renungkan.a", "isi:renungkan.b", "isi:renungkan.c", "isi:renungkan.d"]
+    },
+    {
+      "id": "kreator-kampanye", "kode": "LCN-kreator-kampanye", "status": "draf", "nama": "Kreator Kampanye",
+      "syaratTeks": "Mencentang semua ceklis rencana karya", "pemicu": ["lengkap:berkarya.ceklis"]
+    },
+    {
+      "id": "penjelajah-pasal", "kode": "LCN-penjelajah-pasal", "status": "draf", "nama": "Penjelajah Pasal",
+      "syaratTeks": "Menandai keempat bagian Ruang Baca sudah dibaca", "pemicu": ["lengkap:progres.ruangBaca"]
+    },
+    {
+      "id": "warga-seimbang", "kode": "LCN-warga-seimbang", "status": "draf", "nama": "Warga Seimbang",
+      "syaratTeks": "Mendapat semua lencana di atas", "pemicu": ["lencana:semua"]
+    }
+  ]
+}

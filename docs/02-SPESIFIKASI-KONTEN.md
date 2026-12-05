@@ -319,7 +319,7 @@ Pengantar: "Tidak ada jawaban benar atau salah di sini. Tanggapanmu akan kamu uj
 | --- | --- | --- |
 | 1. Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia | `baca-permasalahan.html` | 4 menit |
 | 2. Upaya Menghormati Hak dan Kewajiban Warga Negara | `baca-upaya.html` | 4 menit |
-| 3. Penghargaan dan Penghormatan terhadap HAM di Indonesia | `baca-ham.html` | 6 menit |
+| 3. Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia | `baca-ham.html` | 6 menit |
 | 4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban | `baca-penegakan-hukum.html` | 5 menit |
 
 ### 4.0 Pengantar bahan bacaan `[MODUL]` (tampil di hub)
@@ -387,7 +387,7 @@ Petunjuk `[DRAF]`: "Ketuk satu **hak**, lalu ketuk **kewajiban** yang menyeimban
 
 Umpan balik `[DRAF]`: tepat → "Seimbang!"; belum tepat → "Neracanya miring. Coba pasangan lain." Setelah 2 kali keliru pada hak yang sama, beri petunjuk "Pikirkan: apa yang harus kamu lakukan agar hak itu tetap terjaga?" Selesai → "Semua pasangan seimbang. Begitulah seharusnya hak dan kewajiban dijalankan."
 
-### 4.3 Bagian 3 — Penghargaan dan Penghormatan terhadap HAM di Indonesia `[MODUL]`
+### 4.3 Bagian 3 — Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia `[MODUL]`
 
 Globalisasi memunculkan kesadaran baru masyarakat dunia tentang pentingnya penghormatan terhadap hak asasi manusia (HAM). Isu HAM mendapat tempat utama dan harus direalisasikan di seluruh dunia karena HAM merupakan nilai yang bersifat universal, tidak terkecuali di Indonesia.
 

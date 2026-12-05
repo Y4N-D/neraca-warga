@@ -1,0 +1,181 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.5 Bagian 2", "halaman": "baca-upaya", "bagian": 2,
+  "potongan": ["rb2-p1a", "rb2-p1b", "rb2-p1c", "rb2-p3", "rb2-contoh", "rb2-p5"],
+  "penutup": {
+    "kode": "RB-PENUTUP", "status": "draf",
+    "isian": { "n": "naskah.bagian" },
+    "nara": [{ "teks": "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya." }]
+  },
+  "kartu": [
+    {
+      "id": "N-RB2-01", "judul": "Apa itu hak?", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurutmu, hak itu lebih dekat dengan yang mana?" }],
+          "pilihan": [
+            {
+              "id": "semestinya", "label": "Sesuatu yang semestinya kita terima atau lakukan", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Paragraf berikut memuat pengertian hak menurut Notonegoro." }]
+            },
+            {
+              "id": "beban", "label": "Beban untuk memberikan sesuatu kepada pihak lain", "nilai": "belum",
+              "tanggapan": [{ "teks": "Itu justru pengertian kewajiban. Baca paragraf berikut untuk melihat bedanya." }]
+            },
+            {
+              "id": "hadiah", "label": "Hadiah yang diberikan teman", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Hak bukan pemberian sukarela. Baca pengertiannya di paragraf berikut." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb2-p1a"], "lanjut": "N-RB2-02"
+    },
+    {
+      "id": "N-RB2-02", "judul": "Siapa yang menghormati hakku?", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kalau kamu punya hak, siapa yang wajib menghormatinya?" }],
+          "pilihan": [
+            {
+              "id": "orang-lain", "label": "Orang lain", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Seimbang! Kalimat berikut menegaskannya." }]
+            },
+            {
+              "id": "diri-sendiri", "label": "Hanya diriku sendiri", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Hakmu baru terjaga bila orang lain menghormatinya. Baca kalimat berikut." }]
+            },
+            {
+              "id": "tidak-ada", "label": "Tidak ada", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Hakmu baru terjaga bila orang lain menghormatinya. Baca kalimat berikut." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb2-p1b"], "lanjut": "N-RB2-03"
+    },
+    {
+      "id": "N-RB2-03", "judul": "Hak tanpa batas?", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kalau begitu, bolehkah kita memakai hak sebebas-bebasnya?" }],
+          "pilihan": [
+            {
+              "id": "ada-batas", "label": "Tidak, ada batasnya", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Kalimat berikut menyebut pasal yang mengatur batasnya." }]
+            },
+            {
+              "id": "boleh", "label": "Boleh, namanya juga hak", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Hak kita berbatasan dengan hak orang lain. Kalimat berikut menyebut pasalnya." }]
+            },
+            {
+              "id": "tergantung", "label": "Tergantung siapa orangnya", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Batas itu berlaku untuk setiap orang. Kalimat berikut menyebut pasalnya." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb2-p1c"], "lanjut": "N-RB2-04"
+    },
+    {
+      "id": "N-RB2-04", "judul": "Hak dan kewajibanku sebagai pelajar", "p": 0, "status": "draf",
+      "isian": {
+        "gema hak": { "sumber": "jawaban.hak", "ubah": "gema" },
+        "gema kewajiban": { "sumber": "jawaban.kewajiban", "ubah": "gema" }
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-teks", "disimpan": true,
+          "nara": [{ "teks": "Kamu seorang pelajar. Tulis satu hakmu dan satu kewajibanmu di sekolah." }],
+          "kolom": [{ "id": "hak", "label": "Hakku" }, { "id": "kewajiban", "label": "Kewajibanku" }],
+          "tanggapan": [{ "teks": "Hakmu: \"{gema hak}\". Kewajibanmu: \"{gema kewajiban}\"." }],
+          "buka": ["rb2-p3"]
+        },
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Bandingkan dengan paragraf tadi. Apakah jawabanmu mirip?" }],
+          "pilihan": [
+            {
+              "id": "mirip", "label": "Mirip", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Kamu sudah memahami hak dan kewajiban pelajar." }]
+            },
+            {
+              "id": "berbeda", "label": "Berbeda, tapi tetap benar", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Bagus. Hak dan kewajiban pelajar memang banyak. Yang penting, keduanya berpasangan." }]
+            },
+            {
+              "id": "perbaiki", "label": "Aku ingin memperbaikinya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Silakan perbaiki jawabanmu di atas. Begitulah cara belajar." }],
+              "tindakan": { "jenis": "kembali-ke-isian" }
+            }
+          ]
+        }
+      ],
+      "simpan": "jawabanPelajar", "buka": [], "lanjut": "N-RB2-05"
+    },
+    {
+      "id": "N-RB2-05", "judul": "Pasangan hak hidup sehat", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Coba tebak: hak untuk hidup sehat diimbangi kewajiban apa?" }],
+          "pilihan": [
+            {
+              "id": "lingkungan", "label": "Menjaga lingkungan, misalnya membuang sampah pada tempatnya",
+              "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Itu contoh pertama di daftar berikut." }]
+            },
+            {
+              "id": "olahraga", "label": "Rajin berolahraga", "nilai": "sebagian",
+              "tanggapan": [{ "teks": "Itu kebiasaan baik untuk dirimu. Modul memasangkannya dengan kewajiban menjaga lingkungan, misalnya membuang sampah pada tempatnya." }]
+            },
+            {
+              "id": "dokter", "label": "Pergi ke dokter setiap bulan", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Modul memasangkannya dengan kewajiban menjaga lingkungan, misalnya membuang sampah pada tempatnya." }]
+            }
+          ],
+          "buka": ["rb2-contoh"]
+        },
+        { "jenis": "tunggu", "elemen": "nw-pasangan", "peristiwa": "nw:selesai" }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-RB2-06"
+    },
+    {
+      "id": "N-RB2-06", "judul": "Kewajiban terhadap jalan", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-banyak",
+          "nara": [{ "teks": "Pemerintah membangun jalan untuk warga. Apa kewajiban kita? Pilih semua yang tepat." }],
+          "pilihan": [
+            { "id": "merawat", "label": "Merawatnya", "tepat": true },
+            { "id": "pajak", "label": "Membayar pajak", "tepat": true },
+            { "id": "mencoret", "label": "Mencoret-coret pembatas jalan" },
+            { "id": "tidak-ada", "label": "Tidak ada, itu urusan pemerintah" }
+          ],
+          "aturan": [
+            {
+              "syarat": "semua-tepat", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Kita berhak memakai jalan dan berkewajiban merawatnya. Membayar pajak juga bentuk partisipasi membangun bangsa." }]
+            },
+            {
+              "syarat": "memilih:tidak-ada", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Jalan dibangun untuk kita, jadi kita juga ikut merawatnya." }]
+            },
+            {
+              "syarat": "memilih:mencoret", "nilai": "belum",
+              "tanggapan": [{ "teks": "Hmm, belum pas. Mencoret-coret justru merusak fasilitas umum." }]
+            },
+            {
+              "syarat": "lainnya", "nilai": "sebagian",
+              "tanggapan": [{ "teks": "Hampir lengkap. Merawat jalan dan membayar pajak sama-sama kewajiban kita." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Baca paragraf terakhir berikut." }]
+        }
+      ],
+      "simpan": null, "buka": ["rb2-p5"], "lanjut": null
+    }
+  ]
+}

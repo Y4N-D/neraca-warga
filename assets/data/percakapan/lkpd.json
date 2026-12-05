@@ -1,0 +1,401 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.6", "halaman": "lkpd",
+  "dipakai": ["kasus-1", "kasus-2", "kasus-3", "kasus-4"], "potongan": [],
+  "kartu": [
+    {
+      "id": "N-LK-01", "judul": "Peran di kelompok", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L0", "saat": "masuk" },
+      "isian": { "n": "lkpd.id", "tema": "lkpd.tema" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Selamat datang di kasus {n}: {tema}. Apa peranmu di kelompok?" }],
+          "pilihan": [
+            {
+              "id": "ketua", "label": "Ketua", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Sebagai ketua, tugasmu memimpin diskusi, membagi tugas, dan menjaga waktu. Pastikan setiap anggota mendapat giliran berbicara." }]
+            },
+            {
+              "id": "notulis", "label": "Notulis", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Sebagai notulis, tugasmu menuliskan jawaban kelompok di LKPD. Tulis jawaban kalian di langkah-langkah berikut." }]
+            },
+            {
+              "id": "penyaji", "label": "Penyaji", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Sebagai penyaji, tugasmu mempresentasikan poster dan hasil diskusi. Ikuti diskusi baik-baik, ya." }]
+            },
+            {
+              "id": "pencari-informasi", "label": "Pencari informasi", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Sebagai pencari informasi, tugasmu mencari bahan di Ruang Baca dan Buku Siswa. Peta Pasal adalah alat utamamu." }]
+            }
+          ]
+        }
+      ],
+      "simpan": "peran", "buka": [],
+      "lanjut": { "lkpd": "L1" }
+    },
+    {
+      "id": "N-LK-02", "judul": "Setelah membaca kasus", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L1", "saat": "sudah-dibaca" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Coba ceritakan ulang kasusnya dalam satu kalimat kepada teman sekelompokmu. Sudah?" }],
+          "pilihan": [
+            {
+              "id": "sudah", "label": "Sudah", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Bagus! Kalian siap menganalisis." }]
+            },
+            {
+              "id": "belum-jelas", "label": "Masih ada yang belum jelas", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Baca sekali lagi pelan-pelan. Bagi tugas: setiap anggota membaca satu paragraf, lalu ceritakan kembali." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-03", "judul": "Menguji tanggapan awal", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L2", "saat": "masuk" },
+      "isian": {
+        "daftar chip hak": {
+          "sumber": "ingat.tanggapanAwal.hak", "ubah": "daftar",
+          "teks": {
+            "rasa-aman": "Hak atas rasa aman", "kehormatan": "Hak atas kehormatan dan martabat",
+            "pendidikan": "Hak mendapat pendidikan", "perlindungan-anak": "Hak anak atas perlindungan dari kekerasan",
+            "lainnya": "Lainnya (tulis sendiri)"
+          }
+        }
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "syarat": "ada:ingat.tanggapanAwal.hak", "teks": "Di stasiun Amati, kamu memilih hak yang terganggu: {daftar chip hak}.", "cadangan": "Di stasiun Amati, kamu sudah memikirkan hak yang terganggu dalam peristiwa kekerasan." },
+            { "teks": "Apakah pilihan itu cocok untuk kasus ini?" }
+          ],
+          "pilihan": [
+            {
+              "id": "cocok", "label": "Cocok", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Bagus, jadikan titik awal jawaban kalian." }]
+            },
+            {
+              "id": "sebagian", "label": "Sebagian cocok", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Kasus ini mungkin melibatkan hak lain juga. Pertimbangkan semua pihak yang dirugikan." }]
+            },
+            {
+              "id": "tidak", "label": "Tidak cocok", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Wajar, setiap kasus berbeda. Itulah gunanya menyelidiki. Cari hak lainnya di Peta Pasal 28A–28J." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-04", "judul": "Memeriksa L2", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L2", "saat": "lanjut" },
+      "isian": { "label isian tambahan": "lkpd.isianTambahanL2", "gema": { "sumber": "lkpd.L2", "ubah": "gema" } },
+      "langkah": [
+        {
+          "jenis": "periksa",
+          "aturan": [
+            {
+              "syarat": "kolomKosong",
+              "tanggapan": [{ "teks": "Kolom hak yang terganggu masih kosong. Mau mengisinya dulu?" }],
+              "pilihan": [
+                {
+                  "id": "isi-dulu", "label": "Isi dulu", "nilai": "pendapat",
+                  "tindakan": { "jenis": "kembali-ke-isian" }
+                },
+                { "id": "lanjut-saja", "label": "Lanjut saja", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
+              ]
+            },
+            {
+              "syarat": "isianTambahanKosong",
+              "tanggapan": [{ "teks": "Isian {label isian tambahan} masih kosong. Mau mengisinya dulu?" }],
+              "pilihan": [
+                {
+                  "id": "isi-dulu", "label": "Isi dulu", "nilai": "pendapat",
+                  "tindakan": { "jenis": "kembali-ke-isian" }
+                },
+                { "id": "lanjut-saja", "label": "Lanjut saja", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
+              ]
+            },
+            {
+              "syarat": "lainnya",
+              "tanggapan": [{ "teks": "Kalian menulis: \"{gema}\". Sudahkah kalian menyebut siapa pemilik hak itu?" }],
+              "pilihan": [
+                {
+                  "id": "sudah", "label": "Sudah", "nilai": "pendapat",
+                  "tanggapan": [{ "teks": "Bagus! Lanjut ke kewajiban." }]
+                },
+                {
+                  "id": "belum", "label": "Belum", "nilai": "pendapat",
+                  "tanggapan": [{ "teks": "Tambahkan pemilik haknya, misalnya korban atau warga." }]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kejujuran": [{ "teks": "Aku hanya memeriksa kelengkapan, bukan ketepatan isi. Ketepatan dibahas bersama gurumu." }],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-05", "judul": "Memeriksa L3", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L3", "saat": "lanjut" },
+      "isian": { "gema": { "sumber": "lkpd.L3", "ubah": "gema" } },
+      "langkah": [
+        {
+          "jenis": "periksa",
+          "aturan": [
+            {
+              "syarat": "kolomKosong",
+              "tanggapan": [{ "teks": "Kolom kewajiban yang diabaikan masih kosong. Mau mengisinya dulu?" }],
+              "pilihan": [
+                {
+                  "id": "isi-dulu", "label": "Isi dulu", "nilai": "pendapat",
+                  "tindakan": { "jenis": "kembali-ke-isian" }
+                },
+                { "id": "lanjut-saja", "label": "Lanjut saja", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
+              ]
+            },
+            {
+              "syarat": "lainnya",
+              "tanggapan": [{ "teks": "Kalian menulis: \"{gema}\". Apakah kewajiban itu berpasangan dengan hak yang kalian tulis tadi?" }],
+              "pilihan": [
+                {
+                  "id": "ya", "label": "Ya", "nilai": "pendapat",
+                  "tanggapan": [{ "teks": "Seimbang! Begitulah hak dan kewajiban: selalu berpasangan." }]
+                },
+                {
+                  "id": "belum-yakin", "label": "Belum yakin", "nilai": "pendapat",
+                  "tanggapan": [
+                    { "teks": "Ingat:" },
+                    { "teks": "Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.", "asal": "modul", "gaya": "kutipan" },
+                    { "teks": "Kewajiban siapa yang seharusnya menjaga hak itu?" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-06", "judul": "Memeriksa L4 (pasal)", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L4", "saat": "lanjut" },
+      "isian": { "daftar": { "sumber": "periksa.daftar", "ubah": "daftar" }, "n": "lkpd.jumlahPasal" },
+      "langkah": [
+        {
+          "jenis": "periksa",
+          "aturan": [
+            {
+              "syarat": "pasalKosong",
+              "tanggapan": [{ "teks": "Kalian belum memilih pasal. Buka Peta Pasal, lalu pilih pasal yang paling sesuai." }],
+              "pilihan": [
+                {
+                  "id": "buka-peta", "label": "Buka Peta Pasal", "nilai": "pendapat",
+                  "tindakan": { "jenis": "buka-peta-pasal" }
+                },
+                { "id": "lanjut-saja", "label": "Lanjut saja", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
+              ]
+            },
+            {
+              "syarat": "alasanKosong",
+              "tanggapan": [{ "teks": "Pasal {daftar} belum diberi alasan. Tulis satu kalimat alasan untuk setiap pasal." }]
+            },
+            {
+              "syarat": "tanpaPasalHak",
+              "tanggapan": [{ "teks": "Pertanyaan petunjuk: pasal mana yang menjamin hak pihak yang dirugikan? Lihat Pasal 28A sampai dengan 28I." }]
+            },
+            {
+              "syarat": "tanpaPasalKewajiban",
+              "tanggapan": [{ "teks": "Pertanyaan petunjuk: pasal mana yang mengatur kewajiban menghormati hak orang lain? Baca lagi Pasal 28J." }]
+            },
+            {
+              "syarat": "satuPasal",
+              "tanggapan": [{ "teks": "Satu pasal sudah bagus. Rubrik memberi nilai lebih tinggi bila kalian mengaitkan dua pasal atau lebih. Mau menambah satu?" }],
+              "pilihan": [
+                {
+                  "id": "tambah", "label": "Tambah pasal", "nilai": "pendapat",
+                  "tindakan": { "jenis": "buka-peta-pasal" }
+                },
+                { "id": "cukup", "label": "Cukup", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
+              ]
+            },
+            {
+              "syarat": "lainnya",
+              "tanggapan": [{ "teks": "Mantap! {n} pasal, ada yang tentang hak dan ada yang tentang kewajiban." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-07", "judul": "Memeriksa L5 (dampak)", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L5", "saat": "lanjut" },
+      "isian": { "daftar pihak": { "sumber": "periksa.daftarPihak", "ubah": "daftar" } },
+      "langkah": [
+        {
+          "jenis": "periksa",
+          "aturan": [
+            {
+              "syarat": "pihakDampakKosong",
+              "tanggapan": [{ "teks": "Dampak bagi {daftar pihak} belum diisi." }],
+              "pilihan": [
+                {
+                  "id": "isi-dulu", "label": "Isi dulu", "nilai": "pendapat",
+                  "tindakan": { "jenis": "kembali-ke-isian" }
+                },
+                { "id": "lanjut-saja", "label": "Lanjut saja", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
+              ]
+            },
+            {
+              "syarat": "lainnya",
+              "tanggapan": [{ "teks": "Semua pihak sudah kalian pikirkan. Satu pertanyaan lagi: apa yang terjadi jika masalah ini dibiarkan?" }],
+              "pilihan": [
+                {
+                  "id": "sudah", "label": "Sudah kami bahas", "nilai": "pendapat",
+                  "tanggapan": [{ "teks": "Bagus! Kalian memikirkan akibatnya." }]
+                },
+                {
+                  "id": "belum", "label": "Belum", "nilai": "pendapat",
+                  "tanggapan": [
+                    { "teks": "Ingat:" },
+                    { "teks": "Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan.", "asal": "modul", "gaya": "kutipan" },
+                    { "teks": "Tambahkan bila perlu." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-08", "judul": "Memeriksa L6 (upaya)", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L6", "saat": "lanjut" },
+      "isian": {
+        "daftar pihak": { "sumber": "periksa.daftarPihak", "ubah": "daftar" },
+        "semua pihak upaya": { "sumber": "lkpd.pihakUpaya", "ubah": "daftar" },
+        "n": "lkpd.jumlahUpaya"
+      },
+      "langkah": [
+        {
+          "jenis": "periksa",
+          "aturan": [
+            {
+              "syarat": "pihakUpayaBelum",
+              "tanggapan": [{ "teks": "Upaya untuk {daftar pihak} belum ada. Pertanyaan meminta upaya dari {semua pihak upaya}." }]
+            },
+            {
+              "syarat": "tanpaPenegakanHukum",
+              "tanggapan": [{ "teks": "Belum ada upaya yang mendukung penegakan hukum. Lihat peran lembaga dan aparat di Ruang Baca bagian 4." }]
+            },
+            {
+              "syarat": "lainnya",
+              "tanggapan": [{ "teks": "Lengkap! {n} upaya, semua pihak tercakup, dan ada dukungan penegakan hukum. Apakah upaya kalian adil bagi semua pihak, termasuk korban dan pelaku?" }],
+              "pilihan": [
+                {
+                  "id": "ya", "label": "Ya", "nilai": "pendapat",
+                  "tanggapan": [{ "teks": "Seimbang! Upaya yang adil menjaga hak semua orang." }]
+                },
+                {
+                  "id": "belum-yakin", "label": "Belum yakin", "nilai": "pendapat",
+                  "tanggapan": [{ "teks": "Diskusikan sebentar: apa yang dirasakan setiap pihak jika upaya itu dijalankan?" }]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-09", "judul": "Judul poster", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L8", "saat": "lanjut" },
+      "syarat": "ada:lkpd.judulPoster",
+      "isian": { "gema": { "sumber": "lkpd.judulPoster", "ubah": "gema" } },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "syarat": "sama:ingat.peran=penyaji", "teks": "Kamu penyajinya. Waktu presentasi 4 menit dan tanggapan 2 menit.", "cadangan": "Penyaji kelompokmu akan mempresentasikan poster ini." },
+            { "teks": "Judul postermu: \"{gema}\". Apakah judul itu singkat dan mengajak?" }
+          ],
+          "pilihan": [
+            {
+              "id": "ya", "label": "Ya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Mantap! Ajakan yang singkat mudah diingat." }]
+            },
+            {
+              "id": "perbaiki", "label": "Perlu diperbaiki", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Coba mulai dengan kata ajakan, misalnya *Ayo* atau *Mari*." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-10", "judul": "Bagian tersulit", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L9", "saat": "masuk" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Dari semua langkah, bagian mana yang paling sulit bagi kelompokmu?" }],
+          "pilihan": [
+            {
+              "id": "hak-kewajiban", "label": "Menemukan hak dan kewajiban", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 1–5 stasiun Uji." }]
+            },
+            {
+              "id": "pasal", "label": "Memilih pasal", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 1–5 stasiun Uji." }]
+            },
+            {
+              "id": "dampak", "label": "Menjelaskan dampak", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 1–5 stasiun Uji." }]
+            },
+            {
+              "id": "upaya", "label": "Merumuskan upaya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Terima kasih sudah jujur. Bagian itu dilatih lagi di soal 6–10 stasiun Uji." }]
+            },
+            {
+              "id": "kerja-sama", "label": "Bekerja sama", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Kerja sama memang butuh latihan. Coba bagi tugas sesuai peran masing-masing." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Tuliskan juga di kolom kendala di bawah ini." }]
+        }
+      ],
+      "simpan": "bagianTersulit", "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-LK-11", "judul": "Ringkasan", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "pemicu": { "lkpd": "L10", "saat": "masuk" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kerja bagus, Detektif Kasus! Ringkasan siap dicetak atau disalin. Mau lanjut ke Uji sekarang?" }],
+          "pilihan": [
+            {
+              "id": "ke-uji", "label": "Ke Uji", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "uji.html" }
+            },
+            {
+              "id": "nanti", "label": "Nanti saja", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Baik. Ringkasan kalian tersimpan di perangkat ini." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

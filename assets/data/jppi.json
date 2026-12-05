@@ -1,0 +1,26 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §3.2",
+  "judul": { "teks": "Jumlah seluruh kasus kekerasan di satuan pendidikan, 2020–2025", "asal": "adaptasi" },
+  "keterangan": { "teks": "Data mencakup seluruh kasus kekerasan di satuan pendidikan, **tidak hanya perundungan**.", "asal": "adaptasi" },
+  "sumberData": { "teks": "Jaringan Pemantau Pendidikan Indonesia (JPPI) dalam detikEdu (2025, 30 Desember). *Miris! Kasus kekerasan di satuan pendidikan naik 600% dalam 6 tahun.*", "asal": "adaptasi", "href": "https://www.detik.com/edu/sekolah/d-8284613/miris-kasus-kekerasan-di-satuan-pendidikan-naik-600-dalam-6-tahun" },
+  "data": [
+    { "tahun": 2020, "kasus": 91 },
+    { "tahun": 2021, "kasus": 142 },
+    { "tahun": 2022, "kasus": 194 },
+    { "tahun": 2023, "kasus": 285 },
+    { "tahun": 2024, "kasus": 573 },
+    { "tahun": 2025, "kasus": 641 }
+  ],
+  "tebak": {
+    "kode": "JPPI-TEBAK", "status": "draf",
+    "pertanyaan": "Pada 2020 tercatat 91 kasus. Menurutmu, berapa kasus pada 2025?",
+    "geser": { "min": 0, "max": 1000, "langkah": 10, "awal": 100 },
+    "labelNilai": "Tebakanku: {n} kasus", "tombol": "Lihat kenyataannya",
+    "respons": [
+      { "min": 591, "max": 691, "teks": "Tebakanmu sangat dekat! Tercatat 641 kasus pada 2025." },
+      { "min": 0, "max": 590, "teks": "Kenyataannya lebih banyak: 641 kasus. Jumlah itu sekitar tujuh kali lipat dibanding 2020." },
+      { "min": 692, "max": 1000, "teks": "Tebakanmu lebih tinggi. Tercatat 641 kasus, sekitar tujuh kali lipat dibanding 2020." }
+    ],
+    "pertanyaanLanjutan": { "teks": "Menurutmu, hak siapa yang terganggu ketika kekerasan terjadi di sekolah?", "gulir": "#tanggapan-awal" }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §5.2, §5.4–§5.11",
+  "peran": {
+    "butir": [
+      {
+        "id": "ketua", "nama": "Ketua", "asal": "modul",
+        "tugas": { "kode": "LK-PERAN-ketua", "status": "draf", "asal": "baru", "teks": "Memimpin diskusi, membagi tugas, dan menjaga waktu" }
+      },
+      {
+        "id": "notulis", "nama": "Notulis", "asal": "modul",
+        "tugas": { "kode": "LK-PERAN-notulis", "status": "draf", "asal": "baru", "teks": "Menuliskan jawaban kelompok di LKPD" }
+      },
+      {
+        "id": "penyaji", "nama": "Penyaji", "asal": "modul",
+        "tugas": { "kode": "LK-PERAN-penyaji", "status": "draf", "asal": "baru", "teks": "Mempresentasikan poster dan hasil diskusi" }
+      },
+      {
+        "id": "pencari-informasi", "nama": "Pencari informasi", "asal": "modul",
+        "tugas": { "kode": "LK-PERAN-pencari-informasi", "status": "draf", "asal": "baru", "teks": "Mencari bahan di Ruang Baca dan Buku Siswa" }
+      }
+    ],
+    "keterangan": { "teks": "Guru menetapkan peran dengan memperhatikan minat kalian.", "asal": "adaptasi" }
+  },
+  "kasus": [
+    {
+      "id": 1, "asal": "modul", "tema": "Kebebasan Berekspresi di Media Sosial", "halamanBukuSiswa": "49, 55-58, dan 60",
+      "pertanyaan": ["Hak siapa yang terganggu dan kewajiban apa yang diabaikan dalam kasus tersebut? Kaitkan jawabanmu dengan pasal UUD NRI Tahun 1945!", "Apa dampak unggahan video dan komentar tersebut bagi korban, pelaku, kelas, dan sekolah?", "Rumuskan minimal dua upaya yang dapat kamu lakukan sebagai pelajar agar hak dan kewajiban dalam bermedia sosial terlaksana secara seimbang, termasuk dukungan terhadap penegakan hukum!"],
+      "labelKolom": ["Hak yang terganggu, kewajiban yang diabaikan, dan pasal UUD NRI Tahun 1945", "Dampak bagi korban, pelaku, kelas, dan sekolah", "Upaya yang dapat dilakukan sebagai pelajar"],
+      "isianTambahanL2": null, "pihakDampak": ["korban", "pelaku", "kelas", "sekolah"], "pihakUpaya": ["pelajar"],
+      "ruangBaca": ["baca-permasalahan.html#masalah-a", "baca-ham.html#peta-pasal"],
+      "rambu": {
+        "asal": "baru",
+        "butir": [
+          {
+            "kode": "RB-L1-1", "status": "draf", "aspek": "Hak terganggu",
+            "teks": "korban — perlindungan kehormatan, martabat, dan rasa aman (28G (M)); anak terlindung dari kekerasan dan diskriminasi (28B (M)); pendidikan, karena korban tidak masuk sekolah (28C (M), 31 ayat (1) (M)).",
+            "pasal": [
+              { "id": "28G", "tanda": "M" },
+              { "id": "28B", "tanda": "M" },
+              { "id": "28C", "tanda": "M" },
+              { "id": "31-1", "tanda": "M" }
+            ]
+          },
+          {
+            "kode": "RB-L1-2", "status": "draf", "aspek": "Hak yang diklaim pelaku",
+            "teks": "kebebasan mengeluarkan pendapat (28E (M)) dan berkomunikasi (28F (M)), yang tidak mutlak.",
+            "pasal": [{ "id": "28E", "tanda": "M" }, { "id": "28F", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L1-3", "status": "draf", "aspek": "Kewajiban diabaikan",
+            "teks": "menghormati HAM orang lain dan tunduk pada pembatasan undang-undang (28J (M)).",
+            "pasal": [{ "id": "28J", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L1-4", "status": "draf", "aspek": "Dampak",
+            "teks": "korban malu, tertekan, tidak masuk sekolah; pelaku terancam sanksi dan kehilangan kepercayaan; kelas terpecah dan akun kelas tercoreng; sekolah kehilangan rasa aman dan nama baik.",
+            "pasal": []
+          },
+          {
+            "kode": "RB-L1-5", "status": "draf", "aspek": "Contoh upaya",
+            "teks": "menghapus unggahan dan meminta maaf; menyusun aturan bersama akun kelas; tidak ikut berkomentar atau membagikan; melapor kepada wali kelas/guru BK lewat kanal yang aman; bila berlanjut, mendukung penanganan oleh pihak berwenang sesuai hukum.",
+            "pasal": []
+          }
+        ]
+      }
+    },
+    {
+      "id": 2, "asal": "modul", "tema": "Perundungan dan Tawuran Pelajar", "halamanBukuSiswa": "50 dan 55-60",
+      "pertanyaan": ["Hak siapa saja yang terganggu dan kewajiban apa yang diabaikan dalam kasus tersebut? Kaitkan jawabanmu dengan pasal UUD NRI Tahun 1945!", "Apa dampak perundungan dan tawuran tersebut bagi korban, pelaku, sekolah, dan masyarakat?", "Rumuskan minimal dua upaya yang dapat dilakukan siswa, sekolah, dan aparat penegak hukum agar kasus serupa tidak terulang serta hak dan kewajiban semua pihak terlaksana secara seimbang!"],
+      "labelKolom": ["Hak yang terganggu, kewajiban yang diabaikan, dan pasal UUD NRI Tahun 1945", "Dampak bagi korban, pelaku, sekolah, dan masyarakat", "Upaya siswa, sekolah, dan aparat penegak hukum"],
+      "isianTambahanL2": null, "pihakDampak": ["korban", "pelaku", "sekolah", "masyarakat"],
+      "pihakUpaya": ["siswa", "sekolah", "aparat penegak hukum"],
+      "ruangBaca": ["baca-permasalahan.html#masalah-b", "baca-ham.html#peta-pasal", "baca-penegakan-hukum.html"],
+      "rambu": {
+        "asal": "baru",
+        "butir": [
+          {
+            "kode": "RB-L2-1", "status": "draf", "aspek": "Hak terganggu",
+            "teks": "adik kelas — rasa aman dan bebas dari ancaman (28G (M)), perlindungan anak dari kekerasan (28B (M)), pendidikan (31 ayat (1) (M)); siswa yang terluka — hak hidup dan rasa aman (28A (M), 28G (M)); pemilik warung — hak milik pribadi (28H (M)).",
+            "pasal": [
+              { "id": "28G", "tanda": "M" },
+              { "id": "28B", "tanda": "M" },
+              { "id": "31-1", "tanda": "M" },
+              { "id": "28A", "tanda": "M" },
+              { "id": "28H", "tanda": "M" }
+            ]
+          },
+          {
+            "kode": "RB-L2-2", "status": "draf", "aspek": "Kewajiban diabaikan",
+            "teks": "menghormati HAM orang lain (28J (M)); menjunjung hukum (27 ayat (1) (M)).",
+            "pasal": [{ "id": "28J", "tanda": "M" }, { "id": "27-1", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L2-3", "status": "draf", "aspek": "Dampak",
+            "teks": "korban takut dan tidak bersekolah; pelaku terancam sanksi; sekolah tidak aman dan tercoreng; masyarakat dirugikan dan merasa tidak aman.",
+            "pasal": []
+          },
+          {
+            "kode": "RB-L2-4", "status": "draf", "aspek": "Contoh upaya",
+            "teks": "siswa menolak ajakan dan melapor; sekolah menyediakan kanal pelaporan yang aman, pembinaan, mediasi, dan kegiatan positif antarsekolah; aparat melakukan patroli dan menegakkan hukum; pelaku bertanggung jawab atas kerugian lewat musyawarah atau jalur hukum.",
+            "pasal": []
+          }
+        ]
+      }
+    },
+    {
+      "id": 3, "asal": "modul", "tema": "Pelanggaran Lalu Lintas oleh Pelajar", "halamanBukuSiswa": "46-48, 50, dan 60",
+      "pertanyaan": ["Hak apa yang ingin dipenuhi siswa dan orang tua, hak siapa yang terganggu, dan kewajiban apa yang diabaikan dalam kasus tersebut? Kaitkan jawabanmu dengan pasal UUD NRI Tahun 1945!", "Apa dampak pelanggaran lalu lintas tersebut bagi diri sendiri, orang lain, dan masyarakat?", "Rumuskan minimal dua upaya yang dapat dilakukan pelajar, orang tua, sekolah, dan pemerintah desa agar hak dan kewajiban semua pihak terlaksana secara seimbang, termasuk dukungan terhadap penegakan hukum!"],
+      "labelKolom": ["Hak yang ingin dipenuhi, hak yang terganggu, kewajiban yang diabaikan, dan pasal UUD NRI Tahun 1945", "Dampak bagi diri sendiri, orang lain, dan masyarakat", "Upaya pelajar, orang tua, sekolah, dan pemerintah desa"],
+      "isianTambahanL2": { "teks": "Hak yang ingin dipenuhi siswa dan orang tua", "asal": "adaptasi" },
+      "pihakDampak": ["diri sendiri", "orang lain", "masyarakat"],
+      "pihakUpaya": ["pelajar", "orang tua", "sekolah", "pemerintah desa"],
+      "ruangBaca": ["baca-permasalahan.html#masalah-c", "baca-ham.html#peta-pasal", "baca-penegakan-hukum.html"],
+      "rambu": {
+        "asal": "baru",
+        "butir": [
+          {
+            "kode": "RB-L3-1", "status": "draf", "aspek": "Hak yang ingin dipenuhi",
+            "teks": "pendidikan (31 ayat (1) (M), 28C (M)).",
+            "pasal": [{ "id": "31-1", "tanda": "M" }, { "id": "28C", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L3-2", "status": "draf", "aspek": "Hak terganggu",
+            "teks": "lansia — hak hidup dan rasa aman (28A (M), 28G (M)); pengguna jalan lain — rasa aman (28G (M)).",
+            "pasal": [{ "id": "28A", "tanda": "M" }, { "id": "28G", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L3-3", "status": "draf", "aspek": "Kewajiban diabaikan",
+            "teks": "menaati peraturan lalu lintas sebagai bentuk menjunjung hukum (27 ayat (1) (M)); menghormati hak orang lain (28J (M)).",
+            "pasal": [{ "id": "27-1", "tanda": "M" }, { "id": "28J", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L3-4", "status": "draf", "aspek": "Dampak",
+            "teks": "pengendara terluka dan terancam sanksi; korban patah tulang; masyarakat resah dan jalan tidak aman.",
+            "pasal": []
+          },
+          {
+            "kode": "RB-L3-5", "status": "draf", "aspek": "Contoh upaya",
+            "teks": "pelajar tidak mengendarai motor tanpa SIM dan berangkat bersama; orang tua mengantar bergiliran; sekolah bekerja sama dengan polisi untuk edukasi lalu lintas; pemerintah desa mengusahakan angkutan sekolah dan rambu penyeberangan.",
+            "pasal": []
+          }
+        ]
+      }
+    },
+    {
+      "id": 4, "asal": "modul", "tema": "Alih Fungsi Hutan Lindung", "halamanBukuSiswa": "46-48, 50, 57-58, dan 60",
+      "pertanyaan": ["Hak apa yang dituntut warga pembuka lahan, hak siapa yang terganggu, dan kewajiban apa yang diabaikan dalam kasus tersebut? Kaitkan jawabanmu dengan pasal UUD NRI Tahun 1945!", "Apa dampak pembukaan lahan di hutan lindung tersebut bagi warga hilir, lingkungan, dan hubungan antarwarga?", "Rumuskan minimal dua upaya yang dapat dilakukan warga, pemerintah, dan pelajar agar hak dan kewajiban semua pihak terpenuhi secara seimbang, termasuk dukungan terhadap penegakan hukum!"],
+      "labelKolom": ["Hak yang dituntut, hak yang terganggu, kewajiban yang diabaikan, dan pasal UUD NRI Tahun 1945", "Dampak bagi warga hilir, lingkungan, dan hubungan antarwarga", "Upaya warga, pemerintah, dan pelajar"],
+      "isianTambahanL2": { "teks": "Hak yang dituntut warga pembuka lahan", "asal": "adaptasi" },
+      "pihakDampak": ["warga hilir", "lingkungan", "hubungan antarwarga"],
+      "pihakUpaya": ["warga", "pemerintah", "pelajar"],
+      "ruangBaca": ["baca-permasalahan.html#masalah-d", "baca-ham.html#peta-pasal", "baca-penegakan-hukum.html"],
+      "rambu": {
+        "asal": "baru",
+        "butir": [
+          {
+            "kode": "RB-L4-1", "status": "draf", "aspek": "Hak yang dituntut",
+            "teks": "pekerjaan dan penghidupan yang layak (27 ayat (2) (M)), hak untuk bekerja (28D (M)).",
+            "pasal": [{ "id": "27-2", "tanda": "M" }, { "id": "28D", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L4-2", "status": "draf", "aspek": "Hak terganggu",
+            "teks": "lingkungan hidup yang baik dan sehat (28H ayat (1) (M)); rasa aman dan harta benda (28G (M)); hak milik pribadi (28H (M)).",
+            "pasal": [{ "id": "28H", "tanda": "M" }, { "id": "28G", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L4-3", "status": "draf", "aspek": "Kewajiban diabaikan",
+            "teks": "menghormati HAM orang lain dan tunduk pada pembatasan undang-undang tentang kawasan hutan lindung (28J (M)); menjunjung hukum (27 ayat (1) (M)).",
+            "pasal": [{ "id": "28J", "tanda": "M" }, { "id": "27-1", "tanda": "M" }]
+          },
+          {
+            "kode": "RB-L4-4", "status": "draf", "aspek": "Dampak",
+            "teks": "warga hilir kekurangan air, terkena banjir dan longsor; ekosistem dan fungsi hutan lindung rusak; hubungan warga hulu dan hilir memanas.",
+            "pasal": []
+          },
+          {
+            "kode": "RB-L4-5", "status": "draf", "aspek": "Contoh upaya",
+            "teks": "warga bermusyawarah, menghentikan pembukaan lahan, dan menanam kembali; pemerintah menegakkan aturan kehutanan dan membantu mencari sumber penghidupan lain; pelajar berkampanye menjaga hutan dan menyampaikan aspirasi secara santun.",
+            "pasal": []
+          }
+        ]
+      }
+    }
+  ],
+  "judulLangkah": {
+    "kode": "LK-JUDUL", "status": "draf", "L0": "Kenali kelompok", "L1": "Baca kasus",
+    "L2": "Pertanyaan 1a: Hak yang terganggu", "L3": "Pertanyaan 1b: Kewajiban yang diabaikan",
+    "L4": "Pertanyaan 1c: Pasal UUD NRI Tahun 1945", "L5": "Pertanyaan 2: Dampak", "L6": "Pertanyaan 3: Upaya",
+    "L7": "Cek mandiri", "L8": "Kerangka poster", "L9": "Evaluasi proses", "L10": "Ringkasan"
+  },
+  "penuntun": {
+    "L2": {
+      "kode": "LK-PENUNTUN-L2", "status": "draf",
+      "butir": ["Siapa saja pihak yang dirugikan dalam kasus ini?", "Apa yang mereka alami atau rasakan?", "Hak apa yang seharusnya tetap mereka nikmati? Cari di Peta Pasal 28A–28J."]
+    },
+    "L3": {
+      "kode": "LK-PENUNTUN-L3", "status": "draf",
+      "butir": ["Siapa yang menyebabkan kerugian itu?", "Apa yang seharusnya ia lakukan agar hak orang lain tetap terjaga?", "Adakah aturan (sekolah, lalu lintas, adat, atau undang-undang) yang dilanggar?"]
+    },
+    "L4": {
+      "kode": "LK-PENUNTUN-L4", "status": "draf",
+      "butir": ["Pasal mana yang menjamin hak pihak yang dirugikan?", "Pasal mana yang mengatur kewajiban menghormati hak orang lain? Petunjuk: baca lagi Pasal 28J.", "Untuk hak dan kewajiban di luar Bab XA, periksa Pasal 27, 30, dan 31."]
+    },
+    "L5": {
+      "kode": "LK-PENUNTUN-L5", "status": "draf",
+      "butir": ["Apa akibatnya bagi setiap pihak yang disebut dalam pertanyaan?", "Apa yang terjadi jika masalah ini dibiarkan?", "Ingat: hak dan kewajiban yang tidak seimbang dapat memicu pertikaian, konflik, permusuhan, dan kekerasan."]
+    },
+    "L6": {
+      "kode": "LK-PENUNTUN-L6", "status": "draf",
+      "butir": ["Apa yang bisa dilakukan setiap pihak yang ditanyakan?", "Apakah upayamu adil bagi semua pihak, termasuk pelaku dan korban?", "Bagian mana dari upayamu yang mendukung penegakan hukum? Lihat peran lembaga dan aparat di Ruang Baca bagian 4."]
+    }
+  },
+  "cekMandiri": {
+    "asal": "adaptasi",
+    "butir": [
+      { "teks": "Kami sudah menyebutkan hak yang terganggu dan kewajiban yang diabaikan.", "langkah": "L2" },
+      { "teks": "Kami sudah menjelaskan dampaknya bagi setiap pihak yang ditanyakan.", "langkah": "L5" },
+      { "teks": "Kami sudah mengaitkan kasus dengan minimal satu pasal UUD NRI Tahun 1945 (lebih baik dua pasal atau lebih).", "langkah": "L4" },
+      { "teks": "Kami sudah merumuskan minimal dua upaya yang logis, konkret, dan dapat dilakukan pihak yang ditanyakan.", "langkah": "L6" },
+      { "teks": "Upaya kami menyeimbangkan hak dan kewajiban semua pihak dalam kasus.", "langkah": "L6" },
+      { "teks": "Upaya kami memuat dukungan terhadap penegakan hukum.", "langkah": "L6" }
+    ]
+  },
+  "kerangkaPoster": {
+    "kode": "LK-POSTER", "status": "draf",
+    "butir": ["Judul poster (ajakan singkat)", "Masalah dalam satu kalimat", "Hak yang perlu dihormati", "Kewajiban yang perlu dijalankan", "Pasal pendukung", "Dua upaya utama", "Ajakan penutup"],
+    "catatan": "Poster dibuat di kertas plano selama ±10 menit. Kerangka ini membantu kalian merencanakan isinya."
+  },
+  "evaluasiProses": {
+    "asal": "adaptasi",
+    "butir": ["ketepatan sumber yang digunakan", "ketepatan pasal yang dipilih", "kendala selama diskusi", "perbaikan yang dapat dilakukan"]
+  }
+}

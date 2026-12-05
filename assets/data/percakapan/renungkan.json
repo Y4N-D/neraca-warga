@@ -1,0 +1,255 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.8", "halaman": "renungkan", "potongan": [],
+  "kartu": [
+    {
+      "id": "N-REN-01", "judul": "Pendapatmu sekarang", "p": 0, "status": "draf",
+      "isian": {
+        "gema": { "sumber": "ingat.tanggapanAwal.teks", "ubah": "gema" },
+        "daftar": {
+          "sumber": "ingat.tanggapanAwal.hak", "ubah": "daftar",
+          "teks": {
+            "rasa-aman": "Hak atas rasa aman", "kehormatan": "Hak atas kehormatan dan martabat",
+            "pendidikan": "Hak mendapat pendidikan", "perlindungan-anak": "Hak anak atas perlindungan dari kekerasan",
+            "lainnya": "Lainnya (tulis sendiri)"
+          }
+        }
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            {
+              "syarat": "ada:ingat.tanggapanAwal.teks", "teks": "Di stasiun Amati, kamu menulis: \"{gema}\".",
+              "atau": [{ "syarat": "ada:ingat.tanggapanAwal.hak", "teks": "Di stasiun Amati, kamu memilih hak yang terganggu: {daftar}." }],
+              "cadangan": "Ingat tanggapan awalmu di stasiun Amati?"
+            },
+            { "teks": "Setelah menyelidiki kasus, apakah pendapatmu berubah?" }
+          ],
+          "pilihan": [
+            {
+              "id": "tidak-berubah", "label": "Tidak berubah", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Berarti dugaan awalmu sudah kuat." }]
+            },
+            {
+              "id": "sedikit", "label": "Berubah sedikit", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Itu tanda kamu belajar dari kasus dan bacaan." }]
+            },
+            {
+              "id": "banyak", "label": "Berubah banyak", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Hebat, kamu berani mengubah pendapat karena menemukan alasan baru." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-REN-02"
+    },
+    {
+      "id": "N-REN-02", "judul": "Satu kata", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kalau pelajaran hari ini dirangkum dalam satu kata, kata apa yang paling tepat?" }],
+          "pilihan": [
+            { "id": "seimbang", "label": "Seimbang", "nilai": "tepat", "tanggapan": [{ "teks": "Seimbang!" }] },
+            {
+              "id": "menuntut", "label": "Menuntut", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Menuntut hak saja tidak cukup." }]
+            },
+            {
+              "id": "bebas", "label": "Bebas", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Kebebasan tetap ada batasnya." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Hak dan kewajiban harus dilaksanakan secara seimbang, dan setiap warga negara berperan menghormati hak orang lain serta menaati hukum.", "asal": "adaptasi" }]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-REN-03"
+    },
+    {
+      "id": "N-REN-03", "judul": "Teknik STOP", "p": 1, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Sebelum refleksi, kita tenangkan diri dengan teknik STOP. Mau mencoba bersamaku?" }],
+          "pilihan": [
+            {
+              "id": "mulai", "label": "Mulai", "nilai": "pendapat",
+              "tindakan": { "jenis": "mulai", "elemen": "nw-napas" }
+            },
+            {
+              "id": "lewati", "label": "Lewati", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Baik. Kamu bisa mencobanya kapan saja." }],
+              "tindakan": { "jenis": "akhiri-kartu" }
+            }
+          ]
+        },
+        { "jenis": "tunggu", "elemen": "nw-napas", "peristiwa": "nw:selesai" },
+        {
+          "jenis": "tanya-pilih", "perasaan": true, "modeKelas": "lewati",
+          "nara": [{ "teks": "Apa yang kamu rasakan sekarang?" }],
+          "pilihan": [
+            {
+              "id": "tenang", "label": "Lebih tenang", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Senang mendengarnya." }]
+            },
+            {
+              "id": "biasa", "label": "Biasa saja", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tidak apa-apa. Setiap orang berbeda." }]
+            },
+            {
+              "id": "gelisah", "label": "Masih gelisah", "nilai": "pendapat",
+              "tanggapan": [
+                { "teks": "Terima kasih sudah jujur. Kalau ada yang mengganggu pikiranmu, ceritakan kepada guru atau guru BK." },
+                { "tautan": { "label": "Butuh bantuan?", "href": "#butuh-bantuan" } }
+              ]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-REN-04"
+    },
+    {
+      "id": "N-REN-04", "judul": "a. Peristiwa", "p": 0, "status": "draf",
+      "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
+      "langkah": [
+        {
+          "jenis": "tanya-teks",
+          "nara": [{ "teks": "Kegiatan apa yang paling kamu ingat dari pembelajaran hari ini?", "asal": "modul" }],
+          "tanggapan": [{ "teks": "Kamu menulis: \"{gema}\". Kenangan itu bisa menjadi pengingat yang baik." }],
+          "lewati": [{ "teks": "Tidak apa-apa. Kamu bisa mengisinya nanti." }]
+        }
+      ],
+      "simpan": "renungkan.a", "buka": [], "lanjut": "N-REN-05"
+    },
+    {
+      "id": "N-REN-05", "judul": "b. Perasaan", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-teks",
+          "nara": [{ "teks": "Bagaimana perasaanmu selama mengikuti kegiatan tersebut?", "asal": "modul" }],
+          "tanggapan": [{ "teks": "Terima kasih sudah berbagi perasaanmu." }],
+          "lewati": [{ "teks": "Tidak apa-apa. Kamu bisa mengisinya nanti." }]
+        }
+      ],
+      "simpan": "renungkan.b", "buka": [], "lanjut": "N-REN-06"
+    },
+    {
+      "id": "N-REN-06", "judul": "c. Pembelajaran", "p": 0, "status": "draf",
+      "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
+      "langkah": [
+        {
+          "jenis": "tanya-teks",
+          "nara": [{ "teks": "Pengetahuan, nilai, atau keterampilan apa yang kamu peroleh tentang hak dan kewajiban warga negara?", "asal": "modul" }],
+          "tanggapan": [{ "teks": "Kamu menulis: \"{gema}\". Itu bekal penting sebagai warga negara." }],
+          "lewati": [{ "teks": "Tidak apa-apa. Kamu bisa mengisinya nanti." }]
+        }
+      ],
+      "simpan": "renungkan.c", "buka": [], "lanjut": "N-REN-07"
+    },
+    {
+      "id": "N-REN-07", "judul": "d. Penerapan", "p": 0, "status": "draf",
+      "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
+      "langkah": [
+        {
+          "jenis": "tanya-teks",
+          "nara": [{ "teks": "Bagaimana kamu akan menerapkan hasil pembelajaran hari ini dalam kehidupan sehari-hari?", "asal": "modul" }],
+          "tanggapan": [{ "teks": "Kamu menulis: \"{gema}\". Rencana yang bagus. Mulailah dari langkah kecil." }],
+          "lewati": [{ "teks": "Tidak apa-apa. Kamu bisa mengisinya nanti." }]
+        }
+      ],
+      "simpan": "renungkan.d", "buka": [], "lanjut": "N-REN-08"
+    },
+    {
+      "id": "N-REN-08", "judul": "Catatan Tempel (e)", "p": 0, "status": "draf",
+      "isian": {
+        "bagianTersulit": {
+          "sumber": "ingat.bagianTersulit",
+          "teks": {
+            "hak-kewajiban": "Menemukan hak dan kewajiban", "pasal": "Memilih pasal", "dampak": "Menjelaskan dampak",
+            "upaya": "Merumuskan upaya", "kerja-sama": "Bekerja sama"
+          }
+        },
+        "gema": { "sumber": "jawaban", "ubah": "gema" }
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-teks",
+          "nara": [
+            { "syarat": "ada:ingat.bagianTersulit", "teks": "Saat menyelidiki, kelompokmu merasa {bagianTersulit} paling sulit.", "cadangan": null },
+            { "teks": "Bagian materi mana yang masih sulit kamu pahami dan bantuan apa yang kamu perlukan?", "asal": "modul" }
+          ],
+          "tanggapan": [{ "teks": "Kamu menulis: \"{gema}\". Tunjukkan catatan ini kepada gurumu, ya. Bertanya itu tanda berani." }],
+          "lewati": [{ "teks": "Tidak apa-apa." }]
+        }
+      ],
+      "simpan": "renungkan.e", "buka": [], "lanjut": "N-REN-09"
+    },
+    {
+      "id": "N-REN-09", "judul": "Rekap perjalanan", "p": 1, "status": "draf",
+      "isian": {
+        "misi": {
+          "sumber": "ingat.misiMenantang",
+          "teks": {
+            "misi1": "Misi 1: membedah kasus", "misi2": "Misi 2: mengusulkan upaya", "keduanya": "Dua-duanya",
+            "belum-tahu": "Belum tahu"
+          }
+        },
+        "tebakan2025": "ingat.tebakan2025", "n": "progres.kasusTerakhir",
+        "tema": {
+          "sumber": "progres.kasusTerakhir",
+          "teks": {
+            "1": "Kebebasan Berekspresi di Media Sosial", "2": "Perundungan dan Tawuran Pelajar",
+            "3": "Pelanggaran Lalu Lintas oleh Pelajar", "4": "Alih Fungsi Hutan Lindung"
+          }
+        },
+        "skor": "progres.skorKuis", "jumlah": "progres.refleksiTerisi", "pilihan": "pilihan.label"
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "teks": "Lihat perjalanan kita hari ini:" },
+            {
+              "daftar": [
+                { "syarat": "ada:ingat.misiMenantang", "teks": "Mulai: misi paling menantang menurutmu, {misi}.", "cadangan": null },
+                { "syarat": "ada:ingat.tebakan2025", "teks": "Amati: tebakanmu {tebakan2025} kasus, kenyataannya 641 kasus.", "cadangan": null },
+                { "syarat": "ada:progres.kasusTerakhir", "teks": "Selidiki: kasus {n}, {tema}.", "cadangan": null },
+                { "syarat": "ada:progres.skorKuis", "teks": "Uji: nilai latihan {skor}.", "cadangan": null },
+                { "syarat": "ada:progres.refleksiTerisi", "teks": "Renungkan: {jumlah} dari 4 refleksi terisi.", "cadangan": null }
+              ],
+              "bernomor": true
+            },
+            { "teks": "Dari semua itu, bagian mana yang paling kamu sukai?" }
+          ],
+          "pilihan": [
+            {
+              "id": "mulai", "label": "Mulai", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "{pilihan}! Terima kasih sudah memberitahuku. Tinggal satu langkah lagi: Berkarya." }]
+            },
+            {
+              "id": "amati", "label": "Amati", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "{pilihan}! Terima kasih sudah memberitahuku. Tinggal satu langkah lagi: Berkarya." }]
+            },
+            {
+              "id": "ruang-baca", "label": "Ruang Baca", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "{pilihan}! Terima kasih sudah memberitahuku. Tinggal satu langkah lagi: Berkarya." }]
+            },
+            {
+              "id": "selidiki", "label": "Selidiki", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "{pilihan}! Terima kasih sudah memberitahuku. Tinggal satu langkah lagi: Berkarya." }]
+            },
+            {
+              "id": "uji", "label": "Uji", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "{pilihan}! Terima kasih sudah memberitahuku. Tinggal satu langkah lagi: Berkarya." }]
+            },
+            {
+              "id": "renungkan", "label": "Renungkan", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "{pilihan}! Terima kasih sudah memberitahuku. Tinggal satu langkah lagi: Berkarya." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

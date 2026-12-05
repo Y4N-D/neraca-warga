@@ -1,0 +1,46 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.6", "halaman": "selidiki", "potongan": [],
+  "kartu": [
+    {
+      "id": "N-SEL-01", "judul": "Kasus kelompokmu", "p": 0, "status": "draf",
+      "isian": {
+        "judul kartu": {
+          "sumber": "ingat.masalahDekat",
+          "teks": {
+            "a": "Berekspresi tanpa menghormati", "b": "Kekerasan: perundungan dan tawuran",
+            "c": "Melanggar aturan lalu lintas", "d": "Hutan lindung beralih fungsi"
+          }
+        },
+        "n": { "sumber": "ingat.masalahDekat", "medan": "lkpd", "teks": { "a": "1", "b": "2", "c": "3", "d": "4" } }
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "syarat": "ada:ingat.masalahDekat", "teks": "Di Ruang Baca, kamu memilih masalah {judul kartu} sebagai yang paling dekat dengan lingkunganmu. Masalah itu dibahas di LKPD {n}.", "cadangan": null },
+            { "teks": "Setiap kelompok mendapat satu kasus dari gurumu. Kelompokmu mendapat kasus nomor berapa?" }
+          ],
+          "pilihan": [
+            {
+              "id": "lkpd-1", "label": "LKPD 1 — Kebebasan Berekspresi di Media Sosial", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "kasus-1.html" }
+            },
+            {
+              "id": "lkpd-2", "label": "LKPD 2 — Perundungan dan Tawuran Pelajar", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "kasus-2.html" }
+            },
+            {
+              "id": "lkpd-3", "label": "LKPD 3 — Pelanggaran Lalu Lintas oleh Pelajar", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "kasus-3.html" }
+            },
+            {
+              "id": "lkpd-4", "label": "LKPD 4 — Alih Fungsi Hutan Lindung", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "kasus-4.html" }
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

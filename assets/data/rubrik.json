@@ -1,0 +1,174 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §8.2, §10.3–§10.5",
+  "skala": [
+    { "skor": 4, "label": "Sangat Baik" },
+    { "skor": 3, "label": "Baik" },
+    { "skor": 2, "label": "Cukup" },
+    { "skor": 1, "label": "Perlu Bimbingan" }
+  ],
+  "sikap": {
+    "asal": "modul",
+    "indikator": [
+      {
+        "nama": "Tanggung jawab",
+        "deskriptor": {
+          "1": "Belum menyelesaikan tugas meskipun sudah diingatkan",
+          "2": "Menyelesaikan sebagian tugas setelah diingatkan",
+          "3": "Menyelesaikan tugas tepat waktu dengan sesekali diingatkan",
+          "4": "Menyelesaikan tugas kelompok tepat waktu tanpa diingatkan"
+        }
+      },
+      {
+        "nama": "Kerja sama",
+        "deskriptor": {
+          "1": "Belum terlibat dalam kerja kelompok", "2": "Membantu anggota kelompok ketika diminta",
+          "3": "Membantu anggota kelompok pada sebagian besar diskusi",
+          "4": "Aktif membantu anggota kelompok sepanjang diskusi"
+        }
+      },
+      {
+        "nama": "Kesantunan berpendapat",
+        "deskriptor": {
+          "1": "Berbahasa kurang santun atau memotong pembicaraan teman meskipun sudah diingatkan",
+          "2": "Sering perlu diingatkan untuk berbahasa santun atau menunggu giliran berbicara",
+          "3": "Menyampaikan pendapat dengan bahasa santun dan menunggu giliran berbicara, tetapi sesekali perlu diingatkan",
+          "4": "Menyampaikan pendapat dengan bahasa santun dan menunggu giliran berbicara tanpa perlu diingatkan"
+        }
+      },
+      {
+        "nama": "Menghargai pendapat teman",
+        "deskriptor": {
+          "1": "Sering mengabaikan atau meremehkan pendapat teman", "2": "Kadang-kadang mengabaikan pendapat teman",
+          "3": "Mendengarkan pendapat teman dengan hormat",
+          "4": "Mendengarkan dan menanggapi pendapat teman dengan hormat"
+        }
+      }
+    ],
+    "predikat": "Predikat sikap ditentukan dari rata-rata skor keempat indikator: 3,50-4,00 Sangat Baik; 2,50-3,49 Baik; 1,50-2,49 Cukup; dan 1,00-1,49 Perlu Bimbingan. Predikat ini dilaporkan secara deskriptif dan tidak dihitung dalam KKTP."
+  },
+  "keterampilan": {
+    "asal": "modul",
+    "indikator": [
+      {
+        "nama": "Ketepatan analisis hak, kewajiban, dan dampak",
+        "deskriptor": {
+          "1": "Belum mampu mengidentifikasi hak, kewajiban, dan dampak",
+          "2": "Mengidentifikasi sebagian kecil hak, kewajiban, dan dampak",
+          "3": "Mengidentifikasi sebagian besar hak, kewajiban, dan dampak dengan tepat",
+          "4": "Mengidentifikasi hak yang terganggu, kewajiban yang diabaikan, dan dampaknya secara lengkap dan tepat"
+        }
+      },
+      {
+        "nama": "Ketepatan pasal UUD NRI Tahun 1945",
+        "deskriptor": {
+          "1": "Belum menyebutkan pasal", "2": "Menyebutkan pasal, tetapi kurang tepat",
+          "3": "Mengaitkan kasus dengan satu pasal secara tepat",
+          "4": "Mengaitkan kasus dengan dua pasal atau lebih secara tepat"
+        }
+      },
+      {
+        "nama": "Kualitas upaya penyelesaian",
+        "deskriptor": {
+          "1": "Belum merumuskan upaya",
+          "2": "Upaya kurang sesuai dengan masalah, hanya satu upaya, atau tanpa dukungan terhadap penegakan hukum",
+          "3": "Minimal dua upaya yang logis dan memuat dukungan terhadap penegakan hukum, tetapi kurang konkret atau kurang menyeimbangkan hak dan kewajiban semua pihak",
+          "4": "Minimal dua upaya yang logis, konkret, dapat dilaksanakan pihak yang ditanyakan, menyeimbangkan hak dan kewajiban semua pihak, serta memuat dukungan terhadap penegakan hukum"
+        }
+      },
+      {
+        "nama": "Kejelasan poster dan penyajian",
+        "deskriptor": {
+          "1": "Poster dan penyajian tidak jelas", "2": "Poster kurang informatif atau penyajian kurang runtut",
+          "3": "Poster cukup informatif; penyajian jelas, tetapi kurang mampu menjawab pertanyaan",
+          "4": "Poster informatif; penyajian runtut, jelas, dan mampu menjawab pertanyaan"
+        }
+      }
+    ],
+    "rumus": { "teks": "Nilai keterampilan = (jumlah skor perolehan : 16) × 100. Indikator 1 dan 2 menjadi bukti TP 1, indikator 3 menjadi bukti TP 2, dan indikator 4 menjadi bukti dimensi komunikasi." }
+  },
+  "produk": {
+    "asal": "modul",
+    "indikator": [
+      {
+        "nama": "Kesesuaian pesan dengan materi",
+        "deskriptor": {
+          "1": "Pesan tidak sesuai dengan materi", "2": "Pesan kurang sesuai dengan materi",
+          "3": "Pesan sesuai, tetapi kaitan dengan hak dan kewajiban kurang lengkap",
+          "4": "Pesan antiperundungan sangat sesuai dan mengaitkan hak serta kewajiban secara tepat"
+        }
+      },
+      {
+        "nama": "Kreativitas dan tampilan",
+        "deskriptor": {
+          "1": "Tampilan tidak menarik dan sulit dipahami", "2": "Tampilan kurang menarik",
+          "3": "Tampilan menarik dan mudah dipahami", "4": "Tampilan menarik, orisinal, dan mudah dipahami"
+        }
+      },
+      {
+        "nama": "Bahasa dan ajakan",
+        "deskriptor": {
+          "1": "Bahasa tidak santun atau tidak jelas", "2": "Bahasa kurang jelas", "3": "Bahasa santun dan jelas",
+          "4": "Bahasa santun, jelas, dan ajakan kuat"
+        }
+      },
+      {
+        "nama": "Dukungan fakta dan dasar hukum",
+        "deskriptor": {
+          "1": "Pesan tidak didukung data, fakta, atau pasal", "2": "Data atau pasal yang digunakan kurang tepat",
+          "3": "Pesan didukung data atau fakta yang akurat atau pasal yang tepat",
+          "4": "Pesan didukung data atau fakta yang akurat dan pasal UUD NRI Tahun 1945 yang tepat"
+        }
+      }
+    ],
+    "rumus": { "teks": "nilai = jumlah skor : 16 × 100", "asal": "adaptasi" }
+  },
+  "kktp": {
+    "teksModul": { "teks": "KKTP disusun dengan memadukan pendekatan deskripsi kriteria dan interval nilai (Anggraena dkk., 2022). Ketercapaian ditentukan untuk setiap TP berdasarkan bukti pada tabel berikut dengan rumus nilai TP = (2 × nilai post-test + nilai rubrik) : 3. Nilai post-test diambil dari butir yang menjadi bukti TP tersebut (setiap butir benar bernilai 20), sedangkan nilai rubrik = (jumlah skor indikator TP tersebut : jumlah skor maksimal indikator TP tersebut) × 100, yaitu 8 untuk TP 1 dan 4 untuk TP 2. Bobot post-test lebih besar karena post-test merupakan bukti individual, sedangkan LKPD, poster, dan presentasi merupakan hasil kerja kelompok. Predikat sikap tidak dihitung dalam KKTP dan dilaporkan secara deskriptif.", "asal": "modul" },
+    "tujuan": [
+      {
+        "tp": 1, "asal": "modul",
+        "rumusan": "TP 1: menganalisis permasalahan pemenuhan hak dan kewajiban beserta pasal UUD NRI Tahun 1945",
+        "kriteria": ["Mengidentifikasi hak yang terganggu dan kewajiban yang diabaikan dalam kasus secara tepat", "Mengaitkan kasus dengan minimal satu pasal UUD NRI Tahun 1945 yang sesuai", "Menjelaskan dampak pelaksanaan hak dan kewajiban yang tidak seimbang"],
+        "bukti": ["LKPD pertanyaan 1 dan 2", "rubrik keterampilan indikator 1 dan 2", "post-test nomor 1-5"]
+      },
+      {
+        "tp": 2, "asal": "modul", "rumusan": "TP 2: merumuskan upaya menghormati hak dan kewajiban secara seimbang",
+        "kriteria": ["Merumuskan minimal dua upaya yang logis, konkret, dan dapat dilaksanakan oleh pihak yang ditanyakan dalam kasus", "Memuat dukungan terhadap penegakan hukum, termasuk peran lembaga atau aparat penegak hukum yang relevan", "Upaya yang dirumuskan menyeimbangkan hak dan kewajiban semua pihak dalam kasus"],
+        "bukti": ["LKPD pertanyaan 3", "rubrik keterampilan indikator 3", "post-test nomor 6-10"]
+      }
+    ],
+    "aturanHitung": {
+      "asal": "adaptasi",
+      "butir": ["Nilai post-test TP 1 = jumlah benar butir 1–5 × 20; nilai post-test TP 2 = jumlah benar butir 6–10 × 20.", "Nilai rubrik TP 1 = (skor indikator 1 + skor indikator 2) : 8 × 100; nilai rubrik TP 2 = skor indikator 3 : 4 × 100.", "Nilai TP = (2 × nilai post-test + nilai rubrik) : 3, lalu dibulatkan ke bilangan bulat terdekat (setengah dibulatkan ke atas) sebelum dibandingkan dengan interval."]
+    },
+    "interval": [
+      { "min": 0, "max": 40, "kategori": "Belum mencapai", "tindakLanjut": "Remedial di seluruh bagian" },
+      { "min": 41, "max": 65, "kategori": "Belum mencapai", "tindakLanjut": "Remedial di bagian yang diperlukan" },
+      { "min": 66, "max": 85, "kategori": "Sudah mencapai", "tindakLanjut": "Tidak perlu remedial" },
+      { "min": 86, "max": 100, "kategori": "Sudah mencapai", "tindakLanjut": "Pengayaan atau tantangan lebih" }
+    ],
+    "catatanInterval": { "teks": "Batas interval dapat disesuaikan dengan kebijakan satuan pendidikan. Pengayaan diberikan setelah peserta didik mencapai KKTP pada kedua TP.", "asal": "adaptasi" }
+  },
+  "contohHitungan": {
+    "kode": "RUB-CONTOH", "status": "draf",
+    "kasus": [
+      {
+        "id": "A", "benarTp1": 4, "benarTp2": 5, "indikator": [3, 3, 4], "nilaiTp1": 78, "nilaiTp2": 100,
+        "uraianTp1": "(2×80 + 75) : 3 = 78,33 → **78** (sudah mencapai)",
+        "uraianTp2": "(2×100 + 100) : 3 = **100** (pengayaan)",
+        "keterangan": "Pengayaan, karena kedua TP tercapai dan TP 2 ≥ 86"
+      },
+      {
+        "id": "B", "benarTp1": 3, "benarTp2": 2, "indikator": [2, 1, 2], "nilaiTp1": 53, "nilaiTp2": 43,
+        "uraianTp1": "(2×60 + 37,5) : 3 = 52,5 → **53** (remedial sebagian)",
+        "uraianTp2": "(2×40 + 50) : 3 = 43,33 → **43** (remedial sebagian)",
+        "keterangan": "Bimbingan tutor sebaya pada TP 1 dan TP 2"
+      },
+      {
+        "id": "C", "benarTp1": 1, "benarTp2": 2, "indikator": [1, 1, 1], "nilaiTp1": 22, "nilaiTp2": 35,
+        "uraianTp1": "(2×20 + 25) : 3 = 21,67 → **22** (remedial seluruh)",
+        "uraianTp2": "(2×40 + 25) : 3 = **35** (remedial seluruh)", "keterangan": "Penjelasan ulang seluruh materi TP"
+      }
+    ]
+  }
+}

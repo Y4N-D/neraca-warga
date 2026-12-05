@@ -1,0 +1,26 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §4.4",
+  "babak": [
+    {
+      "no": 1, "kode": "SM-BABAK-1", "status": "draf", "pilihan": ["Kepolisian", "Kejaksaan", "Hakim", "Advokat", "KPK"],
+      "situasi": ["SM-01", "SM-02", "SM-03", "SM-04", "SM-05"]
+    },
+    {
+      "no": 2, "kode": "SM-BABAK-2", "status": "draf",
+      "pilihan": ["Peradilan Umum", "Peradilan Agama", "Peradilan Militer", "Peradilan Tata Usaha Negara", "Komisi Yudisial"],
+      "situasi": ["SM-06", "SM-07", "SM-08", "SM-09", "SM-10"]
+    }
+  ],
+  "situasi": [
+    { "id": "SM-01", "kode": "SM-01", "status": "draf", "teks": "Warga melihat puluhan pelajar berkumpul membawa batu untuk tawuran di dekat jalan raya.", "jawaban": "Kepolisian", "alasan": "Memelihara keamanan dan ketertiban masyarakat", "catatanInternal": "sama dengan post-test no. 8" },
+    { "id": "SM-02", "kode": "SM-02", "status": "draf", "teks": "Sebuah perkara perlu ditentukan apakah dapat diajukan ke pengadilan berdasarkan alat bukti yang sah.", "jawaban": "Kejaksaan", "alasan": "Penuntutan dan menentukan dapat atau tidaknya perkara diajukan ke pengadilan" },
+    { "id": "SM-03", "kode": "SM-03", "status": "draf", "teks": "Sebuah perkara harus diperiksa, diadili, dan diputus di pengadilan.", "jawaban": "Hakim", "alasan": "Memeriksa, mengadili, serta memutus perkara" },
+    { "id": "SM-04", "kode": "SM-04", "status": "draf", "teks": "Seorang warga membutuhkan jasa hukum untuk mendampinginya, di dalam maupun di luar pengadilan.", "jawaban": "Advokat", "alasan": "Memberi jasa hukum di dalam maupun di luar pengadilan" },
+    { "id": "SM-05", "kode": "SM-05", "status": "draf", "teks": "Ada dugaan tindak pidana korupsi oleh pejabat.", "jawaban": "KPK", "alasan": "Lembaga lain yang berwenang menegakkan hukum (Komisi Pemberantasan Korupsi)" },
+    { "id": "SM-06", "kode": "SM-06", "status": "draf", "teks": "Warga bersengketa dengan pejabat pemerintah akibat terbitnya keputusan tata usaha negara.", "jawaban": "Peradilan Tata Usaha Negara", "alasan": "Sengketa TUN antara warga dan badan/pejabat TUN", "catatanInternal": "sama dengan post-test no. 9" },
+    { "id": "SM-07", "kode": "SM-07", "status": "draf", "teks": "Dua orang beragama Islam berselisih tentang pembagian waris.", "jawaban": "Peradilan Agama", "alasan": "Perkara waris antara orang-orang beragama Islam" },
+    { "id": "SM-08", "kode": "SM-08", "status": "draf", "teks": "Seorang anggota militer diduga melakukan tindak pidana.", "jawaban": "Peradilan Militer", "alasan": "Tindak pidana oleh anggota militer" },
+    { "id": "SM-09", "kode": "SM-09", "status": "draf", "teks": "Terjadi perkara pencurian di sebuah kampung.", "jawaban": "Peradilan Umum", "alasan": "Perkara pidana dan perdata masyarakat pada umumnya" },
+    { "id": "SM-10", "kode": "SM-10", "status": "draf", "teks": "Ada laporan tentang perilaku seorang hakim yang tidak pantas.", "jawaban": "Komisi Yudisial", "alasan": "Menjaga kehormatan, keluhuran martabat, serta perilaku hakim" }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.5 Bagian 3", "halaman": "baca-ham", "bagian": 3,
+  "potongan": ["rb3-p1", "rb3-p2b", "rb3-kutipan", "rb3-p3", "rb3-peta", "rb3-p4"], "potonganPanjang": ["rb3-p4"],
+  "penutup": {
+    "kode": "RB-PENUTUP", "status": "draf",
+    "isian": { "n": "naskah.bagian" },
+    "nara": [{ "teks": "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya." }]
+  },
+  "kartu": [
+    {
+      "id": "N-RB3-01", "judul": "HAM berlaku di mana?", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurutmu, apakah HAM hanya berlaku di negara tertentu?" }],
+          "pilihan": [
+            {
+              "id": "seluruh-dunia", "label": "Tidak, HAM berlaku di seluruh dunia", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Paragraf berikut menyebut HAM sebagai nilai yang bersifat universal." }]
+            },
+            {
+              "id": "negara-maju", "label": "Ya, hanya di negara maju", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Paragraf berikut memakai satu kata kunci: universal." }]
+            },
+            {
+              "id": "belum-tahu", "label": "Aku belum tahu", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tidak apa-apa. Cari kata *universal* di paragraf berikut." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb3-p1"], "lanjut": "N-RB3-02"
+    },
+    {
+      "id": "N-RB3-02", "judul": "Ciri HAM di Indonesia", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurut paragraf tadi, apa ciri khas HAM di Indonesia?" }],
+          "pilihan": [
+            {
+              "id": "gotong-royong", "label": "Gotong royong dan musyawarah", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Bandingkan dengan demokrasi liberal pada tabel berikut." }]
+            },
+            {
+              "id": "individu", "label": "Lebih mementingkan kepentingan individu", "nilai": "belum",
+              "tanggapan": [{ "teks": "Itu ciri HAM dalam demokrasi liberal. Indonesia mengedepankan gotong royong dan musyawarah." }]
+            },
+            {
+              "id": "tanpa-batas", "label": "Kebebasan tanpa batas", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Kalimat berikut menjelaskan batas kebebasan individu." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb3-p2b"], "lanjut": "N-RB3-03"
+    },
+    {
+      "id": "N-RB3-03", "judul": "Siapa wajib menghormati HAM?", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-banyak",
+          "nara": [{ "teks": "Menurutmu, siapa saja yang wajib menghormati HAM? Pilih semua yang tepat." }],
+          "pilihan": [
+            { "id": "negara", "label": "Negara", "tepat": true },
+            { "id": "hukum", "label": "Hukum", "tepat": true },
+            { "id": "pemerintah", "label": "Pemerintah", "tepat": true },
+            { "id": "setiap-orang", "label": "Setiap orang", "tepat": true },
+            { "id": "dewasa", "label": "Hanya orang dewasa" }
+          ],
+          "aturan": [
+            {
+              "syarat": "semua-tepat",
+              "tanggapan": [{ "teks": "Lengkap! Undang-undang berikut menyebut keempatnya." }]
+            },
+            {
+              "syarat": "memilih:dewasa", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. HAM bukan hanya urusan orang dewasa. Setiap orang, termasuk kamu, wajib menghormatinya." }]
+            },
+            {
+              "syarat": "tidak-memilih:setiap-orang", "nilai": "sebagian",
+              "tanggapan": [{ "teks": "Hampir lengkap. Jangan lupa: setiap orang, termasuk kamu, juga wajib menghormati HAM." }]
+            },
+            {
+              "syarat": "lainnya", "nilai": "sebagian",
+              "tanggapan": [{ "teks": "Hampir lengkap. Undang-undang berikut menyebut empat pihak: negara, hukum, Pemerintah, dan setiap orang." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb3-kutipan"], "lanjut": "N-RB3-04"
+    },
+    {
+      "id": "N-RB3-04", "judul": "Kewajiban asasi", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kalau ada hak asasi, apakah ada juga kewajiban asasi?" }],
+          "pilihan": [
+            {
+              "id": "ada", "label": "Ada", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Paragraf berikut menjelaskan artinya." }]
+            },
+            {
+              "id": "tidak-ada", "label": "Tidak ada", "nilai": "belum",
+              "tanggapan": [{ "teks": "Ternyata ada. Paragraf berikut menjelaskannya." }]
+            },
+            {
+              "id": "belum-tahu", "label": "Aku belum tahu", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Ayo cari tahu di paragraf berikut." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb3-p3"], "lanjut": "N-RB3-05"
+    },
+    {
+      "id": "N-RB3-05", "judul": "Tebak Pasal", "p": 0, "status": "draf",
+      "isian": { "tepat": "langkah.tepat", "n": "kartu.jumlahTepat" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Pasal mana yang mengatur kewajiban menghormati HAM orang lain?" }],
+          "pilihan": [
+            {
+              "id": "28A", "label": "28A", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            },
+            {
+              "id": "28E", "label": "28E", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            },
+            { "id": "28J", "label": "28J", "nilai": "tepat", "tanggapan": [{ "teks": "Tepat!" }] },
+            {
+              "id": "28H", "label": "28H", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            }
+          ]
+        },
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Pasal mana yang menjamin hak atas lingkungan hidup yang baik dan sehat?" }],
+          "pilihan": [
+            {
+              "id": "28C", "label": "28C", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            },
+            {
+              "id": "28F", "label": "28F", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            },
+            { "id": "28H", "label": "28H", "nilai": "tepat", "tanggapan": [{ "teks": "Seimbang!" }] },
+            {
+              "id": "28J", "label": "28J", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            }
+          ]
+        },
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Pasal mana yang menjamin kebebasan mengeluarkan pendapat?" }],
+          "pilihan": [
+            {
+              "id": "28B", "label": "28B", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            },
+            { "id": "28E", "label": "28E", "nilai": "tepat", "tanggapan": [{ "teks": "Betul sekali." }] },
+            {
+              "id": "28G", "label": "28G", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            },
+            {
+              "id": "28I", "label": "28I", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Jawabannya Pasal {tepat}." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Kamu menebak {n} dari 3 dengan tepat. Sekarang jelajahi Peta Pasal untuk melihat semuanya." }]
+        }
+      ],
+      "tombol": [{ "label": "Lanjut", "tindakan": { "jenis": "lanjut" } }],
+      "simpan": "halaman.tebakPasal", "buka": ["rb3-peta"], "lanjut": "N-RB3-06"
+    },
+    {
+      "id": "N-RB3-06", "judul": "Pasal lain", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Apakah hak dan kewajiban warga negara hanya diatur dalam Pasal 28A sampai dengan 28J?" }],
+          "pilihan": [
+            {
+              "id": "ada-lain", "label": "Tidak, ada pasal lain", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Paragraf berikut menyebut pasal-pasal lainnya." }]
+            },
+            {
+              "id": "ya", "label": "Ya", "nilai": "belum",
+              "tanggapan": [{ "teks": "Ternyata masih ada. Paragraf berikut menyebutnya." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb3-p4"], "lanjut": "N-RB3-07"
+    },
+    {
+      "id": "N-RB3-07", "judul": "Pasal 31", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurut paragraf tadi, Pasal 31 mengatur tentang apa?" }],
+          "pilihan": [
+            {
+              "id": "pendidikan", "label": "Pendidikan", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Ayat (1) tentang hak mendapat pendidikan dan ayat (2) tentang kewajiban mengikuti pendidikan dasar. Satu pasal memuat hak sekaligus kewajiban." }]
+            },
+            {
+              "id": "lingkungan", "label": "Lingkungan hidup", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Pasal 31 mengatur pendidikan: ayat (1) hak mendapat pendidikan dan ayat (2) kewajiban mengikuti pendidikan dasar." }]
+            },
+            {
+              "id": "pertahanan", "label": "Pertahanan negara", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Pasal 31 mengatur pendidikan: ayat (1) hak mendapat pendidikan dan ayat (2) kewajiban mengikuti pendidikan dasar." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

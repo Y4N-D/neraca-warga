@@ -1,0 +1,123 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.9", "halaman": "berkarya", "potongan": [],
+  "kartu": [
+    {
+      "id": "N-BRK-01", "judul": "Bentuk karya", "p": 1, "status": "draf",
+      "isian": {
+        "bentuk": {
+          "sumber": "ingat.ideKampanye",
+          "teks": {
+            "poster": "Poster", "pamflet": "Pamflet atau tulisan", "video": "Video pendek", "belum-tahu": "Belum tahu"
+          }
+        }
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih", "syarat": "sama:ingat.ideKampanye=poster|pamflet|video",
+          "nara": [{ "teks": "Di stasiun Amati, kamu ingin mencoba {bentuk}. Masih ingin?" }],
+          "pilihan": [
+            { "id": "ya", "label": "Ya", "nilai": "pendapat", "tindakan": { "jenis": "pakai-ingatan" } },
+            { "id": "ganti", "label": "Ganti bentuk", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
+          ]
+        },
+        {
+          "jenis": "tanya-pilih", "disimpan": true,
+          "nara": [{ "teks": "Bentuk karya apa yang ingin kamu buat?" }],
+          "pilihan": [
+            {
+              "id": "poster", "label": "Poster", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tips: satu pesan utama, huruf besar, dan satu data pendukung." }]
+            },
+            {
+              "id": "pamflet", "label": "Pamflet atau tulisan", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tips: judul yang mengajak, paragraf pendek, dan sebutkan sumber datamu." }]
+            },
+            {
+              "id": "video", "label": "Video pendek", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tips: singkat dan jelas. Jangan menampilkan wajah atau nama asli korban." }]
+            }
+          ]
+        }
+      ],
+      "simpan": "berkarya.bentuk", "buka": [], "lanjut": "N-BRK-02"
+    },
+    {
+      "id": "N-BRK-02", "judul": "Data pendukung", "p": 1, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Data atau fakta apa yang ingin kamu pakai?" }],
+          "pilihan": [
+            {
+              "id": "BD-1", "label": "BD-1", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Pilihan tepat. Ingat: angka itu mencakup seluruh kasus kekerasan di satuan pendidikan, tidak hanya perundungan. Salin teksnya dengan tombol di kartu BD-1, lengkap dengan sumbernya." }]
+            },
+            {
+              "id": "BD-2", "label": "BD-2", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Pilihan tepat. Ingat: angka itu proporsi antarbentuk perundungan, bukan persentase siswa. Salin teksnya dengan tombol di kartu BD-2, lengkap dengan sumbernya." }]
+            },
+            {
+              "id": "BD-3", "label": "BD-3", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Pilihan tepat. Salin teksnya dengan tombol di kartu BD-3." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-BRK-03"
+    },
+    {
+      "id": "N-BRK-03", "judul": "Pasal pendukung", "p": 1, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-banyak",
+          "nara": [{ "teks": "Pasal mana yang ingin kamu cantumkan? Boleh lebih dari satu." }],
+          "pilihan": [
+            { "id": "28B", "label": "Pasal 28B (BD-4)" },
+            { "id": "28G", "label": "Pasal 28G (BD-5)" },
+            { "id": "28J", "label": "Pasal 28J (BD-6)" }
+          ],
+          "aturan": [
+            {
+              "syarat": ["memilih:28J", "memilih:28B"], "nilai": "tepat",
+              "tanggapan": [{ "teks": "Seimbang! Ada pasal tentang hak dan ada pasal tentang kewajiban." }]
+            },
+            {
+              "syarat": ["memilih:28J", "memilih:28G"], "nilai": "tepat",
+              "tanggapan": [{ "teks": "Seimbang! Ada pasal tentang hak dan ada pasal tentang kewajiban." }]
+            },
+            {
+              "syarat": "tidak-memilih:28J",
+              "tanggapan": [{ "teks": "Bagus. Mau menambah Pasal 28J tentang kewajiban agar pesannya seimbang?" }]
+            },
+            {
+              "syarat": "lainnya",
+              "tanggapan": [{ "teks": "Bagus. Mau menambah pasal tentang hak korban, misalnya Pasal 28G?" }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-BRK-04", "judul": "Penutup perjalanan", "p": 1, "status": "draf",
+      "pemicu": { "ceklis": "lengkap" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Rencanamu lengkap! Bagaimana neracamu sekarang?" }],
+          "pilihan": [
+            {
+              "id": "seimbang", "label": "Seimbang!", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Seimbang! Terima kasih sudah belajar bersamaku. Sampai jumpa di pelajaran berikutnya." }]
+            },
+            {
+              "id": "belajar", "label": "Masih belajar menyeimbangkan", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tidak apa-apa. Menyeimbangkan hak dan kewajiban adalah latihan sepanjang hidup. Terima kasih sudah belajar bersamaku." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

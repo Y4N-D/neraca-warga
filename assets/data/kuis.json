@@ -1,0 +1,194 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §6.1–§6.3, §4",
+  "keterangan": { "kode": "KUIS-KET", "status": "draf", "teks": "Kuis ini latihan. Post-test resmi mengikuti petunjuk gurumu." },
+  "bobot": { "perButir": 10, "perButirTp": 20 },
+  "bagian": {
+    "pengantar": { "judul": "Pengantar bahan bacaan", "href": "ruang-baca.html#pengantar" },
+    "permasalahan": {
+      "judul": "Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia", "asal": "modul",
+      "href": "baca-permasalahan.html"
+    },
+    "upaya": { "judul": "Upaya Menghormati Hak dan Kewajiban Warga Negara", "asal": "modul", "href": "baca-upaya.html" },
+    "ham": {
+      "judul": "Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia", "asal": "modul",
+      "href": "baca-ham.html"
+    },
+    "penegakanHukum": {
+      "judul": "Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara", "asal": "modul",
+      "href": "baca-penegakan-hukum.html"
+    }
+  },
+  "butir": [
+    {
+      "no": 1, "tp": 1, "asal": "modul",
+      "soal": "Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan ....",
+      "opsi": {
+        "a": "meningkatnya kesejahteraan masyarakat", "b": "meratanya pembangunan di daerah",
+        "c": "pertikaian, konflik, permusuhan, dan kekerasan", "d": "tegaknya hukum di masyarakat"
+      },
+      "kunci": "c",
+      "pembahasan": {
+        "kode": "KUIS-PB-01", "asal": "baru", "status": "draf",
+        "teks": "Bahan bacaan menegaskan bahwa hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan. Pilihan lain justru merupakan hasil dari hak dan kewajiban yang seimbang.",
+        "rujukan": [{ "bagian": "pengantar", "label": "Ruang Baca: pengantar", "href": "ruang-baca.html#pengantar" }]
+      }
+    },
+    {
+      "no": 2, "tp": 1, "asal": "modul",
+      "soal": "Seorang siswa menulis komentar yang menghina temannya di media sosial dengan alasan kebebasan berekspresi. Tindakan tersebut menunjukkan ....",
+      "opsi": {
+        "a": "kebebasan berekspresi yang tidak diimbangi kewajiban menghormati hak orang lain",
+        "b": "pemenuhan hak memperoleh informasi secara bertanggung jawab",
+        "c": "pelaksanaan kewajiban membela negara di dunia maya",
+        "d": "penggunaan hak berkomunikasi yang sesuai dengan etika"
+      },
+      "kunci": "a",
+      "pembahasan": {
+        "kode": "KUIS-PB-02", "asal": "baru", "status": "draf",
+        "teks": "Kebebasan mengeluarkan pendapat dijamin Pasal 28E, tetapi tidak mutlak. Pasal 28J mewajibkan setiap orang menghormati HAM orang lain. Menghina berarti berekspresi tanpa menghormati hak dan martabat orang lain.",
+        "rujukan": [
+          { "bagian": "permasalahan", "label": "Ruang Baca bagian 1 (a)", "href": "baca-permasalahan.html#masalah-a" },
+          { "bagian": "ham", "label": "Ruang Baca bagian 3", "href": "baca-ham.html" }
+        ]
+      }
+    },
+    {
+      "no": 3, "tp": 1, "asal": "modul",
+      "soal": "Pelajar SMP yang mengendarai sepeda motor ke sekolah tanpa helm dan tanpa SIM menunjukkan ....",
+      "opsi": {
+        "a": "pemenuhan hak atas pendidikan secara bertanggung jawab", "b": "upaya menghormati hak pengguna jalan lain",
+        "c": "pelaksanaan kewajiban menjunjung hukum dan pemerintahan",
+        "d": "pengabaian kewajiban menaati peraturan lalu lintas"
+      },
+      "kunci": "d",
+      "pembahasan": {
+        "kode": "KUIS-PB-03", "asal": "baru", "status": "draf",
+        "teks": "Tidak mengenakan helm dan tidak memiliki SIM adalah contoh tidak menaati peraturan lalu lintas. Hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain.",
+        "rujukan": [
+          { "bagian": "permasalahan", "label": "Ruang Baca bagian 1 (c)", "href": "baca-permasalahan.html#masalah-c" }
+        ]
+      }
+    },
+    {
+      "no": 4, "tp": 1, "asal": "modul",
+      "soal": "Seorang siswa tetap memutar musik dengan suara keras di kelas ketika teman-temannya sedang belajar, dengan alasan setiap orang bebas berekspresi. Ketentuan UUD NRI Tahun 1945 yang paling tepat untuk menunjukkan kewajiban yang diabaikan siswa tersebut adalah ....",
+      "opsi": { "a": "Pasal 28A", "b": "Pasal 28J ayat (1)", "c": "Pasal 28E ayat (3)", "d": "Pasal 28I ayat (1)" },
+      "kunci": "b",
+      "pembahasan": {
+        "kode": "KUIS-PB-04", "asal": "baru", "status": "draf",
+        "teks": "Pertanyaannya tentang **kewajiban**. Pasal 28J mengatur kewajiban menghormati HAM orang lain. Pasal 28A dan 28I mengatur hak, sedangkan Pasal 28E ayat (3) justru menjadi alasan siswa itu (kebebasan berpendapat).",
+        "rujukan": [
+          { "bagian": "ham", "label": "Ruang Baca bagian 3 (Peta Pasal)", "href": "baca-ham.html#peta-pasal" }
+        ]
+      }
+    },
+    {
+      "no": 5, "tp": 1, "asal": "modul",
+      "soal": "Alih fungsi hutan lindung menjadi perkebunan secara ilegal terutama mengganggu hak setiap orang untuk ....",
+      "opsi": {
+        "a": "memeluk agama dan beribadat menurut agamanya", "b": "berserikat, berkumpul, dan mengeluarkan pendapat",
+        "c": "mendapatkan lingkungan hidup yang baik dan sehat", "d": "memperoleh status kewarganegaraan"
+      },
+      "kunci": "c",
+      "pembahasan": {
+        "kode": "KUIS-PB-05", "asal": "baru", "status": "draf",
+        "teks": "Hutan lindung mengatur tata air dan mencegah banjir. Merusaknya merugikan hak atas lingkungan hidup yang baik dan sehat (Pasal 28H ayat (1)).",
+        "rujukan": [
+          { "bagian": "permasalahan", "label": "Ruang Baca bagian 1 (d)", "href": "baca-permasalahan.html#masalah-d" }
+        ]
+      }
+    },
+    {
+      "no": 6, "tp": 2, "asal": "modul",
+      "soal": "Sikap yang tepat untuk menghormati hak teman yang berbeda agama ketika sedang beribadah adalah ....",
+      "opsi": {
+        "a": "tidak membuat keributan agar teman dapat beribadah dengan tenang",
+        "b": "mengajak teman tersebut bermain pada waktu ibadah",
+        "c": "memutar musik dengan suara keras di dekat tempat ibadah",
+        "d": "mengomentari cara teman tersebut beribadah"
+      },
+      "kunci": "a",
+      "pembahasan": {
+        "kode": "KUIS-PB-06", "asal": "baru", "status": "draf",
+        "teks": "Hak beribadah dengan tenang diimbangi kewajiban menghargai teman yang berbeda agama dengan tidak mengganggu ibadah mereka.",
+        "rujukan": [
+          { "bagian": "upaya", "label": "Ruang Baca bagian 2 (contoh c)", "href": "baca-upaya.html#contoh-c" }
+        ]
+      }
+    },
+    {
+      "no": 7, "tp": 2, "asal": "modul",
+      "soal": "Pengurus OSIS ingin mencegah perundungan di sekolah. Upaya yang paling tepat untuk menghormati hak dan kewajiban seluruh warga sekolah adalah ....",
+      "opsi": {
+        "a": "memberikan hukuman fisik kepada setiap pelaku perundungan",
+        "b": "meminta korban perundungan tidak melapor agar sekolah tetap tenang",
+        "c": "menyebarkan identitas pelaku di media sosial agar pelaku jera",
+        "d": "membuat kanal pelaporan yang aman dan kampanye antiperundungan bersama guru BK"
+      },
+      "kunci": "d",
+      "pembahasan": {
+        "kode": "KUIS-PB-07", "asal": "baru", "status": "draf",
+        "teks": "Upaya yang tepat menghormati hak semua pihak. Hukuman fisik adalah kekerasan, melarang korban melapor mengabaikan hak korban, dan menyebarkan identitas pelaku merendahkan martabat. Kanal pelaporan yang aman dan kampanye bersama guru BK melindungi korban sekaligus membina pelaku.",
+        "rujukan": [{ "bagian": "upaya", "label": "Ruang Baca bagian 2", "href": "baca-upaya.html" }]
+      }
+    },
+    {
+      "no": 8, "tp": 2, "asal": "modul",
+      "soal": "Warga melihat puluhan pelajar berkumpul membawa batu untuk tawuran di dekat jalan raya. Pihak yang paling tepat segera dihubungi warga untuk mencegah tawuran tersebut adalah ....",
+      "opsi": { "a": "kejaksaan", "b": "kepolisian", "c": "advokat", "d": "Komisi Yudisial" },
+      "kunci": "b",
+      "pembahasan": {
+        "kode": "KUIS-PB-08", "asal": "baru", "status": "draf",
+        "teks": "Kepolisian bertugas memelihara keamanan dan ketertiban masyarakat. Kejaksaan menangani penuntutan, advokat memberi jasa hukum, dan Komisi Yudisial menjaga perilaku hakim.",
+        "rujukan": [
+          {
+            "bagian": "penegakanHukum", "label": "Ruang Baca bagian 4 (a)", "href": "baca-penegakan-hukum.html#lembaga"
+          }
+        ]
+      }
+    },
+    {
+      "no": 9, "tp": 2, "asal": "modul",
+      "soal": "Warga yang bersengketa dengan pejabat pemerintah akibat terbitnya suatu keputusan tata usaha negara dapat mencari keadilan melalui ....",
+      "opsi": {
+        "a": "Peradilan Tata Usaha Negara", "b": "Peradilan Militer", "c": "Peradilan Agama", "d": "Peradilan Umum"
+      },
+      "kunci": "a",
+      "pembahasan": {
+        "kode": "KUIS-PB-09", "asal": "baru", "status": "draf",
+        "teks": "Peradilan Tata Usaha Negara mengadili sengketa antara warga masyarakat dan badan atau pejabat tata usaha negara.",
+        "rujukan": [
+          {
+            "bagian": "penegakanHukum", "label": "Ruang Baca bagian 4 (b)",
+            "href": "baca-penegakan-hukum.html#peradilan"
+          }
+        ]
+      }
+    },
+    {
+      "no": 10, "tp": 2, "asal": "modul",
+      "soal": "Contoh sikap seimbang antara hak dan kewajiban sebagai pelajar adalah ....",
+      "opsi": {
+        "a": "menuntut nilai yang baik tanpa mau belajar", "b": "meminjam buku perpustakaan tanpa mengembalikannya",
+        "c": "menggunakan fasilitas sekolah sekaligus ikut merawatnya",
+        "d": "melaksanakan piket hanya ketika diawasi guru"
+      },
+      "kunci": "c",
+      "pembahasan": {
+        "kode": "KUIS-PB-10", "asal": "baru", "status": "draf",
+        "teks": "Setiap warga berhak menggunakan fasilitas umum sekaligus berkewajiban merawatnya. Pilihan lain menuntut hak tanpa menunaikan kewajiban.",
+        "rujukan": [{ "bagian": "upaya", "label": "Ruang Baca bagian 2", "href": "baca-upaya.html" }]
+      }
+    }
+  ],
+  "hasil": {
+    "kode": "KUIS-HASIL", "status": "draf",
+    "pesan": [
+      { "min": 100, "max": 100, "teks": "Sempurna! Kamu siap membantu teman yang masih bingung." },
+      { "min": 70, "max": 90, "teks": "Bagus! Periksa lagi pembahasan soal yang belum tepat." },
+      { "min": 0, "max": 60, "teks": "Tidak apa-apa. Baca lagi bagian Ruang Baca yang disarankan, lalu coba lagi." }
+    ],
+    "catatan": "Nilai ketercapaian TP ditentukan guru dengan memadukan nilai post-test dan rubrik.",
+    "tombolUlangi": "Ulangi yang belum tepat"
+  }
+}

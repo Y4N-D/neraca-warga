@@ -1,0 +1,73 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §4.3",
+  "pasal": [
+    {
+      "id": "28A", "label": "Pasal 28A", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak untuk hidup serta mempertahankan hidup dan kehidupannya.", "asal": "modul" }
+    },
+    {
+      "id": "28B", "label": "Pasal 28B", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak membentuk keluarga melalui perkawinan yang sah; hak anak atas kelangsungan hidup, tumbuh, dan berkembang serta perlindungan dari kekerasan dan diskriminasi.", "asal": "modul" }
+    },
+    {
+      "id": "28C", "label": "Pasal 28C", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak mengembangkan diri, mendapat pendidikan, memperoleh manfaat ilmu pengetahuan dan teknologi, seni, dan budaya, serta memajukan diri secara kolektif.", "asal": "modul" }
+    },
+    {
+      "id": "28D", "label": "Pasal 28D", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil; hak untuk bekerja; hak memperoleh kesempatan yang sama dalam pemerintahan; serta hak atas status kewarganegaraan.", "asal": "modul" }
+    },
+    {
+      "id": "28E", "label": "Pasal 28E", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Kebebasan memeluk agama, memilih pendidikan, pekerjaan, dan kewarganegaraan; kebebasan meyakini kepercayaan serta menyatakan pikiran dan sikap sesuai dengan hati nurani; serta kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.", "asal": "modul" }
+    },
+    {
+      "id": "28F", "label": "Pasal 28F", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak berkomunikasi serta mencari, memperoleh, memiliki, menyimpan, mengolah, dan menyampaikan informasi.", "asal": "modul" }
+    },
+    {
+      "id": "28G", "label": "Pasal 28G", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak atas perlindungan diri pribadi, keluarga, kehormatan, martabat, harta benda, dan rasa aman; hak bebas dari penyiksaan atau perlakuan yang merendahkan martabat manusia; serta hak memperoleh suaka politik.", "asal": "modul" }
+    },
+    {
+      "id": "28H", "label": "Pasal 28H", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak hidup sejahtera lahir dan batin, bertempat tinggal, mendapatkan lingkungan hidup yang baik dan sehat, memperoleh pelayanan kesehatan dan jaminan sosial, serta hak milik pribadi.", "asal": "modul" }
+    },
+    {
+      "id": "28I", "label": "Pasal 28I", "bab": "XA", "jenis": "hak",
+      "pokok": { "teks": "Hak yang tidak dapat dikurangi dalam keadaan apa pun, hak bebas dari perlakuan diskriminatif, penghormatan terhadap identitas budaya, serta tanggung jawab negara dalam perlindungan dan penegakan HAM.", "asal": "modul" }
+    },
+    {
+      "id": "28J", "label": "Pasal 28J", "bab": "XA", "jenis": "kewajiban",
+      "pokok": { "teks": "Kewajiban menghormati HAM orang lain dan tunduk pada pembatasan yang ditetapkan dengan undang-undang.", "asal": "modul" }
+    },
+    {
+      "id": "27-1", "label": "Pasal 27 ayat (1)", "bab": null, "jenis": "kewajiban",
+      "pokok": { "teks": "Kewajiban menjunjung hukum dan pemerintahan", "asal": "adaptasi" }
+    },
+    {
+      "id": "27-2", "label": "Pasal 27 ayat (2)", "bab": null, "jenis": "hak",
+      "pokok": { "teks": "Hak atas pekerjaan dan penghidupan yang layak", "asal": "adaptasi" }
+    },
+    {
+      "id": "27-3", "label": "Pasal 27 ayat (3)", "bab": null, "jenis": "keduanya",
+      "pokok": { "teks": "Hak dan kewajiban dalam upaya pembelaan negara", "asal": "adaptasi" }
+    },
+    {
+      "id": "30-1", "label": "Pasal 30 ayat (1)", "bab": null, "jenis": "keduanya",
+      "pokok": { "teks": "Hak dan kewajiban dalam usaha pertahanan dan keamanan negara", "asal": "adaptasi" }
+    },
+    {
+      "id": "31-1", "label": "Pasal 31 ayat (1)", "bab": null, "jenis": "hak",
+      "pokok": { "teks": "Hak mendapat pendidikan", "asal": "adaptasi" }
+    },
+    {
+      "id": "31-2", "label": "Pasal 31 ayat (2)", "bab": null, "jenis": "kewajiban",
+      "pokok": { "teks": "Kewajiban mengikuti pendidikan dasar", "asal": "adaptasi" }
+    },
+    {
+      "id": "24-2", "label": "Pasal 24 ayat (2)", "bab": null, "jenis": "kelembagaan",
+      "pokok": { "teks": "Kekuasaan kehakiman dilakukan oleh Mahkamah Agung beserta badan peradilan yang berada di bawahnya dan oleh Mahkamah Konstitusi.", "asal": "adaptasi" }
+    }
+  ]
+}

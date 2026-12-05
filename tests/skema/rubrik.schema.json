@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neraca-warga.local/skema/rubrik.schema.json",
+  "title": "Rubrik dan KKTP (02 §8.2, §10.3–§10.5)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versi",
+    "sumber",
+    "skala",
+    "sikap",
+    "keterampilan",
+    "produk",
+    "kktp",
+    "contohHitungan"
+  ],
+  "properties": {
+    "versi": {
+      "const": 1
+    },
+    "sumber": {
+      "type": "string",
+      "pattern": "^02-SPESIFIKASI-KONTEN §"
+    },
+    "skala": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "skor",
+          "label"
+        ],
+        "properties": {
+          "skor": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "sikap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "indikator",
+        "predikat"
+      ],
+      "properties": {
+        "asal": {
+          "$ref": "umum.schema.json#/$defs/asal"
+        },
+        "indikator": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nama",
+              "deskriptor"
+            ],
+            "properties": {
+              "nama": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deskriptor": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "4",
+                  "3",
+                  "2",
+                  "1"
+                ],
+                "properties": {
+                  "1": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "2": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "3": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "4": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "predikat": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "keterampilan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "indikator",
+        "rumus"
+      ],
+      "properties": {
+        "asal": {
+          "$ref": "umum.schema.json#/$defs/asal"
+        },
+        "indikator": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nama",
+              "deskriptor"
+            ],
+            "properties": {
+              "nama": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deskriptor": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "4",
+                  "3",
+                  "2",
+                  "1"
+                ],
+                "properties": {
+                  "1": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "2": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "3": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "4": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "rumus": {
+          "$ref": "umum.schema.json#/$defs/teksAsal"
+        }
+      }
+    },
+    "produk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "indikator",
+        "rumus"
+      ],
+      "properties": {
+        "asal": {
+          "$ref": "umum.schema.json#/$defs/asal"
+        },
+        "indikator": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nama",
+              "deskriptor"
+            ],
+            "properties": {
+              "nama": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deskriptor": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "4",
+                  "3",
+                  "2",
+                  "1"
+                ],
+                "properties": {
+                  "1": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "2": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "3": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "4": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "rumus": {
+          "$ref": "umum.schema.json#/$defs/teksAsal"
+        }
+      }
+    },
+    "kktp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "teksModul",
+        "tujuan",
+        "aturanHitung",
+        "interval",
+        "catatanInterval"
+      ],
+      "properties": {
+        "teksModul": {
+          "$ref": "umum.schema.json#/$defs/teksAsal"
+        },
+        "tujuan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tp",
+              "rumusan",
+              "kriteria",
+              "bukti"
+            ],
+            "properties": {
+              "tp": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "asal": {
+                "$ref": "umum.schema.json#/$defs/asal"
+              },
+              "rumusan": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kriteria": {
+                "$ref": "umum.schema.json#/$defs/daftarTeks"
+              },
+              "bukti": {
+                "$ref": "umum.schema.json#/$defs/daftarTeks"
+              }
+            }
+          }
+        },
+        "aturanHitung": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "butir"
+          ],
+          "properties": {
+            "asal": {
+              "$ref": "umum.schema.json#/$defs/asal"
+            },
+            "butir": {
+              "$ref": "umum.schema.json#/$defs/daftarTeks"
+            }
+          }
+        },
+        "interval": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max",
+              "kategori",
+              "tindakLanjut"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer"
+              },
+              "max": {
+                "type": "integer"
+              },
+              "kategori": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tindakLanjut": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "catatanInterval": {
+          "$ref": "umum.schema.json#/$defs/teksAsal"
+        }
+      }
+    },
+    "contohHitungan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "kasus"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "kasus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "benarTp1",
+              "benarTp2",
+              "indikator",
+              "nilaiTp1",
+              "nilaiTp2",
+              "uraianTp1",
+              "uraianTp2",
+              "keterangan"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z]$"
+              },
+              "benarTp1": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "benarTp2": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "indikator": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "nilaiTp1": {
+                "type": "integer"
+              },
+              "nilaiTp2": {
+                "type": "integer"
+              },
+              "uraianTp1": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uraianTp2": {
+                "type": "string",
+                "minLength": 1
+              },
+              "keterangan": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

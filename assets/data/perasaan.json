@@ -1,0 +1,31 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §2.2", "kode": "PRS", "status": "draf",
+  "pertanyaan": "Bagaimana perasaanmu hari ini?",
+  "keterangan": "Pilihanmu tidak disimpan dan tidak dikirim ke mana pun.",
+  "pilihan": [
+    {
+      "id": "P-01", "label": "Senang", "deskripsiIkon": "Wajah tersenyum lebar", "bantuan": false,
+      "respons": "Asyik! Bawa semangat itu ke stasiun berikutnya."
+    },
+    {
+      "id": "P-02", "label": "Biasa saja", "deskripsiIkon": "Wajah datar", "bantuan": false,
+      "respons": "Tidak apa-apa. Siapa tahu kegiatan hari ini membuatmu penasaran."
+    },
+    {
+      "id": "P-03", "label": "Lelah", "deskripsiIkon": "Wajah mengantuk", "bantuan": false,
+      "respons": "Terima kasih sudah jujur. Tarik napas sebentar; kamu boleh belajar pelan-pelan."
+    },
+    {
+      "id": "P-04", "label": "Cemas", "deskripsiIkon": "Wajah cemas", "bantuan": true,
+      "respons": "Wajar merasa cemas. Kalau ada yang mengganggu pikiranmu, kamu bisa bercerita kepada guru atau guru BK."
+    },
+    {
+      "id": "P-05", "label": "Sedih", "deskripsiIkon": "Wajah sedih", "bantuan": true,
+      "respons": "Terima kasih sudah memberi tahu. Kamu tidak sendirian; ceritakan kepada guru, guru BK, atau orang tua jika kamu mau."
+    },
+    {
+      "id": "P-06", "label": "Kesal", "deskripsiIkon": "Wajah kesal", "bantuan": true,
+      "respons": "Perasaan kesal itu wajar. Coba tarik napas pelan tiga kali. Jika perlu, bicarakan dengan orang dewasa yang kamu percaya."
+    }
+  ]
+}

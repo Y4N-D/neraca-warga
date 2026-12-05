@@ -1,0 +1,65 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.2", "halaman": "beranda", "potongan": [],
+  "kartu": [
+    {
+      "id": "N-BER-01", "judul": "Sapaan pertama", "p": 0, "status": "draf",
+      "pemicu": { "progres": "kosong" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "teks": "Halo, aku Nara. Namaku berasal dari kata neraca. Aku akan menemanimu belajar hak dan kewajiban." },
+            { "teks": "Coba tebak dulu: kalau satu piringanku terus diisi, sedangkan piringan lain kosong, apa yang terjadi?" }
+          ],
+          "pilihan": [
+            {
+              "id": "miring", "label": "Neracanya jadi miring", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Aku akan miring. Hak dan kewajiban juga begitu: kalau hanya hak yang dituntut, keadaannya tidak seimbang." }]
+            },
+            {
+              "id": "seimbang", "label": "Neracanya tetap seimbang", "nilai": "belum",
+              "tanggapan": [
+                { "teks": "Coba lihat aku." },
+                { "aksi": "miring" },
+                { "teks": "Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu: keduanya harus diisi agar seimbang." }
+              ]
+            },
+            {
+              "id": "belum-tahu", "label": "Aku belum tahu", "nilai": "pendapat",
+              "tanggapan": [
+                { "teks": "Tidak apa-apa. Lihat aku." },
+                { "aksi": "miring" },
+                { "teks": "Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu." }
+              ]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Di Neraca Warga, kita belajar menjaga keduanya tetap seimbang. Kalau siap, ketuk *Mulai Belajar*." }]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    },
+    {
+      "id": "N-BER-02", "judul": "Kunjungan kembali", "p": 1, "status": "draf",
+      "pemicu": { "progres": "ada" },
+      "isian": { "stasiunTerakhir": "progres.stasiunTerakhir" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Selamat datang kembali! Terakhir kamu berada di stasiun {stasiunTerakhir}. Mau lanjut dari sana?" }],
+          "pilihan": [
+            {
+              "id": "lanjutkan", "label": "Lanjutkan: {stasiunTerakhir}", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "dari": "progres.terakhir" }
+            },
+            {
+              "id": "semua", "label": "Lihat semua stasiun", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Silakan pilih stasiun mana saja di bawah." }],
+              "tindakan": { "jenis": "gulir", "ke": "#jalur" }
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

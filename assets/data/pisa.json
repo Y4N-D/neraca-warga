@@ -1,0 +1,14 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §3.6", "asal": "modul",
+  "bentuk": [
+    { "label": "Dihina atau diolok-olok", "persen": 20 },
+    { "label": "Barang dicuri dan dirusak", "persen": 20 },
+    { "label": "Rumor buruk disebarkan", "persen": 18 },
+    { "label": "Dipukul dan didorong", "persen": 15 },
+    { "label": "Dikucilkan", "persen": 13 },
+    { "label": "Diintimidasi", "persen": 8 },
+    { "label": "Diancam", "persen": 6 }
+  ],
+  "sumberData": { "teks": "OECD/Kompas (2019) dalam Prahara dkk. (2023, hlm. 59)." },
+  "catatan": "Ketujuh angka berjumlah 100% sehingga menunjukkan proporsi antarbentuk perundungan, bukan persentase peserta didik yang mengalami setiap bentuk perundungan."
+}

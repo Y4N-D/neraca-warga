@@ -1,0 +1,1313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neraca-warga.local/skema/percakapan.schema.json",
+  "title": "Naskah percakapan Nara (02 §15; 04 §7.6; NW-03 S5)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versi",
+    "sumber",
+    "halaman",
+    "potongan",
+    "kartu"
+  ],
+  "properties": {
+    "versi": {
+      "const": 1
+    },
+    "sumber": {
+      "type": "string",
+      "pattern": "^02-SPESIFIKASI-KONTEN §"
+    },
+    "halaman": {
+      "enum": [
+        "beranda",
+        "mulai",
+        "amati",
+        "ruang-baca",
+        "baca-permasalahan",
+        "baca-upaya",
+        "baca-ham",
+        "baca-penegakan-hukum",
+        "selidiki",
+        "lkpd",
+        "uji",
+        "renungkan",
+        "berkarya"
+      ]
+    },
+    "dipakai": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "kasus-1",
+          "kasus-2",
+          "kasus-3",
+          "kasus-4"
+        ]
+      },
+      "minItems": 1
+    },
+    "bagian": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "potongan": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)+$"
+      }
+    },
+    "potonganPanjang": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)+$"
+      },
+      "minItems": 1
+    },
+    "penutup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "nara"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "isian": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^(ingat|halaman|progres|peristiwa|jawaban|pilihan|langkah|kartu|periksa|lkpd|kuis|naskah)(\\.[A-Za-z0-9]+)*$"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sumber"
+                ],
+                "properties": {
+                  "sumber": {
+                    "type": "string",
+                    "pattern": "^(ingat|halaman|progres|peristiwa|jawaban|pilihan|langkah|kartu|periksa|lkpd|kuis|naskah)(\\.[A-Za-z0-9]+)*$"
+                  },
+                  "ubah": {
+                    "enum": [
+                      "gema",
+                      "daftar"
+                    ]
+                  },
+                  "medan": {
+                    "enum": [
+                      "label",
+                      "lkpd"
+                    ]
+                  },
+                  "teks": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minProperties": 1
+                  }
+                }
+              }
+            ]
+          },
+          "minProperties": 1
+        },
+        "nara": {
+          "$ref": "#/$defs/ucapan"
+        }
+      }
+    },
+    "kartu": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/kartu"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "segmen": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "teks"
+          ],
+          "properties": {
+            "teks": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asal": {
+              "$ref": "umum.schema.json#/$defs/asal"
+            },
+            "gaya": {
+              "enum": [
+                "kutipan",
+                "keterangan"
+              ]
+            },
+            "syarat": {
+              "type": "string",
+              "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+            },
+            "atau": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "syarat",
+                  "teks"
+                ],
+                "properties": {
+                  "syarat": {
+                    "type": "string",
+                    "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+                  },
+                  "teks": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "minItems": 1
+            },
+            "cadangan": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "soal": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10
+              },
+              "minItems": 1
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "dependentRequired": {
+            "syarat": [
+              "cadangan"
+            ],
+            "atau": [
+              "syarat"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "daftar"
+          ],
+          "properties": {
+            "daftar": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "teks"
+                ],
+                "properties": {
+                  "teks": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "asal": {
+                    "$ref": "umum.schema.json#/$defs/asal"
+                  },
+                  "gaya": {
+                    "enum": [
+                      "kutipan",
+                      "keterangan"
+                    ]
+                  },
+                  "syarat": {
+                    "type": "string",
+                    "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+                  },
+                  "atau": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "syarat",
+                        "teks"
+                      ],
+                      "properties": {
+                        "syarat": {
+                          "type": "string",
+                          "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+                        },
+                        "teks": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "minItems": 1
+                  },
+                  "cadangan": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "soal": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10
+                    },
+                    "minItems": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "dependentRequired": {
+                  "syarat": [
+                    "cadangan"
+                  ],
+                  "atau": [
+                    "syarat"
+                  ]
+                }
+              },
+              "minItems": 1
+            },
+            "bernomor": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tautan"
+          ],
+          "properties": {
+            "tautan": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "href"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "href": {
+                  "$ref": "umum.schema.json#/$defs/href"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aksi"
+          ],
+          "properties": {
+            "aksi": {
+              "enum": [
+                "miring"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ucapan": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/segmen"
+      },
+      "minItems": 1
+    },
+    "tindakan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jenis"
+      ],
+      "properties": {
+        "jenis": {
+          "enum": [
+            "lanjut",
+            "buka-halaman",
+            "gulir",
+            "mulai",
+            "kembali-ke-isian",
+            "buka-peta-pasal",
+            "pakai-ingatan",
+            "akhiri-kartu"
+          ]
+        },
+        "href": {
+          "$ref": "umum.schema.json#/$defs/hrefHalaman"
+        },
+        "dari": {
+          "const": "progres.terakhir"
+        },
+        "ke": {
+          "type": "string",
+          "pattern": "^#[a-z0-9-]+$"
+        },
+        "elemen": {
+          "type": "string",
+          "pattern": "^nw-[a-z-]+$"
+        },
+        "mode": {
+          "enum": [
+            "belum-tepat"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "buka-halaman"
+              }
+            }
+          },
+          "then": {
+            "oneOf": [
+              {
+                "required": [
+                  "href"
+                ]
+              },
+              {
+                "required": [
+                  "dari"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "gulir"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ke"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "mulai"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "elemen"
+            ]
+          }
+        }
+      ]
+    },
+    "pilihan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nilai": {
+          "enum": [
+            "tepat",
+            "sebagian",
+            "belum",
+            "pendapat"
+          ]
+        },
+        "pose": {
+          "enum": [
+            "menyapa",
+            "bertanya",
+            "berpikir",
+            "seimbang",
+            "miring",
+            "empati"
+          ]
+        },
+        "lkpd": {
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "tepat": {
+          "const": true
+        },
+        "tulisSendiri": {
+          "const": true
+        },
+        "tanggapan": {
+          "$ref": "#/$defs/ucapan"
+        },
+        "tindakan": {
+          "$ref": "#/$defs/tindakan"
+        },
+        "setelah": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "elemen",
+            "peristiwa",
+            "tanggapan"
+          ],
+          "properties": {
+            "elemen": {
+              "type": "string",
+              "pattern": "^nw-[a-z-]+$"
+            },
+            "peristiwa": {
+              "type": "string",
+              "pattern": "^nw:[a-z-]+$"
+            },
+            "tanggapan": {
+              "$ref": "#/$defs/ucapan"
+            }
+          }
+        }
+      }
+    },
+    "aturan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "syarat",
+        "tanggapan"
+      ],
+      "properties": {
+        "syarat": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(semua-tepat|semua|lainnya|(memilih|tidak-memilih):[A-Za-z0-9-]+|kolomKosong|isianTambahanKosong|pasalKosong|alasanKosong|tanpaPasalHak|tanpaPasalKewajiban|satuPasal|pihakDampakKosong|pihakUpayaBelum|tanpaPenegakanHukum)$"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(semua-tepat|semua|lainnya|(memilih|tidak-memilih):[A-Za-z0-9-]+|kolomKosong|isianTambahanKosong|pasalKosong|alasanKosong|tanpaPasalHak|tanpaPasalKewajiban|satuPasal|pihakDampakKosong|pihakUpayaBelum|tanpaPenegakanHukum)$"
+              },
+              "minItems": 2
+            }
+          ]
+        },
+        "nilai": {
+          "enum": [
+            "tepat",
+            "sebagian",
+            "belum",
+            "pendapat"
+          ]
+        },
+        "tanggapan": {
+          "$ref": "#/$defs/ucapan"
+        },
+        "pilihan": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pilihan"
+          },
+          "minItems": 2
+        }
+      }
+    },
+    "langkah": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jenis"
+      ],
+      "properties": {
+        "jenis": {
+          "enum": [
+            "info",
+            "tanya-pilih",
+            "tanya-banyak",
+            "tanya-geser",
+            "tanya-teks",
+            "periksa",
+            "tunggu"
+          ]
+        },
+        "syarat": {
+          "type": "string",
+          "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+        },
+        "buka": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)+$"
+          }
+        },
+        "perasaan": {
+          "const": true
+        },
+        "disimpan": {
+          "const": true
+        },
+        "modeKelas": {
+          "oneOf": [
+            {
+              "const": "lewati"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "jenis",
+                "naraTambahan",
+                "tombol"
+              ],
+              "properties": {
+                "jenis": {
+                  "const": "info"
+                },
+                "naraTambahan": {
+                  "$ref": "#/$defs/ucapan"
+                },
+                "tombol": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "luring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tanggapan"
+          ],
+          "properties": {
+            "tanggapan": {
+              "$ref": "#/$defs/ucapan"
+            }
+          }
+        },
+        "komponen": {
+          "type": "string",
+          "pattern": "^nw-[a-z-]+$"
+        },
+        "nara": {
+          "$ref": "#/$defs/ucapan"
+        },
+        "tombol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pilihan": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pilihan"
+          },
+          "minItems": 2
+        },
+        "tanggapanBersama": {
+          "$ref": "#/$defs/ucapan"
+        },
+        "aturan": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aturan"
+          },
+          "minItems": 1
+        },
+        "rentang": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max",
+              "tanggapan"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer"
+              },
+              "max": {
+                "type": "integer"
+              },
+              "nilai": {
+                "enum": [
+                  "tepat",
+                  "sebagian",
+                  "belum",
+                  "pendapat"
+                ]
+              },
+              "pose": {
+                "enum": [
+                  "menyapa",
+                  "bertanya",
+                  "berpikir",
+                  "seimbang",
+                  "miring",
+                  "empati"
+                ]
+              },
+              "tanggapan": {
+                "$ref": "#/$defs/ucapan"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "geser": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "langkah",
+            "awal"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            },
+            "langkah": {
+              "type": "integer"
+            },
+            "awal": {
+              "type": "integer"
+            }
+          }
+        },
+        "kolom": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 2
+        },
+        "tanggapan": {
+          "$ref": "#/$defs/ucapan"
+        },
+        "lewati": {
+          "$ref": "#/$defs/ucapan"
+        },
+        "elemen": {
+          "type": "string",
+          "pattern": "^nw-[a-z-]+$"
+        },
+        "peristiwa": {
+          "type": "string",
+          "pattern": "^nw:[a-z-]+$"
+        },
+        "penandaSoal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tepat",
+            "belum",
+            "jawabanTepat"
+          ],
+          "properties": {
+            "tepat": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "teks"
+                ],
+                "properties": {
+                  "teks": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "asal": {
+                    "$ref": "umum.schema.json#/$defs/asal"
+                  },
+                  "gaya": {
+                    "enum": [
+                      "kutipan",
+                      "keterangan"
+                    ]
+                  },
+                  "syarat": {
+                    "type": "string",
+                    "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+                  },
+                  "atau": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "syarat",
+                        "teks"
+                      ],
+                      "properties": {
+                        "syarat": {
+                          "type": "string",
+                          "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+                        },
+                        "teks": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "minItems": 1
+                  },
+                  "cadangan": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "soal": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10
+                    },
+                    "minItems": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "dependentRequired": {
+                  "syarat": [
+                    "cadangan"
+                  ],
+                  "atau": [
+                    "syarat"
+                  ]
+                }
+              },
+              "minItems": 1
+            },
+            "belum": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "teks"
+                ],
+                "properties": {
+                  "teks": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "asal": {
+                    "$ref": "umum.schema.json#/$defs/asal"
+                  },
+                  "gaya": {
+                    "enum": [
+                      "kutipan",
+                      "keterangan"
+                    ]
+                  },
+                  "syarat": {
+                    "type": "string",
+                    "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+                  },
+                  "atau": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "syarat",
+                        "teks"
+                      ],
+                      "properties": {
+                        "syarat": {
+                          "type": "string",
+                          "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+                        },
+                        "teks": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "minItems": 1
+                  },
+                  "cadangan": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "soal": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10
+                    },
+                    "minItems": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "dependentRequired": {
+                  "syarat": [
+                    "cadangan"
+                  ],
+                  "atau": [
+                    "syarat"
+                  ]
+                }
+              },
+              "minItems": 1
+            },
+            "jawabanTepat": {
+              "$ref": "#/$defs/ucapan"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "info"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nara"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "tanya-pilih"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nara",
+              "pilihan"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "tanya-banyak"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nara",
+              "pilihan",
+              "aturan"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "tanya-geser"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nara",
+              "rentang"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "komponen"
+                ]
+              },
+              {
+                "required": [
+                  "geser"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "tanya-teks"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "nara",
+              "tanggapan"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "periksa"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "aturan"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "jenis": {
+                "const": "tunggu"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "elemen",
+              "peristiwa"
+            ]
+          }
+        }
+      ]
+    },
+    "kartu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "judul",
+        "p",
+        "status",
+        "langkah",
+        "simpan",
+        "buka",
+        "lanjut"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^N-(BER|MUL|AMT|RBH|RB[1-4]|SEL|LK|UJI|REN|BRK)-\\d{2}[a-z]?$"
+        },
+        "judul": {
+          "type": "string",
+          "minLength": 1
+        },
+        "p": {
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "sensitif": {
+          "const": true
+        },
+        "dalam": {
+          "enum": [
+            "nw-lkpd",
+            "nw-kuis"
+          ]
+        },
+        "pemicu": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "progres"
+              ],
+              "properties": {
+                "progres": {
+                  "enum": [
+                    "kosong",
+                    "ada"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lkpd",
+                "saat"
+              ],
+              "properties": {
+                "lkpd": {
+                  "type": "string",
+                  "pattern": "^L(10|[0-9])$"
+                },
+                "saat": {
+                  "enum": [
+                    "masuk",
+                    "sudah-dibaca",
+                    "lanjut"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ceklis"
+              ],
+              "properties": {
+                "ceklis": {
+                  "const": "lengkap"
+                }
+              }
+            }
+          ]
+        },
+        "syarat": {
+          "type": "string",
+          "pattern": "^(selesai:N-[A-Z0-9]+-\\d+[a-z]?|(ada|tidak-ada):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+|(sama|beda):(ingat|halaman|progres|peristiwa|lkpd|kuis)\\.[A-Za-z0-9.]+=[A-Za-z0-9-]+(\\|[A-Za-z0-9-]+)*)$"
+        },
+        "isian": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^(ingat|halaman|progres|peristiwa|jawaban|pilihan|langkah|kartu|periksa|lkpd|kuis|naskah)(\\.[A-Za-z0-9]+)*$"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "sumber"
+                ],
+                "properties": {
+                  "sumber": {
+                    "type": "string",
+                    "pattern": "^(ingat|halaman|progres|peristiwa|jawaban|pilihan|langkah|kartu|periksa|lkpd|kuis|naskah)(\\.[A-Za-z0-9]+)*$"
+                  },
+                  "ubah": {
+                    "enum": [
+                      "gema",
+                      "daftar"
+                    ]
+                  },
+                  "medan": {
+                    "enum": [
+                      "label",
+                      "lkpd"
+                    ]
+                  },
+                  "teks": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minProperties": 1
+                  }
+                }
+              }
+            ]
+          },
+          "minProperties": 1
+        },
+        "langkah": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/langkah"
+          },
+          "minItems": 1
+        },
+        "tombol": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "tindakan"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tindakan": {
+                "$ref": "#/$defs/tindakan"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "kejujuran": {
+          "$ref": "#/$defs/ucapan"
+        },
+        "simpan": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "tebakan2025",
+                "tanggapanAwal.hak",
+                "tanggapanAwal.kewajiban",
+                "tanggapanAwal.teks",
+                "misiMenantang",
+                "ideKampanye",
+                "masalahDekat",
+                "peran",
+                "bagianTersulit",
+                "jawabanPelajar",
+                "renungkan.a",
+                "renungkan.b",
+                "renungkan.c",
+                "renungkan.d",
+                "renungkan.e",
+                "berkarya.bentuk",
+                "halaman.tebakanVideo",
+                "halaman.tebakPasal"
+              ]
+            }
+          ]
+        },
+        "buka": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)+$"
+          }
+        },
+        "lanjut": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^N-[A-Z0-9]+-\\d{2}[a-z]?$"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lkpd"
+              ],
+              "properties": {
+                "lkpd": {
+                  "type": "string",
+                  "pattern": "^L(10|[0-9])$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

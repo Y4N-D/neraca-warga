@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neraca-warga.local/skema/hak-kewajiban.schema.json",
+  "title": "Permainan Hak atau Kewajiban? (02 §2.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versi",
+    "sumber",
+    "petunjuk",
+    "tombol",
+    "butir",
+    "umpanBalik",
+    "tombolAkhir"
+  ],
+  "properties": {
+    "versi": {
+      "const": 1
+    },
+    "sumber": {
+      "type": "string",
+      "pattern": "^02-SPESIFIKASI-KONTEN §"
+    },
+    "petunjuk": {
+      "$ref": "umum.schema.json#/$defs/teksAsal"
+    },
+    "tombol": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "jawaban",
+          "label"
+        ],
+        "properties": {
+          "jawaban": {
+            "enum": [
+              "hak",
+              "kewajiban",
+              "keduanya"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "butir": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "pernyataan",
+          "jawaban",
+          "dasar"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^HK-\\d{2}$"
+          },
+          "pernyataan": {
+            "type": "string",
+            "minLength": 1
+          },
+          "jawaban": {
+            "enum": [
+              "hak",
+              "kewajiban",
+              "keduanya"
+            ]
+          },
+          "dasar": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "umpanBalik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "benar",
+        "belum",
+        "akhir",
+        "kutipanAkhir"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "benar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "belum": {
+          "type": "string",
+          "minLength": 1
+        },
+        "akhir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kutipanAkhir": {
+          "$ref": "umum.schema.json#/$defs/teksAsal"
+        }
+      }
+    },
+    "tombolAkhir": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "mainLagi",
+        "lanjut"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "mainLagi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lanjut": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

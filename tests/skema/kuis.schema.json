@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neraca-warga.local/skema/kuis.schema.json",
+  "title": "Kuis Uji (02 §6.1–§6.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versi",
+    "sumber",
+    "keterangan",
+    "bobot",
+    "bagian",
+    "butir",
+    "hasil"
+  ],
+  "properties": {
+    "versi": {
+      "const": 1
+    },
+    "sumber": {
+      "type": "string",
+      "pattern": "^02-SPESIFIKASI-KONTEN §"
+    },
+    "keterangan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "teks"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "teks": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "bobot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "perButir",
+        "perButirTp"
+      ],
+      "properties": {
+        "perButir": {
+          "type": "integer"
+        },
+        "perButirTp": {
+          "type": "integer"
+        }
+      }
+    },
+    "bagian": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pengantar",
+        "permasalahan",
+        "upaya",
+        "ham",
+        "penegakanHukum"
+      ],
+      "properties": {
+        "pengantar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "judul",
+            "href"
+          ],
+          "properties": {
+            "judul": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asal": {
+              "$ref": "umum.schema.json#/$defs/asal"
+            },
+            "href": {
+              "$ref": "umum.schema.json#/$defs/hrefHalaman"
+            }
+          }
+        },
+        "permasalahan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "judul",
+            "href"
+          ],
+          "properties": {
+            "judul": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asal": {
+              "$ref": "umum.schema.json#/$defs/asal"
+            },
+            "href": {
+              "$ref": "umum.schema.json#/$defs/hrefHalaman"
+            }
+          }
+        },
+        "upaya": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "judul",
+            "href"
+          ],
+          "properties": {
+            "judul": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asal": {
+              "$ref": "umum.schema.json#/$defs/asal"
+            },
+            "href": {
+              "$ref": "umum.schema.json#/$defs/hrefHalaman"
+            }
+          }
+        },
+        "ham": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "judul",
+            "href"
+          ],
+          "properties": {
+            "judul": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asal": {
+              "$ref": "umum.schema.json#/$defs/asal"
+            },
+            "href": {
+              "$ref": "umum.schema.json#/$defs/hrefHalaman"
+            }
+          }
+        },
+        "penegakanHukum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "judul",
+            "href"
+          ],
+          "properties": {
+            "judul": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asal": {
+              "$ref": "umum.schema.json#/$defs/asal"
+            },
+            "href": {
+              "$ref": "umum.schema.json#/$defs/hrefHalaman"
+            }
+          }
+        }
+      }
+    },
+    "butir": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "no",
+          "tp",
+          "soal",
+          "opsi",
+          "kunci",
+          "pembahasan"
+        ],
+        "properties": {
+          "no": {
+            "type": "integer"
+          },
+          "tp": {
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "asal": {
+            "$ref": "umum.schema.json#/$defs/asal"
+          },
+          "soal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opsi": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "properties": {
+              "a": {
+                "type": "string",
+                "minLength": 1
+              },
+              "b": {
+                "type": "string",
+                "minLength": 1
+              },
+              "c": {
+                "type": "string",
+                "minLength": 1
+              },
+              "d": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "kunci": {
+            "enum": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "pembahasan": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kode",
+              "status",
+              "teks",
+              "rujukan"
+            ],
+            "properties": {
+              "kode": {
+                "$ref": "umum.schema.json#/$defs/kode"
+              },
+              "asal": {
+                "$ref": "umum.schema.json#/$defs/asal"
+              },
+              "status": {
+                "$ref": "umum.schema.json#/$defs/status"
+              },
+              "teks": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rujukan": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "bagian",
+                    "label",
+                    "href"
+                  ],
+                  "properties": {
+                    "bagian": {
+                      "enum": [
+                        "pengantar",
+                        "permasalahan",
+                        "upaya",
+                        "ham",
+                        "penegakanHukum"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "href": {
+                      "$ref": "umum.schema.json#/$defs/hrefHalaman"
+                    }
+                  }
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "hasil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "pesan",
+        "catatan",
+        "tombolUlangi"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "pesan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max",
+              "teks"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer"
+              },
+              "max": {
+                "type": "integer"
+              },
+              "teks": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "catatan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tombolUlangi": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

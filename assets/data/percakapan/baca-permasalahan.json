@@ -1,0 +1,179 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.5 Bagian 1", "halaman": "baca-permasalahan", "bagian": 1,
+  "potongan": ["rb1-p0", "rb1-pa", "rb1-pb", "rb1-pc", "rb1-pd", "rb1-tutup", "rb1-kartu"],
+  "potonganPanjang": ["rb1-tutup"],
+  "penutup": {
+    "kode": "RB-PENUTUP", "status": "draf",
+    "isian": { "n": "naskah.bagian" },
+    "nara": [{ "teks": "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya." }]
+  },
+  "kartu": [
+    {
+      "id": "N-RB1-01", "judul": "Kapan negara terasa aman?", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Sebelum membaca, coba pikirkan: kapan sebuah negara terasa aman?" }],
+          "pilihan": [
+            {
+              "id": "sesuai-ketentuan", "label": "Saat warganya menjalankan hak dan kewajiban sesuai ketentuan",
+              "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat!" }]
+            },
+            {
+              "id": "bebas", "label": "Saat warganya bebas berbuat apa saja", "nilai": "belum",
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Bebas berbuat apa saja bisa mengganggu hak orang lain." }]
+            },
+            {
+              "id": "polisi", "label": "Saat semua urusan diserahkan kepada polisi", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Polisi memang penting, tetapi setiap warga juga berperan." }]
+            }
+          ],
+          "tanggapanBersama": [
+            { "teks": "Kondisi negara juga akan terasa aman apabila warga negaranya melaksanakan hak dan kewajiban sesuai dengan ketentuan.", "asal": "modul", "gaya": "kutipan" },
+            { "teks": "Sekarang kita lihat masalah yang mengganggunya." }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb1-p0", "rb1-pa"], "lanjut": "N-RB1-02"
+    },
+    {
+      "id": "N-RB1-02", "judul": "Etika bermedia sosial", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurut butir a, apa contoh pelanggaran etika berkomunikasi di media sosial?" }],
+          "pilihan": [
+            {
+              "id": "menghujat", "label": "Saling menghujat dan saling menyudutkan", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Itu terjadi ketika seseorang berekspresi tanpa menghormati hak dan martabat orang lain." }]
+            },
+            {
+              "id": "info-tugas", "label": "Membagikan informasi tugas", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Itu justru contoh bermedia sosial yang baik. Butir a menyebut saling menghujat dan saling menyudutkan." }]
+            },
+            {
+              "id": "foto-kelas", "label": "Mengunggah foto kegiatan kelas", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Itu justru contoh bermedia sosial yang baik. Butir a menyebut saling menghujat dan saling menyudutkan." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb1-pb"], "lanjut": "N-RB1-03"
+    },
+    {
+      "id": "N-RB1-03", "judul": "Contoh tindak kekerasan", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-banyak",
+          "nara": [{ "teks": "Pilih contoh tindak kekerasan yang disebut di butir b." }],
+          "pilihan": [
+            { "id": "tawuran", "label": "Tawuran antarpelajar", "tepat": true },
+            { "id": "perundungan", "label": "Perundungan di sekolah", "tepat": true },
+            { "id": "konflik", "label": "Konflik yang mengganggu keamanan", "tepat": true },
+            { "id": "futsal", "label": "Lomba futsal antarsekolah" }
+          ],
+          "aturan": [
+            {
+              "syarat": "semua-tepat",
+              "tanggapan": [{ "teks": "Lengkap! Ketiganya mengabaikan pemenuhan hak dan kewajiban warga negara." }]
+            },
+            {
+              "syarat": "memilih:futsal",
+              "tanggapan": [{ "teks": "Lomba futsal sendiri bukan kekerasan. Namun, persaingan yang tidak sehat bisa berujung tawuran, seperti kasus di LKPD 2. Butir b menyebut tawuran antarpelajar, perundungan di sekolah, dan konflik yang mengganggu keamanan." }]
+            },
+            {
+              "syarat": "lainnya", "nilai": "sebagian",
+              "tanggapan": [{ "teks": "Hampir lengkap. Butir b menyebut tawuran antarpelajar, perundungan di sekolah, dan konflik yang mengganggu keamanan." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["rb1-pc"], "lanjut": "N-RB1-04"
+    },
+    {
+      "id": "N-RB1-04", "judul": "Dilema sekolah yang jauh", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Sekolah sebagian pelajar memang jauh. Bolehkah mereka mengendarai motor tanpa SIM agar tetap bisa bersekolah?" }],
+          "pilihan": [
+            {
+              "id": "tidak-boleh", "label": "Tidak boleh, karena tetap membahayakan orang lain", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat. Hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain." }]
+            },
+            {
+              "id": "boleh", "label": "Boleh, karena pendidikan adalah hak", "nilai": "belum",
+              "tanggapan": [{ "teks": "Hak atas pendidikan memang penting. Namun, hak itu tidak boleh dipenuhi dengan cara yang membahayakan orang lain." }]
+            },
+            {
+              "id": "ragu", "label": "Aku masih ragu", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Wajar ragu, karena ini dilema. Satu hal yang pasti: hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Dilema seperti ini dibahas di LKPD 3." }]
+        }
+      ],
+      "simpan": null, "buka": ["rb1-pd"], "lanjut": "N-RB1-05"
+    },
+    {
+      "id": "N-RB1-05", "judul": "Hak di hutan lindung", "p": 0, "status": "draf",
+      "isian": { "tebakan2025": "ingat.tebakan2025" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurut butir d, hak apa yang dirugikan oleh alih fungsi hutan lindung?" }],
+          "pilihan": [
+            {
+              "id": "lingkungan", "label": "Hak atas lingkungan hidup yang baik dan sehat", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Hak itu dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945." }]
+            },
+            {
+              "id": "agama", "label": "Hak memeluk agama", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945." }]
+            },
+            {
+              "id": "berserikat", "label": "Hak berserikat dan berkumpul", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945." }]
+            }
+          ],
+          "tanggapanBersama": [{ "syarat": "ada:ingat.tebakan2025", "teks": "Di stasiun Amati, kamu menebak {tebakan2025} kasus untuk 2025. Kotak berikut memuat angka sebenarnya.", "cadangan": "Kotak berikut memuat data yang juga ada di stasiun Amati." }]
+        }
+      ],
+      "simpan": null, "buka": ["rb1-tutup"], "lanjut": "N-RB1-06"
+    },
+    {
+      "id": "N-RB1-06", "judul": "Masalah terdekat", "p": 0, "status": "draf",
+      "isian": { "judul kartu": "pilihan.label", "n": "pilihan.lkpd" },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Dari empat masalah tadi, mana yang paling dekat dengan lingkunganmu?" }],
+          "pilihan": [
+            {
+              "id": "a", "label": "Berekspresi tanpa menghormati", "nilai": "pendapat", "lkpd": 1,
+              "tanggapan": [{ "teks": "{judul kartu}. Terima kasih sudah berbagi. Masalah ini dibahas lebih dalam di LKPD {n}. Ketuk kartunya untuk membaca lagi." }]
+            },
+            {
+              "id": "b", "label": "Kekerasan: perundungan dan tawuran", "nilai": "pendapat", "lkpd": 2,
+              "tanggapan": [
+                { "teks": "{judul kartu}. Terima kasih sudah berbagi. Masalah ini dibahas lebih dalam di LKPD {n}. Ketuk kartunya untuk membaca lagi." },
+                { "teks": "Kalau kamu atau temanmu mengalaminya, kamu bisa mencari bantuan." },
+                { "tautan": { "label": "Butuh bantuan?", "href": "#butuh-bantuan" } }
+              ]
+            },
+            {
+              "id": "c", "label": "Melanggar aturan lalu lintas", "nilai": "pendapat", "lkpd": 3,
+              "tanggapan": [{ "teks": "{judul kartu}. Terima kasih sudah berbagi. Masalah ini dibahas lebih dalam di LKPD {n}. Ketuk kartunya untuk membaca lagi." }]
+            },
+            {
+              "id": "d", "label": "Hutan lindung beralih fungsi", "nilai": "pendapat", "lkpd": 4,
+              "tanggapan": [{ "teks": "{judul kartu}. Terima kasih sudah berbagi. Masalah ini dibahas lebih dalam di LKPD {n}. Ketuk kartunya untuk membaca lagi." }]
+            }
+          ]
+        }
+      ],
+      "simpan": "masalahDekat", "buka": ["rb1-kartu"], "lanjut": null
+    }
+  ]
+}

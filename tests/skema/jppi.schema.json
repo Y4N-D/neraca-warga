@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neraca-warga.local/skema/jppi.schema.json",
+  "title": "Grafik JPPI dan Tebak dulu! (02 §3.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versi",
+    "sumber",
+    "judul",
+    "keterangan",
+    "sumberData",
+    "data",
+    "tebak"
+  ],
+  "properties": {
+    "versi": {
+      "const": 1
+    },
+    "sumber": {
+      "type": "string",
+      "pattern": "^02-SPESIFIKASI-KONTEN §"
+    },
+    "judul": {
+      "$ref": "umum.schema.json#/$defs/teksAsal"
+    },
+    "keterangan": {
+      "$ref": "umum.schema.json#/$defs/teksAsal"
+    },
+    "sumberData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "teks",
+        "href"
+      ],
+      "properties": {
+        "teks": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asal": {
+          "$ref": "umum.schema.json#/$defs/asal"
+        },
+        "href": {
+          "$ref": "umum.schema.json#/$defs/href"
+        }
+      }
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tahun",
+          "kasus"
+        ],
+        "properties": {
+          "tahun": {
+            "type": "integer"
+          },
+          "kasus": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "tebak": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "pertanyaan",
+        "geser",
+        "labelNilai",
+        "tombol",
+        "respons",
+        "pertanyaanLanjutan"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "pertanyaan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geser": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "langkah",
+            "awal"
+          ],
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            },
+            "langkah": {
+              "type": "integer"
+            },
+            "awal": {
+              "type": "integer"
+            }
+          }
+        },
+        "labelNilai": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tombol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "respons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max",
+              "teks"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer"
+              },
+              "max": {
+                "type": "integer"
+              },
+              "teks": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "pertanyaanLanjutan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "teks",
+            "gulir"
+          ],
+          "properties": {
+            "teks": {
+              "type": "string",
+              "minLength": 1
+            },
+            "gulir": {
+              "type": "string",
+              "pattern": "^#[a-z0-9-]+$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

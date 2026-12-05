@@ -1,0 +1,76 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §2.3",
+  "petunjuk": { "teks": "Bacalah pernyataan berikut. Pilih **Hak** (tangan kanan), **Kewajiban** (tangan kiri), atau **Keduanya** (kedua tangan) untuk hal yang merupakan hak sekaligus kewajiban.", "asal": "adaptasi" },
+  "tombol": [
+    { "jawaban": "kewajiban", "label": "Kewajiban" },
+    { "jawaban": "keduanya", "label": "Keduanya" },
+    { "jawaban": "hak", "label": "Hak" }
+  ],
+  "butir": [
+    {
+      "id": "HK-01", "pernyataan": "Mengeluarkan pendapat", "jawaban": "hak",
+      "dasar": "Kebebasan berserikat, berkumpul, dan mengeluarkan pendapat (Pasal 28E)"
+    },
+    {
+      "id": "HK-02", "pernyataan": "Membayar pajak", "jawaban": "kewajiban",
+      "dasar": "Membayar pajak merupakan salah satu kewajiban warga negara sebagai bentuk partisipasi dalam membangun bangsa dan negara"
+    },
+    {
+      "id": "HK-03", "pernyataan": "Menghormati hak asasi orang lain", "jawaban": "kewajiban",
+      "dasar": "Kewajiban menghormati HAM orang lain (Pasal 28J)"
+    },
+    {
+      "id": "HK-04", "pernyataan": "Ikut serta dalam upaya pembelaan negara", "jawaban": "keduanya",
+      "dasar": "Hak dan kewajiban dalam upaya pembelaan negara (Pasal 27 ayat (3))"
+    },
+    {
+      "id": "HK-05", "pernyataan": "Mendapat pendidikan", "jawaban": "hak",
+      "dasar": "Hak mendapat pendidikan (Pasal 31 ayat (1))"
+    },
+    {
+      "id": "HK-06", "pernyataan": "Mengikuti pendidikan dasar", "jawaban": "kewajiban",
+      "dasar": "Kewajiban mengikuti pendidikan dasar (Pasal 31 ayat (2))"
+    },
+    {
+      "id": "HK-07", "pernyataan": "Ikut serta dalam usaha pertahanan dan keamanan negara", "jawaban": "keduanya",
+      "dasar": "Hak dan kewajiban dalam usaha pertahanan dan keamanan negara (Pasal 30 ayat (1))"
+    },
+    {
+      "id": "HK-08", "pernyataan": "Menjunjung hukum dan pemerintahan", "jawaban": "kewajiban",
+      "dasar": "Kewajiban menjunjung hukum dan pemerintahan (Pasal 27 ayat (1))"
+    },
+    {
+      "id": "HK-09", "pernyataan": "Memperoleh pekerjaan dan penghidupan yang layak", "jawaban": "hak",
+      "dasar": "Hak atas pekerjaan dan penghidupan yang layak (Pasal 27 ayat (2))"
+    },
+    {
+      "id": "HK-10", "pernyataan": "Mendapatkan lingkungan hidup yang baik dan sehat", "jawaban": "hak",
+      "dasar": "Hak mendapatkan lingkungan hidup yang baik dan sehat (Pasal 28H ayat (1))"
+    },
+    {
+      "id": "HK-11", "pernyataan": "Tunduk pada pembatasan yang ditetapkan dengan undang-undang", "jawaban": "kewajiban",
+      "dasar": "Kewajiban tunduk pada pembatasan yang ditetapkan dengan undang-undang (Pasal 28J)"
+    },
+    {
+      "id": "HK-12", "pernyataan": "Memeluk agama dan beribadah menurut agamanya", "jawaban": "hak",
+      "dasar": "Kebebasan memeluk agama (Pasal 28E)"
+    },
+    {
+      "id": "HK-13", "pernyataan": "Menggunakan fasilitas umum, seperti jalan", "jawaban": "hak",
+      "dasar": "Setiap warga negara berhak menggunakan fasilitas umum"
+    },
+    {
+      "id": "HK-14", "pernyataan": "Merawat fasilitas umum", "jawaban": "kewajiban",
+      "dasar": "Setiap warga negara berkewajiban merawat fasilitas umum"
+    }
+  ],
+  "umpanBalik": {
+    "kode": "HK-UB", "status": "draf", "benar": "Tepat! *{pernyataan}* termasuk **{jawaban}**. {dasar}.",
+    "belum": "Belum tepat. *{pernyataan}* termasuk **{jawaban}**. {dasar}.",
+    "akhir": "Kamu menjawab {benar} dari 14 pernyataan dengan tepat. Lihat neracanya: hak dan kewajiban selalu berpasangan.",
+    "kutipanAkhir": { "teks": "Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.", "asal": "modul" }
+  },
+  "tombolAkhir": {
+    "kode": "HK-TOMBOL", "status": "draf", "mainLagi": "Main lagi", "lanjut": "Lanjut ke Tujuan Belajar"
+  }
+}

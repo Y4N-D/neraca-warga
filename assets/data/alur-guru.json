@@ -1,0 +1,43 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §10.1",
+  "segmen": [
+    {
+      "id": "pendahuluan", "asal": "adaptasi", "nama": "Pendahuluan", "menit": 15, "kiraKira": false,
+      "prinsip": ["Berkesadaran", "Menggembirakan"],
+      "kegiatan": {
+        "teks": "Salam, doa, presensi, kelas bersih; emoticon perasaan (KSE); *ice breaking* \"Hak atau Kewajiban?\"; apersepsi; penyampaian TP; pertanyaan pemantik",
+        "asing": { "ice breaking": "en" }
+      }
+    },
+    {
+      "id": "inti-1", "asal": "adaptasi", "nama": "Inti 1. Orientasi pada masalah", "menit": 10, "kiraKira": true,
+      "prinsip": ["Berkesadaran"],
+      "kegiatan": { "teks": "Grafik kasus kekerasan 2020–2025 dan Gambar 2.9 Buku Siswa hlm. 50; video materi; tanggapan awal" }
+    },
+    {
+      "id": "inti-2", "asal": "adaptasi", "nama": "Inti 2. Mengorganisasikan belajar", "menit": 5, "kiraKira": true,
+      "prinsip": [],
+      "kegiatan": { "teks": "4 kelompok heterogen (tutor sebaya); pembagian LKPD 1–4; penetapan peran" }
+    },
+    {
+      "id": "inti-3", "asal": "adaptasi", "nama": "Inti 3. Membimbing penyelidikan", "menit": 25, "kiraKira": true,
+      "prinsip": ["Bermakna"],
+      "kegiatan": { "teks": "Membaca kasus, bahan bacaan, Buku Siswa; diskusi; guru berkeliling memberi pertanyaan penuntun" }
+    },
+    {
+      "id": "inti-4", "asal": "adaptasi", "nama": "Inti 4. Mengembangkan dan menyajikan karya", "menit": 35,
+      "kiraKira": true, "prinsip": ["Bermakna", "Menggembirakan"],
+      "kegiatan": { "teks": "Poster ±10 menit; presentasi ≤ 4 menit dan tanggapan 2 menit per kelompok" }
+    },
+    {
+      "id": "inti-5", "asal": "adaptasi", "nama": "Inti 5. Menganalisis dan mengevaluasi", "menit": 10, "kiraKira": true,
+      "prinsip": ["Berkesadaran"],
+      "kegiatan": { "teks": "Evaluasi proses kelompok; umpan balik guru; menghubungkan empat kasus dengan HAM, aparat, dan peradilan; apresiasi" }
+    },
+    {
+      "id": "penutup", "asal": "adaptasi", "nama": "Penutup", "menit": 20, "kiraKira": false,
+      "prinsip": ["Berkesadaran", "Menggembirakan", "Bermakna"],
+      "kegiatan": { "teks": "Simpulan; teknik STOP; post-test; refleksi 4P; kertas tempel; tugas produk kampanye; doa dan salam" }
+    }
+  ]
+}

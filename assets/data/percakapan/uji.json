@@ -1,0 +1,124 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.7", "halaman": "uji", "potongan": [],
+  "kartu": [
+    {
+      "id": "N-UJI-01", "judul": "Pembuka", "p": 0, "status": "draf",
+      "isian": {
+        "misi": {
+          "sumber": "ingat.misiMenantang",
+          "teks": {
+            "misi1": "Misi 1: membedah kasus", "misi2": "Misi 2: mengusulkan upaya", "keduanya": "Dua-duanya",
+            "belum-tahu": "Belum tahu"
+          }
+        }
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [
+            { "syarat": "ada:ingat.misiMenantang", "teks": "Di stasiun Mulai, kamu memilih {misi} sebagai misi paling menantang. Soal 1–5 melatih Misi 1, soal 6–10 melatih Misi 2.", "cadangan": "Soal 1–5 melatih Misi 1, soal 6–10 melatih Misi 2." },
+            { "teks": "Ada sepuluh soal, dan aku akan menanggapi setiap jawabanmu. Siap?" }
+          ],
+          "pilihan": [
+            {
+              "id": "siap", "label": "Siap!", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Ayo mulai! Baca setiap soal dengan teliti." }],
+              "tindakan": { "jenis": "mulai", "elemen": "nw-kuis" }
+            },
+            {
+              "id": "baca-ulang", "label": "Aku mau membaca ulang dulu", "nilai": "pendapat",
+              "tanggapan": [
+                { "teks": "Silakan. Ruang Baca selalu terbuka. Kembali ke sini kapan saja." },
+                { "tautan": { "label": "Ruang Baca", "href": "ruang-baca.html" } }
+              ]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-UJI-02"
+    },
+    {
+      "id": "N-UJI-02", "judul": "Tanggapan setiap soal", "p": 0, "status": "draf", "dalam": "nw-kuis",
+      "isian": { "opsi": "kuis.opsiKunci" },
+      "langkah": [
+        {
+          "jenis": "tunggu", "elemen": "nw-kuis", "peristiwa": "nw:selesai",
+          "penandaSoal": {
+            "tepat": [
+              { "teks": "Tepat!", "soal": [1, 5, 9] },
+              { "teks": "Seimbang!", "soal": [2, 6, 10] },
+              { "teks": "Betul sekali.", "soal": [3, 7] },
+              { "teks": "Kamu jeli!", "soal": [4, 8] }
+            ],
+            "belum": [
+              { "teks": "Belum tepat.", "soal": [1, 4, 7, 10] },
+              { "teks": "Neracaku miring sedikit.", "soal": [2, 5, 8] },
+              { "teks": "Hmm, belum pas.", "soal": [3, 6, 9] }
+            ],
+            "jawabanTepat": [{ "teks": "Jawaban yang tepat: {opsi}." }]
+          }
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-UJI-03"
+    },
+    {
+      "id": "N-UJI-03", "judul": "Hasil", "p": 0, "status": "draf",
+      "isian": {
+        "misi": {
+          "sumber": "ingat.misiMenantang",
+          "teks": {
+            "misi1": "Misi 1: membedah kasus", "misi2": "Misi 2: mengusulkan upaya", "keduanya": "Dua-duanya",
+            "belum-tahu": "Belum tahu"
+          }
+        },
+        "n": "kuis.benarMisi", "a": "kuis.benarTp1", "b": "kuis.benarTp2", "k": "kuis.ulangJumlah",
+        "m": "kuis.ulangTepat"
+      },
+      "langkah": [
+        {
+          "jenis": "tanya-pilih", "syarat": "beda:peristiwa.skor=100",
+          "nara": [
+            { "syarat": "sama:ingat.misiMenantang=misi1|misi2", "teks": "Misi yang kamu anggap paling menantang adalah {misi}. Di soal misi itu, kamu menjawab {n} dari 5 dengan tepat.", "cadangan": "Misi 1: {a} dari 5 tepat. Misi 2: {b} dari 5 tepat." },
+            { "teks": "Mau mengulangi soal yang belum tepat?" }
+          ],
+          "pilihan": [
+            {
+              "id": "ulangi-belum", "label": "Ulangi yang belum tepat", "nilai": "pendapat",
+              "tindakan": { "jenis": "mulai", "elemen": "nw-kuis", "mode": "belum-tepat" },
+              "setelah": {
+                "elemen": "nw-kuis", "peristiwa": "nw:selesai",
+                "tanggapan": [{ "teks": "Dari {k} soal yang tadi belum tepat, sekarang {m} kamu jawab dengan tepat. Nilai latihanmu tetap dari percobaan pertama." }]
+              }
+            },
+            {
+              "id": "bacaan", "label": "Lihat bacaan yang disarankan", "nilai": "pendapat",
+              "tindakan": { "jenis": "gulir", "ke": "#rekomendasi" }
+            },
+            {
+              "id": "renungkan", "label": "Lanjut ke Renungkan", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "renungkan.html" }
+            }
+          ]
+        },
+        {
+          "jenis": "tanya-pilih", "syarat": "sama:peristiwa.skor=100",
+          "nara": [
+            { "syarat": "sama:ingat.misiMenantang=misi1|misi2", "teks": "Misi yang kamu anggap paling menantang adalah {misi}. Di soal misi itu, kamu menjawab {n} dari 5 dengan tepat.", "cadangan": "Misi 1: {a} dari 5 tepat. Misi 2: {b} dari 5 tepat." },
+            { "teks": "Sempurna! Mau langsung ke Renungkan?" }
+          ],
+          "pilihan": [
+            {
+              "id": "renungkan", "label": "Ke Renungkan", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "renungkan.html" }
+            },
+            {
+              "id": "ulangi", "label": "Ulangi kuis", "nilai": "pendapat",
+              "tindakan": { "jenis": "mulai", "elemen": "nw-kuis" }
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}

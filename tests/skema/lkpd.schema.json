@@ -1,0 +1,483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neraca-warga.local/skema/lkpd.schema.json",
+  "title": "LKPD digital (02 §5.2, §5.4–§5.11)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versi",
+    "sumber",
+    "peran",
+    "kasus",
+    "judulLangkah",
+    "penuntun",
+    "cekMandiri",
+    "kerangkaPoster",
+    "evaluasiProses"
+  ],
+  "properties": {
+    "versi": {
+      "const": 1
+    },
+    "sumber": {
+      "type": "string",
+      "pattern": "^02-SPESIFIKASI-KONTEN §"
+    },
+    "peran": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "butir",
+        "keterangan"
+      ],
+      "properties": {
+        "butir": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "nama",
+              "tugas"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "ketua",
+                  "notulis",
+                  "penyaji",
+                  "pencari-informasi"
+                ]
+              },
+              "nama": {
+                "type": "string",
+                "minLength": 1
+              },
+              "asal": {
+                "$ref": "umum.schema.json#/$defs/asal"
+              },
+              "tugas": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kode",
+                  "status",
+                  "teks"
+                ],
+                "properties": {
+                  "kode": {
+                    "$ref": "umum.schema.json#/$defs/kode"
+                  },
+                  "status": {
+                    "$ref": "umum.schema.json#/$defs/status"
+                  },
+                  "asal": {
+                    "$ref": "umum.schema.json#/$defs/asal"
+                  },
+                  "teks": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "keterangan": {
+          "$ref": "umum.schema.json#/$defs/teksAsal"
+        }
+      }
+    },
+    "kasus": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "tema",
+          "halamanBukuSiswa",
+          "pertanyaan",
+          "labelKolom",
+          "isianTambahanL2",
+          "pihakDampak",
+          "pihakUpaya",
+          "ruangBaca",
+          "rambu"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "asal": {
+            "$ref": "umum.schema.json#/$defs/asal"
+          },
+          "tema": {
+            "type": "string",
+            "minLength": 1
+          },
+          "halamanBukuSiswa": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pertanyaan": {
+            "$ref": "umum.schema.json#/$defs/daftarTeks"
+          },
+          "labelKolom": {
+            "$ref": "umum.schema.json#/$defs/daftarTeks"
+          },
+          "isianTambahanL2": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "umum.schema.json#/$defs/teksAsal"
+              }
+            ]
+          },
+          "pihakDampak": {
+            "$ref": "umum.schema.json#/$defs/daftarTeks"
+          },
+          "pihakUpaya": {
+            "$ref": "umum.schema.json#/$defs/daftarTeks"
+          },
+          "ruangBaca": {
+            "type": "array",
+            "items": {
+              "$ref": "umum.schema.json#/$defs/hrefHalaman"
+            },
+            "minItems": 1
+          },
+          "rambu": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "butir"
+            ],
+            "properties": {
+              "asal": {
+                "$ref": "umum.schema.json#/$defs/asal"
+              },
+              "butir": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kode",
+                    "status",
+                    "aspek",
+                    "teks",
+                    "pasal"
+                  ],
+                  "properties": {
+                    "kode": {
+                      "$ref": "umum.schema.json#/$defs/kode"
+                    },
+                    "status": {
+                      "$ref": "umum.schema.json#/$defs/status"
+                    },
+                    "aspek": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "teks": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pasal": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "tanda"
+                        ],
+                        "properties": {
+                          "id": {
+                            "$ref": "umum.schema.json#/$defs/idPasal"
+                          },
+                          "tanda": {
+                            "enum": [
+                              "M",
+                              "V"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "judulLangkah": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "L0": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L1": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L2": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L3": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L4": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L5": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L6": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L7": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L8": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L9": {
+          "type": "string",
+          "minLength": 1
+        },
+        "L10": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "penuntun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "properties": {
+        "L2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kode",
+            "status",
+            "butir"
+          ],
+          "properties": {
+            "kode": {
+              "$ref": "umum.schema.json#/$defs/kode"
+            },
+            "status": {
+              "$ref": "umum.schema.json#/$defs/status"
+            },
+            "butir": {
+              "$ref": "umum.schema.json#/$defs/daftarTeks"
+            }
+          }
+        },
+        "L3": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kode",
+            "status",
+            "butir"
+          ],
+          "properties": {
+            "kode": {
+              "$ref": "umum.schema.json#/$defs/kode"
+            },
+            "status": {
+              "$ref": "umum.schema.json#/$defs/status"
+            },
+            "butir": {
+              "$ref": "umum.schema.json#/$defs/daftarTeks"
+            }
+          }
+        },
+        "L4": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kode",
+            "status",
+            "butir"
+          ],
+          "properties": {
+            "kode": {
+              "$ref": "umum.schema.json#/$defs/kode"
+            },
+            "status": {
+              "$ref": "umum.schema.json#/$defs/status"
+            },
+            "butir": {
+              "$ref": "umum.schema.json#/$defs/daftarTeks"
+            }
+          }
+        },
+        "L5": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kode",
+            "status",
+            "butir"
+          ],
+          "properties": {
+            "kode": {
+              "$ref": "umum.schema.json#/$defs/kode"
+            },
+            "status": {
+              "$ref": "umum.schema.json#/$defs/status"
+            },
+            "butir": {
+              "$ref": "umum.schema.json#/$defs/daftarTeks"
+            }
+          }
+        },
+        "L6": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kode",
+            "status",
+            "butir"
+          ],
+          "properties": {
+            "kode": {
+              "$ref": "umum.schema.json#/$defs/kode"
+            },
+            "status": {
+              "$ref": "umum.schema.json#/$defs/status"
+            },
+            "butir": {
+              "$ref": "umum.schema.json#/$defs/daftarTeks"
+            }
+          }
+        }
+      }
+    },
+    "cekMandiri": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "butir"
+      ],
+      "properties": {
+        "asal": {
+          "$ref": "umum.schema.json#/$defs/asal"
+        },
+        "butir": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "teks",
+              "langkah"
+            ],
+            "properties": {
+              "teks": {
+                "type": "string",
+                "minLength": 1
+              },
+              "langkah": {
+                "type": "string",
+                "pattern": "^L(10|[0-9])$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "kerangkaPoster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kode",
+        "status",
+        "butir",
+        "catatan"
+      ],
+      "properties": {
+        "kode": {
+          "$ref": "umum.schema.json#/$defs/kode"
+        },
+        "status": {
+          "$ref": "umum.schema.json#/$defs/status"
+        },
+        "butir": {
+          "$ref": "umum.schema.json#/$defs/daftarTeks"
+        },
+        "catatan": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evaluasiProses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "butir"
+      ],
+      "properties": {
+        "asal": {
+          "$ref": "umum.schema.json#/$defs/asal"
+        },
+        "butir": {
+          "$ref": "umum.schema.json#/$defs/daftarTeks"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.4", "halaman": "amati", "potongan": ["amt-pisa"],
+  "kartu": [
+    {
+      "id": "N-AMT-01", "judul": "Tebak kasus 2025", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-geser", "komponen": "nw-grafik-tebak",
+          "nara": [{ "teks": "Pada 2020 tercatat 91 kasus. Menurutmu, berapa kasus pada 2025?" }],
+          "rentang": [
+            {
+              "min": 591, "max": 691, "pose": "seimbang",
+              "tanggapan": [{ "teks": "Tebakanmu sangat dekat! Tercatat 641 kasus pada 2025." }]
+            },
+            {
+              "min": 0, "max": 590, "pose": "berpikir",
+              "tanggapan": [{ "teks": "Kenyataannya lebih banyak: 641 kasus. Jumlah itu sekitar tujuh kali lipat dibanding 2020." }]
+            },
+            {
+              "min": 692, "max": 1000, "pose": "berpikir",
+              "tanggapan": [{ "teks": "Tebakanmu lebih tinggi. Tercatat 641 kasus, sekitar tujuh kali lipat dibanding 2020." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Ingat, angka ini mencakup seluruh kasus kekerasan di satuan pendidikan, tidak hanya perundungan." }]
+        }
+      ],
+      "simpan": "tebakan2025", "buka": [], "lanjut": "N-AMT-02"
+    },
+    {
+      "id": "N-AMT-02", "judul": "Kenaikan paling tajam", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Sekarang perhatikan batangnya. Pada tahun berapa kenaikannya paling tajam?" }],
+          "pilihan": [
+            {
+              "id": "2021", "label": "2021", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+            },
+            {
+              "id": "2022", "label": "2022", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+            },
+            {
+              "id": "2023", "label": "2023", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+            },
+            {
+              "id": "2024", "label": "2024", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Kamu jeli! Dari 285 kasus pada 2023 menjadi 573 kasus pada 2024, sekitar dua kali lipat." }]
+            },
+            {
+              "id": "2025", "label": "2025", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-AMT-03"
+    },
+    {
+      "id": "N-AMT-03", "judul": "Mengapa naik?", "p": 1, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Menurutmu, mengapa jumlah kasus yang tercatat terus naik?" }],
+          "pilihan": [
+            {
+              "id": "makin-sering", "label": "Kekerasan makin sering terjadi", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Itu kemungkinan yang masuk akal." }]
+            },
+            {
+              "id": "berani-melapor", "label": "Makin banyak orang berani melapor", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Bisa jadi. Melapor adalah langkah yang berani." }]
+            },
+            {
+              "id": "keduanya", "label": "Mungkin keduanya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Pemikiran yang cermat. Bisa saja keduanya terjadi." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Apa pun sebabnya, setiap angka berarti ada seseorang yang haknya terganggu." }]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-AMT-04"
+    },
+    {
+      "id": "N-AMT-04", "judul": "Tebakan sebelum video", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Sebelum menonton, tebak dulu: menurutmu, apa kunci agar hak setiap orang terpenuhi?" }],
+          "pilihan": [
+            {
+              "id": "a", "label": "(A) Setiap orang menuntut haknya", "nilai": "pendapat", "pose": "berpikir",
+              "tanggapan": [{ "teks": "Aku simpan tebakanmu. Tonton videonya, lalu kita cek bersama." }]
+            },
+            {
+              "id": "b", "label": "(B) Hak dan kewajiban dijalankan seimbang", "nilai": "pendapat", "pose": "berpikir",
+              "tanggapan": [{ "teks": "Aku simpan tebakanmu. Tonton videonya, lalu kita cek bersama." }]
+            },
+            {
+              "id": "c", "label": "(C) Cukup pemerintah yang bertanggung jawab", "nilai": "pendapat", "pose": "berpikir",
+              "tanggapan": [{ "teks": "Aku simpan tebakanmu. Tonton videonya, lalu kita cek bersama." }]
+            }
+          ],
+          "luring": {
+            "tanggapan": [{ "teks": "Videonya tidak bisa diputar karena kamu sedang luring. Baca ringkasannya di bawah, lalu jawab pertanyaanku." }]
+          }
+        }
+      ],
+      "tombol": [
+        { "label": "Aku sudah menonton", "tindakan": { "jenis": "lanjut" } },
+        { "label": "Aku sudah membaca ringkasannya", "tindakan": { "jenis": "lanjut" } }
+      ],
+      "simpan": "halaman.tebakanVideo", "buka": [], "lanjut": "N-AMT-05"
+    },
+    {
+      "id": "N-AMT-05", "judul": "Setelah video", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Sekarang, pernyataan mana yang paling tepat?" }],
+          "pilihan": [
+            {
+              "id": "a", "label": "(A) Setiap orang menuntut haknya", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Kalau semua orang hanya menuntut, neraca miring. Kuncinya: hak dan kewajiban dijalankan seimbang." }]
+            },
+            {
+              "id": "b", "label": "(B) Hak dan kewajiban dijalankan seimbang", "nilai": "tepat",
+              "tanggapan": [
+                {
+                  "syarat": "sama:halaman.tebakanVideo=b", "teks": "Tepat, dan tebakanmu sebelum menonton juga tepat!",
+                  "atau": [{ "syarat": "ada:halaman.tebakanVideo", "teks": "Tepat! Jawabanmu berubah setelah menonton. Itu tanda kamu belajar." }],
+                  "cadangan": "Tepat!"
+                },
+                { "teks": "Hak dan kewajiban harus dijalankan seimbang." }
+              ]
+            },
+            {
+              "id": "c", "label": "(C) Cukup pemerintah yang bertanggung jawab", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Pemerintah memang berperan, tetapi setiap warga negara juga punya kewajiban. Kuncinya: hak dan kewajiban dijalankan seimbang." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-AMT-06"
+    },
+    {
+      "id": "N-AMT-06", "judul": "Ide kampanye", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Di Buku Siswa hlm. 50 ada Gambar 2.9 *Kampanye Antiperundungan*. Kalau kamu membuat kampanye seperti itu, bentuk apa yang ingin kamu coba?" }],
+          "pilihan": [
+            {
+              "id": "poster", "label": "Poster", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Poster bisa menyampaikan pesan dengan cepat." }]
+            },
+            {
+              "id": "pamflet", "label": "Pamflet atau tulisan", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tulisan bisa menjelaskan lebih lengkap." }]
+            },
+            {
+              "id": "video", "label": "Video pendek", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Video pendek mudah dibagikan. Jangan lupa menjaga privasi orang lain, ya." }]
+            },
+            {
+              "id": "belum-tahu", "label": "Belum tahu", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Tidak apa-apa. Kamu bisa memutuskannya nanti." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Aku catat. Kita bahas lagi di stasiun Berkarya." }]
+        }
+      ],
+      "simpan": "ideKampanye", "buka": [], "lanjut": "N-AMT-07"
+    },
+    {
+      "id": "N-AMT-07", "judul": "Tanggapan awal: hak", "p": 0, "status": "draf",
+      "isian": { "gema pilihan": { "sumber": "jawaban", "ubah": "daftar" } },
+      "langkah": [
+        {
+          "jenis": "tanya-banyak",
+          "nara": [
+            { "teks": "Sekarang giliran tanggapanmu. Tidak ada jawaban benar atau salah di sini." },
+            { "teks": "Menurutmu, hak siapa yang terganggu ketika kekerasan terjadi di sekolah? Pilih hak yang terganggu. Boleh lebih dari satu." }
+          ],
+          "pilihan": [
+            { "id": "rasa-aman", "label": "Hak atas rasa aman" },
+            { "id": "kehormatan", "label": "Hak atas kehormatan dan martabat" },
+            { "id": "pendidikan", "label": "Hak mendapat pendidikan" },
+            { "id": "perlindungan-anak", "label": "Hak anak atas perlindungan dari kekerasan" },
+            { "id": "lainnya", "label": "Lainnya (tulis sendiri)", "tulisSendiri": true }
+          ],
+          "aturan": [
+            {
+              "syarat": "lainnya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Kamu memilih: {gema pilihan}. Pilihanmu akan kamu uji lagi saat menyelidiki kasus." }]
+            }
+          ]
+        }
+      ],
+      "simpan": "tanggapanAwal.hak", "buka": [], "lanjut": "N-AMT-08"
+    },
+    {
+      "id": "N-AMT-08", "judul": "Tanggapan awal: kewajiban", "p": 0, "status": "draf",
+      "isian": { "gema pilihan": { "sumber": "jawaban", "ubah": "daftar" } },
+      "langkah": [
+        {
+          "jenis": "tanya-banyak",
+          "nara": [{ "teks": "Lalu, kewajiban apa yang diabaikan?" }],
+          "pilihan": [
+            { "id": "menghormati-ham", "label": "Menghormati hak asasi orang lain" },
+            { "id": "menaati-hukum", "label": "Menaati norma dan hukum" },
+            { "id": "menjaga-ucapan", "label": "Menjaga ucapan, termasuk di media sosial" },
+            { "id": "menghargai-teman", "label": "Menghargai dan menolong teman" },
+            { "id": "lainnya", "label": "Lainnya (tulis sendiri)", "tulisSendiri": true }
+          ],
+          "aturan": [
+            {
+              "syarat": "lainnya", "nilai": "pendapat",
+              "tanggapan": [{ "teks": "Kamu memilih: {gema pilihan}. Hak dan kewajiban memang selalu berpasangan." }]
+            }
+          ]
+        }
+      ],
+      "simpan": "tanggapanAwal.kewajiban", "buka": [], "lanjut": "N-AMT-09"
+    },
+    {
+      "id": "N-AMT-09", "judul": "Tanggapan awal: tulisanmu", "p": 0, "status": "draf",
+      "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
+      "langkah": [
+        {
+          "jenis": "tanya-teks",
+          "nara": [{ "teks": "Terakhir, tulis tanggapanmu dalam satu atau dua kalimat. Boleh dilewati." }],
+          "tanggapan": [{ "teks": "Kamu menulis: \"{gema}\". Aku akan menanyakannya lagi di stasiun Renungkan." }],
+          "lewati": [{ "teks": "Tidak apa-apa. Kamu bisa menulisnya nanti." }]
+        }
+      ],
+      "simpan": "tanggapanAwal.teks", "buka": [], "lanjut": "N-AMT-10"
+    },
+    {
+      "id": "N-AMT-10", "judul": "Tebak bentuk perundungan", "p": 1, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Riset PISA 2018 mencatat tujuh bentuk perundungan. Coba tebak: bentuk mana yang proporsinya paling besar?" }],
+          "pilihan": [
+            {
+              "id": "dihina", "label": "Dihina atau diolok-olok", "nilai": "tepat",
+              "tanggapan": [{ "teks": "Tepat! Dihina atau diolok-olok 20%, sama besar dengan barang dicuri dan dirusak." }]
+            },
+            {
+              "id": "dipukul", "label": "Dipukul dan didorong", "nilai": "belum",
+              "tanggapan": [{ "teks": "Banyak yang menduga begitu. Dipukul dan didorong 15%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%." }]
+            },
+            {
+              "id": "diancam", "label": "Diancam", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Diancam justru yang terkecil, 6%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%." }]
+            },
+            {
+              "id": "dikucilkan", "label": "Dikucilkan", "nilai": "belum",
+              "tanggapan": [{ "teks": "Belum tepat. Dikucilkan 13%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%." }]
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": ["amt-pisa"], "lanjut": "N-AMT-11"
+    },
+    {
+      "id": "N-AMT-11", "judul": "Membaca proporsi", "p": 1, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Satu pertanyaan jebakan. Angka 20% itu artinya apa?" }],
+          "pilihan": [
+            {
+              "id": "proporsi", "label": "Dari semua bentuk perundungan yang tercatat, 20% berupa hinaan atau olok-olok",
+              "nilai": "tepat",
+              "tanggapan": [{ "teks": "Kamu jeli! Kamu membaca datanya dengan cermat." }]
+            },
+            {
+              "id": "siswa", "label": "20% siswa pernah dihina atau diolok-olok", "nilai": "belum",
+              "tanggapan": [{ "teks": "Ini memang mudah terkecoh. Coba jumlahkan ketujuh angkanya: hasilnya 100%." }]
+            }
+          ],
+          "tanggapanBersama": [{ "teks": "Ketujuh angka berjumlah 100% sehingga menunjukkan proporsi antarbentuk perundungan, bukan persentase peserta didik yang mengalami setiap bentuk perundungan.", "asal": "modul", "gaya": "kutipan" }]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": "N-AMT-12"
+    },
+    {
+      "id": "N-AMT-12", "judul": "Penutup stasiun", "p": 0, "status": "draf",
+      "langkah": [
+        {
+          "jenis": "tanya-pilih",
+          "nara": [{ "teks": "Kamu sudah mengamati data, video, dan riset. Berikutnya, kelompokmu menyelidiki satu kasus. Mau langsung, atau membaca Ruang Baca dulu?" }],
+          "pilihan": [
+            {
+              "id": "selidiki", "label": "Ke Selidiki", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "selidiki.html" }
+            },
+            {
+              "id": "ruang-baca", "label": "Buka Ruang Baca dulu", "nilai": "pendapat",
+              "tindakan": { "jenis": "buka-halaman", "href": "ruang-baca.html" }
+            }
+          ]
+        }
+      ],
+      "simpan": null, "buka": [], "lanjut": null
+    }
+  ]
+}
