@@ -143,6 +143,7 @@ Ketentuan:
 ```
 
 - JS (bukan HTML) yang menyembunyikan potongan saat halaman dimuat, sehingga tanpa JS semua teks tetap terlihat.
+- Atribut jangkar tambahan (NW-05): `data-nanti="NW-xx"` menandai jangkar kartu yang widgetnya belum dibangun; mesin melewatinya seperti kartu tanpa jangkar (potongan dibuka, rantai berlanjut), sementara pemeriksa naskah tetap melihat urutan jangkar lengkap. Atribut dihapus oleh fitur pemilik widget. `data-setiap-kunjungan` membuat kartu dijalankan ulang setiap kunjungan seperti sapaan (dipakai N-RBH-01). Elemen kosong `[data-penutup-percakapan]` menjadi tempat kalimat penutup bagian Ruang Baca (`penutup` naskah).
 - `<meta name="text-scale" content="scale">` dipakai di semua halaman (sejak NW-01), sehingga akar dokumen sama sekali tidak boleh diberi `font-size` (MWG: `respect-os-text-scale`).
 - CSP berada sebelum `<base>` dan sebelum skrip pertama. `tema-awal.js` berada tepat setelah ketiga `<meta>` tema karena mengubah isinya.
 - Hanya `404.html` memakai `<base href="/neraca-warga/">`, agar halaman 404 tetap bergaya pada alamat salah di "subfolder" GitHub Pages. Bila nama repositori berubah, baris ini ikut diubah.
@@ -199,7 +200,8 @@ body { font-size-adjust: 0.536; }
 | `inti/data.js` | `ambilData(nama)`: `fetch` JSON relatif dari `assets/data/`, validasi ringan, pesan galat ramah |
 | `inti/progres.js` | Status stasiun, Ruang Baca, dan syarat lencana; memancarkan peristiwa `nw:lencana` |
 | `inti/polifil.js` | `if (!Object.hasOwn(HTMLElement.prototype, "popover")) await import("../../vendor/popover-polyfill.min.js")`; dipanggil sebelum komponen yang memakai `popover` |
-| `inti/istilah.js` | Mengubah `<span data-istilah="id">` pada teks menjadi tombol + `popover` definisi dari `glosarium.json` (hanya kemunculan pertama per halaman) |
+| `inti/istilah.js` | Mengubah `<span data-istilah="id">` pada teks menjadi tombol + `popover` definisi dari `glosarium.json` (hanya kemunculan pertama per halaman). Dimuat `app.js` hanya bila halaman punya `[data-istilah]` (NW-05) |
+| `inti/baca.js` | Tombol *Tandai sudah dibaca* di halaman bagian Ruang Baca: memanggil `tandaiRuangBaca(bagian)` dan menampilkan status *Sudah dibaca*. Dimuat `app.js` hanya bila ada `[data-tandai-dibaca]` (NW-05) |
 | `inti/isian.js` | Pengisi `{…}` dan pembangun teks ucapan: membaca sumber isian (§7.6), menerapkan `ubah` (`gema`, `daftar`) dan peta `teks`, mengubah `*miring*` dan `**tebal**` menjadi elemen; tidak pernah mengembalikan teks yang masih memuat `{…}` |
 | `inti/teks.js` | Satu tempat untuk teks antarmuka yang dibuat JavaScript (02 §12 dan butir `H-` di laporan verifikasi), agar mudah diperiksa |
 | `inti/percakapan.js` | Mesin percakapan: memuat `percakapan/{nama}.json` sesuai `data-percakapan`; menentukan kartu aktif dari daftar kartu selesai; menyembunyikan dan membuka potongan (`hidden="until-found"` bila didukung, `hidden` bila tidak; `beforematch` menandai potongan terbuka); menunggu peristiwa widget (`nw:selesai`, `nw:terungkap`); mengisi teks `{…}` dari variabel terizinkan atau detail peristiwa, dengan cadangan; *Tampilkan semua teks*, *Ulangi percakapan*, Mode kelas, pratinjau draf (`?pratinjau=draf`); membuka semua potongan bila alamat memuat jangkar; memancarkan `nw:kartu-selesai` |
@@ -233,7 +235,7 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 | `<nw-alur-guru>` | Mode Guru | `alur-guru.json` | — |
 | `<nw-roda>` | Mode Guru (P2) | — | — |
 | `<nw-kalkulator-tp>` | Mode Guru | `rubrik.json` (parameter KKTP) | — ; **tidak menyimpan apa pun** |
-| `<nw-glosarium>` | Glosarium | `glosarium.json` | — |
+| `<nw-glosarium>` | Glosarium | Daftar `<dl>` di HTML, disalin dari `glosarium.json`; uji otomatis memastikan keduanya sama (NW-05 P5). Komponen menambahkan pencarian `<search>` | — |
 | `<nw-nara>` | Beranda, stasiun, Ruang Baca, LKPD | `assets/gambar/nara/nara.svg` (diambil sekali, diurai dengan `DOMParser` sebagai `image/svg+xml`, lalu `importNode`; tanpa `innerHTML`) | — ; atribut `pose` (enam pose 03 §2.7), `ukuran` (`kecil` 48 px atau `besar`), `interaktif` (neraca IM-02 di Beranda, rincian `docs/spek/NW-04.md`); metode `gerak(nilai)` |
 | `<nw-tanya>` | Semua halaman siswa | naskah lewat `inti/percakapan.js`; atribut `kartu` | `nw:kartu-selesai` `{kartu, nilai}` |
 
@@ -554,7 +556,7 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | Warna, tema, tipografi | `color`, `dark-mode`, `dark-mode-toggle`, `browser-ui-theming`, `typography`, `improve-text-layout-and-legibility`, `visually-stable-font-fallbacks` |
 | Pengalaman pengguna | `natural-interactions`, `form-factor-adaptation`, `content-first-noise-reduction` |
 | Gerak & transisi | `motion`, `physics-based-easing`, `animate-element-entry-exit`, `animate-to-from-top-layer`, `cross-document-transitions`, `consistent-cross-document-transitions`, `directional-navigation-transitions`, `scroll-entry-exit-effects`, `scroll-progress-indicator` |
-| Komponen | `dialog`, `light-dismiss-a-dialog`, `prevent-page-scroll-under-modal-dialog`, `declarative-dialog-popover-control` (bagian cadangan), `accordion`, `card`, `navbar`, `navigation-drawer`, `persistent-toast-notifications`, `progress`, `progress-ring`, `copy-button`, `icons`, `responsive-table`, `checkbox`, `slider`, `interest-triggered-tooltips` (bagian *toggletip*) |
+| Komponen | `dialog`, `light-dismiss-a-dialog`, `prevent-page-scroll-under-modal-dialog`, `declarative-dialog-popover-control` (bagian cadangan), `accordion`, `card`, `navbar`, `navigation-drawer`, `persistent-toast-notifications`, `progress`, `progress-ring`, `copy-button`, `icons`, `responsive-table`, `checkbox`, `slider`, `tooltip` (bagian *toggletip*; menggantikan ID lama `interest-triggered-tooltips`) |
 | Formulir | `forms`, `validate-input-after-interaction`, `required-field-feedback`, `form-fields-automatically-fit-contents`, `accessible-error-announcement` |
 | *Web components* | `custom-elements`, `accessible-web-components`, `web-components` |
 | Kinerja | `performance`, `optimize-image-priority`, `deliver-optimized-decorative-images`, `lazy-load-video-and-audio`, `break-up-long-tasks`, `identify-inp-causes`, `improve-next-page-load-performance` |

@@ -98,7 +98,7 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 
 - **Cakupan:** `ruang-baca.html` + 4 halaman `baca-*.html` (teks 02 §4, `data-asal="modul"`, `data-istilah`, pembungkus `data-potongan` sesuai 02 §15.5); kartu N-RBH-01 dan kartu Ruang Baca yang tidak bergantung pada widget (N-RB1-01 s.d. N-RB1-05, N-RB2-01 s.d. N-RB2-04, N-RB3-01 s.d. N-RB3-04, N-RB3-06, N-RB3-07, N-RB4-01 s.d. N-RB4-03); `glosarium.html` + `<nw-glosarium>` (cari, 19 istilah); `inti/istilah.js` (definisi lewat `popover`, polifil bersyarat); tombol *Tandai sudah dibaca*; bilah progres baca (peningkatan); tabel responsif; gaya cetak bacaan.
 - **Kriteria terima:** pemeriksa kesetiaan konten lulus; pemeriksa naskah dan ritme (AU-11, AU-12) lulus untuk halaman Ruang Baca; UJ-D3 dan UJ-D4 lulus; pencarian glosarium menyaring dan mengumumkan jumlah hasil dengan *debounce*; definisi istilah terbuka dengan ketuk/`Enter`, tertutup dengan `Esc`, fokus kembali; tabel bertumpuk rapi di 320 px; status *sudah dibaca* tersimpan.
-- **MWG utama:** `html`, `accessibility`, `search-hidden-content`, `responsive-table`, `interest-triggered-tooltips`, `content-first-noise-reduction`, `scroll-progress-indicator`, `typography`, `improve-text-layout-and-legibility`.
+- **MWG utama:** `html`, `accessibility`, `search-hidden-content`, `responsive-table`, `tooltip` (dahulu `interest-triggered-tooltips`), `content-first-noise-reduction`, `scroll-progress-indicator`, `typography`, `improve-text-layout-and-legibility`.
 
 ### NW-06 — Stasiun Mulai & Amati · Jalur A (+ ilustrasi C) · L
 

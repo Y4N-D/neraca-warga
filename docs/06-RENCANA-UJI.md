@@ -35,7 +35,7 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 | AU-09 | Daftar *precache* lengkap | `tests/periksa-sw.mjs` | Cocok 100% (mulai NW-12) |
 | AU-10 | Anggaran kinerja (P2) | Lighthouse CI | Sesuai 04 §13 |
 | AU-11 | Naskah percakapan lengkap dan aman | `tests/periksa-naskah.mjs` | 0 temuan: setiap pilihan bertanggapan; tidak ada kartu buntu atau tak terjangkau; `buka` dan `<nw-tanya kartu>` merujuk elemen yang ada; variabel dan `{…}` hanya dari daftar terizinkan; setiap ingatan punya cadangan; kartu sensitif tidak menyimpan; setiap stasiun punya ingatan |
-| AU-12 | Ritme dua arah | `tests/periksa-naskah.mjs --ritme` | Tidak ada potongan > 150 kata tanpa tanda `potonganPanjang`; tidak ada teks naratif > 120 kata tanpa kartu di halaman siswa (teks kasus LKPD dikecualikan) |
+| AU-12 | Ritme dua arah | `tests/periksa-naskah.mjs --ritme` | Tidak ada potongan > 150 kata tanpa tanda `potonganPanjang`; tidak ada teks naratif > 120 kata tanpa kartu di halaman siswa (teks kasus LKPD, tabel, dan daftar rujukan bertanda `data-ritme="rujukan"` dikecualikan) |
 
 ## 4. Skenario uji penerimaan
 
