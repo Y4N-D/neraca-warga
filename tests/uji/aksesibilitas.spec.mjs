@@ -9,7 +9,8 @@ const TAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-pract
 
 async function periksa(page, testInfo, label) {
   // Tunggu animasi masuk (gelembung, dialog, notifikasi) selesai agar kontras diukur pada keadaan akhir.
-  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity));
+  // Animasi yang digerakkan gulir (bilah progres baca NW-05) selalu "running" dan tidak ditunggu.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || (a.timeline && !(a.timeline instanceof DocumentTimeline))));
   const hasil = await new AxeBuilder({ page }).withTags(TAG).analyze();
   const berat = hasil.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   const ringan = hasil.violations.filter((v) => !berat.includes(v));
@@ -90,6 +91,41 @@ test.describe("NW-04", () => {
       await gantiPenyimpanan(page, { pengaturan: { tema: "otomatis", modeKelas: true } });
       await tungguKartu(page, "C-01");
       await periksa(page, testInfo, `halaman uji Mode kelas ${tema}`);
+    });
+  }
+});
+
+/* ------------------------------ NW-05: Ruang Baca dan Glosarium ------------------------------ */
+
+test.describe("NW-05", () => {
+  for (const tema of ["light", "dark"]) {
+    for (const berkas of ["ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html"]) {
+      test(`axe ${berkas} semua teks terbuka, kartu terjawab, definisi terbuka (tema ${tema})`, async ({ page }, testInfo) => {
+        await page.emulateMedia({ colorScheme: tema });
+        await page.goto(`${berkas}#isi`);
+        const kartu = page.locator('nw-tanya[data-keadaan="aktif"]').first();
+        await kartu.locator(".gelembung").first().waitFor();
+        await periksa(page, testInfo, `${berkas} terbuka ${tema}`);
+        if (berkas !== "ruang-baca.html") {
+          await kartu.locator(".tombol-pilihan").first().click();
+          await tungguTanggapan(page);
+          await page.getByRole("button", { name: "Tandai sudah dibaca" }).click();
+          await periksa(page, testInfo, `${berkas} terjawab ${tema}`);
+        }
+        const istilah = page.locator("button.istilah").first();
+        await istilah.click();
+        await expect(page.locator(".definisi:popover-open")).toBeVisible();
+        await periksa(page, testInfo, `${berkas} definisi ${tema}`);
+      });
+    }
+
+    test(`axe glosarium tersaring dan tanpa hasil (tema ${tema})`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: tema });
+      await page.goto("glosarium.html#hak");
+      await page.getByLabel("Cari istilah").fill("hak");
+      await periksa(page, testInfo, `glosarium tersaring ${tema}`);
+      await page.getByLabel("Cari istilah").fill("zzz");
+      await periksa(page, testInfo, `glosarium kosong ${tema}`);
     });
   }
 });

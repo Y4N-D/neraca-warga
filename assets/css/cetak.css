@@ -74,3 +74,48 @@ h1, h2, h3 {
 .sumber-belajar a[href^="http"]:not([data-alamat])::after {
   content: " (" attr(href) ")";
 }
+
+/* ---------- Ruang Baca dan Glosarium (NW-05 S7.6) ---------- */
+nw-tanya,
+[data-alat-percakapan],
+[data-penutup-percakapan],
+.alat-percakapan,
+.tandai-dibaca,
+.status-dibaca,
+.nav-bagian,
+.bilah-baca,
+.wadah-definisi,
+.cari-glosarium,
+.hasil-cari,
+.hub-bagian .status-dibaca {
+  display: none !important;
+}
+
+.tata-baca {
+  display: block;
+}
+
+.istilah {
+  padding: 0;
+  border: 0;
+  background: none !important;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.kutipan,
+.glosarium-butir,
+.peta-pasal-bagian,
+.tabel-responsif {
+  break-inside: avoid;
+}
+
+.tabel-responsif {
+  overflow: visible;
+}
+
+.glosarium-butir {
+  border-color: #000 !important;
+  background: #fff !important;
+}

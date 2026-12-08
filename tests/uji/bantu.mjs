@@ -86,10 +86,14 @@ export async function pasangHalamanUji(page, { ubahNaskah } = {}) {
  */
 export async function ubahData(page, nama, ubah) {
   await page.route(new RegExp(`/assets/data/${nama.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}\\.json$`), async (r) => {
-    const jawaban = await r.fetch();
-    const data = await jawaban.json();
-    const hasil = ubah(data) ?? data;
-    await r.fulfill({ response: jawaban, body: JSON.stringify(hasil) });
+    try {
+      const jawaban = await r.fetch();
+      const data = await jawaban.json();
+      const hasil = ubah(data) ?? data;
+      await r.fulfill({ response: jawaban, body: JSON.stringify(hasil) });
+    } catch {
+      // Halaman sudah berpindah sebelum permintaan selesai (NW-05, WebKit): permintaan lama diabaikan.
+    }
   });
 }
 

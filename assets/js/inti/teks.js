@@ -1,8 +1,9 @@
 /* Neraca Warga · inti/teks.js
    Satu tempat untuk teks antarmuka yang dibuat JavaScript (docs/spek/NW-04.md S10).
    - Teks bertanda 02 §12 disalin apa adanya dari docs/02-SPESIFIKASI-KONTEN.md §12 (kode H-UMUM-02).
-   - Teks bertanda H-UMUM-03 s.d. H-UMUM-07 berstatus [DRAF]: belum ada di 02 dan menunggu
-     keputusan YAN lewat laporan verifikasi (dicatat di docs/laporan/catatan-masalah.md).
+   - Teks H-UMUM-03 s.d. H-UMUM-07 tertulis di 02 §12 (disetujui YAN 8 Des 2026).
+   - Teks H-RB-04 s.d. H-RB-07 (NW-05) berstatus [DRAF]: belum ada di 02 dan dicatat untuk Jalur B
+     di docs/laporan/catatan-masalah.md.
    Ucapan Nara, label pilihan, dan nama lencana TIDAK pernah ditulis di sini; semuanya dari naskah/data. */
 
 export const TEKS = Object.freeze({
@@ -35,19 +36,31 @@ export const TEKS = Object.freeze({
   modeKelasAjakan: "Diskusikan bersama, lalu ketuk",
   ungkap: "Ungkap",
 
-  // [DRAF] H-UMUM-03 · status kartu stasiun (01 §8.3, 03 §12)
+  // 02 §12 H-UMUM-03 · status kartu stasiun (01 §8.3, 03 §12)
   status: Object.freeze({ belum: "Belum mulai", sedang: "Sedang", selesai: "Selesai" }),
-  // [DRAF] H-UMUM-04 · kartu Ruang Baca di Beranda
+  // 02 §12 H-UMUM-04 · kartu Ruang Baca di Beranda
   ruangBaca: (n) => `${n} dari 4 bagian sudah dibaca`,
-  // [DRAF] H-UMUM-05 · judul daftar lencana Beranda
+  // 02 §12 H-UMUM-05 · judul daftar lencana Beranda
   judulLencana: "Lencanamu",
-  // [DRAF] H-UMUM-06 · notifikasi lencana
+  // 02 §12 H-UMUM-06 · notifikasi lencana
   lencanaBaru: "Lencana baru:",
   tutup: "Tutup",
   wilayahNotifikasi: "Notifikasi",
-  // [DRAF] H-UMUM-07 · Nara IM-02 (03 §10)
+  // 02 §12 H-UMUM-07 · Nara IM-02 (03 §10)
   miringHak: "Miringkan ke hak",
   miringKewajiban: "Miringkan ke kewajiban",
   hak: "Hak",
   kewajiban: "Kewajiban",
+
+  // [DRAF] H-RB-04 · tombol dan status Ruang Baca (01 FR-40, FR-45; 02 §15.5 aturan 6)
+  tandaiDibaca: "Tandai sudah dibaca",
+  sudahDibaca: "Sudah dibaca",
+  // [DRAF] H-RB-05 · pencarian glosarium
+  cariIstilah: "Cari istilah",
+  hasilCari: (n) => `${n} istilah ditemukan.`,
+  hasilKosong: "Tidak ada istilah yang cocok.",
+  // [DRAF] H-RB-06 · definisi istilah ("Tutup" sama dengan H-UMUM-06)
+  lihatGlosarium: "Lihat di Glosarium",
+  // [DRAF] H-RB-07 · nama wilayah daftar bagian
+  wilayahBagian: "Bagian Ruang Baca",
 });

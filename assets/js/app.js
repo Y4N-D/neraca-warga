@@ -1,7 +1,8 @@
 /* Neraca Warga · app.js
    Dijalankan di setiap halaman. NW-01: menu laci (MWG navigation-drawer) dan sakelar tema
    (MWG dark-mode-toggle). NW-04: Hapus data, pita pesan, progres, lencana, dan pemuat mesin
-   percakapan (dimuat dinamis hanya bila <body data-percakapan>). Fitur global lain ditambahkan
+   percakapan (dimuat dinamis hanya bila <body data-percakapan>). NW-05: istilah bertitik dan tombol
+   Tandai sudah dibaca (dimuat dinamis bila ada di halaman). Fitur global lain ditambahkan
    oleh fitur pemiliknya (04 §6.1). */
 
 import * as penyimpanan from "./inti/penyimpanan.js";
@@ -221,6 +222,14 @@ function siapkanPercakapan() {
     });
 }
 
+/* ------------------------------ Ruang Baca (NW-05) ------------------------------ */
+
+/** Modul dimuat hanya di halaman yang membutuhkannya (anggaran JS 04 §13). */
+function siapkanRuangBaca() {
+  if (document.querySelector("span[data-istilah]")) import("./inti/istilah.js").catch((galat) => console.warn(galat));
+  if (document.querySelector("[data-tandai-dibaca]")) import("./inti/baca.js").catch((galat) => console.warn(galat));
+}
+
 // Pendengar gagal-simpan dipasang SEBELUM pembacaan penyimpanan pertama (S9.3).
 window.addEventListener("nw:penyimpanan-gagal", () => {
   tampilkanPita("penyimpanan", TEKS.gagalSimpan, { ikon: "ikon-peringatan" });
@@ -231,3 +240,4 @@ siapkanLaci();
 siapkanHapusData();
 siapkanProgres({ baruDihapus: periksaTandaDihapus() });
 siapkanPercakapan();
+siapkanRuangBaca();

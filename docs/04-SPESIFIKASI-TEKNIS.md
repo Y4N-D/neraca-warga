@@ -53,7 +53,7 @@ neraca-warga/
 │  │  ├─ tema-awal.js          ← skrip klasik kecil, memasang tema sebelum render
 │  │  ├─ app.js                ← modul global setiap halaman
 │  │  ├─ versi.js              ← export const VERSI = "0.1.0"
-│  │  ├─ inti/   penyimpanan.js  pengumuman.js  gerak.js  data.js  progres.js  polifil.js  istilah.js
+│  │  ├─ inti/   penyimpanan.js  pengumuman.js  gerak.js  data.js  progres.js  polifil.js  istilah.js  baca.js
 │  │  │          percakapan.js  isian.js  teks.js  periksa-lkpd.js
 │  │  ├─ komponen/   nw-*.js   (lihat §6.2)
 │  │  └─ halaman/    beranda.js  mulai.js  amati.js  …  (satu per halaman yang butuh widget)

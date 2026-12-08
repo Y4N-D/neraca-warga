@@ -447,7 +447,8 @@ export function periksaRitme(namaBerkas, pohon, json) {
         letak = `setelah kartu ${a.atribut.kartu}`;
         continue;
       }
-      if (lewatiHitung(a) || a.tag === "table" || a.atribut["data-ritme"] === "kasus" || panjang.has(a.atribut["data-potongan"])) continue;
+      /* data-ritme="rujukan": daftar navigasi dan daftar rujukan, bukan teks naratif (izin YAN, NW-05 P2 Opsi A). */
+      if (lewatiHitung(a) || a.tag === "table" || ["kasus", "rujukan"].includes(a.atribut["data-ritme"]) || panjang.has(a.atribut["data-potongan"])) continue;
       jalan(a);
     }
   };
@@ -508,6 +509,10 @@ function ujiDiri(konteksAsli) {
   const hasilGagal = periksaRitme("contoh-gagal.html", gagal, json);
   if (!hasilGagal.some((m) => /151 kata/.test(m[2]))) gagalUji.push('contoh rusak "potongan 151 kata" tidak tertangkap');
   if (!hasilGagal.some((m) => /lebih dari 120 kata/.test(m[2]))) gagalUji.push('contoh rusak "teks naratif 121 kata tanpa kartu" tidak tertangkap');
+  /* daftar rujukan bertanda data-ritme="rujukan" tidak dihitung; tanpa tanda tetap dihitung (NW-05 S9) */
+  const rujukan = (tanda) => bacaHtml(`<main><nw-tanya kartu="N-X-01"></nw-tanya><ul${tanda}><li>${kata(200)}</li></ul><p>${kata(50)}</p></main>`);
+  if (periksaRitme("contoh-rujukan.html", rujukan(' data-ritme="rujukan"'), json).length) gagalUji.push('daftar bertanda data-ritme="rujukan" masih dihitung sebagai teks naratif');
+  if (!periksaRitme("contoh-rujukan-tanpa-tanda.html", rujukan(""), json).some((m) => /lebih dari 120 kata/.test(m[2]))) gagalUji.push('contoh rusak "daftar 200 kata tanpa tanda rujukan" tidak tertangkap');
   return gagalUji;
 }
 

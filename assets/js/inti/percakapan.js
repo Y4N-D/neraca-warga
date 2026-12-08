@@ -230,8 +230,18 @@ function adaPotonganTersembunyi() {
 
 /* ------------------------------ alat percakapan ------------------------------ */
 
+/** Jangkar kartu di halaman. Jangkar bertanda data-nanti (widget belum dibangun, NW-05 S3.1) diabaikan. */
 function jangkar(id) {
-  return document.querySelector(`nw-tanya[kartu="${CSS.escape(id)}"]:not([data-dalam])`);
+  return document.querySelector(`nw-tanya[kartu="${CSS.escape(id)}"]:not([data-dalam]):not([data-nanti])`);
+}
+
+function jangkarDitunda(id) {
+  return document.querySelector(`nw-tanya[kartu="${CSS.escape(id)}"][data-nanti]`) !== null;
+}
+
+/** Kartu yang dijalankan ulang setiap kunjungan (NW-05 S3.2). */
+function setiapKunjungan(k) {
+  return jangkar(k.id)?.hasAttribute("data-setiap-kunjungan") ?? false;
 }
 
 function pastikanAlat() {
@@ -266,7 +276,7 @@ function perbaruiAlat() {
   const alat = pastikanAlat();
   if (!alat) return;
   const tampilkan = adaPotonganTersembunyi();
-  const bolehUlangi = percakapanSelesai() && (st.naskah?.kartu ?? []).some((k) => !k.dalam && bolehTampil(k) && sudahSelesai(k.id));
+  const bolehUlangi = percakapanSelesai() && (st.naskah?.kartu ?? []).some((k) => !k.dalam && bolehTampil(k) && sudahSelesai(k.id) && !setiapKunjungan(k));
   let tombolTampil = alat.querySelector("[data-tampilkan-semua]");
   let tombolUlangi = alat.querySelector("[data-ulangi]");
   if (tampilkan && !tombolTampil) {
@@ -353,7 +363,7 @@ function bolehTampil(k) {
 }
 
 function sapaan(k) {
-  return k.pemicu?.progres === "ada"; // K-NW04-1
+  return k.pemicu?.progres === "ada" || setiapKunjungan(k); // K-NW04-1, NW-05 S3.2
 }
 
 function berikut(k) {
@@ -374,7 +384,7 @@ function telusuri(k) {
     if (gen !== st.generasi) return;
     const el = jangkar(k.id);
     if (k.dalam || !bolehTampil(k) || !el || (k.syarat && !syarat(k.syarat, {}))) {
-      if (!el && !k.dalam && bolehTampil(k)) console.warn(`[Neraca Warga] Jangkar <nw-tanya kartu="${k.id}"> tidak ada di halaman.`);
+      if (!el && !k.dalam && bolehTampil(k) && !jangkarDitunda(k.id)) console.warn(`[Neraca Warga] Jangkar <nw-tanya kartu="${k.id}"> tidak ada di halaman.`);
       bukaPotongan(k.buka);
       k = berikut(k);
       continue;
@@ -395,6 +405,7 @@ function telusuri(k) {
 function selesaiRantai() {
   if (percakapanSelesai()) {
     bukaSemua();
+    tampilkanPenutup();
     document.dispatchEvent(new CustomEvent("nw:percakapan-selesai", { detail: { halaman: st.nama } }));
   }
   perbaruiAlat();
@@ -826,6 +837,49 @@ function tampilkanRingkas(k, el) {
   for (const blok of bangunTanggapan(k, tanggapan, ctx, el).blok) el.tambahNara(blok);
 }
 
+/* ------------------------------ penutup bagian (NW-05 S3.3) ------------------------------ */
+
+function tampilkanPenutup() {
+  const tempat = document.querySelector("[data-penutup-percakapan]");
+  const p = st.naskah?.penutup;
+  if (!tempat || !p || !Array.isArray(p.nara) || !bolehTampil(p)) return;
+  if (tempat.querySelector("nw-tanya")) return;
+  const { blok } = bangunUcapan(p.nara, konteksUcapan({ isian: p.isian }, {}));
+  if (!blok.length) return;
+  const el = document.createElement("nw-tanya");
+  el.dataset.penutup = "";
+  tempat.append(el);
+  el.siapkan({ draf: p.status === "draf" });
+  el.tambahNara(blok);
+  el.pose("seimbang");
+  el.selesai();
+}
+
+function hapusPenutup() {
+  for (const el of document.querySelectorAll("[data-penutup-percakapan] nw-tanya")) el.remove();
+}
+
+/* ------------------------------ cetak (NW-05 S3.4) ------------------------------ */
+
+let dibukaUntukCetak = [];
+
+function siapkanCetak() {
+  window.addEventListener("beforeprint", () => {
+    dibukaUntukCetak = (st.naskah?.potongan ?? []).filter((id) => elemenPotongan(id)?.hasAttribute("hidden"));
+    for (const id of dibukaUntukCetak) elemenPotongan(id)?.removeAttribute("hidden");
+  });
+  window.addEventListener("afterprint", () => {
+    for (const id of dibukaUntukCetak) {
+      if (st.potonganTerbuka.has(id)) continue;
+      const el = elemenPotongan(id);
+      if (!el) continue;
+      if (dukungCari) el.setAttribute("hidden", "until-found");
+      else el.hidden = true;
+    }
+    dibukaUntukCetak = [];
+  });
+}
+
 /* ------------------------------ ulangi (S3.11) ------------------------------ */
 
 function ulangiPercakapan() {
@@ -855,6 +909,7 @@ function ulangiPercakapan() {
   st.peristiwa = {};
   st.potonganTerbuka.clear();
   for (const el of document.querySelectorAll("nw-tanya:not([data-dalam])")) el.kosongkan?.();
+  hapusPenutup();
   sembunyikanPotongan();
   st.fokusBerikut = true;
   mulaiAlur();
@@ -936,9 +991,11 @@ export async function mulaiPercakapan({ nama = document.body.dataset.percakapan 
   for (const el of document.querySelectorAll("[data-potongan]")) {
     el.addEventListener("beforematch", () => st.potonganTerbuka.add(el.dataset.potongan));
   }
+  siapkanCetak();
   const adaYangTampil = st.naskah.kartu.some((k) => !k.dalam && bolehTampil(k) && jangkar(k.id));
   if (!adaYangTampil) {
     bukaSemua(); // S3.2 butir 3: tanpa kartu, semua potongan terbuka
+    tampilkanPenutup();
     return;
   }
   sembunyikanPotongan();

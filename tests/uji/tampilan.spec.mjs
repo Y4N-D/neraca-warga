@@ -73,11 +73,12 @@ test.describe("anggaran layar pertama untuk kartu Nara (360×740, sentuh)", () =
 });
 
 test.describe("target sentuh ≥ 44 px pada layar sentuh", () => {
-  const PEMILIH = [".logo", ".kepala-nav a", ".tombol-menu", ".bilah-bawah a", ".tombol", ".kartu-tautan", ".kaki a", ".daftar-bagian a", ".isi-halaman a"];
+  const PEMILIH = [".logo", ".kepala-nav a", ".tombol-menu", ".bilah-bawah a", ".tombol", ".kartu-tautan", ".kaki a", ".daftar-bagian a", ".isi-halaman a",
+    ".nav-bagian a", ".hub-bagian a", ".cari-glosarium input", ".definisi a"];
   for (const lebar of [360, 1024]) {
     test.describe(`lebar ${lebar}`, () => {
       test.use({ viewport: { width: lebar, height: 800 }, hasTouch: true, isMobile: lebar === 360 });
-      for (const berkas of ["index.html", "amati.html", "ruang-baca.html", "tentang.html", "guru.html"]) {
+      for (const berkas of ["index.html", "amati.html", "ruang-baca.html", "baca-ham.html#isi", "glosarium.html", "tentang.html", "guru.html"]) {
         test(berkas, async ({ page }) => {
           await page.goto(berkas);
           const kecil = await page.evaluate((pemilih) =>
@@ -322,5 +323,74 @@ test.describe("NW-04 tampilan", () => {
     await page.getByRole("button", { name: "Miringkan ke kewajiban" }).click();
     const nama = await page.locator(".hero-nara nw-nara").evaluate((n) => n.getAnimations({ subtree: true }).map((a) => a.animationName));
     expect(nama).toContain("nara-lengan-kewajiban");
+  });
+});
+
+/* ------------------------------ NW-05: Ruang Baca dan Glosarium ------------------------------ */
+
+test.describe("NW-05 tampilan", () => {
+  const BACA = ["ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html"];
+
+  test("320 px: semua teks terbuka dan glosarium tanpa gulir horizontal; tabel bertumpuk", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const b of [...BACA.map((x) => `${x}#isi`), "glosarium.html"]) {
+      await page.goto(b);
+      await page.waitForLoadState("networkidle");
+      expect(await lebarBerlebih(page), b).toBeLessThanOrEqual(0);
+    }
+    await page.goto("baca-ham.html#isi");
+    for (const t of await page.locator("table.tabel-tumpuk").all()) {
+      expect(await t.evaluate((el) => getComputedStyle(el).display)).toBe("block");
+      const r = await t.evaluate((el) => el.closest(".tabel-responsif").scrollWidth - el.closest(".tabel-responsif").clientWidth);
+      expect(r).toBeLessThanOrEqual(0);
+    }
+    await expect(page.locator(".tabel-pasal td").nth(0)).toHaveCSS("display", "block");
+  });
+
+  test("1366 px: tabel berkolom dan daftar bagian di samping", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto("baca-ham.html#isi");
+    expect(await page.locator("table.tabel-pasal").first().evaluate((el) => getComputedStyle(el).display)).toBe("table");
+    const artikel = await page.locator(".artikel-baca").boundingBox();
+    const nav = await page.locator(".nav-bagian").boundingBox();
+    expect(nav.x).toBeGreaterThan(artikel.x + artikel.width - 1);
+  });
+
+  test("definisi istilah: lembar bawah di HP, kartu tengah di laptop", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("baca-ham.html#isi");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.locator("button.istilah").first().click();
+    await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || !(a.timeline instanceof DocumentTimeline)));
+    let kotak = await page.locator(".definisi:popover-open").boundingBox();
+    expect(Math.round(kotak.y + kotak.height)).toBe(740);
+    expect(Math.round(kotak.width)).toBe(360);
+    await page.keyboard.press("Escape");
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.locator("button.istilah").first().click();
+    kotak = await page.locator(".definisi:popover-open").boundingBox();
+    expect(kotak.width).toBeLessThanOrEqual(28 * 16 + 1);
+    expect(Math.abs(kotak.x + kotak.width / 2 - 683)).toBeLessThan(4);
+  });
+
+  test("forced colors: tabel, kotak, definisi, butir glosarium tetap berbatas", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.goto("baca-permasalahan.html#isi");
+    await page.locator("button.istilah").first().click();
+    for (const p of [".tabel", ".kotak-fakta", ".definisi:popover-open"]) {
+      const g = await page.locator(p).first().evaluate((el) => getComputedStyle(el).borderTopStyle);
+      expect(g, p).not.toBe("none");
+    }
+    await page.goto("glosarium.html");
+    expect(await page.locator(".glosarium-butir").first().evaluate((el) => getComputedStyle(el).borderTopStyle)).not.toBe("none");
+  });
+
+  test("bilah progres baca: tampil bila didukung, hilang saat gerak dikurangi", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("baca-upaya.html#isi");
+    const didukung = await page.evaluate(() => CSS.supports("animation-timeline: scroll()"));
+    await expect(page.locator(".bilah-baca")).toHaveCSS("display", didukung ? "block" : "none");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".bilah-baca")).toHaveCSS("display", "none");
   });
 });

@@ -86,6 +86,11 @@ export function tandaiRuangBaca(bagian) {
   berubah();
 }
 
+/** true bila bagian Ruang Baca itu sudah ditandai dibaca (NW-05). */
+export function ruangBacaDibaca(bagian) {
+  return objek("progres.ruangBaca")[bagian] === true;
+}
+
 export function jumlahRuangBaca() {
   const rb = objek("progres.ruangBaca");
   return BAGIAN_RUANG_BACA.filter((b) => rb[b] === true).length;

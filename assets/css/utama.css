@@ -2184,6 +2184,520 @@
   }
 }
 
+/* ============================== NW-05: Ruang Baca dan Glosarium ============================== */
+@layer komponen {
+  /* ---------- Tabel bacaan: label kolom saat bertumpuk (MWG responsive-table) ---------- */
+  .tabel-responsif .tabel {
+    &.tabel-pisa { --label-2: "Proporsi"; }
+    &.tabel-pasal { --label-2: "Pokok pengaturan"; --label-3: "Jenis"; }
+    &.tabel-lembaga { --label-2: "Peran dalam penegakan hukum"; }
+    &.tabel-peradilan { --label-2: "Kewenangan"; }
+    &.tabel-banding { --label-1: "HAM dalam demokrasi liberal"; --label-2: "HAM dalam demokrasi Pancasila"; }
+  }
+
+  .tabel caption {
+    text-wrap: balance;
+  }
+
+  .tabel td {
+    overflow-wrap: break-word;
+  }
+
+  .sel-jenis {
+    white-space: nowrap;
+
+    .ikon {
+      margin-inline-end: var(--ruang-1);
+      vertical-align: -0.15em;
+    }
+
+    &[data-jenis="hak"] .ikon { color: var(--warna-hak); }
+    &[data-jenis="kewajiban"] .ikon { color: var(--warna-kewajiban); }
+    &[data-jenis="keduanya"] .ikon { color: var(--warna-seimbang); }
+  }
+
+  @container (width < 40rem) {
+    .tabel-tumpuk.tabel-banding td:nth-child(1)::before {
+      content: var(--label-1) ": ";
+      font-weight: 700;
+    }
+
+    .tabel-tumpuk.tabel-banding td {
+      border-block-end: 1px solid var(--warna-garis-halus);
+    }
+  }
+
+  /* ---------- Istilah bertitik (IM-15) ---------- */
+  .istilah {
+    position: relative;
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--warna-seimbang);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration-style: solid;
+    }
+
+    &[aria-expanded="true"] {
+      background: var(--warna-seimbang-muda);
+    }
+  }
+
+  /* Target di dalam kalimat (pengecualian Inline WCAG 2.5.8); area ketuk diperluas tanpa menggeser baris */
+  @media (pointer: coarse) {
+    .istilah::after {
+      content: "";
+      position: absolute;
+      inset: -0.65rem -0.2rem;
+    }
+  }
+
+  /* ---------- Definisi istilah: <dialog popover="auto"> (MWG tooltip, animate-to-from-top-layer) ---------- */
+  .wadah-definisi {
+    container: definisi / inline-size;
+    margin: 0 !important;
+  }
+
+  .definisi {
+    box-sizing: border-box;
+    inline-size: min(28rem, 100% - 2rem);
+    max-block-size: min(80dvh, 32rem);
+    margin: auto;
+    padding: var(--ruang-5);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut-besar);
+    background: var(--warna-permukaan);
+    color: var(--warna-tinta);
+    box-shadow: var(--bayangan-2);
+    overflow: auto;
+    opacity: 0;
+    transition: opacity var(--durasi) var(--ease-keluar), overlay var(--durasi) allow-discrete, display var(--durasi) allow-discrete;
+    transition-behavior: allow-discrete;
+
+    > * {
+      margin: 0;
+    }
+
+    > * + * {
+      margin-block-start: var(--ruang-3);
+    }
+
+    &::backdrop {
+      background: transparent;
+    }
+
+    .tombol {
+      min-inline-size: var(--target-size);
+    }
+
+    .definisi-tautan a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: var(--tebal-fokus) solid var(--warna-fokus);
+    }
+  }
+
+  /* UA: dialog:not([open]) { display: none } juga berlaku pada dialog popover, jadi keadaan terbuka ditulis di sini */
+  .definisi:is(:popover-open, .\:popover-open) {
+    display: block;
+    opacity: 1;
+  }
+
+  @starting-style {
+    .definisi:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .definisi:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .definisi-judul {
+    font-weight: 800;
+    font-size: var(--judul-3);
+  }
+
+  .definisi-judul [lang="en"],
+  .glosarium dt [lang="en"] {
+    font-style: italic;
+  }
+
+  /* Wadah sempit: lembar bawah. Wadah lebar: kartu di tengah (posisi bawaan Popover). */
+  @container definisi (width < 40rem) {
+    .definisi {
+      position: fixed;
+      inset: auto 0 0 0;
+      inline-size: auto;
+      max-inline-size: none;
+      margin: 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      padding-block-end: max(var(--ruang-5), env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .definisi {
+      translate: 0 0;
+      transition: opacity var(--durasi) var(--ease-keluar), translate var(--durasi) var(--ease-keluar), overlay var(--durasi) allow-discrete, display var(--durasi) allow-discrete;
+      transition-behavior: allow-discrete;
+    }
+
+    @starting-style {
+      .definisi:is(:popover-open, .\:popover-open) {
+        translate: 0 1rem;
+      }
+    }
+  }
+
+  /* ---------- Glosarium ---------- */
+  nw-glosarium {
+    display: block;
+  }
+
+  .cari-glosarium {
+    display: grid;
+    gap: var(--ruang-1);
+    max-inline-size: 24rem;
+
+    label {
+      font-weight: 700;
+    }
+
+    input {
+      box-sizing: border-box;
+      min-block-size: max(var(--target-size), 2.75rem);
+      padding: var(--ruang-1) var(--ruang-3);
+      border: 1px solid var(--warna-garis);
+      border-radius: var(--sudut-kecil);
+      background: var(--warna-permukaan);
+      color: var(--warna-tinta);
+      font: inherit;
+    }
+  }
+
+  .hasil-cari {
+    margin-block: var(--ruang-2) 0;
+    color: var(--warna-tinta-lembut);
+  }
+
+  .glosarium {
+    display: grid;
+    gap: var(--ruang-3);
+    max-inline-size: var(--lebar-teks);
+    margin: var(--ruang-4) 0 0;
+  }
+
+  .glosarium-butir {
+    padding: var(--ruang-3) var(--ruang-4);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+    scroll-margin-block-start: calc(var(--tinggi-kepala) + var(--ruang-4));
+
+    dt {
+      font-weight: 800;
+    }
+
+    dd {
+      margin: var(--ruang-1) 0 0;
+      text-wrap: pretty;
+    }
+
+    &:target {
+      border-color: var(--warna-seimbang);
+      border-inline-start-width: 4px;
+      background: var(--warna-seimbang-muda);
+    }
+  }
+}
+
+@layer halaman {
+  /* ---------- Ruang Baca ---------- */
+  .pengantar {
+    font-size: var(--teks-pengantar);
+  }
+
+  main.bacaan {
+    container: bacaan / inline-size;
+  }
+
+  .tata-baca {
+    display: grid;
+    gap: var(--ruang-7);
+  }
+
+  @container bacaan (width >= 64rem) {
+    .tata-baca {
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      align-items: start;
+    }
+
+    .nav-bagian {
+      position: sticky;
+      inset-block-start: calc(var(--tinggi-kepala) + var(--ruang-4));
+    }
+  }
+
+  /* Jarak hanya pada blok yang tampil: potongan tersembunyi (hidden="until-found") tidak menambah ruang,
+     karena margin dipasang pada anak potongan, bukan pada potongan itu sendiri (MWG search-hidden-content). */
+  .artikel-baca {
+    min-inline-size: 0;
+
+    > :not([data-potongan]):not(:first-child),
+    > [data-potongan] > * {
+      margin-block-start: var(--ruang-5);
+    }
+
+    > [data-potongan] > * {
+      margin-block-end: 0;
+    }
+
+    :where(p, li, blockquote) {
+      text-wrap: pretty;
+    }
+
+    h2 {
+      font-size: var(--judul-3);
+    }
+  }
+
+  [data-penutup-percakapan]:empty {
+    display: none;
+  }
+
+  .alat-baca:empty {
+    display: none;
+  }
+
+  .daftar-masalah {
+    margin-inline: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .daftar-huruf {
+    padding-inline-start: 1.75rem;
+
+    li + li {
+      margin-block-start: var(--ruang-2);
+    }
+  }
+
+  .kutipan {
+    max-inline-size: var(--lebar-teks);
+    margin-inline: 0;
+    padding: var(--ruang-3) var(--ruang-5);
+    border-inline-start: 4px solid var(--warna-seimbang);
+
+    blockquote {
+      margin: 0;
+      font-style: italic;
+    }
+
+    blockquote p {
+      margin: 0;
+    }
+
+    figcaption {
+      margin-block-start: var(--ruang-2);
+      color: var(--warna-tinta-lembut);
+      font-size: var(--teks-kecil);
+    }
+  }
+
+  .kotak-fakta,
+  .kotak-penutup,
+  .kotak-pengayaan {
+    max-inline-size: var(--lebar-teks);
+  }
+
+  /* Kisi satu kolom minmax(0, 1fr): alamat panjang tidak boleh melebarkan kotak di layar 320 px */
+  .kotak-pengayaan,
+  .bagian-hub,
+  .hub-bagian,
+  .peta-pasal-bagian {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kotak-pengayaan a {
+    overflow-wrap: anywhere;
+  }
+
+  .peta-pasal-bagian {
+    display: grid;
+    gap: var(--ruang-3);
+
+    > * {
+      margin: 0;
+    }
+  }
+
+  nw-peta-pasal,
+  nw-pasangan,
+  nw-siapa {
+    display: block;
+  }
+
+  nw-pasangan:empty,
+  nw-siapa:empty {
+    display: none;
+  }
+
+  /* Tombol dan status "Sudah dibaca" (H-RB-04) */
+  .tandai-dibaca .tombol {
+    min-inline-size: var(--target-size);
+  }
+
+  :root:not([data-js]) [data-tandai-dibaca] {
+    display: none;
+  }
+
+  .status-dibaca {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ruang-1);
+    color: var(--warna-berhasil);
+    font-weight: 700;
+
+    &[tabindex="-1"]:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
+  .hub-bagian {
+    display: grid;
+    gap: var(--ruang-3);
+
+    > * {
+      margin: 0;
+    }
+
+    .status-dibaca {
+      font-size: var(--teks-kecil);
+    }
+  }
+
+  .ringkasan-baca {
+    font-weight: 700;
+  }
+
+  .bagian-hub {
+    display: grid;
+    gap: var(--ruang-3);
+
+    > * {
+      margin: 0;
+    }
+
+    ul {
+      padding-inline-start: 1.5rem;
+    }
+
+    li + li {
+      margin-block-start: var(--ruang-2);
+    }
+
+    .sumber-belajar a {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  /* Daftar bagian di samping (layar lebar) atau di akhir halaman (layar sempit) */
+  .nav-bagian {
+    ol {
+      display: grid;
+      gap: var(--ruang-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+      padding: var(--ruang-2) var(--ruang-3);
+      border-inline-start: 2px solid var(--warna-garis-halus);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &[aria-current="page"] {
+        border-inline-start: 4px solid var(--warna-seimbang);
+        color: var(--warna-tinta);
+        font-weight: 800;
+      }
+    }
+  }
+
+  /* Bilah progres baca: dekoratif (MWG scroll-progress-indicator) */
+  .bilah-baca {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes bilah-baca {
+        from { scale: 0 1; }
+        to { scale: 1 1; }
+      }
+
+      .bilah-baca {
+        display: block;
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline: 0;
+        z-index: 20;
+        block-size: 0.25rem;
+        margin: 0 !important;
+        background: var(--warna-seimbang);
+        transform-origin: 0 50%;
+        scale: 0 1;
+        animation: bilah-baca auto linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bilah-baca {
+      background: Highlight;
+    }
+
+    .istilah {
+      text-decoration-color: LinkText;
+    }
+  }
+}
+
 /* ============================== utilitas ============================== */
 @layer utilitas {
   .visually-hidden {

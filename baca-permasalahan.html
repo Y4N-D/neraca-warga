@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
 </head>
-<body data-halaman="baca-permasalahan">
+<body data-halaman="baca-permasalahan" data-percakapan="baca-permasalahan">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
   <header class="kepala">
     <div class="kepala-isi">
@@ -97,12 +97,86 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <h1 id="judul" tabindex="-1">Bagian 1 — Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</h1>
+  <main class="wadah bacaan">
+    <div class="bilah-baca" aria-hidden="true"></div>
+    <div class="tata-baca">
+      <article class="artikel-baca" aria-labelledby="judul">
+        <div class="pembuka">
+          <h1 id="judul" tabindex="-1">Bagian 1 — Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</h1>
+        </div>
+        <div class="alat-baca" data-alat-percakapan></div>
+        <nw-tanya kartu="N-RB1-01"></nw-tanya>
+        <div data-potongan="rb1-p0">
+          <p data-asal="modul">Beberapa permasalahan yang menjadi tantangan pemenuhan <span data-istilah="hak">hak</span> dan <span data-istilah="kewajiban">kewajiban</span> secara seimbang di Indonesia berkaitan dengan dinamika kehidupan sosial masyarakat. Permasalahan tersebut antara lain sebagai berikut.</p>
+        </div>
+        <div data-potongan="rb1-pa">
+          <ul class="daftar-masalah" role="list">
+            <li id="masalah-a" data-asal="modul"><strong>a. Terganggunya kenyamanan dan perlindungan terkait <span data-istilah="kebebasan-berekspresi">kebebasan berekspresi</span>.</strong> Kebebasan berekspresi, khususnya di <span data-istilah="media-sosial">media sosial</span> pada era digital, sering menimbulkan pelanggaran etika berkomunikasi, seperti saling menghujat dan saling menyudutkan antarpihak. Hal ini merupakan dampak era keterbukaan ketika seseorang mengekspresikan dirinya tanpa menghormati hak dan martabat orang lain.</li>
+          </ul>
+        </div>
+        <nw-tanya kartu="N-RB1-02"></nw-tanya>
+        <div data-potongan="rb1-pb">
+          <ul class="daftar-masalah" role="list">
+            <li id="masalah-b" data-asal="modul"><strong>b. Masih terdapat tindak kekerasan di berbagai sektor kehidupan masyarakat.</strong> Contohnya adalah <span data-istilah="tawuran">tawuran</span> antarpelajar, <span data-istilah="perundungan">perundungan</span> (<i lang="en">bullying</i>) di sekolah, serta konflik yang mengganggu keamanan. Peristiwa tersebut mengabaikan pemenuhan hak dan kewajiban <span data-istilah="warga-negara">warga negara</span>.</li>
+          </ul>
+        </div>
+        <nw-tanya kartu="N-RB1-03"></nw-tanya>
+        <div data-potongan="rb1-pc">
+          <ul class="daftar-masalah" role="list">
+            <li id="masalah-c" data-asal="modul"><strong>c. Masih terdapat masyarakat yang tidak menaati peraturan lalu lintas.</strong> Contohnya adalah tidak mematuhi rambu lalu lintas, tidak mengenakan helm, dan tidak memiliki Surat Izin Mengemudi (SIM) saat berkendara.</li>
+          </ul>
+        </div>
+        <nw-tanya kartu="N-RB1-04"></nw-tanya>
+        <div data-potongan="rb1-pd">
+          <ul class="daftar-masalah" role="list">
+            <li id="masalah-d" data-asal="modul"><strong>d. Terdapat <span data-istilah="alih-fungsi-lahan">alih fungsi lahan</span> <span data-istilah="hutan-lindung">hutan lindung</span> menjadi perkebunan.</strong> Alih fungsi tersebut dilakukan oleh sebagian masyarakat dan perusahaan sehingga mengganggu ekosistem flora dan fauna serta fungsi hutan lindung sebagai pengatur tata air dan pencegah banjir. Kondisi tersebut merugikan hak warga atas lingkungan hidup yang baik dan sehat sebagaimana dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945.</li>
+          </ul>
+        </div>
+        <nw-tanya kartu="N-RB1-05"></nw-tanya>
+        <div data-potongan="rb1-tutup">
+          <p data-asal="modul">Permasalahan tersebut mengganggu upaya pemenuhan hak dan kewajiban di negara kita. Kita sebagai warga negara dapat berpartisipasi menegakkan hak dan kewajiban dengan berusaha menaati <span data-istilah="norma">norma</span> dan peraturan yang berlaku dalam masyarakat.</p>
+          <section class="kotak-info kotak-fakta" aria-labelledby="judul-fakta">
+            <h2 id="judul-fakta">Fakta Terkini</h2>
+            <p data-asal="modul">Perundungan merupakan tindakan tidak terpuji dan termasuk pelanggaran <span data-istilah="ham">hak asasi manusia</span>. Perundungan juga merupakan salah satu bentuk kekerasan di satuan pendidikan. Data Jaringan Pemantau Pendidikan Indonesia (JPPI) yang dilaporkan detikEdu (2025) menunjukkan bahwa jumlah seluruh kasus kekerasan di satuan pendidikan, tidak hanya perundungan, terus meningkat, yaitu 91 kasus (2020), 142 kasus (2021), 194 kasus (2022), 285 kasus (2023), 573 kasus (2024), dan 641 kasus (2025).</p>
+          </section>
+          <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-pisa">
+            <table class="tabel tabel-tumpuk tabel-pisa">
+              <caption id="tabel-pisa">Bentuk perundungan menurut riset PISA 2018</caption>
+              <thead>
+                <tr><th scope="col">Bentuk perundungan</th><th scope="col">Proporsi</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" data-asal="modul">Dihina atau diolok-olok</th><td data-asal="modul">20%</td></tr>
+                <tr><th scope="row" data-asal="modul">Barang dicuri dan dirusak</th><td data-asal="modul">20%</td></tr>
+                <tr><th scope="row" data-asal="modul">Rumor buruk disebarkan</th><td data-asal="modul">18%</td></tr>
+                <tr><th scope="row" data-asal="modul">Dipukul dan didorong</th><td data-asal="modul">15%</td></tr>
+                <tr><th scope="row" data-asal="modul">Dikucilkan</th><td data-asal="modul">13%</td></tr>
+                <tr><th scope="row" data-asal="modul">Diintimidasi</th><td data-asal="modul">8%</td></tr>
+                <tr><th scope="row" data-asal="modul">Diancam</th><td data-asal="modul">6%</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <p class="keterangan">Sumber: <span data-asal="modul">OECD/Kompas (2019) dalam Prahara dkk. (2023, hlm. 59).</span></p>
+          <p class="keterangan" data-asal="modul">Ketujuh angka berjumlah 100% sehingga menunjukkan proporsi antarbentuk perundungan, bukan persentase peserta didik yang mengalami setiap bentuk perundungan.</p>
+        </div>
+        <nw-tanya kartu="N-RB1-06" data-nanti="NW-07"></nw-tanya>
+        <div data-potongan="rb1-kartu">
+          <!-- NW-07: Kartu Masalah (IM-10) dipasang di sini. -->
+        </div>
+        <div data-penutup-percakapan></div>
+        <div class="tandai-dibaca">
+          <button type="button" class="tombol tombol-utama" data-tandai-dibaca="permasalahan">Tandai sudah dibaca</button>
+        </div>
+      </article>
+    <nav class="nav-bagian" aria-label="Bagian Ruang Baca">
+      <ol role="list">
+        <li><a href="baca-permasalahan.html" aria-current="page">1. Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</a></li>
+        <li><a href="baca-upaya.html">2. Upaya Menghormati Hak dan Kewajiban Warga Negara</a></li>
+        <li><a href="baca-ham.html">3. Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</a></li>
+        <li><a href="baca-penegakan-hukum.html">4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</a></li>
+      </ol>
+    </nav>
     </div>
-    <!-- NW-04: kartu Nara pertama (<nw-tanya>) diletakkan tepat di sini, di layar pertama. Jaga anggaran layar pertama (docs/spek/NW-01.md S4.4). -->
-    <p class="sementara">Isi halaman ini sedang disiapkan.</p>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">
