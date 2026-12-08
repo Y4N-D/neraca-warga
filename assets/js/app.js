@@ -1,8 +1,14 @@
 /* Neraca Warga · app.js
    Dijalankan di setiap halaman. NW-01: menu laci (MWG navigation-drawer) dan sakelar tema
-   (MWG dark-mode-toggle). Fitur global lain ditambahkan oleh fitur pemiliknya (04 §6.1). */
+   (MWG dark-mode-toggle). NW-04: Hapus data, pita pesan, progres, lencana, dan pemuat mesin
+   percakapan (dimuat dinamis hanya bila <body data-percakapan>). Fitur global lain ditambahkan
+   oleh fitur pemiliknya (04 §6.1). */
 
 import * as penyimpanan from "./inti/penyimpanan.js";
+import * as progres from "./inti/progres.js";
+import { TEKS } from "./inti/teks.js";
+import { tampilkanPita } from "./inti/pita.js";
+import { notifikasiLencana } from "./inti/notifikasi.js";
 
 const WARNA_BILAH = { terang: "#FBF8F3", gelap: "#0F1720" };
 const ISI_SKEMA = { otomatis: "light dark", terang: "light", gelap: "dark" };
@@ -39,7 +45,8 @@ function siapkanTema() {
   // Pilihan tema dari tab lain (MWG dark-mode-toggle: sinkron lewat peristiwa storage).
   window.addEventListener("storage", (peristiwa) => {
     if (peristiwa.key !== null && peristiwa.key !== penyimpanan.KUNCI) return;
-    penyimpanan.muatUlang();
+    // Data dihapus dari tab lain: perubahan tertunda di tab ini ikut dibuang.
+    penyimpanan.muatUlang({ pertahankanTertunda: peristiwa.newValue !== null });
     terapkanTema(penyimpanan.baca("pengaturan.tema", "otomatis"));
   });
 }
@@ -59,11 +66,14 @@ function siapkanLaci() {
   const posisiTerbuka = () => gulir.scrollWidth - gulir.clientWidth;
   let bingkaiBuka = 0;
   let pewaktuTutup = 0;
+  // Selama lembar masih bergeser masuk, rasio 0 dari pengamat bukan tanda laci ditutup.
+  let membuka = false;
 
   function buka() {
     if (laci.open) return;
     clearTimeout(pewaktuTutup);
     terapkanTema(penyimpanan.baca("pengaturan.tema", "otomatis"));
+    membuka = true;
     laci.showModal();
     // autofocus pada Tutup bisa menggeser penggulir; kembalikan ke posisi tertutup
     // lalu geser masuk pada bingkai berikutnya agar gerak masuknya terlihat.
@@ -76,6 +86,7 @@ function siapkanLaci() {
 
   function tutup() {
     if (!laci.open) return;
+    membuka = false;
     if (bingkaiBuka) {
       cancelAnimationFrame(bingkaiBuka);
       bingkaiBuka = 0;
@@ -104,14 +115,16 @@ function siapkanLaci() {
     if (!laci.open) return;
     const terakhir = entri.at(-1);
     if (terakhir.intersectionRatio < ambang()) {
-      laci.close();
-    } else if (terakhir.intersectionRatio >= 0.99) {
-      tombolBuka.setAttribute("aria-expanded", "true");
+      if (!membuka) laci.close();
+      return;
     }
+    membuka = false; // lembar sudah terlihat; geser keluar berikutnya berarti menutup
+    if (terakhir.intersectionRatio >= 0.99) tombolBuka.setAttribute("aria-expanded", "true");
   }, { root: laci, threshold: [ambang(), 0.99, 1] });
   pengamat.observe(lembar);
 
   laci.addEventListener("close", () => {
+    membuka = false;
     clearTimeout(pewaktuTutup);
     tombolBuka.setAttribute("aria-expanded", "false");
     gulir.scrollTo({ left: 0, behavior: "instant" });
@@ -151,5 +164,70 @@ function siapkanLaci() {
   }
 }
 
+/* ------------------------------ Hapus data (NW-04 S2.4, S9) ------------------------------ */
+
+function siapkanHapusData() {
+  const dialog = document.getElementById("dialog-hapus");
+  if (!(dialog instanceof HTMLDialogElement)) return;
+  // closedby="any" hanya sebagai peningkatan (html-validate belum mengenal atributnya).
+  if ("closedBy" in HTMLDialogElement.prototype) dialog.setAttribute("closedby", "any");
+
+  document.addEventListener("click", (peristiwa) => {
+    const tombol = peristiwa.target instanceof Element ? peristiwa.target.closest("[data-hapus-data]") : null;
+    if (!tombol || dialog.open) return;
+    dialog.showModal();
+  });
+
+  dialog.addEventListener("close", () => {
+    const nilai = dialog.returnValue;
+    dialog.returnValue = "";
+    if (nilai !== "hapus") return;
+    penyimpanan.hapusSemua();
+    const alamat = new URL(location.href);
+    alamat.searchParams.set("dihapus", "1");
+    location.replace(alamat.href);
+  });
+}
+
+/** @returns {boolean} true bila halaman ini dimuat ulang setelah data dihapus */
+function periksaTandaDihapus() {
+  const alamat = new URL(location.href);
+  if (alamat.searchParams.get("dihapus") !== "1") return false;
+  alamat.searchParams.delete("dihapus");
+  history.replaceState(history.state, "", alamat.href);
+  tampilkanPita("dihapus", TEKS.dihapus, { ikon: "ikon-berhasil" });
+  return true;
+}
+
+/* ------------------------------ Progres, lencana, percakapan (NW-04) ------------------------------ */
+
+function siapkanProgres({ baruDihapus = false } = {}) {
+  progres.mulaiProgres();
+  // Tepat setelah data dihapus, kunjungan halaman ini tidak langsung dicatat lagi (UJ-G5).
+  if (!baruDihapus) progres.tandaiKunjungan();
+  document.addEventListener("nw:lencana", (peristiwa) => {
+    const lencana = peristiwa.detail?.lencana;
+    if (lencana && progres.bolehTampil(lencana)) notifikasiLencana(lencana);
+  });
+}
+
+function siapkanPercakapan() {
+  if (!document.body.dataset.percakapan) return;
+  import("./inti/percakapan.js")
+    .then((modul) => modul.mulaiPercakapan())
+    .catch((galat) => {
+      console.warn(galat);
+      for (const el of document.querySelectorAll("[data-potongan][hidden]")) el.removeAttribute("hidden");
+    });
+}
+
+// Pendengar gagal-simpan dipasang SEBELUM pembacaan penyimpanan pertama (S9.3).
+window.addEventListener("nw:penyimpanan-gagal", () => {
+  tampilkanPita("penyimpanan", TEKS.gagalSimpan, { ikon: "ikon-peringatan" });
+}, { once: true });
+
 siapkanTema();
 siapkanLaci();
+siapkanHapusData();
+siapkanProgres({ baruDihapus: periksaTandaDihapus() });
+siapkanPercakapan();

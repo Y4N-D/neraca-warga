@@ -13,6 +13,8 @@ Situs ini **dua arah**. Pemandu bernama **Nara** (neraca yang bisa berbicara) be
 
 **NW-01 Kerangka & fondasi selesai (versi 0.1.0).** Ke-22 halaman sudah ada dan saling terhubung, dengan tema terang/gelap, menu, dan pemeriksaan otomatis di GitHub Actions. Isi kegiatan (percakapan Nara, permainan, kuis, LKPD) dibangun mulai NW-04. Rincian: `docs/spek/NW-01.md` dan `docs/laporan/NW-01-uji.md`.
 
+**NW-04 Mesin percakapan, progres & lencana selesai dibangun.** Mesin percakapan, kartu Nara, progres, lencana, dan *Hapus data* sudah bekerja. Kartu Nara baru dipasang di Beranda (N-BER-01 dan N-BER-02). Naskah dan lencana sudah disetujui, jadi kartu dan lencana langsung tampil; naskah berstatus draf hanya terlihat bila alamat diberi `?pratinjau=draf`. Kartu stasiun lain dipasang di NW-05 s.d. NW-11. Rincian: `docs/spek/NW-04.md` dan `docs/laporan/NW-04-uji.md`.
+
 Alamat situs: <https://y4n-d.github.io/neraca-warga/> (setelah GitHub Pages diaktifkan, lihat bagian *Mengaktifkan GitHub Pages*).
 
 ## Isi paket

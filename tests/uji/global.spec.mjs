@@ -132,11 +132,18 @@ test.describe("UJ-G4 tema tanpa kedip", () => {
     });
   }
 
+  // Bingkai pertama kadang belum tergambar saat goto() selesai (peristiwa load lebih dulu).
+  // Tunggu sampai nilainya terisi sebelum dibandingkan (Masalah 7 NW-02).
+  async function latarAwal(page) {
+    await page.waitForFunction(() => window.__latarAwal !== undefined);
+    return page.evaluate(() => window.__latarAwal);
+  }
+
   test("tema gelap sistem terpakai sejak bingkai pertama @lintas", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await catatBingkaiPertama(page);
     await page.goto("amati.html");
-    expect(await page.evaluate(() => window.__latarAwal)).toBe(WARNA.kertasGelap);
+    expect(await latarAwal(page)).toBe(WARNA.kertasGelap);
   });
 
   test("pilihan Gelap tersimpan menang atas sistem terang sejak bingkai pertama", async ({ page }) => {
@@ -145,7 +152,7 @@ test.describe("UJ-G4 tema tanpa kedip", () => {
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ versi: 1, pengaturan: { tema: "gelap" } })), KUNCI);
     await catatBingkaiPertama(page);
     await page.goto("amati.html");
-    expect(await page.evaluate(() => window.__latarAwal)).toBe(WARNA.kertasGelap);
+    expect(await latarAwal(page)).toBe(WARNA.kertasGelap);
     expect(await page.locator('meta[name="color-scheme"]').getAttribute("content")).toBe("dark");
   });
 
@@ -155,7 +162,7 @@ test.describe("UJ-G4 tema tanpa kedip", () => {
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ versi: 1, pengaturan: { tema: "terang" } })), KUNCI);
     await catatBingkaiPertama(page);
     await page.goto("amati.html");
-    expect(await page.evaluate(() => window.__latarAwal)).toBe(WARNA.kertasTerang);
+    expect(await latarAwal(page)).toBe(WARNA.kertasTerang);
   });
 });
 

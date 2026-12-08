@@ -34,7 +34,10 @@ jobs:
       - name: Pasang alat uji
         run: npm ci
 
-      - name: Pemeriksaan statis (AU-01, AU-02, dan pemeriksa Jalur B bila ada)
+      - name: Pasang pustaka Python untuk pemeriksa huruf
+        run: python3 -m pip install --user --break-system-packages fonttools==4.67.0 brotli==1.2.1
+
+      - name: Pemeriksaan statis (AU-01, AU-02, pemeriksa Jalur B, dan pemeriksa aset)
         run: npm run periksa
 
       - name: Pasang peramban uji

@@ -3,7 +3,9 @@
    - Salinan di memori diperbarui seketika; penulisan ke perangkat ditunda ±800 md.
    - Penulisan tertunda dituntaskan saat halaman ditinggalkan (pagehide / tersembunyi).
    - Bila localStorage diblokir atau penuh, data tetap hidup di memori dan
-     peristiwa "nw:penyimpanan-gagal" dipancarkan sekali per halaman. */
+     peristiwa "nw:penyimpanan-gagal" dipancarkan sekali per halaman.
+   - Saat data dimuat ulang (tab lain menulis), jalur yang belum dituntaskan di tab ini
+     dipertahankan agar dua tab tidak saling menghapus perubahan (NW-04). */
 
 export const KUNCI = "neraca-warga:v1";
 const VERSI_DATA = 1;
@@ -15,6 +17,8 @@ let sudahMelaporkanGagal = false;
 let pewaktu = 0;
 let adaPerubahan = false;
 let sudahDidengar = false;
+/** Jalur yang ditulis sejak penulisan terakhir ke perangkat. */
+const jalurTertunda = new Set();
 
 function dataAwal() {
   return { versi: VERSI_DATA, pengaturan: { tema: "otomatis" } };
@@ -102,6 +106,7 @@ export function tulis(jalur, nilai) {
     simpul = simpul[kunci];
   }
   simpul[bagian.at(-1)] = structuredClone(nilai);
+  jalurTertunda.add(bagian.join("."));
   adaPerubahan = true;
   clearTimeout(pewaktu);
   pewaktu = setTimeout(tuntaskan, TUNDA_TULIS);
@@ -113,6 +118,7 @@ export function tuntaskan() {
   pewaktu = 0;
   if (!adaPerubahan || data === null) return;
   adaPerubahan = false;
+  jalurTertunda.clear();
   if (!bisaDipakai) return;
   try {
     localStorage.setItem(KUNCI, JSON.stringify(data));
@@ -121,12 +127,31 @@ export function tuntaskan() {
   }
 }
 
-/** Membaca ulang dari perangkat (misalnya setelah tab lain mengubah data). */
-export function muatUlang() {
+/**
+ * Membaca ulang dari perangkat (misalnya setelah tab lain mengubah data).
+ * Jalur yang belum dituntaskan di tab ini ditulis ulang di atas data baru, kecuali
+ * pertahankanTertunda bernilai false (misalnya data dihapus dari tab lain).
+ */
+export function muatUlang({ pertahankanTertunda = true } = {}) {
   clearTimeout(pewaktu);
   pewaktu = 0;
+  const lama = data;
+  const tertunda = pertahankanTertunda && lama !== null ? [...jalurTertunda] : [];
   adaPerubahan = false;
+  jalurTertunda.clear();
   data = bacaPerangkat();
+  for (const jalur of tertunda) {
+    let simpul = lama;
+    let ada = true;
+    for (const kunci of pecahJalur(jalur)) {
+      if (simpul === null || typeof simpul !== "object" || !Object.hasOwn(simpul, kunci)) {
+        ada = false;
+        break;
+      }
+      simpul = simpul[kunci];
+    }
+    if (ada) tulis(jalur, simpul);
+  }
   return structuredClone(data);
 }
 
@@ -135,6 +160,7 @@ export function hapusSemua() {
   clearTimeout(pewaktu);
   pewaktu = 0;
   adaPerubahan = false;
+  jalurTertunda.clear();
   data = dataAwal();
   try {
     localStorage.removeItem(KUNCI);

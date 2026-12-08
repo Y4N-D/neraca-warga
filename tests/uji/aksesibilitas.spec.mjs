@@ -1,12 +1,15 @@
-// AU-06 · axe di semua halaman, tema terang dan gelap, laci tertutup dan terbuka.
+// AU-06 · axe di semua halaman, tema terang dan gelap, laci tertutup dan terbuka,
+// serta kartu Nara, dialog, dan notifikasi NW-04.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { HALAMAN } from "../halaman.mjs";
-import { bukaLaci } from "./bantu.mjs";
+import { bukaLaci, tungguKartu, tungguTanggapan, pasangHalamanUji, isiPenyimpanan, gantiPenyimpanan, HALAMAN_UJI } from "./bantu.mjs";
 
 const TAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
 async function periksa(page, testInfo, label) {
+  // Tunggu animasi masuk (gelembung, dialog, notifikasi) selesai agar kontras diukur pada keadaan akhir.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity));
   const hasil = await new AxeBuilder({ page }).withTags(TAG).analyze();
   const berat = hasil.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   const ringan = hasil.violations.filter((v) => !berat.includes(v));
@@ -35,3 +38,58 @@ for (const tema of ["light", "dark"]) {
     });
   }
 }
+
+/* ------------------------------ NW-04: kartu Nara, dialog, notifikasi ------------------------------ */
+
+test.describe("NW-04", () => {
+  for (const tema of ["light", "dark"]) {
+    test(`axe Beranda dengan pratinjau, kartu terjawab, dialog terbuka (tema ${tema})`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: tema });
+      await page.goto("index.html?pratinjau=draf");
+      const el = await tungguKartu(page, "N-BER-01");
+      await periksa(page, testInfo, `Beranda pratinjau ${tema}`);
+      await el.getByRole("button", { name: "Neracanya tetap seimbang" }).click();
+      await tungguTanggapan(page);
+      await periksa(page, testInfo, `Beranda terjawab ${tema}`);
+      await page.getByRole("button", { name: "Ulangi percakapan" }).click();
+      await periksa(page, testInfo, `Beranda dialog Ulangi ${tema}`);
+      await page.keyboard.press("Escape");
+      await page.locator("main [data-hapus-data]").click();
+      await periksa(page, testInfo, `Beranda dialog Hapus ${tema}`);
+    });
+
+    test(`axe notifikasi lencana dan daftar lencana (tema ${tema})`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: tema });
+      await page.goto("index.html?pratinjau=draf");
+      await page.evaluate(() => {
+        const el = document.createElement("nw-hak-kewajiban");
+        document.querySelector("main").append(el);
+        el.dispatchEvent(new CustomEvent("nw:selesai", { bubbles: true }));
+      });
+      await expect(page.locator(".notifikasi")).toBeVisible();
+      await expect(page.locator("#lencana")).toBeVisible();
+      await periksa(page, testInfo, `Beranda notifikasi ${tema}`);
+    });
+
+    test(`axe halaman uji: pilihan, chip, isian, geser, pita Mode kelas (tema ${tema})`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: tema });
+      await pasangHalamanUji(page);
+      await isiPenyimpanan(page, { percakapan: { selesai: ["C-01", "C-02", "C-03"] } });
+      await page.goto(`${HALAMAN_UJI}?pratinjau=draf`);
+      const el = await tungguKartu(page, "C-04");
+      await el.getByRole("checkbox", { name: "Lainnya (tulis sendiri)" }).check();
+      await periksa(page, testInfo, `halaman uji chip ${tema}`);
+      await page.keyboard.type("hak bermain");
+      await el.getByRole("button", { name: "Kirim jawaban" }).click();
+      await tungguTanggapan(page);
+      await periksa(page, testInfo, `halaman uji isian ${tema}`);
+      await el.locator("textarea").fill("Jawaban uji");
+      await el.getByRole("button", { name: "Kirim jawaban" }).click();
+      await tungguTanggapan(page);
+      await periksa(page, testInfo, `halaman uji geser ${tema}`);
+      await gantiPenyimpanan(page, { pengaturan: { tema: "otomatis", modeKelas: true } });
+      await tungguKartu(page, "C-01");
+      await periksa(page, testInfo, `halaman uji Mode kelas ${tema}`);
+    });
+  }
+});

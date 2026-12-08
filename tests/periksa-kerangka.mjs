@@ -21,6 +21,10 @@ const URUTAN_HEAD = [
   /^<meta name="color-scheme" content="light dark">$/,
   /^<meta name="theme-color" content="#FBF8F3" media="\(prefers-color-scheme: light\)">$/,
   /^<meta name="theme-color" content="#0F1720" media="\(prefers-color-scheme: dark\)">$/,
+  /^<link rel="manifest" href="manifest\.webmanifest">$/,
+  /^<link rel="icon" href="assets\/ikon\/favicon\.svg" type="image\/svg\+xml">$/,
+  /^<link rel="apple-touch-icon" href="assets\/ikon\/apple-touch-icon\.png">$/,
+  /^<link rel="preload" href="assets\/font\/plus-jakarta-sans-var-latin\.woff2" as="font" type="font\/woff2" crossorigin>$/,
   /^<script src="assets\/js\/tema-awal\.js"><\/script>$/,
   /^<link rel="stylesheet" href="assets\/css\/utama\.css">$/,
   /^<link rel="stylesheet" href="assets\/css\/cetak\.css" media="print">$/,
@@ -104,8 +108,15 @@ for (const h of HALAMAN) {
   const head = ambil(html, /<head>[\s\S]*?<\/head>/);
   const barisHead = head.split("\n").map((l) => l.trim()).filter((l) => l && l !== "<head>" && l !== "</head>");
   const tanpaBase = barisHead.filter((l) => !l.startsWith("<base "));
-  if (tanpaBase.length !== URUTAN_HEAD.length || !tanpaBase.every((l, i) => URUTAN_HEAD[i].test(l))) {
-    catat(b, "urutan atau isi <head> tidak sesuai S2.1");
+  // Modul halaman (docs/spek/NW-04.md S2.1): boleh satu baris tepat setelah app.js.
+  const modulHalaman = `<script type="module" src="assets/js/halaman/${h.dataHalaman}.js"></script>`;
+  const adaModul = tanpaBase.length === URUTAN_HEAD.length + 1 && tanpaBase.at(-1) === modulHalaman;
+  const intiHead = adaModul ? tanpaBase.slice(0, -1) : tanpaBase;
+  if (intiHead.length !== URUTAN_HEAD.length || !intiHead.every((l, i) => URUTAN_HEAD[i].test(l))) {
+    catat(b, "urutan atau isi <head> tidak sesuai S2.1 (dan docs/spek/NW-04.md S2.1)");
+  }
+  if (adaModul && !(await ada(join(AKAR, "assets/js/halaman", `${h.dataHalaman}.js`)))) {
+    catat(b, `modul halaman assets/js/halaman/${h.dataHalaman}.js tidak ada`);
   }
   const base = barisHead.filter((l) => l.startsWith("<base "));
   if (b === "404.html") {
@@ -127,6 +138,13 @@ for (const h of HALAMAN) {
   const normalKepala = kepala?.replace(/ aria-current="page"/g, "");
   kepalaAcuan ??= normalKepala;
   if (kepala && normalKepala !== kepalaAcuan) catat(b, "kepala halaman berbeda dari halaman lain");
+  // NW-04 S2.2–S2.4: logo bergambar, tombol Hapus data di laci, dan dialog Hapus data.
+  if (kepala) {
+    if (!/<a class="logo" href="index\.html"(?: aria-current="page")?><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="assets\/gambar\/logo\.svg#logo"><\/use><\/svg>Neraca Warga<\/a>/.test(kepala)) catat(b, "logo kepala tidak sesuai docs/spek/NW-04.md S2.2");
+    const laci = ambil(kepala, /<dialog class="laci"[\s\S]*?<\/dialog>/) ?? "";
+    if (!/<button type="button"[^>]*data-hapus-data[^>]*>/.test(laci)) catat(b, "tombol Hapus data tidak ada di laci");
+    if (!kepala.includes('<dialog class="dialog-konfirmasi" id="dialog-hapus"')) catat(b, "dialog #dialog-hapus tidak ada di kepala");
+  }
   kakiAcuan ??= kaki;
   if (kaki && kaki !== kakiAcuan) catat(b, "kaki halaman berbeda dari halaman lain");
 
@@ -175,6 +193,12 @@ for (const h of HALAMAN) {
     const lengkap = resolve(dirname(join(AKAR, b)), tujuan);
     if (!(await ada(lengkap))) {
       catat(b, `tautan ke berkas yang tidak ada: ${u}`);
+      continue;
+    }
+    if (jangkar !== undefined && jangkar !== "" && tujuan.endsWith(".svg")) {
+      // Rujukan <use> ke simbol di berkas SVG (logo, sprite ikon): id-nya wajib ada.
+      const svg = await readFile(lengkap, "utf-8");
+      if (!svg.includes(`id="${jangkar}"`)) catat(b, `id tidak ditemukan di berkas SVG: ${u}`);
       continue;
     }
     if (jangkar !== undefined && jangkar !== "") {
@@ -236,9 +260,10 @@ for (const h of HALAMAN) {
   }
 
   // 12. Komentar tempat kartu Nara.
-  const adaTempat = html.includes("<!-- NW-04: kartu Nara pertama");
-  if (h.siswa && !adaTempat) catat(b, "komentar tempat kartu Nara tidak ditemukan");
-  if (!h.siswa && adaTempat) catat(b, "halaman non-siswa tidak boleh memuat tempat kartu Nara");
+  // Sejak NW-04, komentar tempat kartu boleh diganti kartu sungguhan (<nw-tanya>).
+  const adaTempat = html.includes("<!-- NW-04: kartu Nara pertama") || /<nw-tanya\b/.test(html);
+  if (h.siswa && !adaTempat) catat(b, "komentar tempat kartu Nara atau <nw-tanya> tidak ditemukan");
+  if (!h.siswa && adaTempat) catat(b, "halaman non-siswa tidak boleh memuat tempat kartu Nara atau <nw-tanya>");
 
   // 13. Versi di kaki sama dengan versi.js.
   const versiKaki = html.match(/<span data-versi>([^<]+)<\/span>/)?.[1];

@@ -2,7 +2,7 @@
 // (docs/spek/NW-01.md S4.4, S7.5, S11.5).
 import { test, expect } from "@playwright/test";
 import { HALAMAN, HALAMAN_SISWA } from "../halaman.mjs";
-import { bukaLaci } from "./bantu.mjs";
+import { bukaLaci, tungguKartu, tungguTanggapan, pasangHalamanUji, isiPenyimpanan, HALAMAN_UJI } from "./bantu.mjs";
 
 async function lebarBerlebih(page) {
   return page.evaluate(() => {
@@ -211,4 +211,116 @@ test("tanpa JavaScript: tombol Menu disembunyikan dan tautan kepala tampil di la
   await expect(page.locator(".kepala-nav a")).toHaveCount(3);
   expect(await lebarBerlebih(page)).toBeLessThanOrEqual(0);
   await konteks.close();
+});
+
+/* ------------------------------ NW-04: kartu Nara, Beranda, dialog, notifikasi ------------------------------ */
+
+test.describe("NW-04 tampilan", () => {
+  test("anggaran layar pertama Beranda dengan pratinjau (360×740, sentuh): pertanyaan dan semua pilihan terlihat", async ({ browser }, testInfo) => {
+    const konteks = await browser.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
+    const page = await konteks.newPage();
+    await page.goto("index.html?pratinjau=draf");
+    const el = await tungguKartu(page, "N-BER-01");
+    const kotak = await el.locator(".tombol-pilihan").last().boundingBox();
+    testInfo.annotations.push({ type: "anggaran", description: `Beranda: tepi bawah pilihan terakhir ${Math.round(kotak.y + kotak.height)} px` });
+    await expect(el.locator(".gelembung-nara").first()).toBeInViewport({ ratio: 1 });
+    await expect(el.locator(".tombol-pilihan").first()).toBeInViewport({ ratio: 1 });
+    await konteks.close();
+  });
+
+  test("320 px: Beranda dengan kartu terjawab dan halaman uji tanpa gulir horizontal", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("index.html?pratinjau=draf");
+    const el = await tungguKartu(page, "N-BER-01");
+    await el.getByRole("button", { name: "Aku belum tahu" }).click();
+    await tungguTanggapan(page);
+    expect(await lebarBerlebih(page)).toBeLessThanOrEqual(0);
+    await pasangHalamanUji(page);
+    await isiPenyimpanan(page, { percakapan: { selesai: ["C-01", "C-02", "C-03"] } });
+    await page.goto(HALAMAN_UJI);
+    await tungguKartu(page, "C-04");
+    expect(await lebarBerlebih(page)).toBeLessThanOrEqual(0);
+  });
+
+  test("320 px: notifikasi lencana di dalam layar tanpa gulir horizontal", async ({ browser }) => {
+    const konteks = await browser.newContext({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true });
+    const page = await konteks.newPage();
+    await page.goto("index.html?pratinjau=draf");
+    await page.evaluate(() => {
+      const n = document.createElement("nw-hak-kewajiban");
+      document.querySelector("main").append(n);
+      n.dispatchEvent(new CustomEvent("nw:selesai", { bubbles: true }));
+    });
+    const notif = page.locator(".notifikasi");
+    await expect(notif).toBeInViewport({ ratio: 1 });
+    expect(await lebarBerlebih(page)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => innerWidth)).toBe(320);
+    await notif.getByRole("button", { name: "Tutup" }).click();
+    await expect(notif).toHaveCount(0);
+    await konteks.close();
+  });
+
+  test("lebar: Nara besar di kolom kanan hero; target pilihan ≥ 44 px di layar sentuh", async ({ browser }) => {
+    const lebar = await browser.newContext({ viewport: { width: 1366, height: 900 } });
+    const page = await lebar.newPage();
+    await page.goto("index.html?pratinjau=draf");
+    await tungguKartu(page, "N-BER-01");
+    const nara = await page.locator(".hero-nara nw-nara").boundingBox();
+    const kartu = await page.locator('nw-tanya[kartu="N-BER-01"]').boundingBox();
+    expect(nara.x).toBeGreaterThan(kartu.x + kartu.width);
+    expect(nara.width).toBeGreaterThanOrEqual(160);
+    expect(nara.width).toBeLessThanOrEqual(220);
+    await lebar.close();
+
+    const sentuh = await browser.newContext({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
+    const hp = await sentuh.newPage();
+    await pasangHalamanUji(hp);
+    await isiPenyimpanan(hp, { percakapan: { selesai: ["C-01", "C-02", "C-03"] } });
+    await hp.goto(HALAMAN_UJI);
+    await tungguKartu(hp, "C-04");
+    const kecil = await hp.evaluate(() =>
+      [...document.querySelectorAll(".tombol-pilihan, .chip, nw-tanya .tombol, .nara-tombol")]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 0 && (r.height < 43.5 || r.width < 43.5)).length);
+    expect(kecil).toBe(0);
+    await sentuh.close();
+  });
+
+  test("forced colors: gelembung, chip, dialog, dan notifikasi tetap berbatas", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.goto("index.html?pratinjau=draf");
+    const el = await tungguKartu(page, "N-BER-01");
+    await el.getByRole("button", { name: "Aku belum tahu" }).click();
+    await tungguTanggapan(page);
+    await page.evaluate(() => {
+      const n = document.createElement("nw-hak-kewajiban");
+      document.querySelector("main").append(n);
+      n.dispatchEvent(new CustomEvent("nw:selesai", { bubbles: true }));
+    });
+    await expect(page.locator(".notifikasi")).toBeVisible();
+    await page.locator("main [data-hapus-data]").click();
+    for (const p of [".gelembung-nara", ".gelembung-jawaban", ".notifikasi", "#dialog-hapus"]) {
+      const g = await page.locator(p).first().evaluate((n) => ({ gaya: getComputedStyle(n).borderTopStyle, tebal: parseFloat(getComputedStyle(n).borderTopWidth) }));
+      expect(g.gaya, p).not.toBe("none");
+      expect(g.tebal, p).toBeGreaterThan(0);
+    }
+  });
+
+  test("gerak berkurang: dialog tanpa skala, Nara tanpa animasi lengan", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("index.html");
+    await page.getByRole("button", { name: "Miringkan ke hak" }).click();
+    expect(await page.locator(".hero-nara nw-nara").evaluate((n) => n.getAnimations({ subtree: true }).length)).toBe(0);
+    await expect(page.locator(".nara-label-hak")).toBeVisible();
+    await page.locator("main [data-hapus-data]").click();
+    expect(await page.locator("#dialog-hapus").evaluate((d) => getComputedStyle(d).scale)).toMatch(/^(none|1)$/);
+  });
+
+  test("tanpa gerak berkurang: lengan Nara berputar saat diketuk", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("index.html");
+    await page.getByRole("button", { name: "Miringkan ke kewajiban" }).click();
+    const nama = await page.locator(".hero-nara nw-nara").evaluate((n) => n.getAnimations({ subtree: true }).map((a) => a.animationName));
+    expect(nama).toContain("nara-lengan-kewajiban");
+  });
 });

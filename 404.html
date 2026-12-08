@@ -12,6 +12,10 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
+  <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
@@ -21,7 +25,7 @@
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
   <header class="kepala">
     <div class="kepala-isi">
-      <a class="logo" href="index.html">Neraca Warga</a>
+      <a class="logo" href="index.html"><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="assets/gambar/logo.svg#logo"></use></svg>Neraca Warga</a>
       <nav class="kepala-nav" aria-label="Utama">
         <ul role="list">
           <li><a href="index.html#jalur">Jalur Belajar</a></li>
@@ -79,9 +83,19 @@
             <label><input type="radio" name="tema" value="terang"> Terang</label>
             <label><input type="radio" name="tema" value="gelap"> Gelap</label>
           </fieldset>
-          <!-- NW-04: tombol "Hapus data di perangkat ini" diletakkan di sini. -->
+          <button type="button" class="tombol tombol-kedua tombol-hapus-data" data-hapus-data><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-hapus"></use></svg>Hapus data di perangkat ini</button>
         </div>
       </div>
+    </dialog>
+    <dialog class="dialog-konfirmasi" id="dialog-hapus" aria-labelledby="tanya-hapus" aria-describedby="akibat-hapus">
+      <form method="dialog">
+        <p class="dialog-tanya" id="tanya-hapus">Hapus semua jawaban, progres, dan lencana di perangkat ini?</p>
+        <p id="akibat-hapus">Tindakan ini tidak dapat dibatalkan.</p>
+        <div class="dialog-tombol">
+          <button type="submit" class="tombol tombol-kedua" value="batal" autofocus>Batal</button>
+          <button type="submit" class="tombol tombol-bahaya" value="hapus">Hapus data</button>
+        </div>
+      </form>
     </dialog>
   </header>
   <main class="wadah">

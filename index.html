@@ -11,16 +11,21 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
+  <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/beranda.js"></script>
 </head>
-<body data-halaman="beranda">
+<body data-halaman="beranda" data-percakapan="beranda">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
   <header class="kepala">
     <div class="kepala-isi">
-      <a class="logo" href="index.html" aria-current="page">Neraca Warga</a>
+      <a class="logo" href="index.html" aria-current="page"><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="assets/gambar/logo.svg#logo"></use></svg>Neraca Warga</a>
       <nav class="kepala-nav" aria-label="Utama">
         <ul role="list">
           <li><a href="index.html#jalur">Jalur Belajar</a></li>
@@ -78,9 +83,19 @@
             <label><input type="radio" name="tema" value="terang"> Terang</label>
             <label><input type="radio" name="tema" value="gelap"> Gelap</label>
           </fieldset>
-          <!-- NW-04: tombol "Hapus data di perangkat ini" diletakkan di sini. -->
+          <button type="button" class="tombol tombol-kedua tombol-hapus-data" data-hapus-data><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-hapus"></use></svg>Hapus data di perangkat ini</button>
         </div>
       </div>
+    </dialog>
+    <dialog class="dialog-konfirmasi" id="dialog-hapus" aria-labelledby="tanya-hapus" aria-describedby="akibat-hapus">
+      <form method="dialog">
+        <p class="dialog-tanya" id="tanya-hapus">Hapus semua jawaban, progres, dan lencana di perangkat ini?</p>
+        <p id="akibat-hapus">Tindakan ini tidak dapat dibatalkan.</p>
+        <div class="dialog-tombol">
+          <button type="submit" class="tombol tombol-kedua" value="batal" autofocus>Batal</button>
+          <button type="submit" class="tombol tombol-bahaya" value="hapus">Hapus data</button>
+        </div>
+      </form>
     </dialog>
   </header>
   <main class="wadah">
@@ -89,8 +104,10 @@
         <h1 id="judul" tabindex="-1">Neraca Warga</h1>
         <p class="tagline">Seimbangkan hak dan kewajibanmu</p>
         <p class="subjudul">Pendidikan Pancasila Kelas IX · Tantangan Pemenuhan Hak dan Kewajiban Warga Negara</p>
-    <!-- NW-04: kartu Nara pertama (<nw-tanya>) diletakkan tepat di sini, di layar pertama. Jaga anggaran layar pertama (docs/spek/NW-01.md S4.4). -->
-        <a class="tombol tombol-utama" href="mulai.html">Mulai Belajar</a>
+        <nw-tanya kartu="N-BER-01"></nw-tanya>
+        <nw-tanya kartu="N-BER-02"></nw-tanya>
+        <a class="tombol tombol-utama" href="mulai.html" data-tombol-utama>Mulai Belajar</a>
+        <div class="hero-nara"><nw-nara pose="menyapa" ukuran="besar" interaktif></nw-nara></div>
       </div>
     </section>
 
@@ -98,51 +115,45 @@
       <h2 id="judul-jalur">Jalur Belajar</h2>
       <ol class="kisi-kartu kisi-jalur" role="list">
           <li>
-            <article class="kartu kartu-tautan">
+            <article class="kartu kartu-tautan" data-stasiun="mulai">
               <p class="kartu-nomor">Stasiun 1</p>
               <h3 class="kartu-judul"><a href="mulai.html">Mulai</a></h3>
               <p>Siapkan diri</p>
-              <!-- NW-04: status progres (teks + ikon) -->
             </article>
           </li>
           <li>
-            <article class="kartu kartu-tautan">
+            <article class="kartu kartu-tautan" data-stasiun="amati">
               <p class="kartu-nomor">Stasiun 2</p>
               <h3 class="kartu-judul"><a href="amati.html">Amati</a></h3>
               <p>Apa yang sedang terjadi?</p>
-              <!-- NW-04: status progres (teks + ikon) -->
             </article>
           </li>
           <li>
-            <article class="kartu kartu-tautan">
+            <article class="kartu kartu-tautan" data-stasiun="selidiki">
               <p class="kartu-nomor">Stasiun 3</p>
               <h3 class="kartu-judul"><a href="selidiki.html">Selidiki</a></h3>
               <p>Bedah kasus bersama kelompokmu</p>
-              <!-- NW-04: status progres (teks + ikon) -->
             </article>
           </li>
           <li>
-            <article class="kartu kartu-tautan">
+            <article class="kartu kartu-tautan" data-stasiun="uji">
               <p class="kartu-nomor">Stasiun 4</p>
               <h3 class="kartu-judul"><a href="uji.html">Uji</a></h3>
               <p>Seberapa paham kamu?</p>
-              <!-- NW-04: status progres (teks + ikon) -->
             </article>
           </li>
           <li>
-            <article class="kartu kartu-tautan">
+            <article class="kartu kartu-tautan" data-stasiun="renungkan">
               <p class="kartu-nomor">Stasiun 5</p>
               <h3 class="kartu-judul"><a href="renungkan.html">Renungkan</a></h3>
               <p>Apa yang kamu pelajari hari ini?</p>
-              <!-- NW-04: status progres (teks + ikon) -->
             </article>
           </li>
           <li>
-            <article class="kartu kartu-tautan">
+            <article class="kartu kartu-tautan" data-stasiun="berkarya">
               <p class="kartu-nomor">Stasiun 6</p>
               <h3 class="kartu-judul"><a href="berkarya.html">Berkarya</a></h3>
               <p>Buat kampanye antiperundungan</p>
-              <!-- NW-04: status progres (teks + ikon) -->
             </article>
           </li>
       </ol>
@@ -150,10 +161,9 @@
 
     <ul class="kisi-kartu" role="list">
       <li>
-        <article class="kartu kartu-tautan">
+        <article class="kartu kartu-tautan" data-ruang-baca>
           <h2 class="kartu-judul"><a href="ruang-baca.html">Ruang Baca</a></h2>
           <p>Ruang Baca berisi bahan bacaan modul. Buka kapan saja, terutama saat kelompokmu menyelidiki kasus.</p>
-          <!-- NW-04: progres 0–4 bagian -->
         </article>
       </li>
       <li>
@@ -173,7 +183,8 @@
       <h2 id="judul-privasi">Privasi</h2>
       <p>Neraca Warga tidak memakai akun dan tidak melacakmu. Jawabanmu hanya tersimpan di perangkat ini.</p>
       <p><a href="tentang.html#privasi">Baca selengkapnya</a></p>
-      <!-- NW-04: tombol "Hapus data di perangkat ini". NW-12: tombol "Pasang di perangkat". -->
+      <p><button type="button" class="tombol tombol-kedua" data-hapus-data><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-hapus"></use></svg>Hapus data di perangkat ini</button></p>
+      <!-- NW-12: tombol "Pasang di perangkat". -->
     </section>
   </main>
   <footer class="kaki">

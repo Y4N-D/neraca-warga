@@ -55,3 +55,87 @@ export const WARNA = {
   kertasTerang: "rgb(251, 248, 243)",
   kertasGelap: "rgb(15, 23, 32)",
 };
+
+/* ------------------------------ NW-04: percakapan, progres, lencana ------------------------------ */
+
+const CONTOH = new URL("./contoh/", import.meta.url);
+export const KUNCI_SIMPAN = "neraca-warga:v1";
+export const HALAMAN_UJI = "contoh-percakapan.html";
+
+/**
+ * Menyajikan halaman uji percakapan (S13.2) beserta naskah dan modulnya lewat page.route.
+ * ubahNaskah(naskah) boleh mengubah salinan naskah sebelum disajikan.
+ */
+export async function pasangHalamanUji(page, { ubahNaskah } = {}) {
+  const { readFile } = await import("node:fs/promises");
+  const html = await readFile(new URL("contoh-percakapan.html", CONTOH), "utf8");
+  const modul = await readFile(new URL("contoh-uji.js", CONTOH), "utf8");
+  const naskah = JSON.parse(await readFile(new URL("contoh-uji.json", CONTOH), "utf8"));
+  if (ubahNaskah) ubahNaskah(naskah);
+  await page.route(/\/neraca-warga\/contoh-percakapan\.html(\?.*)?(#.*)?$/, (r) =>
+    r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html }));
+  await page.route(/\/assets\/js\/halaman\/contoh-uji\.js$/, (r) =>
+    r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: modul }));
+  await page.route(/\/assets\/data\/percakapan\/contoh-uji\.json$/, (r) =>
+    r.fulfill({ status: 200, contentType: "application/json; charset=utf-8", body: JSON.stringify(naskah) }));
+}
+
+/**
+ * Menyajikan salinan berkas data sungguhan yang diubah (misalnya status naskah atau lencana dipaksa).
+ * Berkas di assets/data/ tidak pernah ditulis.
+ */
+export async function ubahData(page, nama, ubah) {
+  await page.route(new RegExp(`/assets/data/${nama.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}\\.json$`), async (r) => {
+    const jawaban = await r.fetch();
+    const data = await jawaban.json();
+    const hasil = ubah(data) ?? data;
+    await r.fulfill({ response: jawaban, body: JSON.stringify(hasil) });
+  });
+}
+
+/** Status semua kartu naskah menjadi status yang diminta. */
+export function semuaStatus(status) {
+  return (naskah) => {
+    for (const k of naskah.kartu) k.status = status;
+    return naskah;
+  };
+}
+
+/** Mengisi localStorage sekali sebelum halaman pertama dimuat (tidak diulang saat muat ulang). */
+export async function isiPenyimpanan(page, data) {
+  await page.addInitScript(([kunci, teks]) => {
+    if (sessionStorage.getItem("__terisi")) return;
+    sessionStorage.setItem("__terisi", "1");
+    localStorage.setItem(kunci, teks);
+  }, [KUNCI_SIMPAN, JSON.stringify({ versi: 1, pengaturan: { tema: "otomatis" }, ...data })]);
+}
+
+/** Menuntaskan penulisan tertunda lalu membaca isi penyimpanan. */
+export async function bacaPenyimpanan(page) {
+  return page.evaluate((kunci) => {
+    window.dispatchEvent(new Event("pagehide"));
+    const teks = localStorage.getItem(kunci);
+    return teks === null ? null : JSON.parse(teks);
+  }, KUNCI_SIMPAN);
+}
+
+/** Menunggu kartu <nw-tanya> siap (ada isi dan keadaan aktif atau ringkas). */
+export async function tungguKartu(page, id) {
+  const el = page.locator(`nw-tanya[kartu="${id}"]`);
+  await el.locator(".gelembung").first().waitFor();
+  return el;
+}
+
+/** Menunggu tanggapan selesai tampil: kontrol hilang dan fokus berada di gelembung Nara. */
+export async function tungguTanggapan(page) {
+  await page.waitForFunction(() => document.activeElement?.classList.contains("gelembung-nara"));
+}
+
+/** Menuntaskan penulisan tertunda, mengganti isi penyimpanan, lalu memuat ulang halaman. */
+export async function gantiPenyimpanan(page, data) {
+  await page.evaluate(([kunci, teks]) => {
+    window.dispatchEvent(new Event("pagehide"));
+    localStorage.setItem(kunci, teks);
+  }, [KUNCI_SIMPAN, JSON.stringify({ versi: 1, pengaturan: { tema: "otomatis" }, ...data })]);
+  await page.reload();
+}

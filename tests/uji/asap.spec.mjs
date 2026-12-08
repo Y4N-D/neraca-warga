@@ -19,9 +19,21 @@ for (const h of HALAMAN) {
     expect(catatan.lintasAsal, "AU-08 permintaan ke luar situs").toEqual([]);
     expect(await page.evaluate(() => window.__pelanggaranCsp), "pelanggaran CSP").toEqual([]);
 
-    // UJ-V2: tanpa cookie; tanpa interaksi, tidak ada data yang disimpan.
+    // UJ-V2: tanpa cookie. Tanpa interaksi, hanya halaman stasiun yang menyimpan sesuatu,
+    // yaitu progres kunjungan (NW-04 S7, P5); halaman lain tidak menyimpan apa pun.
     expect(await page.evaluate(() => document.cookie)).toBe("");
-    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+    const tersimpan = await page.evaluate(() => {
+      window.dispatchEvent(new Event("pagehide"));
+      return Object.fromEntries(Object.keys(localStorage).map((k) => [k, JSON.parse(localStorage.getItem(k))]));
+    });
+    const stasiun = await page.evaluate(() => document.body.dataset.stasiun ?? null);
+    const halamanStasiun = /^(mulai|amati|selidiki|kasus-[1-4]|uji|renungkan|berkarya)\.html$/.test(h.berkas);
+    if (stasiun === null || !halamanStasiun) expect(tersimpan).toEqual({});
+    else {
+      expect(Object.keys(tersimpan)).toEqual(["neraca-warga:v1"]);
+      expect(Object.keys(tersimpan["neraca-warga:v1"]).sort()).toEqual(["pengaturan", "progres", "versi"]);
+      expect(tersimpan["neraca-warga:v1"].progres.terakhir).toBe(h.berkas);
+    }
   });
 }
 
