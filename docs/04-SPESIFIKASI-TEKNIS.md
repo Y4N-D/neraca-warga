@@ -54,7 +54,7 @@ neraca-warga/
 │  │  ├─ app.js                ← modul global setiap halaman
 │  │  ├─ versi.js              ← export const VERSI = "0.1.0"
 │  │  ├─ inti/   penyimpanan.js  pengumuman.js  gerak.js  data.js  progres.js  polifil.js  istilah.js
-│  │  │          percakapan.js  periksa-lkpd.js
+│  │  │          percakapan.js  isian.js  teks.js  periksa-lkpd.js
 │  │  ├─ komponen/   nw-*.js   (lihat §6.2)
 │  │  └─ halaman/    beranda.js  mulai.js  amati.js  …  (satu per halaman yang butuh widget)
 │  ├─ data/  *.json            (lihat §7)
@@ -62,19 +62,23 @@ neraca-warga/
 │  │                  selidiki.json  lkpd.json  uji.json  renungkan.json  berkarya.json
 │  ├─ font/  plus-jakarta-sans-var-latin.woff2  OFL.txt
 │  ├─ ikon/  sprite.svg  favicon.svg  ikon-192.png  ikon-512.png  ikon-maskable-512.png  apple-touch-icon.png  LISENSI-LUCIDE.txt
-│  ├─ gambar/  *.svg  sampul-video.webp  og-neraca-warga.png
+│  ├─ gambar/  logo.svg  mulai.svg  amati.svg  selidiki.svg  uji.svg  renungkan.svg  berkarya.svg
+│  │  │         kasus-1.svg  kasus-2.svg  kasus-3.svg  kasus-4.svg  404.svg  sampul-video.webp
 │  │  └─ nara/  nara.svg       (pemandu; bagian bernama, tanpa style/script; 03 §2.7)
 │  └─ vendor/  popover-polyfill.min.js   LISENSI-popover-polyfill.txt
 ├─ docs/                        ← dokumen perencanaan (paket ini) + laporan
 │  ├─ 01-PRD.md … 07-PROMPT-AGEN.md
 │  ├─ sumber/  modul-ajar.pdf  modul-ajar.txt  modul-ajar-tata-letak.txt
+│  ├─ aset/    README.md  nara-lembar-pose.png
+│  │  ├─ alat/    pembuat dan pemeriksa aset (periksa-aset.mjs, periksa-huruf.py, …)
+│  │  └─ sumber/  sumber SVG ikon aplikasi, ikon khusus, dan sampul video
 │  ├─ spek/    NW-xx.md         (spesifikasi rinci per fitur, Gerbang 2)
-│  └─ laporan/ NW-xx-uji.md  verifikasi-konten.md
+│  └─ laporan/ NW-xx-uji.md  verifikasi-konten.md  catatan-masalah.md
 ├─ tests/                       ← Playwright, skrip pemeriksa (tidak dipakai situs)
 ├─ .github/workflows/periksa.yml
 ├─ package.json                 ← hanya alat pengembangan & uji
 ├─ README.md  AGENTS.md  CLAUDE.md  CHANGELOG.md  LICENSE
-└─ .gitignore                   ← node_modules/, test-results/, playwright-report/
+└─ .gitignore                   ← node_modules/, test-results/, playwright-report/, __pycache__/
 ```
 
 ## 4. Templat halaman
@@ -142,7 +146,28 @@ Ketentuan:
 - `<meta name="text-scale" content="scale">` dipakai di semua halaman (sejak NW-01), sehingga akar dokumen sama sekali tidak boleh diberi `font-size` (MWG: `respect-os-text-scale`).
 - CSP berada sebelum `<base>` dan sebelum skrip pertama. `tema-awal.js` berada tepat setelah ketiga `<meta>` tema karena mengubah isinya.
 - Hanya `404.html` memakai `<base href="/neraca-warga/">`, agar halaman 404 tetap bergaya pada alamat salah di "subfolder" GitHub Pages. Bila nama repositori berubah, baris ini ikut diubah.
-- `manifest`, `icon`, `apple-touch-icon`, dan `preload` huruf baru dipasang setelah berkas aset NW-02 ada (urutan lengkap: docs/spek/NW-01.md S2.1).
+- `manifest`, `icon`, `apple-touch-icon`, dan `preload` huruf dipasang sejak NW-04, setelah berkas aset NW-02 ada (urutan lengkap: docs/spek/NW-01.md S2.1). Halaman yang punya modul halaman memuatnya tepat setelah `app.js`.
+- **Huruf** (NW-02, `docs/aset/README.md` §7). Plus Jakarta Sans variabel 400–800, dengan wajah cadangan bermetrik sama dan `font-size-adjust` agar teks tidak bergeser saat huruf termuat (MWG: `visually-stable-font-fallbacks`):
+
+```css
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../font/plus-jakarta-sans-var-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans Cadangan";
+  src: local("Arial"), local("ArialMT");
+  ascent-override: 98.88%;
+  descent-override: 21.15%;
+  line-gap-override: 0%;
+  size-adjust: 104.98%;
+}
+:root { --huruf-isi: "Plus Jakarta Sans", "Plus Jakarta Sans Cadangan", system-ui, "Segoe UI", Roboto, sans-serif; }
+body { font-size-adjust: 0.536; }
+```
 
 ## 5. Arsitektur CSS
 
@@ -175,6 +200,8 @@ Ketentuan:
 | `inti/progres.js` | Status stasiun, Ruang Baca, dan syarat lencana; memancarkan peristiwa `nw:lencana` |
 | `inti/polifil.js` | `if (!Object.hasOwn(HTMLElement.prototype, "popover")) await import("../../vendor/popover-polyfill.min.js")`; dipanggil sebelum komponen yang memakai `popover` |
 | `inti/istilah.js` | Mengubah `<span data-istilah="id">` pada teks menjadi tombol + `popover` definisi dari `glosarium.json` (hanya kemunculan pertama per halaman) |
+| `inti/isian.js` | Pengisi `{…}` dan pembangun teks ucapan: membaca sumber isian (§7.6), menerapkan `ubah` (`gema`, `daftar`) dan peta `teks`, mengubah `*miring*` dan `**tebal**` menjadi elemen; tidak pernah mengembalikan teks yang masih memuat `{…}` |
+| `inti/teks.js` | Satu tempat untuk teks antarmuka yang dibuat JavaScript (02 §12 dan butir `H-` di laporan verifikasi), agar mudah diperiksa |
 | `inti/percakapan.js` | Mesin percakapan: memuat `percakapan/{nama}.json` sesuai `data-percakapan`; menentukan kartu aktif dari daftar kartu selesai; menyembunyikan dan membuka potongan (`hidden="until-found"` bila didukung, `hidden` bila tidak; `beforematch` menandai potongan terbuka); menunggu peristiwa widget (`nw:selesai`, `nw:terungkap`); mengisi teks `{…}` dari variabel terizinkan atau detail peristiwa, dengan cadangan; *Tampilkan semua teks*, *Ulangi percakapan*, Mode kelas, pratinjau draf (`?pratinjau=draf`); membuka semua potongan bila alamat memuat jangkar; memancarkan `nw:kartu-selesai` |
 | `inti/periksa-lkpd.js` | Fungsi pemeriksaan bernama untuk kartu `periksa` (02 §15.6): `kolomKosong`, `isianTambahanKosong`, `pasalKosong`, `alasanKosong`, `tanpaPasalHak`, `tanpaPasalKewajiban`, `satuPasal`, `pihakDampakKosong`, `pihakUpayaBelum`, `tanpaPenegakanHukum`. Fungsi hanya mengembalikan hasil dan data pengisi (misalnya daftar pihak); teks tanggapan diambil dari naskah |
 
@@ -188,9 +215,9 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 
 | Elemen | Halaman | Data | Peristiwa keluar |
 | --- | --- | --- | --- |
-| `<nw-neraca>` | Beranda, Mulai, Ruang Baca 2 | — (SVG logo bernama) | — ; metode `miring(arah)`, `tambahToken(sisi)`, `seimbangkan()` |
-| `<nw-cek-perasaan>` | Mulai | `perasaan.json` | — (tidak menyimpan apa pun) |
-| `<nw-hak-kewajiban>` | Mulai, Mode Guru (`mode="proyektor"`) | `hak-kewajiban.json` | `nw:selesai` `{benar, total}` |
+| `<nw-neraca>` | Mulai, Ruang Baca 2 | — (SVG logo bernama: `#lengan`, `#piring-kiri`, `#piring-kanan`, serta `#logo` dan `#tiang`) | — ; metode `miring(arah)`, `tambahToken(sisi)`, `seimbangkan()` |
+| `<nw-cek-perasaan>` | Mulai | `perasaan.json` | `nw:dipilih` `{id}` (agar N-MUL-01 tahu pilihan siswa; tidak menyimpan apa pun) |
+| `<nw-hak-kewajiban>` | Mulai, Mode Guru (`mode="proyektor"`) | `hak-kewajiban.json` | `nw:selesai` `{benar, total}`; metode `mulai()` untuk *Main lagi* |
 | `<nw-grafik-tebak>` | Amati | `jppi.json` | `nw:terungkap` `{tebakan}` |
 | `<nw-grafik-batang>` | Amati, Ruang Baca 1 | `pisa.json` | — |
 | `<nw-video>` | Amati | atribut `id-video`, `judul`, `sampul` | — |
@@ -199,16 +226,18 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 | `<nw-peta-pasal>` | Ruang Baca 3, LKPD (`mode="pilih"`) | `pasal.json` | `nw:pasal-dipilih` |
 | `<nw-siapa>` | Ruang Baca 4 | `skenario.json` | `nw:selesai` |
 | `<nw-lkpd>` | `kasus-n.html` (atribut `kasus="n"`) | `lkpd.json`, `pasal.json` | `nw:selesai` |
-| `<nw-kuis>` | Uji | `kuis.json` | `nw:selesai` `{skor, tp1, tp2}` |
-| `<nw-napas>` | Renungkan | — | — |
+| `<nw-kuis>` | Uji | `kuis.json` | `nw:selesai` `{skor, tp1, tp2}`, ditambah `{ulang: true, jumlah, tepat}` setelah mengulang soal yang belum tepat; metode `mulai({ mode })` (`mode: "belum-tepat"`); menampilkan kartu N-UJI-02 dengan `penandaSoal` |
+| `<nw-napas>` | Renungkan | — | `nw:selesai` setelah tiga siklus; metode `mulai()` |
 | `<nw-salin>` | Berkarya, Ringkasan LKPD, Renungkan | atribut `untuk="#id"` atau teks anak | — |
 | `<nw-timer>` | LKPD, Mode Guru | atribut `menit` | `nw:habis` |
 | `<nw-alur-guru>` | Mode Guru | `alur-guru.json` | — |
 | `<nw-roda>` | Mode Guru (P2) | — | — |
 | `<nw-kalkulator-tp>` | Mode Guru | `rubrik.json` (parameter KKTP) | — ; **tidak menyimpan apa pun** |
 | `<nw-glosarium>` | Glosarium | `glosarium.json` | — |
-| `<nw-nara>` | Beranda, stasiun, Ruang Baca, LKPD | `assets/gambar/nara/nara.svg` (diambil sekali, diurai dengan `DOMParser` sebagai `image/svg+xml`, lalu `importNode`; tanpa `innerHTML`) | — ; atribut `pose` (enam pose 03 §2.7) |
+| `<nw-nara>` | Beranda, stasiun, Ruang Baca, LKPD | `assets/gambar/nara/nara.svg` (diambil sekali, diurai dengan `DOMParser` sebagai `image/svg+xml`, lalu `importNode`; tanpa `innerHTML`) | — ; atribut `pose` (enam pose 03 §2.7), `ukuran` (`kecil` 48 px atau `besar`), `interaktif` (neraca IM-02 di Beranda, rincian `docs/spek/NW-04.md`); metode `gerak(nilai)` |
 | `<nw-tanya>` | Semua halaman siswa | naskah lewat `inti/percakapan.js`; atribut `kartu` | `nw:kartu-selesai` `{kartu, nilai}` |
+
+Peristiwa `nw:selesai` dan `nw:terungkap` menggelembung (`bubbles: true`) agar `inti/progres.js` dapat mencatatnya untuk pemicu lencana (`progres.peristiwa`, §8).
 
 ### 6.3 Konvensi kode
 
@@ -222,7 +251,7 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 
 ## 7. Skema data (`assets/data/*.json`)
 
-Setiap berkas memuat `"versi"` dan `"sumber"`. Butir yang teksnya kutipan modul diberi `"asal": "modul"` agar diperiksa CI (§17). Butir yang belum disetujui YAN diberi `"status": "draf"` dan **tidak dirender** kecuali di Mode Guru dengan label "Draf". Di HTML, elemen yang isinya kutipan modul diberi atribut `data-asal="modul"`.
+Setiap berkas memuat `"versi"` dan `"sumber"`. Butir yang teksnya kutipan modul diberi `"asal": "modul"` agar diperiksa CI (§17). Penanda `asal` berlaku untuk semua teks di dalam objeknya, kecuali objek di dalamnya menulis `asal` sendiri: `"adaptasi"` untuk teks `[ADAPTASI]`, `"baru"` untuk teks `[DRAF]` di dalam objek `modul` (misalnya pembahasan kuis). Butir yang belum disetujui YAN diberi `"status": "draf"` dan **tidak dirender** kecuali di Mode Guru dengan label "Draf". Setiap objek yang punya `status` juga punya `kode` yang sama dengan kode di `docs/laporan/verifikasi-konten.md` (misalnya `KUIS-PB-01`, `LCN-siap-belajar`). Glosarium dan teks lain yang memuat istilah asing memakai peta `"asing": { "bullying": "en" }` agar istilah itu diberi `lang` yang tepat. Rincian lengkap kunci dan kode: `docs/spek/NW-03.md` S3 dan S4. Di HTML, elemen yang isinya kutipan modul diberi atribut `data-asal="modul"`.
 
 ### 7.1 `hak-kewajiban.json`
 
@@ -237,7 +266,7 @@ Setiap berkas memuat `"versi"` dan `"sumber"`. Butir yang teksnya kutipan modul 
 }
 ```
 
-`jawaban` ∈ `hak` | `kewajiban` | `keduanya`. Validasi: 14 butir; 6 hak, 6 kewajiban, 2 keduanya.
+`jawaban` ∈ `hak` | `kewajiban` | `keduanya`. Validasi: 14 butir; 6 hak, 6 kewajiban, 2 keduanya. Berkas juga memuat `petunjuk`, `tombol`, `umpanBalik` (`kode: "HK-UB"`, berstatus) dan `tombolAkhir` (`kode: "HK-TOMBOL"`).
 
 ### 7.2 `pasal.json`
 
@@ -246,14 +275,14 @@ Setiap berkas memuat `"versi"` dan `"sumber"`. Butir yang teksnya kutipan modul 
   "versi": 1,
   "pasal": [
     { "id": "28E", "label": "Pasal 28E", "bab": "XA", "jenis": "hak",
-      "pokok": "Kebebasan memeluk agama, … serta kebebasan berserikat, berkumpul, dan mengeluarkan pendapat." },
-    { "id": "27-1", "label": "Pasal 27 ayat (1)", "bab": "X", "jenis": "kewajiban",
-      "pokok": "Kewajiban menjunjung hukum dan pemerintahan" }
+      "pokok": { "teks": "Kebebasan memeluk agama, … serta kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.", "asal": "modul" } },
+    { "id": "27-1", "label": "Pasal 27 ayat (1)", "bab": null, "jenis": "kewajiban",
+      "pokok": { "teks": "Kewajiban menjunjung hukum dan pemerintahan", "asal": "adaptasi" } }
   ]
 }
 ```
 
-Validasi: 10 pasal Bab XA (28A–28J) + 6 pasal di luar Bab XA + `24-2` (kekuasaan kehakiman, `jenis: "kelembagaan"`).
+Validasi: 10 pasal Bab XA (28A–28J) + 6 pasal di luar Bab XA + `24-2` (kekuasaan kehakiman, `jenis: "kelembagaan"`). `bab` bernilai `null` untuk pasal di luar Bab XA. `pokok` berupa objek `{ "teks", "asal" }`, karena label pasal tidak selalu tertulis persis di modul.
 
 ### 7.3 `kuis.json`
 
@@ -261,17 +290,17 @@ Validasi: 10 pasal Bab XA (28A–28J) + 6 pasal di luar Bab XA + `24-2` (kekuasa
 {
   "versi": 1,
   "butir": [
-    { "no": 1, "tp": 1,
+    { "no": 1, "tp": 1, "asal": "modul",
       "soal": "Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan ....",
       "opsi": { "a": "…", "b": "…", "c": "pertikaian, konflik, permusuhan, dan kekerasan", "d": "…" },
       "kunci": "c",
-      "pembahasan": "…",
-      "rujukan": { "label": "Ruang Baca: pengantar", "href": "ruang-baca.html#pengantar" } }
+      "pembahasan": { "kode": "KUIS-PB-01", "asal": "baru", "status": "draf", "teks": "…",
+        "rujukan": [{ "bagian": "pengantar", "label": "Ruang Baca: pengantar", "href": "ruang-baca.html#pengantar" }] } }
   ]
 }
 ```
 
-Validasi: 10 butir; `tp` = 1 untuk no 1–5 dan 2 untuk no 6–10; kunci = C, A, D, B, C, A, D, B, A, C.
+Validasi: 10 butir; `tp` = 1 untuk no 1–5 dan 2 untuk no 6–10; kunci = C, A, D, B, C, A, D, B, A, C. `rujukan` berupa daftar. Berkas juga memuat `keterangan` (`KUIS-KET`), `bobot`, peta `bagian`, dan `hasil` (`KUIS-HASIL`, pesan per rentang skor).
 
 ### 7.4 `lkpd.json`
 
@@ -279,36 +308,42 @@ Validasi: 10 butir; `tp` = 1 untuk no 1–5 dan 2 untuk no 6–10; kunci = C, A,
 {
   "versi": 1,
   "kasus": [
-    { "id": 1, "tema": "Kebebasan Berekspresi di Media Sosial",
+    { "id": 1, "asal": "…", "tema": "Kebebasan Berekspresi di Media Sosial",
       "halamanBukuSiswa": "49, 55-58, dan 60",
+      "pertanyaan": "…", "labelKolom": "…",
       "isianTambahanL2": null,
       "pihakDampak": ["korban", "pelaku", "kelas", "sekolah"],
       "pihakUpaya": ["pelajar"],
       "ruangBaca": ["baca-permasalahan.html#masalah-a", "baca-ham.html#peta-pasal"],
-      "rambu": { "status": "draf", "hakTerganggu": "…", "kewajiban": "…", "pasal": ["28G", "28B", "28J"], "dampak": "…", "upaya": ["…"] } }
+      "rambu": { "asal": "baru", "butir": [
+        { "kode": "RB-L1-1", "status": "draf", "aspek": "Hak terganggu", "teks": "…",
+          "pasal": [{ "id": "28G", "tanda": "M" }] } ] } }
   ],
-  "penuntun": { "L2": ["…", "…", "…"], "L3": ["…"], "L4": ["…"], "L5": ["…"], "L6": ["…"] },
+  "peran": { "butir": [{ "id": "ketua", "nama": "Ketua", "asal": "modul",
+    "tugas": { "kode": "LK-PERAN-ketua", "status": "draf", "asal": "baru", "teks": "…" } }] },
+  "judulLangkah": { "kode": "LK-JUDUL", "status": "draf", "…": "…" },
+  "penuntun": { "L2": { "kode": "LK-PENUNTUN-L2", "status": "draf", "butir": ["…", "…", "…"] }, "L3": { "…": "…" } },
   "cekMandiri": ["…"],
   "kerangkaPoster": ["Judul poster", "Masalah", "…"],
   "evaluasiProses": ["Ketepatan sumber yang digunakan", "…"]
 }
 ```
 
-`isianTambahanL2` berisi "Hak yang ingin dipenuhi siswa dan orang tua" (kasus 3) dan "Hak yang dituntut warga pembuka lahan" (kasus 4). Teks kasus **tidak** ada di JSON; teks itu ditulis di `kasus-n.html` agar terbaca tanpa JS dan bisa dicetak.
+`isianTambahanL2` berupa objek `{ "teks", "asal" }` berisi "Hak yang ingin dipenuhi siswa dan orang tua" (kasus 3) dan "Hak yang dituntut warga pembuka lahan" (kasus 4), atau `null`. Rambu ditulis per aspek, dan setiap butir rambu punya `kode` dan `status` sendiri. Teks kasus **tidak** ada di JSON; teks itu ditulis di `kasus-n.html` agar terbaca tanpa JS dan bisa dicetak.
 
 ### 7.5 Berkas lain
 
 | Berkas | Isi | Sumber konten |
 | --- | --- | --- |
 | `perasaan.json` | 6 pilihan perasaan + respons | 02 §2.2 |
-| `jppi.json` | 6 tahun + jumlah kasus + sumber | 02 §3.2 |
+| `jppi.json` | 6 tahun + jumlah kasus + sumber; `tebak` (`JPPI-TEBAK`: pertanyaan, `geser` `{min, max, langkah, awal}`, respons per rentang) | 02 §3.2 |
 | `pisa.json` | 7 bentuk + proporsi + catatan | 02 §3.6 |
 | `pasangan.json` | 7 pasangan hak–kewajiban | 02 §4.2 |
-| `skenario.json` | 10 situasi + pilihan + jawaban + alasan | 02 §4.4 |
-| `glosarium.json` | 19 istilah | 02 §9 |
+| `skenario.json` | Dua `babak` (`SM-BABAK-1`, `SM-BABAK-2`), masing-masing lima pilihan lembaga dan lima situasi; 10 situasi (`SM-01` s.d. `SM-10`) + jawaban + alasan | 02 §4.4 |
+| `glosarium.json` | 19 istilah; peta `asing` untuk istilah asing | 02 §9 |
 | `alur-guru.json` | 7 segmen + durasi + prinsip + kegiatan | 02 §10.1 |
-| `rubrik.json` | Rubrik sikap, keterampilan, produk + parameter KKTP + interval | 02 §8.2, §10.3–10.5 |
-| `lencana.json` | 8 lencana + syarat | 02 §12 |
+| `rubrik.json` | Rubrik sikap, keterampilan, produk + parameter KKTP + interval; `rumus` berupa objek `{ "teks", "asal"? }`; `contohHitungan` (`RUB-CONTOH`) | 02 §8.2, §10.3–10.5 |
+| `lencana.json` | 8 lencana: `nama`, `syaratTeks` (teks 02), `pemicu` (kode mesin: `selesai:`, `terungkap:`, `isi:`, `lengkap:`, `lencana:semua`), `kode`, `status` | 02 §12 |
 | `percakapan/*.json` | Naskah kartu per halaman (§7.6) | 02 §15 |
 
 ### 7.6 `percakapan/{nama}.json`
@@ -353,6 +388,22 @@ Ketentuan:
 - `buka` berisi ID `data-potongan` di halaman yang sama. Potongan yang memang panjang (tabel rujukan) diberi tanda di naskah: `"potonganPanjang": ["rb4-lembaga"]`.
 - `status`: `draf` atau `disetujui`. Kartu `draf` tidak dirender, kecuali alamat memuat `?pratinjau=draf` (dengan label **Draf**). Bila tidak ada kartu yang dirender, semua potongan terbuka.
 
+**Perluasan dari NW-03** (rincian dan contoh: `docs/spek/NW-03.md` S5, bagian Pembangunan B2; perilaku mesin: `docs/spek/NW-04.md`):
+
+| Unsur | Isi |
+| --- | --- |
+| Berkas | `halaman`; `dipakai` (hanya `lkpd.json`: keempat `kasus-n`); `bagian` (hanya `baca-*.json`); `potongan` (semua `data-potongan` halaman, berurutan); `potonganPanjang`; `penutup` (hanya `baca-*.json`, kode `RB-PENUTUP`); `kartu` |
+| Kartu | `id`, `judul` (hanya untuk laporan), `p`, `status`; `sensitif`; `dalam` (`nw-lkpd`, `nw-kuis`: kartu ditampilkan komponennya, tanpa `<nw-tanya>` di HTML); `pemicu`; `syarat`; `isian`; `langkah`; `tombol` `[{ "label", "tindakan" }]`; `kejujuran` (hanya N-LK-04); `simpan`; `buka`; `lanjut` (ID kartu, `null`, atau `{ "lkpd": "L1" }`) |
+| Langkah | `info` (`nara`, `tombol`); `tanya-pilih` (`nara`, `pilihan`, `tanggapanBersama`, `komponen`); `tanya-banyak` (`nara`, `pilihan`, `aturan`, `tanggapanBersama`); `tanya-geser` (`nara`, `rentang`, `tanggapanBersama`, `komponen` atau `geser` `{min, max, langkah, awal}`); `tanya-teks` (`nara`, `kolom`, `tanggapan`, `lewati`); `periksa` (`aturan`); `tunggu` (`elemen`, `peristiwa`, `penandaSoal`). Kunci di semua langkah: `syarat`, `buka`, `perasaan: true`, `disimpan: true`, `modeKelas`, `luring` |
+| Segmen ucapan | `{ "teks" }`; `asal`; `gaya` (`kutipan`, `keterangan`); teks bersyarat `syarat` + `atau` + `cadangan` (`null` bila kalimat tidak ditampilkan); `daftar` (`bernomor`, butir boleh bersyarat); `tautan` `{label, href}` (`#butuh-bantuan` mengarah ke `tentang.html#butuh-bantuan` bila halaman tidak memuat kotak itu); `aksi` (`miring`) |
+| Pilihan | `id`, `label`, `nilai`, `pose`, `tanggapan`, `tindakan`; `tepat: true` (`tanya-banyak`); `tulisSendiri: true`; data isian (misalnya `lkpd`); `setelah` `{elemen, peristiwa, tanggapan}`. Setiap pilihan `tanya-pilih` punya `tanggapan` atau `tindakan`; pilihan yang hanya bertindakan bernilai `pendapat`. Pilihan `tanya-banyak` tidak bernilai; nilainya ada pada aturan |
+| Aturan | `{ "syarat", "nilai"?, "tanggapan", "pilihan"? }`, dibaca berurutan, aturan terakhir `lainnya`; `pilihan` di dalam aturan untuk pertanyaan lanjutan (bernilai `pendapat`) |
+| Syarat | `selesai:<ID kartu>`, `ada:<sumber>`, `tidak-ada:<sumber>`, `sama:<sumber>=<nilai>\|<nilai>`, `beda:<sumber>=<nilai>` |
+| Sumber isian | `ingat.*`, `halaman.*`, `progres.stasiunTerakhir`, `progres.ruangBacaDibaca`, `progres.kasusTerakhir`, `progres.skorKuis`, `progres.refleksiTerisi`, `peristiwa.*`, `jawaban`, `jawaban.<kolom>`, `pilihan.*`, `langkah.tepat`, `kartu.jumlahTepat`, `periksa.*`, `lkpd.*`, `kuis.*`, `naskah.bagian`. Isian berbentuk objek `{ "sumber", "ubah"?, "teks"?, "medan"? }`, dengan `ubah` `gema` atau `daftar`. Kamus isian per kartu: `docs/spek/NW-03.md` S5.7 |
+| Simpan | Daftar terizinkan dan tempatnya: `docs/spek/NW-03.md` S5.8 (ringkasnya: `amati.*`, `percakapan.ingat.*`, `renungkan.*`, `berkarya.bentuk`, atau memori halaman `halaman.*`) |
+| Tindakan | `lanjut`; `buka-halaman` (`href`, atau `dari: "progres.terakhir"`); `gulir` (`ke`); `mulai` (`elemen`, `mode`); `kembali-ke-isian`; `buka-peta-pasal`; `pakai-ingatan`; `akhiri-kartu` |
+| Pemicu | `{ "progres": "kosong" \| "ada" }`; `{ "lkpd": "L0", "saat": "masuk" \| "sudah-dibaca" \| "lanjut" }`; `{ "ceklis": "lengkap" }` |
+
 ## 8. Penyimpanan di perangkat
 
 Satu kunci: **`neraca-warga:v1`** berisi objek JSON:
@@ -364,11 +415,12 @@ Satu kunci: **`neraca-warga:v1`** berisi objek JSON:
   "progres": {
     "stasiun": { "mulai": "selesai", "amati": "sedang", "selidiki": "belum", "uji": "belum", "renungkan": "belum", "berkarya": "belum" },
     "ruangBaca": { "permasalahan": true, "upaya": false, "ham": false, "penegakanHukum": false },
-    "terakhir": "amati.html"
+    "terakhir": "amati.html",
+    "peristiwa": ["selesai:nw-hak-kewajiban", "terungkap:nw-grafik-tebak"]
   },
   "lencana": ["siap-belajar"],
   "mulai": { "hakKewajiban": { "terbaik": 12, "dimainkan": 2 }, "catatanPemantik": { "1": "…" } },
-  "amati": { "tebakan2025": 400, "tanggapan": { "hak": ["rasa-aman"], "kewajiban": [], "teks": "…" } },
+  "amati": { "tebakan2025": 400, "tanggapan": { "hak": ["rasa-aman"], "kewajiban": [], "teks": "…", "hakLainnya": "…", "kewajibanLainnya": "…" } },
   "ruangBaca": { "pasanganSelesai": true, "pasalDibuka": ["28A", "28J"], "siapaSkor": 8 },
   "lkpd": { "1": { "langkah": "L4", "jawaban": { "L2": "…", "L3": "…", "L4": { "pasal": ["28G"], "alasan": { "28G": "…" } } }, "diperbarui": "2026-11-24T09:00:00+08:00" } },
   "kuis": { "terbaik": 90, "riwayat": [{ "tanggal": "2026-11-24", "skor": 80, "tp1": 80, "tp2": 80 }] },
@@ -391,13 +443,14 @@ Aturan:
 5. Perubahan skema menaikkan `versi` dan menambah fungsi migrasi. Data yang tidak dikenali dibuang dengan aman.
 6. Penulisan memakai *debounce* ±800 md agar tidak membebani *main thread*.
 7. Percakapan hanya menyimpan daftar ID kartu selesai dan variabel di daftar terizinkan (02 §15.1). Kartu yang jawabannya tersimpan ditampilkan ulang dari variabel itu; kartu lain tidak ditampilkan lagi setelah selesai. Variabel yang sudah punya tempat (`amati.tebakan2025`, `amati.tanggapan`, `renungkan.*`, `berkarya.bentuk`) dibaca dari tempat itu, tidak disalin. *Ulangi percakapan* menghapus daftar kartu selesai dan jawaban pilihan halaman itu, tetapi tidak menghapus isian teks.
+8. `progres.peristiwa` berisi kode peristiwa komponen yang pernah terjadi (`selesai:<elemen>`, `terungkap:<elemen>`), hanya untuk pemicu lencana. Tidak memuat jawaban. `progres.terakhir` hanya diisi halaman stasiun (termasuk `kasus-n.html`). Teks pilihan *Lainnya (tulis sendiri)* di Tanggapan awal disimpan di `amati.tanggapan.hakLainnya` dan `amati.tanggapan.kewajibanLainnya`. Lencana tercatat saat syaratnya terpenuhi walaupun lencananya masih berstatus `draf`; yang ditunda hanya tampilannya.
 
 ## 9. Service worker dan manifest
 
 ### 9.1 `sw.js`
 
 - `const VERSI = "0.1.0"` sama dengan `assets/js/versi.js`. Nama *cache*: `neraca-warga-${VERSI}`.
-- **install:** `cache.addAll(ASET)`; daftar `ASET` memuat semua halaman, CSS, JS, JSON, font, ikon, gambar, `offline.html`. Diperiksa CI (§17).
+- **install:** `cache.addAll(ASET)`; daftar `ASET` memuat semua halaman, CSS, JS, JSON, font, ikon, gambar, `offline.html`. **Semua** aset yang dimuat situs, termasuk berkas yang dirujuk `<use>` (`logo.svg`, `sprite.svg`, ilustrasi), `nara.svg`, dan polifil, wajib masuk daftar ini agar tetap tampil saat luring. Diperiksa CI (§17).
 - **activate:** hapus *cache* versi lama; `clients.claim()`.
 - **fetch:**
   - Navigasi (`request.mode === "navigate"`): *network-first* dengan batas waktu 3 detik → *cache* → `offline.html` (MWG: `performance`, NetworkFirst untuk HTML).
@@ -436,7 +489,7 @@ Tombol **Pasang di perangkat** disembunyikan secara bawaan. Tombol muncul hanya 
 
 ## 10. Integrasi video
 
-- Elemen `<nw-video>` menampilkan sampul **lokal** (`assets/gambar/sampul-video.webp`, dengan `width`/`height`), tombol putar, dan keterangan "Video dimuat dari YouTube".
+- Elemen `<nw-video>` menampilkan sampul **lokal** (`assets/gambar/sampul-video.webp`, dengan `width`/`height`), tombol putar, dan keterangan "Video dimuat dari YouTube". Tombol video diberi bingkai `1px solid var(--warna-garis)`, karena di tema gelap latar sampul sama dengan warna kertas halaman.
 - Tidak ada permintaan ke pihak ketiga sebelum tombol diketuk (MWG: `privacy` §4, pola *façade*).
 - Setelah diketuk: `<iframe src="https://www.youtube-nocookie.com/embed/uG8lYTLmUBk?autoplay=1" title="Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin">`, dibuat dengan `createElement`, lalu fokus dipindah ke *iframe*.
 - Saat luring (`navigator.onLine === false`), tombol diganti pesan luring dan ringkasan teks tetap tampil.
@@ -571,11 +624,12 @@ Target WCAG 2.2 AA. Ringkasan wajib dari MWG `accessibility`, `forms`, `motion`:
 | Validasi HTML | `html-validate` | Ada galat HTML |
 | Konsistensi kerangka | `tests/periksa-kerangka.mjs` | `<header>`/`<footer>` berbeda antarhalaman (selain `aria-current`); judul halaman ganda; ada `style=`/`<style>`/skrip *inline* |
 | Data | `tests/periksa-data.mjs` (Ajv + aturan §7) | Skema tidak cocok; jumlah butir/kunci/TP salah |
-| Kesetiaan konten | `tests/periksa-modul.mjs` | Teks di dalam elemen ber-`data-asal="modul"` dan medan JSON ber-`"asal": "modul"` tidak ditemukan di `docs/sumber/modul-ajar.txt` (urutan baca) maupun `docs/sumber/modul-ajar-tata-letak.txt`. Bandingkan setelah dinormalisasi: buang baris kepala/kaki halaman PDF, huruf kecil, lalu sisakan hanya huruf dan angka (tahan terhadap spasi, tanda kutip, dan tanda hubung yang rusak saat ekstraksi PDF). Potongan yang memang rusak di ekstraksi (misalnya tabel dua kolom) dicatat di `tests/pengecualian-modul.json` beserta alasannya |
+| Kesetiaan konten | `tests/periksa-modul.mjs` | Teks di dalam elemen ber-`data-asal="modul"` dan medan JSON ber-`"asal": "modul"` tidak ditemukan di `docs/sumber/modul-ajar.txt` (urutan baca) maupun `docs/sumber/modul-ajar-tata-letak.txt`. Bandingkan setelah dinormalisasi: buang baris kepala/kaki halaman PDF, huruf kecil, lalu sisakan hanya huruf dan angka (tahan terhadap spasi, tanda kutip, dan tanda hubung yang rusak saat ekstraksi PDF). Potongan yang memang rusak di ekstraksi (misalnya tabel dua kolom) dicatat di `tests/skema/pengecualian-modul.json` beserta alasannya |
 | *Precache* | `tests/periksa-sw.mjs` | Ada berkas situs yang tidak tercantum di `ASET`, atau sebaliknya |
 | Naskah percakapan | `tests/periksa-naskah.mjs` | Ada pilihan tanpa tanggapan; kartu tidak terjangkau atau buntu; `buka` merujuk `data-potongan` yang tidak ada di HTML; `<nw-tanya kartu>` merujuk kartu yang tidak ada; `simpan` atau `{…}` di luar daftar terizinkan; teks ingatan tanpa `cadangan`; kartu `sensitif` menyimpan jawaban; stasiun tanpa ingatan; kutipan `"asal": "modul"` tidak cocok (dicek bersama pemeriksa kesetiaan konten) |
 | Ritme | `tests/periksa-naskah.mjs --ritme` | Potongan berisi > 150 kata tanpa tanda `potonganPanjang`; teks naratif > 120 kata tanpa kartu di antaranya pada halaman siswa (tidak termasuk teks kasus LKPD) |
 | Uji asap & aksesibilitas | Playwright + `@axe-core/playwright` (Chromium) | Galat konsol; halaman gagal dimuat; pelanggaran axe *serious/critical*; skenario kunci gagal (06 §4) |
+| Aset visual | `docs/aset/alat/periksa-aset.mjs` dan `docs/aset/alat/periksa-huruf.py` (butuh Python 3 dengan `fonttools` dan `brotli`) | Berat aset melewati batas; SVG memuat `<style>`, `style`, `<script>`, atau `on*`; kontras pasangan warna < 3:1; huruf kehilangan karakter atau fitur yang dipakai |
 | Anggaran (P2) | Lighthouse CI | Melewati §13 |
 
-Alat-alat ini hanya ada di `package.json` sebagai `devDependencies` dan tidak dimuat oleh situs.
+Alat-alat ini hanya ada di `package.json` sebagai `devDependencies` dan tidak dimuat oleh situs. `tests/skema/rapikan.mjs` (perapi format JSON) dan `tests/skema/bersama.mjs` milik Jalur B. Pemeriksa aset di `docs/aset/alat/` milik Jalur C; Jalur A hanya menjalankannya lewat `npm run periksa`.

@@ -48,6 +48,7 @@ Nilai kontras dihitung dengan rumus WCAG 2.x. Teks normal minimal 4,5:1; batas k
 | `--warna-seimbang-muda` | `#E2F1EF` | latar | Teks toska di atasnya 5,44 |
 | `--warna-hak-muda` | `#E7EEFB` | latar | Teks biru di atasnya 6,66 |
 | `--warna-kewajiban-muda` | `#FCEFE3` | latar | Teks jingga di atasnya 5,12 |
+| `--warna-di-atas-merek` | `#FFFFFF` | — | Teks dan ikon di atas warna merek (`--warna-seimbang`, `--warna-hak`, `--warna-kewajiban`), misalnya tombol utama |
 
 **Tema gelap**
 
@@ -68,6 +69,7 @@ Nilai kontras dihitung dengan rumus WCAG 2.x. Teks normal minimal 4,5:1; batas k
 | `--warna-seimbang-muda` | `#133332` | latar | |
 | `--warna-hak-muda` | `#17263F` | latar | |
 | `--warna-kewajiban-muda` | `#3A2614` | latar | |
+| `--warna-di-atas-merek` | `#0F1720` | — | Teks dan ikon di atas warna merek |
 
 Aturan penerapan:
 
@@ -119,10 +121,18 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 - **Larangan:** adegan kekerasan, darah, senjata, foto siswa nyata, logo/merek nyata, gambar Buku Siswa.
 - **Adegan per stasiun:** Mulai (siswa mengangkat tangan kanan/kiri), Amati (kaca pembesar di atas grafik), Selidiki (meja diskusi dengan LKPD), Uji (kartu soal dan centang), Renungkan (siswa duduk tenang), Berkarya (poster kampanye). Empat kasus: HP dengan gelembung komentar, gerbang dua sekolah, persimpangan jalan dengan helm, bukit hutan dan mata air.
 - Ilustrasi dekoratif diberi `aria-hidden="true"`. Ilustrasi informatif diberi `role="img"` dan `<title>` (MWG: `accessibility` §6).
+- **Aturan warna gambar** (hasil NW-02, rinciannya di `docs/aset/README.md` §3):
+  - Warna yang ikut tema ditulis sebagai token dengan nilai cadangan tema terang, misalnya `fill="var(--warna-hak, #1F4FA3)"`.
+  - **Warna tetap** hanya untuk tokoh: empat warna kulit (`#F1C8A4`, `#C98C5A`, `#8F5A36`, `#6B4428`), rambut `#2A201B`, putih `#FFFFFF` (kemeja, jilbab, kertas), biru tua seragam `#1E3354`, detail wajah `#1F2328`, dan garis tulisan di kertas `#57606A`. Warna kulit tidak berubah karena tema.
+  - Benda di atas kertas putih memakai nilai tema terang dari token, karena kertasnya tetap putih di kedua tema. Cat jalan (zebra cross, marka) dan bola memakai putih tetap.
+  - Bentuk yang warnanya hampir sama dengan latar diberi garis tepi `--warna-tinta`. Setiap pasangan warna bernilai minimal 3:1.
+  - Gambar **tanpa tulisan** apa pun.
+  - Bidang ilustrasi berasio **3:2** (`viewBox="0 0 360 240"`).
 
 ### 2.6 Ikon
 
 - Set **Lucide** (lisensi ISC; berkas lisensi disertakan) ditambah tiga ikon khusus: hak (perisai), kewajiban (tangan memberi), neraca.
+- Wajah Cek Perasaan (`ikon-wajah-senang` … `ikon-wajah-kesal`) dan ketiga ikon khusus (`ikon-hak`, `ikon-kewajiban`, `ikon-neraca`) berada di `sprite.svg` yang sama. Semua `id` simbol berawalan `ikon-`; daftar lengkapnya di `docs/aset/README.md` §6.
 - Teknik: **SVG sprite dengan `<use>`** (`assets/ikon/sprite.svg`) yang mewarisi `currentColor`. Mesin ikon berbasis *container style queries* tidak dipakai karena fiturnya masih *Newly available* (MWG: `icons`).
 - Tombol yang hanya berisi ikon wajib punya nama aksesibel. Ikon dekoratif diberi `aria-hidden="true"`.
 
@@ -130,7 +140,7 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 
 - **Wujud:** neraca orisinal yang ramah. Tiang toska (`--warna-seimbang`) dengan wajah sederhana di bagian atas, lengan toska, piringan kiri jingga (kewajiban), dan piringan kanan biru (hak), sesuai §2.1. Tanpa tangan, tanpa pakaian, tanpa teks di dalam gambar.
 - **Larangan:** tidak meniru tokoh film, kartun, atau acara mana pun; tidak berekspresi marah, mengejek, atau sedih berlebihan; tidak dipakai untuk menggambarkan kekerasan.
-- **Berkas:** satu SVG `assets/gambar/nara/nara.svg` (≤ 15 KB) dengan bagian bernama memakai atribut `data-bagian`: `tiang`, `lengan`, `piring-kiri`, `piring-kanan`, `wajah`. Ekspresi wajah berupa kelompok alternatif `data-wajah="menyapa|bertanya|berpikir|seimbang|miring|empati"`. Berkas **tanpa** `<style>`, atribut `style`, `<script>`, atau atribut `on*`, karena SVG ini disisipkan ke halaman dan harus lolos CSP. Warna diatur dari `utama.css` lewat `data-bagian`.
+- **Berkas:** satu SVG `assets/gambar/nara/nara.svg` (≤ 15 KB) dengan bagian bernama memakai atribut `data-bagian`: `tiang`, `lengan`, `piring-kiri`, `piring-kanan`, `wajah`. Ekspresi wajah berupa kelompok alternatif `data-wajah="menyapa|bertanya|berpikir|seimbang|miring|empati"`. Berkas **tanpa** `<style>`, atribut `style`, `<script>`, atau atribut `on*`, karena SVG ini disisipkan ke halaman dan harus lolos CSP. Warna tertanam sebagai variabel token di `nara.svg` (wajah memakai `--warna-permukaan`); `utama.css` mengatur pose dan gerak.
 - **Enam pose** (dipasang lewat atribut `pose` pada `<nw-nara>`):
 
 | Pose | Lengan | Wajah | Kapan dipakai (02 §0.4) |
@@ -303,6 +313,8 @@ Kolom **Gerak berkurang** menjelaskan perilaku saat `prefers-reduced-motion: red
 8. Kaki halaman: Tentang, versi, lisensi.
 
 Layar lebar: *hero* dua kolom (teks kiri, neraca kanan); Jalur Belajar 3 × 2.
+
+Layar sempit: kartu Nara (dengan avatar 48 px) berada tepat di bawah subjudul agar pertanyaannya terlihat di layar pertama; tombol utama langsung di bawah kartu, lalu Nara besar (IM-02) di bawahnya (NW-04).
 
 ### 11.2 Stasiun (pola umum)
 

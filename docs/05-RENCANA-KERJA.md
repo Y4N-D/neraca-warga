@@ -42,8 +42,8 @@ Agar tiga sesi bisa bekerja bersamaan tanpa saling menimpa berkas, **setiap fold
 | Jalur | Fokus | Fitur | Folder milik jalur |
 | --- | --- | --- | --- |
 | **A — Mesin** | HTML, CSS, JS, *service worker*, uji | NW-01, NW-04 s.d. NW-12 | `*.html`, `assets/css/`, `assets/js/`, `assets/vendor/`, `sw.js`, `manifest.webmanifest`, `tests/` (kecuali milik B), `.github/`, `package.json` |
-| **B — Konten** | Data JSON, naskah percakapan, pemeriksa konten, laporan verifikasi | NW-03 (lalu pemeliharaan konten dan naskah) | `assets/data/` (termasuk `assets/data/percakapan/`), `tests/skema/`, `tests/periksa-data.mjs`, `tests/periksa-modul.mjs`, `tests/periksa-naskah.mjs`, `docs/laporan/verifikasi-konten.md` |
-| **C — Visual** | Logo, ikon, ilustrasi, font, Nara | NW-02 (lalu ilustrasi tambahan) | `assets/gambar/` (termasuk `assets/gambar/nara/`), `assets/ikon/`, `assets/font/`, `docs/aset/` |
+| **B — Konten** | Data JSON, naskah percakapan, pemeriksa konten, laporan verifikasi | NW-03 (lalu pemeliharaan konten dan naskah) | `assets/data/` (termasuk `assets/data/percakapan/`), `tests/skema/` (termasuk `pengecualian-modul.json`, `rapikan.mjs`, dan `bersama.mjs`), `tests/periksa-data.mjs`, `tests/periksa-modul.mjs`, `tests/periksa-naskah.mjs`, `docs/laporan/verifikasi-konten.md` |
+| **C — Visual** | Logo, ikon, ilustrasi, font, Nara | NW-02 (lalu ilustrasi tambahan) | `assets/gambar/` (termasuk `assets/gambar/nara/`), `assets/ikon/`, `assets/font/`, `docs/aset/` (termasuk pemeriksa aset di `docs/aset/alat/`; Jalur A hanya menjalankannya lewat `npm run periksa`) |
 
 Aturan koordinasi:
 
@@ -51,6 +51,7 @@ Aturan koordinasi:
 2. Jalur A tidak mengubah isi JSON; bila menemukan kesalahan konten, A mencatatnya untuk B. Jalur B tidak mengubah HTML; teks bacaan di HTML disalin A dari 02-SPESIFIKASI-KONTEN.
 3. Setiap sesi dimulai dari **isi repositori GitHub terbaru** (`Y4N-D/neraca-warga`, cabang `main`) yang diambil agen sendiri. ZIP dari YAN hanya cadangan bila GitHub tidak bisa diakses. Bila isi repositori tampak bukan versi terbaru (misalnya tidak memuat hasil fitur yang sudah di-*commit*), agen bertanya dulu.
 4. YAN meng-*commit* hasil satu jalur dalam satu waktu. Karena foldernya terpisah, urutan *commit* antarjalur tidak menimbulkan konflik.
+5. Temuan yang menjadi tugas fitur atau jalur lain dicatat di `docs/laporan/catatan-masalah.md` (§7). Semua jalur boleh menambah baris di berkas itu; agen fitur tujuan mengubah statusnya.
 
 ## 4. Rincian fitur
 
@@ -73,7 +74,7 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 
 - **Cakupan:** logo neraca SVG dengan bagian bernama (`#lengan`, `#piring-kiri`, `#piring-kanan`); **Nara** `assets/gambar/nara/nara.svg` sesuai 03 §2.7 (bagian `data-bagian`, enam ekspresi `data-wajah`, tanpa `<style>`/`style`/`<script>`) beserta lembar pose di `docs/aset/`; `favicon.svg`; ikon aplikasi 192, 512, *maskable* 512, `apple-touch-icon`; `sprite.svg` (±30 ikon Lucide + ikon hak, kewajiban, neraca); font Plus Jakarta Sans variabel *subset* Latin WOFF2 + OFL; ilustrasi 6 stasiun, 4 kasus, 404, dan sampul video lokal (ilustrasi orisinal dengan ikon putar, bukan gambar dari YouTube); 6 ikon wajah Cek Perasaan; `docs/aset/README.md` (daftar berkas, ukuran, lisensi, saran teks alternatif).
 - **Kriteria terima:** semua SVG valid dan dioptimalkan (SVGO); ilustrasi ≤ 30 KB, Nara ≤ 15 KB, font ≤ 90 KB; enam pose Nara terbaca pada 48 px dan 200 px dan tidak meniru tokoh mana pun; warna memakai token atau `currentColor` dan terbaca di tema terang/gelap; tanpa adegan kekerasan, foto, atau gambar Buku Siswa; lisensi tercatat.
-- **MWG utama:** `icons`, `deliver-optimized-decorative-images`, `optimize-image-priority`, `visually-stable-font-fallbacks`, `accessibility` §6.
+- **MWG utama:** `icons`, `deliver-optimized-decorative-images`, `optimize-image-priority`, `visually-stable-font-fallbacks`, `accessibility` §6, `color`, `dark-mode`, `install-web-app`.
 
 ### NW-03 — Data konten & naskah · Jalur B · L
 

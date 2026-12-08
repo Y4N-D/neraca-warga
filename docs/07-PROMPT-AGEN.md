@@ -52,6 +52,8 @@ ATURAN PENTING:
 
 ## 4. Prompt NW-02 — Aset visual dasar (Jalur C)
 
+> **Catatan (NW-04, 8 Desember 2026):** prompt NW-02 yang benar-benar dipakai sedikit lebih baru daripada teks di bawah. Prompt itu juga memuat batas berat Nara 15 KB, blok kerja paralel dengan Jalur A dan B, serta keputusan K-11 (Nara disetujui sebagai pemandu).
+
 ```text
 Kamu adalah agen Jalur C (Visual) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek.
 

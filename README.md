@@ -69,6 +69,7 @@ Setiap kali GitHub Pages selesai memperbarui situs, alur *Uji situs terbit* di t
 1. Jawab keputusan terbuka di `docs/01-PRD.md` §14 bila ingin mengubah usulan bawaan, termasuk K-11 (Nara) dan K-12 (titik jeda video). Cukup tulis jawaban di sesi Claude berikutnya.
 2. Pastikan hasil terakhir sudah di-*commit* dan di-*push*. Buka `docs/07-PROMPT-AGEN.md`, salin prompt fitur berikutnya, lalu kirim ke sesi Claude baru. Agen mengambil isi repositori langsung dari GitHub; ZIP hanya cadangan bila GitHub tidak bisa diakses.
 3. Bila ingin bekerja paralel, jalankan juga prompt **NW-02** (visual) dan **NW-03** (konten) di sesi lain.
+4. Setelah mengubah berkas di `assets/data/`, agen menjalankan `node tests/skema/rapikan.mjs` agar format JSON tetap rapi.
 
 ## Kredit
 
