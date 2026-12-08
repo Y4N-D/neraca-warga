@@ -150,7 +150,7 @@
     "catatanInterval": { "teks": "Batas interval dapat disesuaikan dengan kebijakan satuan pendidikan. Pengayaan diberikan setelah peserta didik mencapai KKTP pada kedua TP.", "asal": "adaptasi" }
   },
   "contohHitungan": {
-    "kode": "RUB-CONTOH", "status": "draf",
+    "kode": "RUB-CONTOH", "status": "disetujui",
     "kasus": [
       {
         "id": "A", "benarTp1": 4, "benarTp2": 5, "indikator": [3, 3, 4], "nilaiTp1": 78, "nilaiTp2": 100,

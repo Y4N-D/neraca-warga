@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.3 (dengan §2.2, §2.4, §2.5)", "halaman": "mulai", "potongan": [],
   "kartu": [
     {
-      "id": "N-MUL-01", "judul": "Cek Perasaan", "p": 0, "status": "draf",
+      "id": "N-MUL-01", "judul": "Cek Perasaan", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih", "komponen": "nw-cek-perasaan", "perasaan": true,
@@ -50,7 +50,7 @@
       "simpan": null, "buka": [], "lanjut": "N-MUL-02"
     },
     {
-      "id": "N-MUL-02", "judul": "Ajakan pemanasan", "p": 0, "status": "draf",
+      "id": "N-MUL-02", "judul": "Ajakan pemanasan", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -71,7 +71,7 @@
       "simpan": null, "buka": [], "lanjut": "N-MUL-03"
     },
     {
-      "id": "N-MUL-03", "judul": "Mengamati neraca", "p": 0, "status": "draf",
+      "id": "N-MUL-03", "judul": "Mengamati neraca", "p": 0, "status": "disetujui",
       "isian": { "benar": "peristiwa.benar" },
       "langkah": [
         {
@@ -84,11 +84,11 @@
             },
             {
               "id": "miring-hak", "label": "Miring ke hak", "nilai": "belum",
-              "tanggapan": [{ "teks": "Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya." }]
+              "tanggapan": [{ "teks": "Hmm, belum pas. Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya." }]
             },
             {
               "id": "miring-kewajiban", "label": "Miring ke kewajiban", "nilai": "belum",
-              "tanggapan": [{ "teks": "Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya." }]
+              "tanggapan": [{ "teks": "Hmm, belum pas. Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya." }]
             }
           ],
           "tanggapanBersama": [{ "teks": "Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.", "asal": "modul", "gaya": "kutipan" }]
@@ -101,7 +101,7 @@
       "simpan": null, "buka": [], "lanjut": "N-MUL-04"
     },
     {
-      "id": "N-MUL-04", "judul": "Dua misi", "p": 0, "status": "draf",
+      "id": "N-MUL-04", "judul": "Dua misi", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -139,7 +139,7 @@
       "simpan": "misiMenantang", "buka": [], "lanjut": "N-MUL-05"
     },
     {
-      "id": "N-MUL-05", "judul": "Pemantik 1a (sensitif)", "p": 0, "status": "draf", "sensitif": true,
+      "id": "N-MUL-05", "judul": "Pemantik 1a (sensitif)", "p": 0, "status": "disetujui", "sensitif": true,
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -178,7 +178,7 @@
       "simpan": null, "buka": [], "lanjut": "N-MUL-06"
     },
     {
-      "id": "N-MUL-06", "judul": "Pemantik 1b", "p": 0, "status": "draf",
+      "id": "N-MUL-06", "judul": "Pemantik 1b", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -206,7 +206,7 @@
       "simpan": null, "buka": [], "lanjut": "N-MUL-07"
     },
     {
-      "id": "N-MUL-07", "judul": "Pemantik 2", "p": 0, "status": "draf",
+      "id": "N-MUL-07", "judul": "Pemantik 2", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -234,14 +234,14 @@
       "simpan": null, "buka": [], "lanjut": "N-MUL-08"
     },
     {
-      "id": "N-MUL-08", "judul": "Pemantik 3", "p": 0, "status": "draf",
+      "id": "N-MUL-08", "judul": "Pemantik 3", "p": 0, "status": "disetujui",
       "isian": { "gema pilihan": { "sumber": "jawaban", "ubah": "daftar" } },
       "langkah": [
         {
           "jenis": "tanya-banyak",
           "nara": [
             { "teks": "Siapa saja yang berperan agar hak setiap warga negara dapat terpenuhi?", "asal": "modul" },
-            { "teks": "Boleh pilih lebih dari satu." }
+            { "teks": "Boleh pilih lebih dari satu.", "gaya": "keterangan" }
           ],
           "pilihan": [
             { "id": "diri-sendiri", "label": "Diri sendiri" },
@@ -278,7 +278,7 @@
       "simpan": null, "buka": [], "lanjut": "N-MUL-09"
     },
     {
-      "id": "N-MUL-09", "judul": "Penutup stasiun", "p": 0, "status": "draf",
+      "id": "N-MUL-09", "judul": "Penutup stasiun", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",

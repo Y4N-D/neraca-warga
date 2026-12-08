@@ -12,7 +12,7 @@
     { "tahun": 2025, "kasus": 641 }
   ],
   "tebak": {
-    "kode": "JPPI-TEBAK", "status": "draf",
+    "kode": "JPPI-TEBAK", "status": "disetujui",
     "pertanyaan": "Pada 2020 tercatat 91 kasus. Menurutmu, berapa kasus pada 2025?",
     "geser": { "min": 0, "max": 1000, "langkah": 10, "awal": 100 },
     "labelNilai": "Tebakanku: {n} kasus", "tombol": "Lihat kenyataannya",

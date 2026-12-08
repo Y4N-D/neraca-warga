@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.8", "halaman": "renungkan", "potongan": [],
   "kartu": [
     {
-      "id": "N-REN-01", "judul": "Pendapatmu sekarang", "p": 0, "status": "draf",
+      "id": "N-REN-01", "judul": "Pendapatmu sekarang", "p": 0, "status": "disetujui",
       "isian": {
         "gema": { "sumber": "ingat.tanggapanAwal.teks", "ubah": "gema" },
         "daftar": {
@@ -44,7 +44,7 @@
       "simpan": null, "buka": [], "lanjut": "N-REN-02"
     },
     {
-      "id": "N-REN-02", "judul": "Satu kata", "p": 0, "status": "draf",
+      "id": "N-REN-02", "judul": "Satu kata", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -66,7 +66,7 @@
       "simpan": null, "buka": [], "lanjut": "N-REN-03"
     },
     {
-      "id": "N-REN-03", "judul": "Teknik STOP", "p": 1, "status": "draf",
+      "id": "N-REN-03", "judul": "Teknik STOP", "p": 1, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -109,7 +109,7 @@
       "simpan": null, "buka": [], "lanjut": "N-REN-04"
     },
     {
-      "id": "N-REN-04", "judul": "a. Peristiwa", "p": 0, "status": "draf",
+      "id": "N-REN-04", "judul": "a. Peristiwa", "p": 0, "status": "disetujui",
       "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
       "langkah": [
         {
@@ -122,7 +122,7 @@
       "simpan": "renungkan.a", "buka": [], "lanjut": "N-REN-05"
     },
     {
-      "id": "N-REN-05", "judul": "b. Perasaan", "p": 0, "status": "draf",
+      "id": "N-REN-05", "judul": "b. Perasaan", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-teks",
@@ -134,7 +134,7 @@
       "simpan": "renungkan.b", "buka": [], "lanjut": "N-REN-06"
     },
     {
-      "id": "N-REN-06", "judul": "c. Pembelajaran", "p": 0, "status": "draf",
+      "id": "N-REN-06", "judul": "c. Pembelajaran", "p": 0, "status": "disetujui",
       "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
       "langkah": [
         {
@@ -147,7 +147,7 @@
       "simpan": "renungkan.c", "buka": [], "lanjut": "N-REN-07"
     },
     {
-      "id": "N-REN-07", "judul": "d. Penerapan", "p": 0, "status": "draf",
+      "id": "N-REN-07", "judul": "d. Penerapan", "p": 0, "status": "disetujui",
       "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
       "langkah": [
         {
@@ -160,7 +160,7 @@
       "simpan": "renungkan.d", "buka": [], "lanjut": "N-REN-08"
     },
     {
-      "id": "N-REN-08", "judul": "Catatan Tempel (e)", "p": 0, "status": "draf",
+      "id": "N-REN-08", "judul": "Catatan Tempel (e)", "p": 0, "status": "disetujui",
       "isian": {
         "bagianTersulit": {
           "sumber": "ingat.bagianTersulit",
@@ -185,7 +185,7 @@
       "simpan": "renungkan.e", "buka": [], "lanjut": "N-REN-09"
     },
     {
-      "id": "N-REN-09", "judul": "Rekap perjalanan", "p": 1, "status": "draf",
+      "id": "N-REN-09", "judul": "Rekap perjalanan", "p": 1, "status": "disetujui",
       "isian": {
         "misi": {
           "sumber": "ingat.misiMenantang",

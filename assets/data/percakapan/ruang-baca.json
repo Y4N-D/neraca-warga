@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.5", "halaman": "ruang-baca", "potongan": [],
   "kartu": [
     {
-      "id": "N-RBH-01", "judul": "Hub Ruang Baca", "p": 0, "status": "draf",
+      "id": "N-RBH-01", "judul": "Hub Ruang Baca", "p": 0, "status": "disetujui",
       "isian": { "n": "progres.ruangBacaDibaca" },
       "langkah": [
         {

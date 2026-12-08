@@ -3,13 +3,13 @@
   "potongan": ["rb1-p0", "rb1-pa", "rb1-pb", "rb1-pc", "rb1-pd", "rb1-tutup", "rb1-kartu"],
   "potonganPanjang": ["rb1-tutup"],
   "penutup": {
-    "kode": "RB-PENUTUP", "status": "draf",
+    "kode": "RB-PENUTUP", "status": "disetujui",
     "isian": { "n": "naskah.bagian" },
     "nara": [{ "teks": "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya." }]
   },
   "kartu": [
     {
-      "id": "N-RB1-01", "judul": "Kapan negara terasa aman?", "p": 0, "status": "draf",
+      "id": "N-RB1-01", "judul": "Kapan negara terasa aman?", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -38,7 +38,7 @@
       "simpan": null, "buka": ["rb1-p0", "rb1-pa"], "lanjut": "N-RB1-02"
     },
     {
-      "id": "N-RB1-02", "judul": "Etika bermedia sosial", "p": 0, "status": "draf",
+      "id": "N-RB1-02", "judul": "Etika bermedia sosial", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -62,7 +62,7 @@
       "simpan": null, "buka": ["rb1-pb"], "lanjut": "N-RB1-03"
     },
     {
-      "id": "N-RB1-03", "judul": "Contoh tindak kekerasan", "p": 0, "status": "draf",
+      "id": "N-RB1-03", "judul": "Contoh tindak kekerasan", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-banyak",
@@ -92,7 +92,7 @@
       "simpan": null, "buka": ["rb1-pc"], "lanjut": "N-RB1-04"
     },
     {
-      "id": "N-RB1-04", "judul": "Dilema sekolah yang jauh", "p": 0, "status": "draf",
+      "id": "N-RB1-04", "judul": "Dilema sekolah yang jauh", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -104,11 +104,11 @@
             },
             {
               "id": "boleh", "label": "Boleh, karena pendidikan adalah hak", "nilai": "belum",
-              "tanggapan": [{ "teks": "Hak atas pendidikan memang penting. Namun, hak itu tidak boleh dipenuhi dengan cara yang membahayakan orang lain." }]
+              "tanggapan": [{ "teks": "Hmm, belum pas. Hak atas pendidikan memang penting. Namun, hak itu tidak boleh dipenuhi dengan cara yang membahayakan orang lain." }]
             },
             {
               "id": "ragu", "label": "Aku masih ragu", "nilai": "pendapat",
-              "tanggapan": [{ "teks": "Wajar ragu, karena ini dilema. Satu hal yang pasti: hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain." }]
+              "tanggapan": [{ "teks": "Wajar ragu, karena ini dilema. Yang pasti, hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain." }]
             }
           ],
           "tanggapanBersama": [{ "teks": "Dilema seperti ini dibahas di LKPD 3." }]
@@ -117,7 +117,7 @@
       "simpan": null, "buka": ["rb1-pd"], "lanjut": "N-RB1-05"
     },
     {
-      "id": "N-RB1-05", "judul": "Hak di hutan lindung", "p": 0, "status": "draf",
+      "id": "N-RB1-05", "judul": "Hak di hutan lindung", "p": 0, "status": "disetujui",
       "isian": { "tebakan2025": "ingat.tebakan2025" },
       "langkah": [
         {
@@ -130,11 +130,11 @@
             },
             {
               "id": "agama", "label": "Hak memeluk agama", "nilai": "belum",
-              "tanggapan": [{ "teks": "Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945." }]
+              "tanggapan": [{ "teks": "Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat. Hak itu dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945." }]
             },
             {
               "id": "berserikat", "label": "Hak berserikat dan berkumpul", "nilai": "belum",
-              "tanggapan": [{ "teks": "Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945." }]
+              "tanggapan": [{ "teks": "Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat. Hak itu dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945." }]
             }
           ],
           "tanggapanBersama": [{ "syarat": "ada:ingat.tebakan2025", "teks": "Di stasiun Amati, kamu menebak {tebakan2025} kasus untuk 2025. Kotak berikut memuat angka sebenarnya.", "cadangan": "Kotak berikut memuat data yang juga ada di stasiun Amati." }]
@@ -143,7 +143,7 @@
       "simpan": null, "buka": ["rb1-tutup"], "lanjut": "N-RB1-06"
     },
     {
-      "id": "N-RB1-06", "judul": "Masalah terdekat", "p": 0, "status": "draf",
+      "id": "N-RB1-06", "judul": "Masalah terdekat", "p": 0, "status": "disetujui",
       "isian": { "judul kartu": "pilihan.label", "n": "pilihan.lkpd" },
       "langkah": [
         {

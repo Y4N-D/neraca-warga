@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.7", "halaman": "uji", "potongan": [],
   "kartu": [
     {
-      "id": "N-UJI-01", "judul": "Pembuka", "p": 0, "status": "draf",
+      "id": "N-UJI-01", "judul": "Pembuka", "p": 0, "status": "disetujui",
       "isian": {
         "misi": {
           "sumber": "ingat.misiMenantang",
@@ -38,7 +38,7 @@
       "simpan": null, "buka": [], "lanjut": "N-UJI-02"
     },
     {
-      "id": "N-UJI-02", "judul": "Tanggapan setiap soal", "p": 0, "status": "draf", "dalam": "nw-kuis",
+      "id": "N-UJI-02", "judul": "Tanggapan setiap soal", "p": 0, "status": "disetujui", "dalam": "nw-kuis",
       "isian": { "opsi": "kuis.opsiKunci" },
       "langkah": [
         {
@@ -62,7 +62,7 @@
       "simpan": null, "buka": [], "lanjut": "N-UJI-03"
     },
     {
-      "id": "N-UJI-03", "judul": "Hasil", "p": 0, "status": "draf",
+      "id": "N-UJI-03", "judul": "Hasil", "p": 0, "status": "disetujui",
       "isian": {
         "misi": {
           "sumber": "ingat.misiMenantang",

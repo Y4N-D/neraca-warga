@@ -1,6 +1,6 @@
 {
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §6.1–§6.3, §4",
-  "keterangan": { "kode": "KUIS-KET", "status": "draf", "teks": "Kuis ini latihan. Post-test resmi mengikuti petunjuk gurumu." },
+  "keterangan": { "kode": "KUIS-KET", "status": "disetujui", "teks": "Kuis ini latihan. Post-test resmi mengikuti petunjuk gurumu." },
   "bobot": { "perButir": 10, "perButirTp": 20 },
   "bagian": {
     "pengantar": { "judul": "Pengantar bahan bacaan", "href": "ruang-baca.html#pengantar" },
@@ -28,7 +28,7 @@
       },
       "kunci": "c",
       "pembahasan": {
-        "kode": "KUIS-PB-01", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-01", "asal": "baru", "status": "disetujui",
         "teks": "Bahan bacaan menegaskan bahwa hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan. Pilihan lain justru merupakan hasil dari hak dan kewajiban yang seimbang.",
         "rujukan": [{ "bagian": "pengantar", "label": "Ruang Baca: pengantar", "href": "ruang-baca.html#pengantar" }]
       }
@@ -44,7 +44,7 @@
       },
       "kunci": "a",
       "pembahasan": {
-        "kode": "KUIS-PB-02", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-02", "asal": "baru", "status": "disetujui",
         "teks": "Kebebasan mengeluarkan pendapat dijamin Pasal 28E, tetapi tidak mutlak. Pasal 28J mewajibkan setiap orang menghormati HAM orang lain. Menghina berarti berekspresi tanpa menghormati hak dan martabat orang lain.",
         "rujukan": [
           { "bagian": "permasalahan", "label": "Ruang Baca bagian 1 (a)", "href": "baca-permasalahan.html#masalah-a" },
@@ -62,7 +62,7 @@
       },
       "kunci": "d",
       "pembahasan": {
-        "kode": "KUIS-PB-03", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-03", "asal": "baru", "status": "disetujui",
         "teks": "Tidak mengenakan helm dan tidak memiliki SIM adalah contoh tidak menaati peraturan lalu lintas. Hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain.",
         "rujukan": [
           { "bagian": "permasalahan", "label": "Ruang Baca bagian 1 (c)", "href": "baca-permasalahan.html#masalah-c" }
@@ -75,7 +75,7 @@
       "opsi": { "a": "Pasal 28A", "b": "Pasal 28J ayat (1)", "c": "Pasal 28E ayat (3)", "d": "Pasal 28I ayat (1)" },
       "kunci": "b",
       "pembahasan": {
-        "kode": "KUIS-PB-04", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-04", "asal": "baru", "status": "disetujui",
         "teks": "Pertanyaannya tentang **kewajiban**. Pasal 28J mengatur kewajiban menghormati HAM orang lain. Pasal 28A dan 28I mengatur hak, sedangkan Pasal 28E ayat (3) justru menjadi alasan siswa itu (kebebasan berpendapat).",
         "rujukan": [
           { "bagian": "ham", "label": "Ruang Baca bagian 3 (Peta Pasal)", "href": "baca-ham.html#peta-pasal" }
@@ -91,7 +91,7 @@
       },
       "kunci": "c",
       "pembahasan": {
-        "kode": "KUIS-PB-05", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-05", "asal": "baru", "status": "disetujui",
         "teks": "Hutan lindung mengatur tata air dan mencegah banjir. Merusaknya merugikan hak atas lingkungan hidup yang baik dan sehat (Pasal 28H ayat (1)).",
         "rujukan": [
           { "bagian": "permasalahan", "label": "Ruang Baca bagian 1 (d)", "href": "baca-permasalahan.html#masalah-d" }
@@ -109,7 +109,7 @@
       },
       "kunci": "a",
       "pembahasan": {
-        "kode": "KUIS-PB-06", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-06", "asal": "baru", "status": "disetujui",
         "teks": "Hak beribadah dengan tenang diimbangi kewajiban menghargai teman yang berbeda agama dengan tidak mengganggu ibadah mereka.",
         "rujukan": [
           { "bagian": "upaya", "label": "Ruang Baca bagian 2 (contoh c)", "href": "baca-upaya.html#contoh-c" }
@@ -127,7 +127,7 @@
       },
       "kunci": "d",
       "pembahasan": {
-        "kode": "KUIS-PB-07", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-07", "asal": "baru", "status": "disetujui",
         "teks": "Upaya yang tepat menghormati hak semua pihak. Hukuman fisik adalah kekerasan, melarang korban melapor mengabaikan hak korban, dan menyebarkan identitas pelaku merendahkan martabat. Kanal pelaporan yang aman dan kampanye bersama guru BK melindungi korban sekaligus membina pelaku.",
         "rujukan": [{ "bagian": "upaya", "label": "Ruang Baca bagian 2", "href": "baca-upaya.html" }]
       }
@@ -138,7 +138,7 @@
       "opsi": { "a": "kejaksaan", "b": "kepolisian", "c": "advokat", "d": "Komisi Yudisial" },
       "kunci": "b",
       "pembahasan": {
-        "kode": "KUIS-PB-08", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-08", "asal": "baru", "status": "disetujui",
         "teks": "Kepolisian bertugas memelihara keamanan dan ketertiban masyarakat. Kejaksaan menangani penuntutan, advokat memberi jasa hukum, dan Komisi Yudisial menjaga perilaku hakim.",
         "rujukan": [
           {
@@ -155,7 +155,7 @@
       },
       "kunci": "a",
       "pembahasan": {
-        "kode": "KUIS-PB-09", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-09", "asal": "baru", "status": "disetujui",
         "teks": "Peradilan Tata Usaha Negara mengadili sengketa antara warga masyarakat dan badan atau pejabat tata usaha negara.",
         "rujukan": [
           {
@@ -175,14 +175,14 @@
       },
       "kunci": "c",
       "pembahasan": {
-        "kode": "KUIS-PB-10", "asal": "baru", "status": "draf",
+        "kode": "KUIS-PB-10", "asal": "baru", "status": "disetujui",
         "teks": "Setiap warga berhak menggunakan fasilitas umum sekaligus berkewajiban merawatnya. Pilihan lain menuntut hak tanpa menunaikan kewajiban.",
         "rujukan": [{ "bagian": "upaya", "label": "Ruang Baca bagian 2", "href": "baca-upaya.html" }]
       }
     }
   ],
   "hasil": {
-    "kode": "KUIS-HASIL", "status": "draf",
+    "kode": "KUIS-HASIL", "status": "disetujui",
     "pesan": [
       { "min": 100, "max": 100, "teks": "Sempurna! Kamu siap membantu teman yang masih bingung." },
       { "min": 70, "max": 90, "teks": "Bagus! Periksa lagi pembahasan soal yang belum tepat." },

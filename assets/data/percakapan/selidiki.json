@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.6", "halaman": "selidiki", "potongan": [],
   "kartu": [
     {
-      "id": "N-SEL-01", "judul": "Kasus kelompokmu", "p": 0, "status": "draf",
+      "id": "N-SEL-01", "judul": "Kasus kelompokmu", "p": 0, "status": "disetujui",
       "isian": {
         "judul kartu": {
           "sumber": "ingat.masalahDekat",

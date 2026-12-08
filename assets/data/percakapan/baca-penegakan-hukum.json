@@ -3,13 +3,13 @@
   "potongan": ["rb4-p1", "rb4-lembaga", "rb4-peradilan", "rb4-siapa", "rb4-tutup"],
   "potonganPanjang": ["rb4-lembaga", "rb4-peradilan"],
   "penutup": {
-    "kode": "RB-PENUTUP", "status": "draf",
+    "kode": "RB-PENUTUP", "status": "disetujui",
     "isian": { "n": "naskah.bagian" },
     "nara": [{ "teks": "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya." }]
   },
   "kartu": [
     {
-      "id": "N-RB4-01", "judul": "Cukupkah ditulis saja?", "p": 0, "status": "draf",
+      "id": "N-RB4-01", "judul": "Cukupkah ditulis saja?", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -21,7 +21,7 @@
             },
             {
               "id": "sudah-cukup", "label": "Sudah cukup", "nilai": "belum",
-              "tanggapan": [{ "teks": "Aturan saja belum cukup bila tidak ditegakkan. Paragraf berikut menjelaskannya." }]
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Aturan saja belum cukup bila tidak ditegakkan. Paragraf berikut menjelaskannya." }]
             },
             {
               "id": "belum-tahu", "label": "Aku belum tahu", "nilai": "pendapat",
@@ -33,7 +33,7 @@
       "simpan": null, "buka": ["rb4-p1"], "lanjut": "N-RB4-02"
     },
     {
-      "id": "N-RB4-02", "judul": "Siapa yang mengadili?", "p": 0, "status": "draf",
+      "id": "N-RB4-02", "judul": "Siapa yang mengadili?", "p": 0, "status": "disetujui",
       "isian": { "pilihan": "pilihan.label" },
       "langkah": [
         {
@@ -62,7 +62,7 @@
       "simpan": null, "buka": ["rb4-lembaga"], "lanjut": "N-RB4-03"
     },
     {
-      "id": "N-RB4-03", "judul": "Kekuasaan kehakiman", "p": 0, "status": "draf",
+      "id": "N-RB4-03", "judul": "Kekuasaan kehakiman", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -86,7 +86,7 @@
       "simpan": null, "buka": ["rb4-peradilan"], "lanjut": "N-RB4-04"
     },
     {
-      "id": "N-RB4-04", "judul": "Cabang peradilan", "p": 0, "status": "draf",
+      "id": "N-RB4-04", "judul": "Cabang peradilan", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -116,7 +116,7 @@
       "simpan": null, "buka": [], "lanjut": "N-RB4-05"
     },
     {
-      "id": "N-RB4-05", "judul": "Peran kita", "p": 0, "status": "draf",
+      "id": "N-RB4-05", "judul": "Peran kita", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",

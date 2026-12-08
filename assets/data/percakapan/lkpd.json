@@ -3,7 +3,7 @@
   "dipakai": ["kasus-1", "kasus-2", "kasus-3", "kasus-4"], "potongan": [],
   "kartu": [
     {
-      "id": "N-LK-01", "judul": "Peran di kelompok", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-01", "judul": "Peran di kelompok", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L0", "saat": "masuk" },
       "isian": { "n": "lkpd.id", "tema": "lkpd.tema" },
       "langkah": [
@@ -34,7 +34,7 @@
       "lanjut": { "lkpd": "L1" }
     },
     {
-      "id": "N-LK-02", "judul": "Setelah membaca kasus", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-02", "judul": "Setelah membaca kasus", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L1", "saat": "sudah-dibaca" },
       "langkah": [
         {
@@ -55,7 +55,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-03", "judul": "Menguji tanggapan awal", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-03", "judul": "Menguji tanggapan awal", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L2", "saat": "masuk" },
       "isian": {
         "daftar chip hak": {
@@ -93,7 +93,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-04", "judul": "Memeriksa L2", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-04", "judul": "Memeriksa L2", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L2", "saat": "lanjut" },
       "isian": { "label isian tambahan": "lkpd.isianTambahanL2", "gema": { "sumber": "lkpd.L2", "ubah": "gema" } },
       "langkah": [
@@ -143,7 +143,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-05", "judul": "Memeriksa L3", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-05", "judul": "Memeriksa L3", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L3", "saat": "lanjut" },
       "isian": { "gema": { "sumber": "lkpd.L3", "ubah": "gema" } },
       "langkah": [
@@ -185,7 +185,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-06", "judul": "Memeriksa L4 (pasal)", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-06", "judul": "Memeriksa L4 (pasal)", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L4", "saat": "lanjut" },
       "isian": { "daftar": { "sumber": "periksa.daftar", "ubah": "daftar" }, "n": "lkpd.jumlahPasal" },
       "langkah": [
@@ -236,7 +236,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-07", "judul": "Memeriksa L5 (dampak)", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-07", "judul": "Memeriksa L5 (dampak)", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L5", "saat": "lanjut" },
       "isian": { "daftar pihak": { "sumber": "periksa.daftarPihak", "ubah": "daftar" } },
       "langkah": [
@@ -278,7 +278,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-08", "judul": "Memeriksa L6 (upaya)", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-08", "judul": "Memeriksa L6 (upaya)", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L6", "saat": "lanjut" },
       "isian": {
         "daftar pihak": { "sumber": "periksa.daftarPihak", "ubah": "daftar" },
@@ -317,7 +317,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-09", "judul": "Judul poster", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-09", "judul": "Judul poster", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L8", "saat": "lanjut" },
       "syarat": "ada:lkpd.judulPoster",
       "isian": { "gema": { "sumber": "lkpd.judulPoster", "ubah": "gema" } },
@@ -343,7 +343,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-10", "judul": "Bagian tersulit", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-10", "judul": "Bagian tersulit", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L9", "saat": "masuk" },
       "langkah": [
         {
@@ -377,7 +377,7 @@
       "simpan": "bagianTersulit", "buka": [], "lanjut": null
     },
     {
-      "id": "N-LK-11", "judul": "Ringkasan", "p": 0, "status": "draf", "dalam": "nw-lkpd",
+      "id": "N-LK-11", "judul": "Ringkasan", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
       "pemicu": { "lkpd": "L10", "saat": "masuk" },
       "langkah": [
         {

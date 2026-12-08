@@ -65,12 +65,12 @@
     }
   ],
   "umpanBalik": {
-    "kode": "HK-UB", "status": "draf", "benar": "Tepat! *{pernyataan}* termasuk **{jawaban}**. {dasar}.",
+    "kode": "HK-UB", "status": "disetujui", "benar": "Tepat! *{pernyataan}* termasuk **{jawaban}**. {dasar}.",
     "belum": "Belum tepat. *{pernyataan}* termasuk **{jawaban}**. {dasar}.",
     "akhir": "Kamu menjawab {benar} dari 14 pernyataan dengan tepat. Lihat neracanya: hak dan kewajiban selalu berpasangan.",
     "kutipanAkhir": { "teks": "Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.", "asal": "modul" }
   },
   "tombolAkhir": {
-    "kode": "HK-TOMBOL", "status": "draf", "mainLagi": "Main lagi", "lanjut": "Lanjut ke Tujuan Belajar"
+    "kode": "HK-TOMBOL", "status": "disetujui", "mainLagi": "Main lagi", "lanjut": "Lanjut ke Tujuan Belajar"
   }
 }

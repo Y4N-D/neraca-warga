@@ -2,13 +2,13 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.5 Bagian 2", "halaman": "baca-upaya", "bagian": 2,
   "potongan": ["rb2-p1a", "rb2-p1b", "rb2-p1c", "rb2-p3", "rb2-contoh", "rb2-p5"],
   "penutup": {
-    "kode": "RB-PENUTUP", "status": "draf",
+    "kode": "RB-PENUTUP", "status": "disetujui",
     "isian": { "n": "naskah.bagian" },
     "nara": [{ "teks": "Bagian {n} selesai! Ketuk *Tandai sudah dibaca*, lalu lanjut ke bagian berikutnya." }]
   },
   "kartu": [
     {
-      "id": "N-RB2-01", "judul": "Apa itu hak?", "p": 0, "status": "draf",
+      "id": "N-RB2-01", "judul": "Apa itu hak?", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -20,7 +20,7 @@
             },
             {
               "id": "beban", "label": "Beban untuk memberikan sesuatu kepada pihak lain", "nilai": "belum",
-              "tanggapan": [{ "teks": "Itu justru pengertian kewajiban. Baca paragraf berikut untuk melihat bedanya." }]
+              "tanggapan": [{ "teks": "Hmm, belum pas. Itu justru pengertian kewajiban. Baca paragraf berikut untuk melihat bedanya." }]
             },
             {
               "id": "hadiah", "label": "Hadiah yang diberikan teman", "nilai": "belum",
@@ -32,7 +32,7 @@
       "simpan": null, "buka": ["rb2-p1a"], "lanjut": "N-RB2-02"
     },
     {
-      "id": "N-RB2-02", "judul": "Siapa yang menghormati hakku?", "p": 0, "status": "draf",
+      "id": "N-RB2-02", "judul": "Siapa yang menghormati hakku?", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -56,7 +56,7 @@
       "simpan": null, "buka": ["rb2-p1b"], "lanjut": "N-RB2-03"
     },
     {
-      "id": "N-RB2-03", "judul": "Hak tanpa batas?", "p": 0, "status": "draf",
+      "id": "N-RB2-03", "judul": "Hak tanpa batas?", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -80,7 +80,7 @@
       "simpan": null, "buka": ["rb2-p1c"], "lanjut": "N-RB2-04"
     },
     {
-      "id": "N-RB2-04", "judul": "Hak dan kewajibanku sebagai pelajar", "p": 0, "status": "draf",
+      "id": "N-RB2-04", "judul": "Hak dan kewajibanku sebagai pelajar", "p": 0, "status": "disetujui",
       "isian": {
         "gema hak": { "sumber": "jawaban.hak", "ubah": "gema" },
         "gema kewajiban": { "sumber": "jawaban.kewajiban", "ubah": "gema" }
@@ -116,7 +116,7 @@
       "simpan": "jawabanPelajar", "buka": [], "lanjut": "N-RB2-05"
     },
     {
-      "id": "N-RB2-05", "judul": "Pasangan hak hidup sehat", "p": 0, "status": "draf",
+      "id": "N-RB2-05", "judul": "Pasangan hak hidup sehat", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -143,11 +143,14 @@
       "simpan": null, "buka": [], "lanjut": "N-RB2-06"
     },
     {
-      "id": "N-RB2-06", "judul": "Kewajiban terhadap jalan", "p": 0, "status": "draf",
+      "id": "N-RB2-06", "judul": "Kewajiban terhadap jalan", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-banyak",
-          "nara": [{ "teks": "Pemerintah membangun jalan untuk warga. Apa kewajiban kita? Pilih semua yang tepat." }],
+          "nara": [
+            { "teks": "Pemerintah membangun jalan untuk warga. Apa kewajiban kita?" },
+            { "teks": "Pilih semua yang tepat.", "gaya": "keterangan" }
+          ],
           "pilihan": [
             { "id": "merawat", "label": "Merawatnya", "tepat": true },
             { "id": "pajak", "label": "Membayar pajak", "tepat": true },

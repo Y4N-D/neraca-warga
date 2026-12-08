@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.9", "halaman": "berkarya", "potongan": [],
   "kartu": [
     {
-      "id": "N-BRK-01", "judul": "Bentuk karya", "p": 1, "status": "draf",
+      "id": "N-BRK-01", "judul": "Bentuk karya", "p": 1, "status": "disetujui",
       "isian": {
         "bentuk": {
           "sumber": "ingat.ideKampanye",
@@ -42,7 +42,7 @@
       "simpan": "berkarya.bentuk", "buka": [], "lanjut": "N-BRK-02"
     },
     {
-      "id": "N-BRK-02", "judul": "Data pendukung", "p": 1, "status": "draf",
+      "id": "N-BRK-02", "judul": "Data pendukung", "p": 1, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -66,11 +66,14 @@
       "simpan": null, "buka": [], "lanjut": "N-BRK-03"
     },
     {
-      "id": "N-BRK-03", "judul": "Pasal pendukung", "p": 1, "status": "draf",
+      "id": "N-BRK-03", "judul": "Pasal pendukung", "p": 1, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-banyak",
-          "nara": [{ "teks": "Pasal mana yang ingin kamu cantumkan? Boleh lebih dari satu." }],
+          "nara": [
+            { "teks": "Pasal mana yang ingin kamu cantumkan?" },
+            { "teks": "Boleh lebih dari satu.", "gaya": "keterangan" }
+          ],
           "pilihan": [
             { "id": "28B", "label": "Pasal 28B (BD-4)" },
             { "id": "28G", "label": "Pasal 28G (BD-5)" },
@@ -99,7 +102,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-BRK-04", "judul": "Penutup perjalanan", "p": 1, "status": "draf",
+      "id": "N-BRK-04", "judul": "Penutup perjalanan", "p": 1, "status": "disetujui",
       "pemicu": { "ceklis": "lengkap" },
       "langkah": [
         {

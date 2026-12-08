@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.4", "halaman": "amati", "potongan": ["amt-pisa"],
   "kartu": [
     {
-      "id": "N-AMT-01", "judul": "Tebak kasus 2025", "p": 0, "status": "draf",
+      "id": "N-AMT-01", "judul": "Tebak kasus 2025", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-geser", "komponen": "nw-grafik-tebak",
@@ -27,7 +27,7 @@
       "simpan": "tebakan2025", "buka": [], "lanjut": "N-AMT-02"
     },
     {
-      "id": "N-AMT-02", "judul": "Kenaikan paling tajam", "p": 0, "status": "draf",
+      "id": "N-AMT-02", "judul": "Kenaikan paling tajam", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -35,15 +35,15 @@
           "pilihan": [
             {
               "id": "2021", "label": "2021", "nilai": "belum",
-              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024. Jumlahnya naik dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
             },
             {
               "id": "2022", "label": "2022", "nilai": "belum",
-              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024. Jumlahnya naik dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
             },
             {
               "id": "2023", "label": "2023", "nilai": "belum",
-              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024. Jumlahnya naik dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
             },
             {
               "id": "2024", "label": "2024", "nilai": "tepat",
@@ -51,7 +51,7 @@
             },
             {
               "id": "2025", "label": "2025", "nilai": "belum",
-              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
+              "tanggapan": [{ "teks": "Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024. Jumlahnya naik dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat." }]
             }
           ]
         }
@@ -59,7 +59,7 @@
       "simpan": null, "buka": [], "lanjut": "N-AMT-03"
     },
     {
-      "id": "N-AMT-03", "judul": "Mengapa naik?", "p": 1, "status": "draf",
+      "id": "N-AMT-03", "judul": "Mengapa naik?", "p": 1, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -84,7 +84,7 @@
       "simpan": null, "buka": [], "lanjut": "N-AMT-04"
     },
     {
-      "id": "N-AMT-04", "judul": "Tebakan sebelum video", "p": 0, "status": "draf",
+      "id": "N-AMT-04", "judul": "Tebakan sebelum video", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -115,7 +115,7 @@
       "simpan": "halaman.tebakanVideo", "buka": [], "lanjut": "N-AMT-05"
     },
     {
-      "id": "N-AMT-05", "judul": "Setelah video", "p": 0, "status": "draf",
+      "id": "N-AMT-05", "judul": "Setelah video", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -146,7 +146,7 @@
       "simpan": null, "buka": [], "lanjut": "N-AMT-06"
     },
     {
-      "id": "N-AMT-06", "judul": "Ide kampanye", "p": 0, "status": "draf",
+      "id": "N-AMT-06", "judul": "Ide kampanye", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -175,14 +175,15 @@
       "simpan": "ideKampanye", "buka": [], "lanjut": "N-AMT-07"
     },
     {
-      "id": "N-AMT-07", "judul": "Tanggapan awal: hak", "p": 0, "status": "draf",
+      "id": "N-AMT-07", "judul": "Tanggapan awal: hak", "p": 0, "status": "disetujui",
       "isian": { "gema pilihan": { "sumber": "jawaban", "ubah": "daftar" } },
       "langkah": [
         {
           "jenis": "tanya-banyak",
           "nara": [
             { "teks": "Sekarang giliran tanggapanmu. Tidak ada jawaban benar atau salah di sini." },
-            { "teks": "Menurutmu, hak siapa yang terganggu ketika kekerasan terjadi di sekolah? Pilih hak yang terganggu. Boleh lebih dari satu." }
+            { "teks": "Menurutmu, hak siapa yang terganggu ketika kekerasan terjadi di sekolah?" },
+            { "teks": "Pilih hak yang terganggu. Boleh lebih dari satu.", "gaya": "keterangan" }
           ],
           "pilihan": [
             { "id": "rasa-aman", "label": "Hak atas rasa aman" },
@@ -202,7 +203,7 @@
       "simpan": "tanggapanAwal.hak", "buka": [], "lanjut": "N-AMT-08"
     },
     {
-      "id": "N-AMT-08", "judul": "Tanggapan awal: kewajiban", "p": 0, "status": "draf",
+      "id": "N-AMT-08", "judul": "Tanggapan awal: kewajiban", "p": 0, "status": "disetujui",
       "isian": { "gema pilihan": { "sumber": "jawaban", "ubah": "daftar" } },
       "langkah": [
         {
@@ -226,7 +227,7 @@
       "simpan": "tanggapanAwal.kewajiban", "buka": [], "lanjut": "N-AMT-09"
     },
     {
-      "id": "N-AMT-09", "judul": "Tanggapan awal: tulisanmu", "p": 0, "status": "draf",
+      "id": "N-AMT-09", "judul": "Tanggapan awal: tulisanmu", "p": 0, "status": "disetujui",
       "isian": { "gema": { "sumber": "jawaban", "ubah": "gema" } },
       "langkah": [
         {
@@ -239,7 +240,7 @@
       "simpan": "tanggapanAwal.teks", "buka": [], "lanjut": "N-AMT-10"
     },
     {
-      "id": "N-AMT-10", "judul": "Tebak bentuk perundungan", "p": 1, "status": "draf",
+      "id": "N-AMT-10", "judul": "Tebak bentuk perundungan", "p": 1, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -251,7 +252,7 @@
             },
             {
               "id": "dipukul", "label": "Dipukul dan didorong", "nilai": "belum",
-              "tanggapan": [{ "teks": "Banyak yang menduga begitu. Dipukul dan didorong 15%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%." }]
+              "tanggapan": [{ "teks": "Hmm, belum pas. Banyak yang menduga begitu. Dipukul dan didorong 15%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%." }]
             },
             {
               "id": "diancam", "label": "Diancam", "nilai": "belum",
@@ -267,7 +268,7 @@
       "simpan": null, "buka": ["amt-pisa"], "lanjut": "N-AMT-11"
     },
     {
-      "id": "N-AMT-11", "judul": "Membaca proporsi", "p": 1, "status": "draf",
+      "id": "N-AMT-11", "judul": "Membaca proporsi", "p": 1, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",
@@ -280,7 +281,7 @@
             },
             {
               "id": "siswa", "label": "20% siswa pernah dihina atau diolok-olok", "nilai": "belum",
-              "tanggapan": [{ "teks": "Ini memang mudah terkecoh. Coba jumlahkan ketujuh angkanya: hasilnya 100%." }]
+              "tanggapan": [{ "teks": "Neracaku miring sedikit. Ini memang mudah terkecoh. Coba jumlahkan ketujuh angkanya: hasilnya 100%." }]
             }
           ],
           "tanggapanBersama": [{ "teks": "Ketujuh angka berjumlah 100% sehingga menunjukkan proporsi antarbentuk perundungan, bukan persentase peserta didik yang mengalami setiap bentuk perundungan.", "asal": "modul", "gaya": "kutipan" }]
@@ -289,7 +290,7 @@
       "simpan": null, "buka": [], "lanjut": "N-AMT-12"
     },
     {
-      "id": "N-AMT-12", "judul": "Penutup stasiun", "p": 0, "status": "draf",
+      "id": "N-AMT-12", "judul": "Penutup stasiun", "p": 0, "status": "disetujui",
       "langkah": [
         {
           "jenis": "tanya-pilih",

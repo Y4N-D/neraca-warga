@@ -2,7 +2,7 @@
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §15.2", "halaman": "beranda", "potongan": [],
   "kartu": [
     {
-      "id": "N-BER-01", "judul": "Sapaan pertama", "p": 0, "status": "draf",
+      "id": "N-BER-01", "judul": "Sapaan pertama", "p": 0, "status": "disetujui",
       "pemicu": { "progres": "kosong" },
       "langkah": [
         {
@@ -19,7 +19,7 @@
             {
               "id": "seimbang", "label": "Neracanya tetap seimbang", "nilai": "belum",
               "tanggapan": [
-                { "teks": "Coba lihat aku." },
+                { "teks": "Hmm, belum pas. Coba lihat aku." },
                 { "aksi": "miring" },
                 { "teks": "Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu: keduanya harus diisi agar seimbang." }
               ]
@@ -39,7 +39,7 @@
       "simpan": null, "buka": [], "lanjut": null
     },
     {
-      "id": "N-BER-02", "judul": "Kunjungan kembali", "p": 1, "status": "draf",
+      "id": "N-BER-02", "judul": "Kunjungan kembali", "p": 1, "status": "disetujui",
       "pemicu": { "progres": "ada" },
       "isian": { "stasiunTerakhir": "progres.stasiunTerakhir" },
       "langkah": [

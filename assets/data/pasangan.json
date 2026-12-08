@@ -1,6 +1,6 @@
 {
   "versi": 1, "sumber": "02-SPESIFIKASI-KONTEN §4.2",
-  "petunjuk": { "kode": "PS-PETUNJUK", "status": "draf", "teks": "Ketuk satu **hak**, lalu ketuk **kewajiban** yang menyeimbangkannya. Jika pasangannya tepat, neraca tetap seimbang." },
+  "petunjuk": { "kode": "PS-PETUNJUK", "status": "disetujui", "teks": "Ketuk satu **hak**, lalu ketuk **kewajiban** yang menyeimbangkannya. Jika pasangannya tepat, neraca tetap seimbang." },
   "pasangan": [
     {
       "id": "PS-1", "asal": "modul", "hak": "Hak untuk hidup sehat",
@@ -29,7 +29,7 @@
     { "id": "PS-7", "asal": "adaptasi", "hak": "Hak menggunakan fasilitas umum", "kewajiban": "Merawat fasilitas umum" }
   ],
   "umpanBalik": {
-    "kode": "PS-UB", "status": "draf", "tepat": "Seimbang!", "belum": "Neracanya miring. Coba pasangan lain.",
+    "kode": "PS-UB", "status": "disetujui", "tepat": "Seimbang!", "belum": "Neracanya miring. Coba pasangan lain.",
     "batasKeliru": 2, "petunjuk": "Pikirkan: apa yang harus kamu lakukan agar hak itu tetap terjaga?",
     "selesai": "Semua pasangan seimbang. Begitulah seharusnya hak dan kewajiban dijalankan."
   }

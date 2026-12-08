@@ -69,6 +69,23 @@ Buku Siswa yang dimaksud adalah Prahara, Y. D., Khoiriyaningsih, & Afriansyah, A
 
 **Ingatan.** Pola kalimatnya: `Di stasiun {nama}, kamu {tindakan}: {nilai}.` Variabel yang boleh diingat tercantum di §15.1.
 
+### 0.5 Status keputusan YAN
+
+Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap butir dicatat di `docs/laporan/verifikasi-konten.md` dan di medan `status` berkas JSON.
+
+- **8 Desember 2026.** YAN menyetujui semua butir `[DRAF]` dan `[VERIFIKASI-PASAL]` di dokumen ini, termasuk seluruh naskah Nara §15 dan rambu jawaban LKPD §5.11. Tidak ada butir yang dihapus. Semua pasal di rambu tertulis di modul, jadi tidak ada rujukan pasal baru.
+- **Teks HTML berkode H-** (H-UMUM-01, H-UMUM-02, H-MUL-01 s.d. H-MUL-03, H-AMT-01 s.d. H-AMT-03, H-RB-01 s.d. H-RB-03, H-SEL-01, H-UJI-01, H-REN-01, H-REN-02, H-BRK-01) disetujui sesuai teks di bagian masing-masing. Jalur A menyalinnya ke HTML apa adanya.
+- **Perapian gaya.** Delapan belas kartu naskah dirapikan menurut §0.4 dengan persetujuan YAN, tanpa mengubah makna dan tanpa menyentuh kutipan `[MODUL]`: N-BER-01, N-MUL-03, N-MUL-08, N-AMT-02, N-AMT-07, N-AMT-10, N-AMT-11, N-RB1-04, N-RB1-05, N-RB2-01, N-RB2-06, N-RB3-02, N-RB3-03, N-RB3-04, N-RB3-06, N-RB3-07, N-RB4-01, N-BRK-03. Teks di §15 sudah teks barunya.
+- **Isian YAN.** Semuanya teks HTML yang dipasang Jalur A:
+
+| Kode | Bagian | Keputusan YAN |
+| --- | --- | --- |
+| YAN-01 | §3.3 · `amati.html` | Belum diputuskan. Ringkasan isi video menunggu YAN |
+| YAN-02 | §15.4 · `amati.html` | Ditunda: video diputar utuh dulu. Titik jeda serta kartu N-AMT-04a dan N-AMT-04b belum dibuat |
+| YAN-03 | §1.9 · `tentang.html` | Tampilkan NIM **2414041001** dan **Universitas Pendidikan Ganesha** |
+| YAN-04 | §1.9 · `tentang.html` | Dikosongkan; baris dosen tidak ditampilkan |
+| YAN-05 | §1.1 · `tentang.html` | Dikosongkan seperti di modul (SMP ………) |
+
 ---
 
 ## 1. Identitas dan komponen inti (untuk `tentang.html` dan Mode Guru)
@@ -77,7 +94,7 @@ Buku Siswa yang dimaksud adalah Prahara, Y. D., Khoiriyaningsih, & Afriansyah, A
 
 | Butir | Isi |
 | --- | --- |
-| Nama Sekolah | SMP ……… (dikosongkan; lihat PRD K-04) |
+| Nama Sekolah | SMP ……… (dikosongkan; lihat PRD K-04; keputusan YAN-05, 8 Des 2026) |
 | Nama Penyusun | I Wayan Gede Griyawana |
 | Mata Pelajaran | Pendidikan Pancasila |
 | Materi | Tantangan Pemenuhan Hak dan Kewajiban Warga Negara |
@@ -143,7 +160,8 @@ Melalui pembelajaran tentang tantangan pemenuhan hak dan kewajiban warga negara,
 ### 1.9 Pengembang dan kredit (untuk `tentang.html`)
 
 - Penyusun modul dan pengembang media: **I Wayan Gede Griyawana**, mahasiswa S1 Pendidikan Pancasila dan Kewarganegaraan. NIM dan nama perguruan tinggi tampil setelah dikonfirmasi (PRD K-05).
-- Dosen pengampu/pembimbing: `[DIISI-YAN]` (opsional).
+- NIM dan perguruan tinggi (YAN-03, dikonfirmasi 8 Des 2026): **NIM 2414041001**, **Universitas Pendidikan Ganesha**.
+- Dosen pengampu/pembimbing: dikosongkan (YAN-04, 8 Des 2026). Baris ini tidak tampil di `tentang.html`.
 - Lisensi aset: lihat PRD K-10.
 
 ---
@@ -274,7 +292,7 @@ Tautan kecil: *Lihat rumusan resmi tujuan pembelajaran* → `tentang.html#tujuan
 - Sematan: `https://www.youtube-nocookie.com/embed/uG8lYTLmUBk`
 - Fasad `[DRAF]`: "Ketuk untuk memutar video (memerlukan internet; video dimuat dari YouTube)."
 - Pesan luring `[DRAF]`: "Video tidak bisa diputar karena kamu sedang luring. Baca ringkasannya di bawah."
-- **Ringkasan isi video** `[DIISI-YAN]`: 3–5 kalimat. Ringkasan ini wajib ada untuk aksesibilitas dan mode luring.
+- **Ringkasan isi video** `[DIISI-YAN]`: 3–5 kalimat. Ringkasan ini wajib ada untuk aksesibilitas dan mode luring. **Belum diputuskan** (YAN-01, 8 Des 2026); Jalur A tetap memakai penanda `TODO-YAN` sampai YAN mengisinya.
 
 ### 3.4 Gambar Buku Siswa `[ADAPTASI]`
 
@@ -320,7 +338,7 @@ Pengantar: "Tidak ada jawaban benar atau salah di sini. Tanggapanmu akan kamu uj
 | 1. Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia | `baca-permasalahan.html` | 4 menit |
 | 2. Upaya Menghormati Hak dan Kewajiban Warga Negara | `baca-upaya.html` | 4 menit |
 | 3. Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia | `baca-ham.html` | 6 menit |
-| 4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban | `baca-penegakan-hukum.html` | 5 menit |
+| 4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara | `baca-penegakan-hukum.html` | 5 menit |
 
 ### 4.0 Pengantar bahan bacaan `[MODUL]` (tampil di hub)
 
@@ -383,7 +401,9 @@ Petunjuk `[DRAF]`: "Ketuk satu **hak**, lalu ketuk **kewajiban** yang menyeimban
 | PS-4 | Hak menikmati kehidupan yang tertib dan aman | Menaati peraturan dan hukum yang berlaku |
 | PS-5 | Hak untuk dihargai oleh teman | Menghargai dan menolong teman yang membutuhkan |
 | PS-6 | Hak memperoleh kasih sayang orang tua dan keluarga | Patuh, taat, dan membantu orang tua di rumah |
-| PS-7 | Hak menggunakan fasilitas umum | Merawat fasilitas umum |
+| PS-7 `[ADAPTASI]` | Hak menggunakan fasilitas umum | Merawat fasilitas umum |
+
+PS-7 disusun dari kalimat modul "Setiap warga negara berhak menggunakan fasilitas umum tersebut dan berkewajiban merawatnya", sehingga bertanda `[ADAPTASI]`, bukan kutipan persis.
 
 Umpan balik `[DRAF]`: tepat → "Seimbang!"; belum tepat → "Neracanya miring. Coba pasangan lain." Setelah 2 kali keliru pada hak yang sama, beri petunjuk "Pikirkan: apa yang harus kamu lakukan agar hak itu tetap terjaga?" Selesai → "Semua pasangan seimbang. Begitulah seharusnya hak dan kewajiban dijalankan."
 
@@ -435,7 +455,7 @@ Total entri `pasal.json`: **17**.
 
 Upaya pemenuhan hak dan kewajiban penting dilakukan untuk menciptakan stabilitas keamanan dalam kehidupan bermasyarakat, berbangsa, dan bernegara. Penegakan hukum demi mewujudkan keseimbangan hak dan kewajiban warga negara memerlukan lembaga dan aparat penegak hukum serta lembaga peradilan.
 
-**a. Lembaga dan aparat penegak hukum** (`lembaga.json`)
+**a. Lembaga dan aparat penegak hukum** (teks bacaan di `baca-penegakan-hukum.html`)
 
 | ID | Lembaga/Aparat | Peran dalam penegakan hukum `[MODUL]` |
 | --- | --- | --- |
@@ -621,7 +641,7 @@ Label kolom jawaban: (1) Hak yang dituntut, hak yang terganggu, kewajiban yang d
 | --- | --- | --- | --- |
 | L0 | Kenali kelompok | Kelompok, kelas, nama anggota dan perannya (hanya untuk cetak, **tidak disimpan**) | Kolom jawaban modul |
 | L1 | Baca kasus | Teks kasus + tombol *Sudah dibaca* | §5.5 |
-| L2 | Pertanyaan 1a: Hak yang terganggu | Teks; untuk LKPD 3 dan 4 ada isian tambahan "Hak yang ingin dipenuhi/dituntut" | Pertanyaan 1 |
+| L2 | Pertanyaan 1a: Hak yang terganggu | Teks; LKPD 3 punya isian tambahan "Hak yang ingin dipenuhi siswa dan orang tua" dan LKPD 4 punya isian tambahan "Hak yang dituntut warga pembuka lahan" (label `[ADAPTASI]`) | Pertanyaan 1 |
 | L3 | Pertanyaan 1b: Kewajiban yang diabaikan | Teks | Pertanyaan 1 |
 | L4 | Pertanyaan 1c: Pasal UUD NRI Tahun 1945 | Pemilih pasal (*chip* dari `pasal.json`) + alasan singkat per pasal | Pertanyaan 1 |
 | L5 | Pertanyaan 2: Dampak | Satu kolom per pihak (§5.4) | Pertanyaan 2 |
@@ -804,7 +824,7 @@ Keterangan `[DRAF]`: "Jawabanmu hanya tersimpan di perangkat ini. Salin atau tun
 
 **Tugas produk kampanye antiperundungan** (bagian asesmen sumatif Bab 2). Pilih bentuk karya sesuai minatmu: **poster**, **pamflet atau tulisan**, atau **video pendek**. Cantumkan data atau fakta serta pasal UUD NRI Tahun 1945 yang relevan. Acuan: kegiatan "Ayo, Berkreasi" Buku Siswa hlm. 58-59. Dikumpulkan pada pertemuan berikutnya.
 
-### 8.2 Kriteria penilaian `[MODUL]` (rubrik produk, nilai = jumlah skor : 16 × 100)
+### 8.2 Kriteria penilaian `[MODUL]` (rubrik produk; rumus `[ADAPTASI]`: nilai = jumlah skor : 16 × 100)
 
 | Indikator | 4 (Sangat Baik) | 3 (Baik) | 2 (Cukup) | 1 (Perlu Bimbingan) |
 | --- | --- | --- | --- | --- |
@@ -817,14 +837,16 @@ Keterangan `[DRAF]`: "Jawabanmu hanya tersimpan di perangkat ini. Salin atau tun
 
 | ID | Teks yang disalin | Asal |
 | --- | --- | --- |
-| BD-1 | Jumlah kasus kekerasan di satuan pendidikan naik dari 91 kasus (2020) menjadi 641 kasus (2025). Sumber: JPPI dalam detikEdu (2025). | §3.2 `[MODUL]` |
-| BD-2 | Bentuk perundungan terbanyak menurut riset PISA 2018: dihina atau diolok-olok (20%) dan barang dicuri dan dirusak (20%). Sumber: OECD/Kompas (2019) dalam Prahara dkk. (2023). | §3.6 `[MODUL]` |
+| BD-1 | Jumlah kasus kekerasan di satuan pendidikan naik dari 91 kasus (2020) menjadi 641 kasus (2025). Sumber: JPPI dalam detikEdu (2025). | disusun dari §3.2 `[MODUL]`, bukan kutipan persis |
+| BD-2 | Bentuk perundungan terbanyak menurut riset PISA 2018: dihina atau diolok-olok (20%) dan barang dicuri dan dirusak (20%). Sumber: OECD/Kompas (2019) dalam Prahara dkk. (2023). | disusun dari §3.6 `[MODUL]`, bukan kutipan persis |
 | BD-3 | Perundungan merupakan tindakan tidak terpuji dan termasuk pelanggaran hak asasi manusia. | §4.1 `[MODUL]` |
-| BD-4 | Pasal 28B: hak anak atas kelangsungan hidup, tumbuh, dan berkembang serta perlindungan dari kekerasan dan diskriminasi. | §4.3 `[MODUL]` |
-| BD-5 | Pasal 28G: hak atas perlindungan diri pribadi, kehormatan, martabat, dan rasa aman; hak bebas dari perlakuan yang merendahkan martabat manusia. | §4.3 `[MODUL]` |
+| BD-4 | Pasal 28B: hak anak atas kelangsungan hidup, tumbuh, dan berkembang serta perlindungan dari kekerasan dan diskriminasi. | disusun dari §4.3 `[MODUL]`, bukan kutipan persis |
+| BD-5 | Pasal 28G: hak atas perlindungan diri pribadi, kehormatan, martabat, dan rasa aman; hak bebas dari perlakuan yang merendahkan martabat manusia. | disusun dari §4.3 `[MODUL]`, bukan kutipan persis |
 | BD-6 | Pasal 28J: kewajiban menghormati HAM orang lain dan tunduk pada pembatasan yang ditetapkan dengan undang-undang. | §4.3 `[MODUL]` |
 
 Catatan tampilan BD-2 `[MODUL]`: proporsi antarbentuk perundungan, bukan persentase siswa.
+
+BD-1, BD-2, BD-4, dan BD-5 disusun dari teks modul, bukan kutipan persis. Di HTML, keempatnya tidak diberi `data-asal="modul"`. BD-3 dan BD-6 adalah kutipan persis.
 
 ### 8.4 Ceklis rencana karya `[DRAF]`
 
@@ -869,7 +891,7 @@ Catatan sumber `[MODUL]`: Sebagian pengertian diadaptasi dari Glosarium dan urai
 
 ## 10. Mode Guru (`guru.html`, `guru-penilaian.html`)
 
-### 10.1 Alur 120 menit (`alur-guru.json`): durasi dan urutan `[MODUL]`, ringkasan kegiatan `[ADAPTASI]`
+### 10.1 Alur 120 menit (`alur-guru.json`): durasi dan urutan `[MODUL]`, nama segmen dan ringkasan kegiatan `[ADAPTASI]`
 
 | Segmen | Durasi | Kegiatan inti | Prinsip |
 | --- | --- | --- | --- |
@@ -929,7 +951,7 @@ Nilai keterampilan = (jumlah skor perolehan : 16) × 100. Indikator 1 dan 2 menj
 | 66–85 | Sudah mencapai | Tidak perlu remedial |
 | 86–100 | Sudah mencapai | Pengayaan atau tantangan lebih |
 
-Batas interval dapat disesuaikan dengan kebijakan satuan pendidikan. Pengayaan diberikan setelah peserta didik mencapai KKTP pada kedua TP.
+Catatan interval `[ADAPTASI]`: Batas interval dapat disesuaikan dengan kebijakan satuan pendidikan. Pengayaan diberikan setelah peserta didik mencapai KKTP pada kedua TP.
 
 **Contoh hitungan** `[DRAF]` (dipakai juga sebagai kasus uji otomatis, lihat 06 §4.8 UJ-T3):
 
@@ -1069,7 +1091,7 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 
 ## 15. Naskah percakapan Nara `[DRAF]`
 
-Seluruh ucapan Nara berstatus `[DRAF]`, kecuali kalimat yang ditandai `[MODUL]` atau `[ADAPTASI]`. Kutipan modul ditulis *miring* dan wajib sama persis. Agen tidak boleh menambah, mengurangi, atau mengganti ucapan Nara tanpa izin YAN.
+Seluruh ucapan Nara berasal `[DRAF]`, kecuali kalimat yang ditandai `[MODUL]` atau `[ADAPTASI]`. Kutipan modul ditulis *miring* dan wajib sama persis. Seluruh kartu disetujui YAN pada 8 Desember 2026 (§0.5). Agen tidak boleh menambah, mengurangi, atau mengganti ucapan Nara tanpa izin YAN.
 
 ### 15.0 Cara membaca naskah
 
@@ -1114,7 +1136,7 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Neracanya jadi miring | tepat | Tepat! Aku akan miring. Hak dan kewajiban juga begitu: kalau hanya hak yang dituntut, keadaannya tidak seimbang. |
-| Neracanya tetap seimbang | belum | Coba lihat aku. *(lengan miring)* Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu: keduanya harus diisi agar seimbang. |
+| Neracanya tetap seimbang | belum | Hmm, belum pas. Coba lihat aku. *(lengan miring)* Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu: keduanya harus diisi agar seimbang. |
 | Aku belum tahu | pendapat | Tidak apa-apa. Lihat aku. *(lengan miring)* Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu. |
 
 - **Tanggapan bersama:** "Di Neraca Warga, kita belajar menjaga keduanya tetap seimbang. Kalau siap, ketuk *Mulai Belajar*."
@@ -1163,8 +1185,8 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Seimbang | tepat | Tepat! Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. Hak dan kewajiban selalu berpasangan. |
-| Miring ke hak | belum | Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. |
-| Miring ke kewajiban | belum | Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. |
+| Miring ke hak | belum | Hmm, belum pas. Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. |
+| Miring ke kewajiban | belum | Hmm, belum pas. Coba lihat lagi: kedua piringan sama berat. Ada 6 hak, 6 kewajiban, dan 2 yang termasuk keduanya. |
 
 - **Tanggapan bersama:** *Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.* `[MODUL]`
 - Tombol setelahnya: *Main lagi* · *Lanjut*.
@@ -1233,7 +1255,7 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 #### N-MUL-08 · Pemantik 3 · P0
 
 - **Jenis:** tanya-banyak. Pilihan: Diri sendiri · Teman · Guru · Orang tua · Pemerintah · Aparat penegak hukum.
-- **Nara:** "Siapa saja yang berperan agar hak setiap warga negara dapat terpenuhi?" `[MODUL]` "Boleh pilih lebih dari satu."
+- **Nara:** "Siapa saja yang berperan agar hak setiap warga negara dapat terpenuhi?" `[MODUL]` Keterangan kecil: *Boleh pilih lebih dari satu.*
 
 | Urutan | Jika | Tanggapan Nara |
 | --- | --- | --- |
@@ -1273,7 +1295,7 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | 2024 | tepat | Kamu jeli! Dari 285 kasus pada 2023 menjadi 573 kasus pada 2024, sekitar dua kali lipat. |
-| Pilihan lain | belum | Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024: dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat. |
+| Pilihan lain | belum | Belum tepat. Coba bandingkan tinggi batangnya. Kenaikan paling tajam terjadi pada 2024. Jumlahnya naik dari 285 kasus menjadi 573 kasus, sekitar dua kali lipat. |
 
 - **Lanjut:** N-AMT-03.
 
@@ -1300,7 +1322,7 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 - **Tanggapan** (sama untuk semua pilihan, karena dibahas di N-AMT-05): "Aku simpan tebakanmu. Tonton videonya, lalu kita cek bersama." Pose *berpikir*.
 - **Simpan:** memori halaman saja (`tebakanVideo`).
 - **Luring:** Nara berkata "Videonya tidak bisa diputar karena kamu sedang luring. Baca ringkasannya di bawah, lalu jawab pertanyaanku."
-- **Titik jeda video (P2, bila YAN mengisi PRD K-12):** kartu N-AMT-04a dan N-AMT-04b `[DIISI-YAN]`, masing-masing satu pertanyaan pilihan beserta tanggapan, tampil di titik jeda yang ditentukan YAN. Tanpa isian YAN, video diputar utuh.
+- **Titik jeda video (P2, bila YAN mengisi PRD K-12):** kartu N-AMT-04a dan N-AMT-04b `[DIISI-YAN]`, masing-masing satu pertanyaan pilihan beserta tanggapan, tampil di titik jeda yang ditentukan YAN. Tanpa isian YAN, video diputar utuh. **Keputusan YAN-02 (8 Des 2026):** ditunda; video diputar utuh dulu, dan kedua kartu belum dibuat.
 - **Lanjut:** tombol *Aku sudah menonton* atau *Aku sudah membaca ringkasannya*, lalu N-AMT-05.
 
 #### N-AMT-05 · Setelah video · P0
@@ -1338,7 +1360,7 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 
 - **Letak:** Tanggapan awal (§3.5), *fieldset* A.
 - **Jenis:** tanya-banyak (*chip* §3.5 A).
-- **Nara:** "Sekarang giliran tanggapanmu. Tidak ada jawaban benar atau salah di sini." Lalu: "Menurutmu, hak siapa yang terganggu ketika kekerasan terjadi di sekolah? Pilih hak yang terganggu. Boleh lebih dari satu."
+- **Nara:** "Sekarang giliran tanggapanmu. Tidak ada jawaban benar atau salah di sini." Lalu: "Menurutmu, hak siapa yang terganggu ketika kekerasan terjadi di sekolah?" Keterangan kecil: *Pilih hak yang terganggu. Boleh lebih dari satu.*
 - **Tanggapan:** "Kamu memilih: {gema pilihan}. Pilihanmu akan kamu uji lagi saat menyelidiki kasus." (pendapat)
 - **Simpan:** `tanggapanAwal` (hak) · **Lanjut:** N-AMT-08.
 
@@ -1365,7 +1387,7 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Dihina atau diolok-olok | tepat | Tepat! Dihina atau diolok-olok 20%, sama besar dengan barang dicuri dan dirusak. |
-| Dipukul dan didorong | belum | Banyak yang menduga begitu. Dipukul dan didorong 15%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%. |
+| Dipukul dan didorong | belum | Hmm, belum pas. Banyak yang menduga begitu. Dipukul dan didorong 15%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%. |
 | Diancam | belum | Belum tepat. Diancam justru yang terkecil, 6%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%. |
 | Dikucilkan | belum | Belum tepat. Dikucilkan 13%. Yang terbesar adalah dihina atau diolok-olok serta barang dicuri dan dirusak, masing-masing 20%. |
 
@@ -1379,7 +1401,7 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Dari semua bentuk perundungan yang tercatat, 20% berupa hinaan atau olok-olok | tepat | Kamu jeli! Kamu membaca datanya dengan cermat. |
-| 20% siswa pernah dihina atau diolok-olok | belum | Ini memang mudah terkecoh. Coba jumlahkan ketujuh angkanya: hasilnya 100%. |
+| 20% siswa pernah dihina atau diolok-olok | belum | Neracaku miring sedikit. Ini memang mudah terkecoh. Coba jumlahkan ketujuh angkanya: hasilnya 100%. |
 
 - **Tanggapan bersama:** *Ketujuh angka berjumlah 100% sehingga menunjukkan proporsi antarbentuk perundungan, bukan persentase peserta didik yang mengalami setiap bentuk perundungan.* `[MODUL]`
 - **Lanjut:** N-AMT-12.
@@ -1468,8 +1490,8 @@ Nara: "Sekolah sebagian pelajar memang jauh. Bolehkah mereka mengendarai motor t
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Tidak boleh, karena tetap membahayakan orang lain | tepat | Tepat. Hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
-| Boleh, karena pendidikan adalah hak | belum | Hak atas pendidikan memang penting. Namun, hak itu tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
-| Aku masih ragu | pendapat | Wajar ragu, karena ini dilema. Satu hal yang pasti: hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
+| Boleh, karena pendidikan adalah hak | belum | Hmm, belum pas. Hak atas pendidikan memang penting. Namun, hak itu tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
+| Aku masih ragu | pendapat | Wajar ragu, karena ini dilema. Yang pasti, hak atas pendidikan tidak boleh dipenuhi dengan cara yang membahayakan orang lain. |
 
 Tanggapan bersama: "Dilema seperti ini dibahas di LKPD 3." · Buka: `rb1-pd`.
 
@@ -1479,8 +1501,8 @@ Nara: "Menurut butir d, hak apa yang dirugikan oleh alih fungsi hutan lindung?"
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Hak atas lingkungan hidup yang baik dan sehat | tepat | Tepat! Hak itu dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
-| Hak memeluk agama | belum | Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
-| Hak berserikat dan berkumpul | belum | Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat, yang dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
+| Hak memeluk agama | belum | Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat. Hak itu dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
+| Hak berserikat dan berkumpul | belum | Belum tepat. Kalimat terakhir butir d menyebut hak atas lingkungan hidup yang baik dan sehat. Hak itu dijamin Pasal 28H ayat (1) UUD NRI Tahun 1945. |
 
 Ingat (setelah tanggapan): "Di stasiun Amati, kamu menebak {tebakan2025} kasus untuk 2025. Kotak berikut memuat angka sebenarnya." · Cadangan: "Kotak berikut memuat data yang juga ada di stasiun Amati." · Buka: `rb1-tutup`.
 
@@ -1506,7 +1528,7 @@ Nara: "Menurutmu, hak itu lebih dekat dengan yang mana?"
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Sesuatu yang semestinya kita terima atau lakukan | tepat | Tepat! Paragraf berikut memuat pengertian hak menurut Notonegoro. |
-| Beban untuk memberikan sesuatu kepada pihak lain | belum | Itu justru pengertian kewajiban. Baca paragraf berikut untuk melihat bedanya. |
+| Beban untuk memberikan sesuatu kepada pihak lain | belum | Hmm, belum pas. Itu justru pengertian kewajiban. Baca paragraf berikut untuk melihat bedanya. |
 | Hadiah yang diberikan teman | belum | Belum tepat. Hak bukan pemberian sukarela. Baca pengertiannya di paragraf berikut. |
 
 Buka: `rb2-p1a`.
@@ -1558,7 +1580,7 @@ Nara: "Coba tebak: hak untuk hidup sehat diimbangi kewajiban apa?"
 Buka: `rb2-contoh`. Lalu `tunggu` permainan Pasangan Seimbang selesai (umpan baliknya tetap §4.2).
 
 **N-RB2-06 · Kewajiban terhadap jalan · P0** — Letak: setelah Pasangan Seimbang selesai, sebelum `rb2-p5`. Jenis: tanya-banyak. Pilihan: Merawatnya · Membayar pajak · Mencoret-coret pembatas jalan · Tidak ada, itu urusan pemerintah.
-Nara: "Pemerintah membangun jalan untuk warga. Apa kewajiban kita? Pilih semua yang tepat."
+Nara: "Pemerintah membangun jalan untuk warga. Apa kewajiban kita?" Keterangan kecil: *Pilih semua yang tepat.*
 
 | Urutan | Jika | Tanggapan Nara |
 | --- | --- | --- |
@@ -1597,13 +1619,13 @@ Nara: "Menurut paragraf tadi, apa ciri khas HAM di Indonesia?"
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Gotong royong dan musyawarah | tepat | Tepat! Bandingkan dengan demokrasi liberal pada tabel berikut. |
-| Lebih mementingkan kepentingan individu | belum | Itu ciri HAM dalam demokrasi liberal. Indonesia mengedepankan gotong royong dan musyawarah. |
+| Lebih mementingkan kepentingan individu | belum | Belum tepat. Itu ciri HAM dalam demokrasi liberal. Indonesia mengedepankan gotong royong dan musyawarah. |
 | Kebebasan tanpa batas | belum | Neracaku miring sedikit. Kalimat berikut menjelaskan batas kebebasan individu. |
 
 Buka: `rb3-p2b`.
 
 **N-RB3-03 · Siapa wajib menghormati HAM? · P0** — Jenis: tanya-banyak. Pilihan: Negara · Hukum · Pemerintah · Setiap orang · Hanya orang dewasa.
-Nara: "Menurutmu, siapa saja yang wajib menghormati HAM? Pilih semua yang tepat."
+Nara: "Menurutmu, siapa saja yang wajib menghormati HAM?" Keterangan kecil: *Pilih semua yang tepat.*
 
 | Urutan | Jika | Tanggapan Nara |
 | --- | --- | --- |
@@ -1620,7 +1642,7 @@ Nara: "Kalau ada hak asasi, apakah ada juga kewajiban asasi?"
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Ada | tepat | Tepat! Paragraf berikut menjelaskan artinya. |
-| Tidak ada | belum | Ternyata ada. Paragraf berikut menjelaskannya. |
+| Tidak ada | belum | Hmm, belum pas. Ternyata ada. Paragraf berikut menjelaskannya. |
 | Aku belum tahu | pendapat | Ayo cari tahu di paragraf berikut. |
 
 Buka: `rb3-p3`.
@@ -1642,7 +1664,7 @@ Nara: "Apakah hak dan kewajiban warga negara hanya diatur dalam Pasal 28A sampai
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Tidak, ada pasal lain | tepat | Tepat! Paragraf berikut menyebut pasal-pasal lainnya. |
-| Ya | belum | Ternyata masih ada. Paragraf berikut menyebutnya. |
+| Ya | belum | Neracaku miring sedikit. Ternyata masih ada pasal lain. Paragraf berikut menyebutnya. |
 
 Buka: `rb3-p4`.
 
@@ -1652,8 +1674,8 @@ Nara: "Menurut paragraf tadi, Pasal 31 mengatur tentang apa?"
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Pendidikan | tepat | Tepat! Ayat (1) tentang hak mendapat pendidikan dan ayat (2) tentang kewajiban mengikuti pendidikan dasar. Satu pasal memuat hak sekaligus kewajiban. |
-| Lingkungan hidup | belum | Belum tepat. Pasal 31 mengatur pendidikan: ayat (1) hak mendapat pendidikan dan ayat (2) kewajiban mengikuti pendidikan dasar. |
-| Pertahanan negara | belum | Belum tepat. Pasal 31 mengatur pendidikan: ayat (1) hak mendapat pendidikan dan ayat (2) kewajiban mengikuti pendidikan dasar. |
+| Lingkungan hidup | belum | Belum tepat. Pasal 31 mengatur pendidikan. Ayat (1) tentang hak mendapat pendidikan dan ayat (2) tentang kewajiban mengikuti pendidikan dasar. |
+| Pertahanan negara | belum | Belum tepat. Pasal 31 mengatur pendidikan. Ayat (1) tentang hak mendapat pendidikan dan ayat (2) tentang kewajiban mengikuti pendidikan dasar. |
 
 #### Bagian 4 — `baca-penegakan-hukum.html`
 
@@ -1671,7 +1693,7 @@ Nara: "Hak dan kewajiban sudah diatur dalam UUD NRI Tahun 1945. Menurutmu, apaka
 | Pilihan | Nilai | Tanggapan Nara |
 | --- | --- | --- |
 | Belum, perlu ada yang menegakkannya | tepat | Tepat! Paragraf berikut menyebut siapa saja yang dibutuhkan. |
-| Sudah cukup | belum | Aturan saja belum cukup bila tidak ditegakkan. Paragraf berikut menjelaskannya. |
+| Sudah cukup | belum | Neracaku miring sedikit. Aturan saja belum cukup bila tidak ditegakkan. Paragraf berikut menjelaskannya. |
 | Aku belum tahu | pendapat | Ayo cari tahu di paragraf berikut. |
 
 Buka: `rb4-p1`.
@@ -2009,7 +2031,7 @@ Buka: `rb4-tutup`.
 #### N-BRK-03 · Pasal pendukung · P1
 
 - **Jenis:** tanya-banyak. Pilihan: Pasal 28B (BD-4) · Pasal 28G (BD-5) · Pasal 28J (BD-6).
-- **Nara:** "Pasal mana yang ingin kamu cantumkan? Boleh lebih dari satu."
+- **Nara:** "Pasal mana yang ingin kamu cantumkan?" Keterangan kecil: *Boleh lebih dari satu.*
 
 | Urutan | Jika | Tanggapan Nara |
 | --- | --- | --- |
