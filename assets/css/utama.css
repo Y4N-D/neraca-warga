@@ -858,10 +858,14 @@
       gap: var(--ruang-1) var(--ruang-4);
     }
 
+    /* Lebar minimum tidak bergantung pada huruf: "Lisensi" hampir tepat 44 px dan bisa
+       menjadi 43 px bila huruf dirender sedikit berbeda (Periksa #10, NW-04) */
     a {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
     }
   }
 
@@ -1073,6 +1077,7 @@
       display: inline-flex;
       align-items: center;
       min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
       font-weight: 600;
     }
   }
@@ -2146,6 +2151,7 @@
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
   }
 
   .bagian-tentang {

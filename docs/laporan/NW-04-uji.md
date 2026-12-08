@@ -94,6 +94,7 @@ Tangkapan layar (naskah dan lencana disetujui, tanpa pratinjau, gerak berkurang 
 | 6 | Teks H-UMUM-03 s.d. H-UMUM-07 dan teks privasi Tentang belum ada di 02 | Dicatat di `catatan-masalah.md` no. 5 (Jalur B) |
 | 7 | Status *Selesai* stasiun dan tombol *Tandai sudah dibaca* belum ada | Dicatat di `catatan-masalah.md` no. 6 (NW-06 s.d. NW-10) dan no. 7 (NW-05) |
 | 8 | Laci di WebKit kadang langsung tertutup lagi saat dibuka ketika peramban sibuk (UJ-G2 gagal 2 dari 4 putaran; `main` lama lulus 3 dari 3) | Diperbaiki di `app.js` (B2 butir 12); Firefox dan WebKit lalu lulus 3 putaran berturut-turut, dan seluruh rangkaian tiga peramban lulus 2 kali tanpa pengulangan |
+| 9 | Setelah *push*, Periksa #10 di GitHub Actions gagal: uji "target sentuh ≥ 44 px" menemukan tautan kaki *Lisensi* selebar 43 px pada 10 halaman (Chromium, layar 360 dan 1024). Di komputer agen lebarnya 44,7 px, karena huruf dirender sedikit berbeda | Tautan kaki, daftar bagian, dan isi halaman diberi lebar minimum 44 px di layar sentuh (B2 butir 13). `npm run periksa` dan 353 uji lulus lagi |
 
 Tidak ada kesalahan data atau naskah yang ditemukan. Isi `assets/data/` tidak diubah.
 
