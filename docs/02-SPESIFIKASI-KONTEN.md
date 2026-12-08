@@ -76,11 +76,12 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **8 Desember 2026.** YAN menyetujui semua butir `[DRAF]` dan `[VERIFIKASI-PASAL]` di dokumen ini, termasuk seluruh naskah Nara §15 dan rambu jawaban LKPD §5.11. Tidak ada butir yang dihapus. Semua pasal di rambu tertulis di modul, jadi tidak ada rujukan pasal baru.
 - **Teks HTML berkode H-** (H-UMUM-01, H-UMUM-02, H-MUL-01 s.d. H-MUL-03, H-AMT-01 s.d. H-AMT-03, H-RB-01 s.d. H-RB-03, H-SEL-01, H-UJI-01, H-REN-01, H-REN-02, H-BRK-01) disetujui sesuai teks di bagian masing-masing. Jalur A menyalinnya ke HTML apa adanya.
 - **Perapian gaya.** Delapan belas kartu naskah dirapikan menurut §0.4 dengan persetujuan YAN, tanpa mengubah makna dan tanpa menyentuh kutipan `[MODUL]`: N-BER-01, N-MUL-03, N-MUL-08, N-AMT-02, N-AMT-07, N-AMT-10, N-AMT-11, N-RB1-04, N-RB1-05, N-RB2-01, N-RB2-06, N-RB3-02, N-RB3-03, N-RB3-04, N-RB3-06, N-RB3-07, N-RB4-01, N-BRK-03. Teks di §15 sudah teks barunya.
+- **Tambahan 8 Desember 2026 (sesi Jalur B kedua).** YAN menyetujui teks antarmuka buatan JavaScript H-UMUM-03 s.d. H-UMUM-07 (§12, dari `docs/spek/NW-04.md` S10), penjelasan privasi H-TTG-01 untuk `tentang.html` (§1.10), dan ringkasan video YAN-01 beserta perapian ejaannya (§3.3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
 - **Isian YAN.** Semuanya teks HTML yang dipasang Jalur A:
 
 | Kode | Bagian | Keputusan YAN |
 | --- | --- | --- |
-| YAN-01 | §3.3 · `amati.html` | Belum diputuskan. Ringkasan isi video menunggu YAN |
+| YAN-01 | §3.3 · `amati.html` | Diisi YAN 8 Des 2026; teks di §3.3 beserta perapian ejaan dan tanda baca disetujui |
 | YAN-02 | §15.4 · `amati.html` | Ditunda: video diputar utuh dulu. Titik jeda serta kartu N-AMT-04a dan N-AMT-04b belum dibuat |
 | YAN-03 | §1.9 · `tentang.html` | Tampilkan NIM **2414041001** dan **Universitas Pendidikan Ganesha** |
 | YAN-04 | §1.9 · `tentang.html` | Dikosongkan; baris dosen tidak ditampilkan |
@@ -163,6 +164,54 @@ Melalui pembelajaran tentang tantangan pemenuhan hak dan kewajiban warga negara,
 - NIM dan perguruan tinggi (YAN-03, dikonfirmasi 8 Des 2026): **NIM 2414041001**, **Universitas Pendidikan Ganesha**.
 - Dosen pengampu/pembimbing: dikosongkan (YAN-04, 8 Des 2026). Baris ini tidak tampil di `tentang.html`.
 - Lisensi aset: lihat PRD K-10.
+
+### 1.10 Penjelasan privasi (untuk `tentang.html`, bagian *Privasi*) `[DRAF]`
+
+Kode laporan: **H-TTG-01**, disetujui YAN 8 Desember 2026. Dasar: 04 §8 dan §15, 02 §15.1, AGENTS.md aturan 9. Teks ini melengkapi kalimat privasi singkat §12 yang sudah tampil di awal bagian *Privasi*, dan tombol *Hapus data di perangkat ini* yang sudah ada tetap di akhir bagian. Bahasa ditulis untuk siswa Kelas IX.
+
+Neraca Warga tidak memakai akun dan tidak melacakmu. Jawabanmu hanya tersimpan di perangkat ini. *(kalimat §12 yang sudah ada)*
+
+Situs ini tidak memakai *cookie*, analitik, atau iklan. Video di stasiun Amati baru dimuat dari YouTube setelah kamu mengetuknya.
+
+**Apa yang disimpan di perangkat ini?**
+
+Neraca Warga menyimpan beberapa hal di peramban perangkat yang sedang kamu pakai. Data ini tidak dikirim ke mana pun, juga tidak kepada gurumu.
+
+- Progres belajarmu: stasiun yang sudah kamu kunjungi, bagian Ruang Baca yang sudah kamu baca, dan halaman stasiun terakhir yang kamu buka.
+- Lencana yang sudah kamu dapat.
+- Jawaban dan isianmu: catatan pemantik, tebakan grafik, tanggapan awal, jawaban LKPD, skor kuis (lima yang terakhir), refleksi, dan rencana karya.
+- Pilihan tema tampilan.
+
+**Apa yang diingat Nara?**
+
+Nara bukan kecerdasan buatan. Semua ucapannya sudah ditulis lebih dulu, dan jawabanmu tidak dikirim ke mana pun. Agar bisa menanggapimu di stasiun berikutnya, Nara hanya mengingat percakapan yang sudah selesai dan jawaban berikut:
+
+- tebakanmu tentang jumlah kasus pada 2025;
+- tanggapan awalmu tentang hak dan kewajiban yang terganggu;
+- misi yang menurutmu paling menantang;
+- ide kampanye yang kamu pilih;
+- masalah yang paling dekat dengan lingkunganmu;
+- peranmu di kelompok;
+- bagian LKPD yang paling sulit bagi kelompokmu;
+- hak dan kewajibanmu sebagai pelajar yang kamu tulis di Ruang Baca.
+
+**Apa yang tidak pernah disimpan?**
+
+- Namamu, nama anggota kelompokmu, dan kelasmu. Isian nama di LKPD hanya dipakai untuk dicetak.
+- Pilihanmu di Cek Perasaan dan jawabanmu tentang perasaan setelah Teknik STOP.
+- Jawabanmu atas pertanyaan apakah kamu pernah melihat atau mendengar perundungan.
+- Nilai yang dimasukkan guru ke kalkulator nilai di Mode Guru.
+- Semua jawaban percakapan saat Mode kelas aktif.
+
+**Bagaimana cara menghapusnya?**
+
+- Ketuk **Hapus data di perangkat ini**. Tombolnya ada di Menu, di Beranda, dan di bawah ini.
+- Pilih **Hapus data** pada kotak konfirmasi. Semua jawaban, progres, lencana, dan pilihan tema di perangkat ini terhapus. Tindakan ini tidak dapat dibatalkan.
+- Ingin mengulang percakapan di satu halaman saja? Ketuk **Ulangi percakapan** di halaman itu. Jawaban isianmu tetap tersimpan.
+- Memakai perangkat sekolah atau perangkat bersama? Hapus data setelah selesai belajar agar jawabanmu tidak dibaca orang lain.
+- Data juga terhapus bila data situs atau riwayat peramban di perangkat ini dihapus.
+
+Catatan untuk Jalur A: tiga judul tebal dipasang sebagai `<h3>` di dalam `#privasi`. Teks ini tidak bertanda `data-asal="modul"`. Bila kelak ada data baru yang disimpan (04 §8), teks ini wajib diperbarui lebih dulu lewat Jalur B.
 
 ---
 
@@ -292,7 +341,9 @@ Tautan kecil: *Lihat rumusan resmi tujuan pembelajaran* → `tentang.html#tujuan
 - Sematan: `https://www.youtube-nocookie.com/embed/uG8lYTLmUBk`
 - Fasad `[DRAF]`: "Ketuk untuk memutar video (memerlukan internet; video dimuat dari YouTube)."
 - Pesan luring `[DRAF]`: "Video tidak bisa diputar karena kamu sedang luring. Baca ringkasannya di bawah."
-- **Ringkasan isi video** `[DIISI-YAN]`: 3–5 kalimat. Ringkasan ini wajib ada untuk aksesibilitas dan mode luring. **Belum diputuskan** (YAN-01, 8 Des 2026); Jalur A tetap memakai penanda `TODO-YAN` sampai YAN mengisinya.
+- **Ringkasan isi video** `[DIISI-YAN]`: 3–5 kalimat. Ringkasan ini wajib ada untuk aksesibilitas dan mode luring. Diisi YAN pada 8 Des 2026 (YAN-01); ejaan dan tanda baca dirapikan agen tanpa mengubah isi, dan perapian itu disetujui YAN pada hari yang sama. Jalur A memasangnya di `amati.html` menggantikan penanda `TODO-YAN`.
+
+  > Video dari kanal Indra Edu ini membahas materi Pendidikan Pancasila Kelas IX Bab 2 mengenai tantangan pemenuhan hak dan kewajiban warga negara secara seimbang guna mencegah konflik, permusuhan, dan kekerasan. Berbagai permasalahan yang menjadi tantangan tersebut meliputi pelanggaran etika kebebasan berekspresi di media sosial, tindak kekerasan seperti tawuran dan perundungan (*bullying*), ketidakpatuhan terhadap aturan lalu lintas, serta alih fungsi lahan hutan lindung. Untuk mengatasinya, warga negara perlu menerapkan keseimbangan hak dan kewajiban dalam kehidupan sehari-hari, seperti menjaga lingkungan, belajar giat, menaati peraturan, dan bertoleransi antarumat beragama, yang sejalan dengan jaminan hak asasi manusia dalam UUD NRI Tahun 1945. Selain kesadaran masyarakat, pemenuhan hak dan kewajiban ini juga diperkuat melalui penegakan hukum oleh kepolisian, kejaksaan, hakim, dan advokat, serta didukung oleh lembaga peradilan umum, peradilan agama, peradilan militer, dan peradilan tata usaha negara.
 
 ### 3.4 Gambar Buku Siswa `[ADAPTASI]`
 
@@ -1019,6 +1070,16 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | Mode kelas — pita di halaman siswa | Mode kelas aktif: jawaban tidak disimpan. · **Matikan** |
 | Mode kelas — kartu isian | Diskusikan bersama, lalu ketuk **Ungkap**. |
 | Pratinjau naskah draf (pengembangan) | Label kecil **Draf** pada kartu, hanya bila alamat memuat `?pratinjau=draf` |
+
+**Teks antarmuka buatan JavaScript** `[DRAF]` (dari `docs/spek/NW-04.md` S10; ditambahkan dan disetujui YAN 8 Desember 2026). Teks ini dipakai `assets/js/inti/teks.js`. Bila kata-katanya berubah, Jalur A menyalin versi di sini ke `teks.js`.
+
+| Kode | Konteks | Teks |
+| --- | --- | --- |
+| H-UMUM-03 | Status kartu stasiun di Beranda | Belum mulai · Sedang · Selesai |
+| H-UMUM-04 | Kartu Ruang Baca di Beranda | {n} dari 4 bagian sudah dibaca |
+| H-UMUM-05 | Judul daftar lencana di Beranda | Lencanamu |
+| H-UMUM-06 | Notifikasi lencana | Lencana baru: **{nama}** (diikuti syarat lencana dari `lencana.json`) · tombol **Tutup** · nama wilayah bagi pembaca layar: Notifikasi |
+| H-UMUM-07 | Nara sebagai neraca di Beranda (IM-02) | Nama tombol: Miringkan ke hak · Miringkan ke kewajiban · label di bawah piringan: Hak · Kewajiban |
 
 **Lencana** (`lencana.json`):
 
