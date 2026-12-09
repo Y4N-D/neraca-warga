@@ -25,12 +25,16 @@ function ikutiAlamat() {
 
 /* Beranda dibuka langsung ke jangkar di bawah pembuka, misalnya index.html#jalur (tujuan 47 tautan). Peramban sudah
    menggulir ke sana, lalu kartu Nara yang tergambar belakangan menambah tinggi pembuka di HP dan mendorong sasaran ke
-   bawah. Penahan gulir bawaan peramban (overflow-anchor, utama.css) mencegahnya. Cadangan untuk peramban tanpa
-   penahan gulir (misalnya Safari 26 ke bawah; 04 §11): selama siswa belum menyentuh, menggulir, atau menekan tombol
-   (paling lama 5 detik), sasaran dikembalikan ke tempatnya. ResizeObserver berjalan sebelum bingkai digambar, jadi
-   lompatannya tidak terlihat. */
+   bawah. Penahan gulir bawaan peramban (overflow-anchor, utama.css) biasanya mencegahnya, tetapi tidak selalu: WebKit
+   27 mendukungnya, namun di GitHub Actions kadang tidak menahan judul (GT-01 Catatan Bangun 20). Karena itu penjaga ini
+   berjalan di semua peramban, juga yang tanpa penahan gulir (misalnya Safari 26 ke bawah; 04 §11). Selama siswa belum
+   menyentuh, menggulir, atau menekan tombol (paling lama 5 detik), sasaran dikembalikan ke tempatnya. ResizeObserver
+   berjalan sebelum bingkai digambar, jadi lompatannya tidak terlihat. Bila penahan bawaan sudah menahan,
+   scrollIntoView() tidak mengubah apa pun. Saat dimuat ulang atau dibuka lewat Kembali/Maju, peramban memulihkan posisi
+   gulir siswa sendiri, jadi penjaga tidak dipasang. */
 function jagaJangkar() {
-  if (CSS.supports("overflow-anchor", "auto")) return;
+  const navigasi = performance.getEntriesByType("navigation")[0];
+  if (navigasi && navigasi.type !== "navigate") return;
   let id = location.hash.slice(1);
   try {
     id = decodeURIComponent(id);

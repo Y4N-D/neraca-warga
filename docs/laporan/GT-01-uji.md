@@ -1,6 +1,6 @@
 # Laporan Uji GT-01: Gaya tampilan halaman depan, kepala, dan Beranda
 
-Tanggal: 9 Desember 2026 · Versi situs: 0.1.0 · Penguji: agen Jalur A, B, dan C (satu sesi, izin YAN) · Acuan: `docs/spek/GT-01.md` (Rencana R1–R10, Spesifikasi S1–S15, Catatan Bangun 1–19) · Dasar: `main` *commit* `21ab405`
+Tanggal: 9 Desember 2026 (perbaikan CI kedua 10 Desember 2026) · Versi situs: 0.1.0 · Penguji: agen Jalur A, B, dan C (satu sesi, izin YAN) · Acuan: `docs/spek/GT-01.md` (Rencana R1–R10, Spesifikasi S1–S15, Catatan Bangun 1–20) · Dasar: `main` *commit* `21ab405`
 
 ## Ringkasan
 
@@ -24,9 +24,11 @@ Alamat utama situs kini membuka **halaman depan** yang bersih, tanpa kepala. Isi
 
 Isi materi tidak berubah, kecuali teks yang sudah disetujui YAN di Gerbang 1 dan 2.
 
-Semua pemeriksaan statis lulus. Sebanyak 356 uji Playwright lulus di Chrome dan 356 di Edge yang terpasang di laptop, tanpa pengulangan.
+Semua pemeriksaan statis lulus. Sebanyak 358 uji Playwright lulus di Chrome dan 358 di Edge yang terpasang di laptop, tanpa pengulangan (putaran setelah Catatan Bangun 20).
 
-**Hasil GitHub Actions setelah *push* pertama** (*commit* `438f22e`): 475 dari 476 uji lulus. Firefox dan WebKit lulus semua, termasuk uji `#jalur` yang baru. Satu uji Chromium gagal: di lebar 768 px kepala menjadi dua baris. Penyebabnya, isi kepala di lebar itu pas tanpa sisa ruang (0,19 px), sedangkan Chromium di Linux menggambar teks sedikit lebih lebar daripada Windows. Kini jarak antarbutir kepala di lebar tablet (640–895 px) dirapatkan, sehingga ada sisa ruang ±40 px. Ujinya juga diperkuat agar masalah seperti ini sudah gagal di laptop (Catatan Bangun 19). Hasil GitHub Actions setelah *push* perbaikan belum ada.
+**Hasil GitHub Actions setelah *push* pertama** (*commit* `438f22e`): 475 dari 476 uji lulus. Firefox dan WebKit lulus semua, termasuk uji `#jalur` yang baru. Satu uji Chromium gagal: di lebar 768 px kepala menjadi dua baris. Penyebabnya, isi kepala di lebar itu pas tanpa sisa ruang (0,19 px), sedangkan Chromium di Linux menggambar teks sedikit lebih lebar daripada Windows. Kini jarak antarbutir kepala di lebar tablet (640–895 px) dirapatkan, sehingga ada sisa ruang ±40 px. Ujinya juga diperkuat agar masalah seperti ini sudah gagal di laptop (Catatan Bangun 19). Setelah *push* perbaikan itu (*commit* `3daf7dc`, Periksa #17), semua uji lulus.
+
+**Hasil GitHub Actions setelah *push* GT-02** (*commit* `7215915`, Periksa #18, 10 Desember 2026): 477 dari 478 uji lulus. Uji Beranda `#jalur` gagal di WebKit: judul *Jalur Belajar* terdorong ke 316,9 px. Padahal uji itu lulus di Periksa #17, dan tidak ada berkas situs yang berubah. Penyebabnya, WebKit 27 mendukung penahan gulir bawaan sehingga cadangan `jagaJangkar()` tidak berjalan, sedangkan penahan WebKit kadang tidak menahan. Kini penjaga itu berjalan di semua peramban, kecuali saat halaman dimuat ulang atau dibuka lewat Kembali/Maju. Ada juga dua uji baru (Catatan Bangun 20). Hasil GitHub Actions setelah *push* perbaikan ini belum ada.
 
 Selama Bangun ditemukan beberapa masalah, termasuk empat yang sudah ada sebelum GT-01. Semuanya diperbaiki, kecuali tiga yang diterima dan dua yang dicatat untuk NW-12 (lihat *Masalah yang ditemukan*). Yang paling terasa bagi siswa:
 
@@ -69,13 +71,13 @@ Jumlah uji Playwright (`--retries=0`):
 
 | Peramban | Berkas uji | Jumlah | Hasil |
 | --- | --- | --- | --- |
-| Chrome 158 (terpasang) | `aksesibilitas` 72, `asap` 23, `global` 40, `glosarium` 5, `inti` 12, `percakapan` 19, `progres` 11, `ruang-baca` 17, `sambut` 56 (baru), `tampilan` 101 | 356 | ✓ semua lulus |
-| Edge 158 (terpasang) | Sama | 356 | ✓ semua lulus |
-| GitHub Actions: Chromium, Firefox, dan WebKit unduhan Playwright | Semua uji di Chromium; 61 uji `@lintas` di Firefox dan di WebKit | 478 | *Push* pertama: 475 dari 476 lulus (lihat *Ringkasan*). Setelah *push* perbaikan: belum ada hasil |
+| Chrome 158 (terpasang) | `aksesibilitas` 72, `asap` 23, `global` 40, `glosarium` 5, `inti` 12, `percakapan` 19, `progres` 11, `ruang-baca` 17, `sambut` 58 (baru), `tampilan` 101 | 358 | ✓ semua lulus |
+| Edge 158 (terpasang) | Sama | 358 | ✓ semua lulus |
+| GitHub Actions: Chromium, Firefox, dan WebKit unduhan Playwright | Semua uji di Chromium; 61 uji `@lintas` di Firefox dan di WebKit | 480 | *Push* pertama (`438f22e`): 475 dari 476 lulus. Perbaikan pertama (`3daf7dc`, Periksa #17): lulus. *Push* GT-02 (`7215915`, Periksa #18): 477 dari 478 lulus (lihat *Ringkasan*). Setelah *push* perbaikan kedua: belum ada hasil |
 
 Putaran lengkap terakhir dijalankan setelah semua perbaikan. Pada putaran pertama, satu uji axe gagal: `baca-ham.html` di tema terang, saat tombol pilihan masih memudar masuk. Masalah ini sudah ada sebelum GT-01. Setelah pemeriksa menunggu jaringan tenang, 12 ulangan uji itu lulus.
 
-Uji `@lintas` baru (Beranda dibuka ke `#jalur`) sudah lulus di Firefox dan WebKit di GitHub Actions. Bila GitHub Actions gagal lagi setelah *push* perbaikan, mohon tempel pesannya.
+Uji `@lintas` Beranda `#jalur` lulus di Firefox dan WebKit setelah *push* `438f22e` dan `3daf7dc`, tetapi gagal di WebKit di Periksa #18 (Catatan Bangun 20). Bila GitHub Actions gagal lagi setelah *push* perbaikan, mohon tempel pesannya.
 
 ## Anggaran kinerja (04 §13)
 
@@ -101,7 +103,7 @@ Kriteria terima 05 (GT-01), dilengkapi rencana uji R8 dan S12. Uji yang disebut 
 | Kriteria | Hasil | Bukti |
 | --- | --- | --- |
 | `npm run periksa` lulus | ✓ AU-01 s.d. AU-12 yang ada | Bagian *Hasil otomatis* |
-| Uji `sambut.spec.mjs` dan uji lama lulus | ✓ 356 di Chrome, 356 di Edge | Bagian *Hasil otomatis* |
+| Uji `sambut.spec.mjs` dan uji lama lulus | ✓ 358 di Chrome, 358 di Edge | Bagian *Hasil otomatis* |
 | axe: halaman depan, panel terbuka, gambar diam, Beranda; tema terang dan gelap | ✓ 0 pelanggaran *serious/critical* | `aksesibilitas.spec.mjs` (axe `index.html`, `index.html#materi`, laci, kelompok GT-01) |
 | Halaman depan | ✓ Kepala tersembunyi dan tidak bisa difokus. Judul, pengantar, dan dua tombol tampil. Panggung `aria-hidden`. Urutan Tab: *Lewati* → jeda → *Masuk ke materi* → *Pilih permainan* → kaki | "halaman depan"; `gt01-akhir-1-depan-*` |
 | Masuk ke materi | ✓ Klik dan `Enter` → `#materi`, kepala tampil, fokus di judul, N-BER-01 tampil, Jalur Belajar ada; *Kembali* → halaman depan. Juga tanpa *View Transitions* (cadangan), saat gerak dikurangi, dan saat *Kembali* ditekan dua kali cepat | "masuk ke materi" (5 uji); `gt01-akhir-2-beranda-*` |
@@ -180,6 +182,8 @@ Pembaca layar sungguhan (NVDA, TalkBack, VoiceOver) belum dicoba. Mohon YAN atau
 | 14 | Di laptop yang diperlambat, tombol hijau dan kotak info di bawah kartu stasiun masih turun 58–91 px sekitar 1 detik setelah Beranda dibuka ke `#jalur` (CLS 0,018–0,021). Penyebabnya belum ditelusuri | Ringan | Diterima: jauh di bawah batas 0,1 dan lebih baik dari sebelum GT-01 (0,20–0,23) |
 | 15 | GitHub Actions (Linux): kepala dua baris di 768 px. Isi kepala pas tanpa sisa ruang (0,19 px), dan teks di Linux sedikit lebih lebar | Sedang | Diperbaiki: jarak di lebar 640–895 px dirapatkan, sisa ruang ±40 px; uji diperkuat (Catatan Bangun 19) |
 | 16 | Sebelum Plus Jakarta Sans termuat, Chromebook, Android, dan Linux tidak punya Arial untuk huruf cadangan bermetrik, sehingga teks bisa bergeser. Di Linux kepala bisa dua baris sesaat di 640–834 px | Ringan | Dicatat untuk NW-12 (`catatan-masalah.md` no. 15). Belum diuji di perangkat itu |
+| 17 | GitHub Actions (WebKit 27): Beranda dibuka ke `#jalur`, judul terdorong ke 316,9 px. WebKit mendukung penahan gulir, jadi cadangan tidak berjalan, tetapi penahannya kadang tidak menahan. Lulus di Periksa #17, gagal di #18 tanpa perubahan berkas situs | Sedang | Diperbaiki: `jagaJangkar()` berjalan di semua peramban, kecuali saat dimuat ulang atau lewat Kembali/Maju; dua uji baru (Catatan Bangun 20). Belum diuji di iPhone asli |
+| 18 | Beranda `#jalur` dimuat ulang di HP setelah menggulir: isi yang terlihat bisa bergeser ±205 px bila kartu Nara tergambar setelah posisi gulir dipulihkan. Sudah ada sebelum perbaikan CI kedua | Ringan | Dicatat untuk NW-12 (`catatan-masalah.md` no. 25) |
 
 Tidak ada kesalahan data atau naskah lain yang ditemukan. Ucapan Nara tetap hanya dari 02 §15, dan tidak ada rujukan pasal baru.
 
@@ -190,10 +194,11 @@ Tidak ada kesalahan data atau naskah lain yang ditemukan. Ucapan Nara tetap hany
 | `docs/01-PRD.md` | Versi 0.3: FR-11 dan FR-13 diubah (halaman depan dan Beranda, pil *Saya guru*) |
 | `docs/02-SPESIFIKASI-KONTEN.md`, `docs/laporan/verifikasi-konten.md` | Keputusan Gerbang 1 dan 2: H-BER-02 s.d. H-BER-06, N-BER-01 (G2-2), H-TTG-02 (lisensi huruf) |
 | `docs/03-DESAIN-INTERAKSI.md` | Huruf judul, kepala, gerak halaman depan (pengecualian P5), efek muncul 1,2 detik, isi tidak boleh menggeser isi yang sudah terlihat |
-| `docs/04-SPESIFIKASI-TEKNIS.md` | Pohon berkas, modul `sambut.js` dan pemuatannya, peristiwa `nw:siapkan-beranda`, status peramban (§11), anggaran JS per tampilan (§13) |
+| `docs/04-SPESIFIKASI-TEKNIS.md` | Pohon berkas, modul `sambut.js` dan pemuatannya, peristiwa `nw:siapkan-beranda`, status peramban (§11), anggaran JS per tampilan (§13), `jagaJangkar()` di semua peramban (§6.1 dan §11; Catatan Bangun 20) |
 | `docs/05-RENCANA-KERJA.md`, `docs/06-RENCANA-UJI.md` | Fitur GT-01 dan kriteria terimanya; UJ-G5 tanpa tombol *Lanjutkan* |
 | `docs/aset/README.md` dan alat di `docs/aset/alat/` | `kerumunan.svg`, berkas huruf League Spartan, dan pemeriksanya |
-| `docs/laporan/catatan-masalah.md` | Temuan no. 14 dan 15 (untuk NW-12) |
+| `docs/laporan/catatan-masalah.md` | Temuan no. 14, 15, dan 25 (untuk NW-12) |
+| `docs/spek/GT-02.md` | Status selesai dan catatan hasil GitHub Actions setelah *push* GT-02 (Catatan Bangun 20) |
 | `AGENTS.md` | Versi *skill* MWG `2026_12_03-43a3eefc` (izin YAN) |
 
 ### Modern Web Guidance
@@ -262,3 +267,7 @@ Ringkasnya, dalam kata-kata sendiri:
   - `form-factor-adaptation`: baris menu tetap boleh turun baris sebagai pengaman, tidak dipotong.
   - `single-line-overflow` dibaca tetapi tidak dipakai, karena label menu tidak boleh dipotong dengan elipsis.
   - `visually-stable-font-fallbacks` tidak membahas nama huruf `local()` per sistem operasi. Temuan itu dicatat untuk NW-12.
+- **Perbaikan setelah CI Periksa #18 (Catatan Bangun 20)**: dua kueri baru, tentang isi yang tergambar belakangan di atas layar dan tentang pemulihan posisi gulir.
+  - `state-aware-sticky-headers`: penahan gulir bawaan tetap aktif di seluruh halaman. `jagaJangkar()` hanya menambah penjagaan, tidak mematikan penahan itu.
+  - `scroll-completion-effects` dibaca tetapi tidak dipakai: `scrollIntoView()` di sini langsung, dan tidak ada efek yang menunggu gulir selesai.
+  - Tidak ada panduan tentang pemulihan posisi gulir. `PerformanceNavigationTiming.type` dipakai untuk fungsi inti karena *Baseline Widely available* menurut MDN.

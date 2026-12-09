@@ -632,10 +632,49 @@ test.describe("pembuka Beranda stabil saat dimuat langsung", () => {
     expect(await page.evaluate(() => getComputedStyle(document.body).overflowAnchor)).toBe("none");
   });
 
+  /* WebKit 27 di CI (Periksa #18, 10 Desember 2026): CSS.supports("overflow-anchor") benar, tetapi penahan gulirnya
+     kadang tidak menahan judul, sehingga judul terdorong ke ±317 px. Ditiru di Chromium: dukungan tetap dilaporkan,
+     penahan dimatikan lewat CSSOM. jagaJangkar() harus tetap menjaga judul. */
+  test("390 × 844 #jalur saat penahan gulir dilaporkan ada tetapi tidak menahan (ditiru): jagaJangkar() tetap menjaga judul", async ({ page }) => {
+    await page.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        document.body.style.overflowAnchor = "none";
+      });
+    });
+    await bukaJalurLambat(page);
+    expect(await page.evaluate(() => CSS.supports("overflow-anchor", "auto"))).toBe(true);
+  });
+
+  /* Muat ulang (juga Kembali tanpa bfcache): peramban memulihkan posisi gulir sendiri, jadi jagaJangkar() tidak
+     dipasang dan tidak menarik halaman kembali ke Jalur Belajar saat kartu Nara tergambar. Isi yang terlihat boleh
+     bergeser setinggi kartu (±205 px): peramban memulihkan angka posisi gulir sebelum kartu tergambar. Pergeseran itu
+     sudah ada sebelum perubahan ini (catatan-masalah no. 25). */
+  test("390 × 844 #jalur dimuat ulang setelah siswa menggulir ke bawah: tidak ditarik kembali ke Jalur Belajar", async ({ page }) => {
+    await bukaJalurLambat(page);
+    const awal = await page.evaluate(() => scrollY);
+    await page.mouse.move(195, 500);
+    await page.mouse.wheel(0, 600);
+    await page.waitForFunction((y) => scrollY > y + 500, awal);
+    await page.waitForTimeout(300);
+    const sebelum = await page.evaluate(() => scrollY);
+    await page.reload();
+    await tungguKartu(page, "N-BER-01");
+    await expect(page.locator(".hero-nara")).toBeVisible();
+    await page.waitForTimeout(300);
+    const u = await page.evaluate(() => ({
+      y: scrollY,
+      judul: document.getElementById("judul-jalur").getBoundingClientRect().top,
+      jenis: performance.getEntriesByType("navigation")[0].type,
+    }));
+    expect(u.jenis).toBe("reload");
+    expect(u.y).toBeGreaterThan(sebelum - 300);
+    expect(u.judul).toBeLessThan(-500);
+  });
+
   test("jangkar berkode persen rusak tidak menghentikan skrip Beranda dan halaman depan", async ({ page }) => {
     const galat = [];
     page.on("pageerror", (e) => galat.push(e.message));
-    // Dibuka langsung: beranda.js (cadangan jagaJangkar ikut berjalan karena penahan gulir ditiru tidak ada)
+    // Dibuka langsung: beranda.js (jagaJangkar ikut berjalan; penahan gulir ditiru tidak ada)
     await page.addInitScript(tiruTanpaPenahan);
     await page.goto("index.html#%E0%A4%A");
     await expect(page.locator("body")).toHaveAttribute("data-tampilan", "materi");

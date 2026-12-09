@@ -399,7 +399,8 @@
      induk langsung elemen sticky yang berubah ukuran saat menempel, dan tidak pada body. Kepala hanya diberi bayangan
      saat menempel, dan bilah bawah menempel di bawah (penahan gulir tidak berpengaruh). Jadi penahan gulir bawaan
      tetap aktif: isi yang tergambar belakangan di atas layar (kartu Nara di Beranda #jalur) tidak mendorong isi yang
-     sedang dibaca. Ini peningkatan (04 §11); cadangannya jagaJangkar() di beranda.js. */
+     sedang dibaca. Ini peningkatan (04 §11); jagaJangkar() di beranda.js ikut menjaga di semua peramban (GT-01 Catatan
+     Bangun 20). */
   body {
     display: flex;
     flex-direction: column;
