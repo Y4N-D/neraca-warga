@@ -198,7 +198,8 @@ test.describe("gerak.js", () => {
     await impor(page, "gerak");
     const hasil = await page.evaluate(async () => {
       const m = window.__modul.gerak;
-      const el = document.querySelector("h1");
+      // GT-01: judul Beranda bergerak masuk saat dimuat, jadi elemen tanpa animasi diambil dari kaki halaman
+      const el = document.querySelector(".kaki p");
       let t = performance.now();
       await m.setelahAnimasi(el);
       const tanpa = performance.now() - t;

@@ -80,7 +80,7 @@ test.describe("menu laci", () => {
 
   test("tautan Jalur Belajar menggulir ke #jalur tanpa tertutup kepala halaman", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     await page.locator(".kepala-nav").getByRole("link", { name: "Jalur Belajar" }).click();
     await expect(page).toHaveURL(/#jalur$/);
     const kepala = await page.locator(".kepala").evaluate((el) => el.getBoundingClientRect().bottom);
@@ -148,7 +148,7 @@ test.describe("UJ-G4 tema tanpa kedip", () => {
 
   test("pilihan Gelap tersimpan menang atas sistem terang sejak bingkai pertama", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ versi: 1, pengaturan: { tema: "gelap" } })), KUNCI);
     await catatBingkaiPertama(page);
     await page.goto("amati.html");
@@ -158,7 +158,7 @@ test.describe("UJ-G4 tema tanpa kedip", () => {
 
   test("pilihan Terang tersimpan menang atas sistem gelap sejak bingkai pertama", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ versi: 1, pengaturan: { tema: "terang" } })), KUNCI);
     await catatBingkaiPertama(page);
     await page.goto("amati.html");
@@ -204,7 +204,7 @@ test.describe("sakelar tema", () => {
 
   test("label Otomatis menunjukkan tema perangkat", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     await bukaLaci(page);
     await expect(page.locator(".tema-sistem-gelap")).toBeVisible();
     await expect(page.locator(".tema-sistem-terang")).toBeHidden();

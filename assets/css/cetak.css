@@ -32,7 +32,9 @@ h3 { font-size: 12.5pt; }
 .bilah-bawah,
 .tombol-menu,
 .penanda-titik,
-.pilihan-peran,
+.tombol-gerak,
+.panggung,
+.ajak-gulir,
 .isi-halaman,
 .kaki ul {
   display: none !important;
@@ -41,6 +43,18 @@ h3 { font-size: 12.5pt; }
 main.wadah {
   max-inline-size: none;
   padding: 0;
+}
+
+/* Halaman depan dan Beranda (GT-01): pembuka tidak setinggi satu halaman kertas;
+   tombol hijau Ruang Baca dan Glosarium dicetak hitam di atas putih */
+.sambut {
+  min-block-size: 0;
+  padding-block: 0;
+}
+
+.kartu-pintas,
+.kartu-pintas a {
+  color: #000;
 }
 
 a {

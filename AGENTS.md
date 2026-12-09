@@ -45,7 +45,7 @@ Lihat `docs/05-RENCANA-KERJA.md` §6. Ringkasnya: kriteria terima terpenuhi, CI 
 npm ci                                   # pasang alat uji
 npm run periksa                          # html-validate + kerangka + data + konten (+ sw)
 npx playwright test                      # uji asap, skenario, axe
-npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_11_26-0b45137d
+npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_12_03-43a3eefc
 npx -y modern-web-guidance@latest retrieve "<id>"
 ```
 

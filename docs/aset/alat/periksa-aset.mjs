@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Memeriksa aset visual Neraca Warga (uji A-01, A-02, A-03, A-07, A-08 di docs/spek/NW-02.md S12).
+// Memeriksa aset visual Neraca Warga (uji A-01, A-02, A-03, A-07, A-08 di docs/spek/NW-02.md S12;
+// kerumunan halaman depan dan huruf judul League Spartan dari docs/spek/GT-01.md R5.3 dan S7).
 // Pemakaian (dari akar repositori): node docs/aset/alat/periksa-aset.mjs
 // Tanpa pustaka tambahan: pengurai XML kecil, pembaca PNG, dan pembaca kepala WebP ada di berkas ini.
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -24,6 +25,7 @@ const BATAS = [
   ["assets/gambar/nara/nara.svg", 15, 6],
   ["assets/gambar/logo.svg", 5, 2],
   ...ILUSTRASI.map((j) => [j, 30, j.endsWith("404.svg") ? 10 : 15]),
+  ["assets/gambar/kerumunan.svg", 30],
   ["assets/gambar/sampul-video.webp", 40],
   ["assets/ikon/sprite.svg", 25, 18],
   ["assets/ikon/favicon.svg", 3],
@@ -32,8 +34,11 @@ const BATAS = [
   ["assets/ikon/ikon-maskable-512.png", 40],
   ["assets/ikon/apple-touch-icon.png", 15],
   ["assets/font/plus-jakarta-sans-var-latin.woff2", 90],
+  ["assets/font/league-spartan-judul-latin.woff2", 20, 15],
   ["docs/aset/nara-lembar-pose.png", 300],
 ];
+const HURUF = ["assets/font/plus-jakarta-sans-var-latin.woff2", "assets/font/league-spartan-judul-latin.woff2"];
+const TOKOH_KERUMUNAN = ["siswa", "siswi", "guru", "petani", "nakes", "lansia", "kursi-roda", "ibu"];
 const IKON_LUCIDE = ["menu", "tutup", "sebelumnya", "berikutnya", "buka", "ruang-baca", "glosarium", "guru", "tautan-luar", "cari",
   "tema-otomatis", "tema-terang", "tema-gelap", "salin", "centang", "cetak", "hapus", "ulangi", "putar", "jeda", "pasang", "muat-ulang",
   "berhasil", "info", "peringatan", "bahaya", "luring", "lencana", "petunjuk", "bantuan", "telepon", "timer", "kelompok",
@@ -122,15 +127,19 @@ const css = baca("assets/css/utama.css").toString();
 const TERANG = Object.fromEntries([...css.matchAll(/--terang-([a-z-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2].toUpperCase()]));
 const TETAP_TOKOH = new Set(["#F1C8A4", "#C98C5A", "#8F5A36", "#6B4428", "#2A201B", "#FFFFFF", "#1E3354", "#1F2328", "#57606A"]);
 const NILAI_TERANG = new Set(Object.values(TERANG));
+const KULIT = new Set(["#F1C8A4", "#C98C5A", "#8F5A36", "#6B4428"]);
 const ATRIBUT_WARNA = ["fill", "stroke", "stop-color", "color", "flood-color", "lighting-color"];
 
-function periksaWarna(akar, izinTetap, izinCurrentColor) {
+// izinKulit: kerumunan memakai var(--kulit, <warna kulit>) agar tiap warga bisa berwarna kulit lain (GT-01 R5.3).
+function periksaWarna(akar, izinTetap, izinCurrentColor, izinKulit = false) {
   const masalah = [];
   for (const el of semua(akar)) {
     for (const nama of ATRIBUT_WARNA) {
       const v = el.atribut[nama];
       if (v === undefined || v === "none") continue;
       if (v === "currentColor") { if (!izinCurrentColor) masalah.push(`currentColor pada <${el.nama}>`); continue; }
+      const k = /^var\(--kulit, (#[0-9A-Fa-f]{6})\)$/.exec(v);
+      if (k && izinKulit && KULIT.has(k[1].toUpperCase())) continue;
       const t = /^var\(--warna-([a-z-]+), (#[0-9A-Fa-f]{6})\)$/.exec(v);
       if (t) {
         if (!(t[1] in TERANG)) masalah.push(`token tidak dikenal --warna-${t[1]}`);
@@ -301,6 +310,23 @@ function ukuranWebp(jalur) {
     if (!/CC BY-NC-SA 4\.0/.test(baca(jalur).toString())) m.push("tanpa catatan lisensi");
     catat(jalur, m);
   }
+  const kerumunan = uraiAman("assets/gambar/kerumunan.svg");
+  if (kerumunan) {
+    // Satu akar 0 0 100 100 berisi delapan <svg data-tokoh>, disalin per warga oleh sambut.js (GT-01 R5.3).
+    jumlah += 1;
+    const m = periksaSvgUmum(kerumunan, ELEMEN_TERLARANG_ILUSTRASI);
+    if (kerumunan.atribut.viewBox !== "0 0 100 100") m.push("viewBox bukan 0 0 100 100");
+    if (kerumunan.atribut["aria-hidden"] !== "true") m.push("akar tanpa aria-hidden=\"true\"");
+    if (daftarId(kerumunan).length) m.push("ada atribut id");
+    const tokoh = kerumunan.anak.map((e) => (e.nama === "svg" ? e.atribut["data-tokoh"] : `<${e.nama}>`));
+    if (tokoh.join() !== TOKOH_KERUMUNAN.join()) m.push(`anak akar: ${tokoh.join(", ")}`);
+    for (const t of kerumunan.anak) {
+      if (t.nama === "svg" && !/^-?[\d.]+ -?[\d.]+ [\d.]+ [\d.]+$/.test(t.atribut.viewBox ?? "")) m.push(`tokoh ${t.atribut["data-tokoh"]} tanpa viewBox`);
+    }
+    m.push(...periksaWarna(kerumunan, TETAP_TOKOH, false, true));
+    if (!/CC BY-NC-SA 4\.0/.test(baca("assets/gambar/kerumunan.svg").toString())) m.push("tanpa catatan lisensi");
+    catat("assets/gambar/kerumunan.svg", m);
+  }
   const logo = uraiAman("assets/gambar/logo.svg");
   if (logo) {
     jumlah += 1;
@@ -422,27 +448,29 @@ function ukuranWebp(jalur) {
   }
   const webp = ukuranWebp("assets/gambar/sampul-video.webp");
   if (webp.lebar !== 1280 || webp.tinggi !== 720) masalah.push(`sampul ${webp.lebar}x${webp.tinggi}`);
-  const huruf = baca("assets/font/plus-jakarta-sans-var-latin.woff2");
-  if (huruf.toString("ascii", 0, 4) !== "wOF2") masalah.push("berkas huruf bukan WOFF2");
+  for (const jalur of HURUF) {
+    if (baca(jalur).toString("ascii", 0, 4) !== "wOF2") masalah.push(`${jalur} bukan WOFF2`);
+  }
   lapor("A-07", masalah.length === 0, masalah.length ? masalah.join("; ")
-    : `ukuran PNG tepat, apple-touch-icon dan maskable tanpa transparansi, titik terjauh tanda maskable ${jarakTerjauh.toFixed(1).replace(".", ",")} px dari pusat (zona aman 204,8 px), sampul 1280x720 (${webp.jenis.trim()}), huruf WOFF2`);
+    : `ukuran PNG tepat, apple-touch-icon dan maskable tanpa transparansi, titik terjauh tanda maskable ${jarakTerjauh.toFixed(1).replace(".", ",")} px dari pusat (zona aman 204,8 px), sampul 1280x720 (${webp.jenis.trim()}), ${HURUF.length} berkas huruf WOFF2`);
 }
 
 // ---------- A-08 lisensi ----------
 {
   const masalah = [];
-  const ofl = baca("assets/font/OFL.txt").toString();
-  for (const frasa of ["SIL OPEN FONT LICENSE Version 1.1", "PREAMBLE", "DEFINITIONS", "PERMISSION & CONDITIONS", "TERMINATION", "DISCLAIMER", "Plus Jakarta Sans"]) {
-    if (!ofl.includes(frasa)) masalah.push(`OFL.txt tanpa "${frasa}"`);
+  const BAGIAN_OFL = ["SIL OPEN FONT LICENSE Version 1.1", "PREAMBLE", "DEFINITIONS", "PERMISSION & CONDITIONS", "TERMINATION", "DISCLAIMER"];
+  for (const [berkas, nama] of [["OFL.txt", "Plus Jakarta Sans"], ["OFL-league-spartan.txt", "League Spartan"]]) {
+    const ofl = existsSync(join(AKAR, "assets/font", berkas)) ? baca(`assets/font/${berkas}`).toString() : "";
+    for (const frasa of [...BAGIAN_OFL, nama]) if (!ofl.includes(frasa)) masalah.push(`${berkas} tanpa "${frasa}"`);
   }
   const lucide = baca("assets/ikon/LISENSI-LUCIDE.txt").toString();
   for (const frasa of ["ISC License", "The MIT License", "Feather", "Lucide"]) if (!lucide.includes(frasa)) masalah.push(`LISENSI-LUCIDE.txt tanpa "${frasa}"`);
   const readme = existsSync(join(AKAR, "docs/aset/README.md")) ? baca("docs/aset/README.md").toString() : "";
   for (const frasa of ["CC BY-NC-SA 4.0", "SIL OFL 1.1", "ISC", "MIT"]) if (!readme.includes(frasa)) masalah.push(`docs/aset/README.md tanpa "${frasa}"`);
-  for (const jalur of ["assets/gambar/nara/nara.svg", "assets/gambar/logo.svg", "assets/ikon/sprite.svg", "docs/aset/sumber/ikon-khusus.svg"]) {
+  for (const jalur of ["assets/gambar/nara/nara.svg", "assets/gambar/logo.svg", "assets/gambar/kerumunan.svg", "assets/ikon/sprite.svg", "docs/aset/sumber/ikon-khusus.svg"]) {
     if (!baca(jalur).toString().includes("CC BY-NC-SA 4.0")) masalah.push(`${jalur} tanpa catatan lisensi`);
   }
-  lapor("A-08", masalah.length === 0, masalah.length ? masalah.join("; ") : "OFL.txt dan LISENSI-LUCIDE.txt utuh; lisensi tercatat di README dan di berkas SVG");
+  lapor("A-08", masalah.length === 0, masalah.length ? masalah.join("; ") : "OFL.txt, OFL-league-spartan.txt, dan LISENSI-LUCIDE.txt utuh; lisensi tercatat di README dan di berkas SVG");
 }
 
 if (gagal) {

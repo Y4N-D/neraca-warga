@@ -78,6 +78,27 @@
     size-adjust: 104.98%;
   }
 
+  /* Huruf judul halaman depan dan Beranda: League Spartan 700, hanya untuk h1#judul (docs/spek/GT-01.md S7) */
+  @font-face {
+    font-family: "League Spartan";
+    src: url("../font/league-spartan-judul-latin.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Cadangan bermetrik sama: Arial Bold disesuaikan ke lebar dan tinggi League Spartan 700 (GT-01 Catatan Bangun 3) */
+  @font-face {
+    font-family: "League Spartan Cadangan";
+    src: local("Arial Bold"), local("Arial-BoldMT");
+    font-weight: 700;
+    font-style: normal;
+    ascent-override: 74.40%;
+    descent-override: 23.38%;
+    line-gap-override: 0%;
+    size-adjust: 94.08%;
+  }
+
   :root {
     /* Warna mentah, tema terang (03 §2.2) */
     --terang-kertas: #FBF8F3;
@@ -134,9 +155,13 @@
     --warna-di-atas-merek: var(--terang-di-atas-merek);
     --warna-fokus: var(--warna-seimbang);
     --warna-redup-laci: #000;
+    /* Tombol hijau Ruang Baca dan Glosarium: sama di tema terang dan gelap, 6,3:1 (GT-01 S6, G2-6) */
+    --warna-pintas: #0E6B68;
+    --warna-di-atas-pintas: #FFFFFF;
 
     /* Tipografi (03 §2.3) */
     --huruf-isi: "Plus Jakarta Sans", "Plus Jakarta Sans Cadangan", system-ui, "Segoe UI", Roboto, sans-serif;
+    --huruf-judul-sambut: "League Spartan", "League Spartan Cadangan", system-ui, "Segoe UI", Roboto, sans-serif;
     --teks-kecil: 0.875rem;
     --teks-isi: 1rem;
     --teks-pengantar: 1.125rem;
@@ -358,23 +383,27 @@
     outline-offset: 3px;
   }
 
-  :where(h1)[tabindex="-1"]:focus {
+  /* Sasaran lompatan (Lewati ke konten utama, ajakan gulir Beranda): cincin hanya saat fokus-terlihat */
+  :where(h1, h2)[tabindex="-1"]:focus {
     outline: none;
   }
 
-  :where(h1)[tabindex="-1"]:focus-visible {
+  :where(h1, h2)[tabindex="-1"]:focus-visible {
     outline: var(--tebal-fokus) solid var(--warna-fokus);
   }
 }
 
 /* ============================== tata-letak ============================== */
 @layer tata-letak {
+  /* Tanpa overflow-anchor: none (GT-01). MWG state-aware-sticky-headers (skill 2026_12_03) memasangnya hanya pada
+     induk langsung elemen sticky yang berubah ukuran saat menempel, dan tidak pada body. Kepala hanya diberi bayangan
+     saat menempel, dan bilah bawah menempel di bawah (penahan gulir tidak berpengaruh). Jadi penahan gulir bawaan
+     tetap aktif: isi yang tergambar belakangan di atas layar (kartu Nara di Beranda #jalur) tidak mendorong isi yang
+     sedang dibaca. Ini peningkatan (04 §11); cadangannya jagaJangkar() di beranda.js. */
   body {
     display: flex;
     flex-direction: column;
     min-block-size: 100dvh;
-    /* MWG state-aware-sticky-headers: matikan scroll anchoring pada induk elemen sticky */
-    overflow-anchor: none;
   }
 
   main {
@@ -528,6 +557,18 @@
     border-block-end: 1px solid var(--warna-garis-halus);
   }
 
+  /* Garis tiga warna neraca di bawah kepala: hak, seimbang, kewajiban (GT-01 R5.6).
+     Mode forced colors: gradien tidak tampil, garis batas kepala tetap memisahkan kepala dari isi. */
+  .kepala::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    block-size: 3px;
+    background: linear-gradient(90deg, var(--warna-hak) 0 33.33%, var(--warna-seimbang) 0 66.66%, var(--warna-kewajiban) 0);
+    pointer-events: none;
+  }
+
   .logo {
     display: inline-flex;
     align-items: center;
@@ -550,10 +591,15 @@
   .kepala-nav ul {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--ruang-1) var(--ruang-3);
   }
 
+  /* Garis bawah menu digambar dari kiri saat disorot; halaman aktif tetap bergaris (GT-01 R5.6).
+     Letak garis dihitung dari tengah tautan (teks satu baris setinggi 1,5em), sehingga garis tetap
+     tepat di bawah teks pada tautan setinggi 24 px maupun 44 px di layar sentuh. */
   .kepala-nav a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target-size);
@@ -562,15 +608,99 @@
     font-weight: 600;
     text-decoration: none;
 
-    &:hover {
-      text-decoration: underline;
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: var(--ruang-1);
+      inset-block-end: calc(50% - 0.75rem);
+      block-size: 3px;
+      border-radius: 3px;
+      background: currentColor;
+      scale: 0 1;
+      transform-origin: 0 50%;
+    }
+
+    &:hover::after,
+    &[aria-current="page"]::after {
+      scale: 1 1;
     }
 
     &[aria-current="page"] {
       color: var(--warna-seimbang);
-      text-decoration: underline;
-      text-decoration-thickness: 3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kepala-nav a::after {
+      transition: scale 240ms var(--ease-keluar);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kepala-nav a[aria-current="page"] {
+      text-decoration: underline 3px;
       text-underline-offset: 0.3em;
+    }
+  }
+
+  /* Saya guru di kepala (GT-01 S3): pil bergaris toska di ujung menu, terisi saat disorot
+     atau saat halaman aktif (bentuk, bukan hanya warna). Garis bawah menu tidak dipakai di pil. */
+  .kepala-guru {
+    margin-inline-start: var(--ruang-1);
+  }
+
+  .kepala-nav .kepala-guru a {
+    gap: var(--ruang-2);
+    min-block-size: max(var(--target-size), 2.5rem);
+    padding: var(--ruang-1) var(--ruang-4) var(--ruang-1) var(--ruang-3);
+    border: 2px solid var(--warna-seimbang);
+    border-radius: var(--sudut-pil);
+    color: var(--warna-seimbang);
+
+    .ikon {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+    }
+
+    &::after {
+      content: none;
+    }
+
+    &:hover,
+    &[aria-current="page"] {
+      background: var(--warna-seimbang);
+      color: var(--warna-di-atas-merek);
+    }
+  }
+
+  /* Forced colors: pil tidak diisi saat disorot atau aktif. Chrome dan Edge menggambar pelat Canvas di balik teks,
+     sehingga label di atas latar Highlight tidak terbaca (temuan Bangun GT-01). Penanda bentuk, bukan isian
+     (MWG color): halaman aktif bergaris bawah tebal seperti tautan menu lain, dengan batas Highlight. */
+  @media (forced-colors: active) {
+    .kepala-nav .kepala-guru a {
+      &:hover,
+      &[aria-current="page"] {
+        background: transparent;
+        color: LinkText;
+      }
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &[aria-current="page"] {
+        border-color: Highlight;
+        text-decoration: underline 3px;
+        text-underline-offset: 0.3em;
+      }
+    }
+  }
+
+  /* Kepala selebar tablet sempit (40–48rem): tiga tautan menu masih muat, pil belum.
+     Pil disembunyikan agar kepala tetap satu baris; guru memakai kelompok Mode Guru di laci Menu. */
+  @container kepala (width < 48rem) {
+    :root[data-js] .kepala-guru {
+      display: none;
     }
   }
 
@@ -620,28 +750,23 @@
     }
   }
 
-  /* Peningkatan: kepala dan bilah bawah menyingkir saat menggulir turun (Limited, tanpa skrip cadangan) */
+  /* Peningkatan (Limited, tanpa skrip cadangan): bilah bawah stasiun menyingkir saat menggulir turun.
+     Kepala selalu tampil (GT-01 S3, revisi YAN); setelah halaman digulir kepala diberi bayangan tipis
+     (MWG scroll-position-aware-elements). Peramban lain: tanpa bayangan, garis tiga warna tetap ada. */
   @supports (container-type: scroll-state) {
     html {
       container: halaman / scroll-state;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .kepala-isi,
       .bilah-bawah-isi {
         transition: translate var(--durasi) var(--ease-keluar);
       }
     }
 
-    @container halaman scroll-state((scrolled: bottom) and (scrollable: top)) {
-      .kepala:not(:focus-within) .kepala-isi {
-        translate: 0 -110%;
-      }
-
-      .kepala:not(:focus-within) {
-        border-block-end-color: transparent;
-        background: transparent;
-        pointer-events: none;
+    @container halaman scroll-state(scrollable: top) {
+      .kepala {
+        box-shadow: 0 0.5rem 1.25rem -0.75rem rgb(0 0 0 / 0.35);
       }
     }
   }
@@ -1267,6 +1392,26 @@
     inline-size: 1.75rem;
     block-size: 1.75rem;
     flex: none;
+  }
+
+  /* Gambar neraca pada logo miring −10° dengan pegas saat disorot atau difokus (GT-01 R5.6).
+     Kurva pegas linear() didahului cadangan kata kunci (MWG physics-based-easing). */
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-gambar {
+      rotate: 0deg;
+      transition: rotate 600ms ease-out;
+      transition: rotate 600ms linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1);
+    }
+
+    .logo:focus-visible .logo-gambar {
+      rotate: -10deg;
+    }
+
+    @media (hover: hover) {
+      .logo:hover .logo-gambar {
+        rotate: -10deg;
+      }
+    }
   }
 
   .ikon {
@@ -2008,31 +2153,240 @@
 
 /* ============================== halaman ============================== */
 @layer halaman {
-  /* ---------- Beranda ---------- */
-  .hero {
-    container: hero / inline-size;
-    padding-block: var(--ruang-5) var(--ruang-4);
+  /* ---------- Beranda: halaman depan (sambut) dan Beranda (materi) dalam satu index.html (GT-01) ---------- */
+  /* Tampilan (R5.1). Dengan JavaScript: body[data-tampilan] yang menentukan, jadi tautan #judul tidak mengubah tampilan.
+     Tanpa JavaScript: alamat #materi, atau jangkar ke bagian di dalamnya (misalnya #jalur), menampilkan Beranda
+     lewat :target; jangkar #judul (Lewati ke konten utama) tidak. Di halaman depan kepala ikut display: none,
+     jadi tidak terlihat, tidak terbaca, dan tidak dapat difokus. Sebelum sambut.js berjalan, :root[data-tampilan-awal]
+     dari tema-awal.js menampilkan Beranda sejak gambar pertama (:target baru berlaku sesudahnya). */
+  body[data-halaman="beranda"][data-tampilan="sambut"] :is(.hanya-materi, .kepala) {
+    display: none;
+  }
 
-    h1 {
-      font-size: var(--tampilan);
-      color: var(--warna-seimbang);
-      letter-spacing: -0.02em;
+  :root:not([data-tampilan-awal="materi"]) body[data-halaman="beranda"]:not([data-tampilan]):not(:has(#materi:target, #materi :target:not(#judul))) :is(.hanya-materi, .kepala) {
+    display: none;
+  }
+
+  /* Halaman depan: satu layar penuh, judul di tengah, kerumunan warga di bawahnya (R4.1, S8) */
+  .sambut {
+    container: sambut / inline-size;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    overflow: clip;
+    text-align: center;
+    background:
+      radial-gradient(130% 75% at 50% -12%, var(--warna-permukaan) 42%, transparent 72%),
+      radial-gradient(46% 50% at 8% 92%, var(--warna-hak-muda), transparent 72%),
+      radial-gradient(42% 46% at 52% 104%, var(--warna-seimbang-muda), transparent 72%),
+      radial-gradient(46% 50% at 94% 90%, var(--warna-kewajiban-muda), transparent 72%),
+      var(--warna-kertas);
+  }
+
+  .sambut-isi {
+    padding-block-start: clamp(2rem, 0.5rem + 5vh, 4rem);
+  }
+
+  .sambut-teks {
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding-inline: var(--ruang-4);
+  }
+
+  /* Judul: League Spartan 700 dengan ukuran ditulis langsung (S7). font-size-adjust milik Plus Jakarta Sans
+     dimatikan agar judul sama besar di semua peramban. */
+  .sambut-judul {
+    position: relative;
+    isolation: isolate;
+    margin: var(--ruang-4) 0 0;
+    color: var(--warna-tinta);
+    font-family: var(--huruf-judul-sambut);
+    font-size: clamp(2.75rem, 1.2rem + 6cqi, 5.5rem);
+    font-size-adjust: none;
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.015em;
+    /* Kata yang lebih lebar dari kolomnya (teks diperbesar di layar sempit) dipenggal, tidak melebarkan kolom */
+    overflow-wrap: anywhere;
+
+    /* League Spartan tidak punya versi miring: Hak dan Kewajiban memakai miring buatan peramban (G2-1).
+       inline-block: tiap kata tetap satu kotak, jadi sorotan ::after selalu tepat di bawah kata. Di 320 px
+       dengan teks 200 % kata yang terlalu lebar terpenggal di dalam kotaknya, tidak terpotong di tepi layar. */
+    em {
+      position: relative;
+      display: inline-block;
+      max-inline-size: 100%;
+      font-style: italic;
+    }
+
+    /* Sorotan di belakang kata, hanya tampil selama urutan hak lalu kewajiban.
+       Kotak inline-block setinggi line-height, jadi sorotan menempel di dasar kotak. */
+    em::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-inline: -0.06em;
+      inset-block-end: 0;
+      block-size: 0.3em;
+      border-radius: 0.08em;
+      scale: 0 1;
+      transform-origin: 0 50%;
+      opacity: 0;
     }
   }
 
-  .hero-isi {
+  .kata-hak {
+    color: var(--warna-hak);
+
+    &::after {
+      background: var(--warna-hak-muda);
+    }
+  }
+
+  .kata-kewajiban {
+    color: var(--warna-kewajiban);
+
+    &::after {
+      background: var(--warna-kewajiban-muda);
+    }
+  }
+
+  .sambut-bawah {
     display: grid;
+    justify-items: center;
+    gap: var(--ruang-5);
+    margin-block-start: var(--ruang-4);
+  }
+
+  .sambut-pengantar {
+    max-inline-size: 42rem;
+    margin: 0;
+    color: var(--warna-tinta-lembut);
+    font-size: clamp(1.0625rem, 1rem + 0.35cqi, 1.1875rem);
+    line-height: 1.6;
+  }
+
+  /* Dua tombol berdampingan bila muat; bila tidak, masing-masing selebar baris (tanpa media query) */
+  .sambut-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--ruang-3);
-    justify-items: start;
+    inline-size: min(100%, 26rem);
+
+    .tombol {
+      flex: 1 1 10rem;
+      min-block-size: 3rem;
+      padding-inline: var(--ruang-4);
+      font-size: 1.0625rem;
+      white-space: nowrap;
+    }
+
+    .tombol-utama {
+      box-shadow: 0 10px 24px -12px var(--warna-seimbang);
+    }
+  }
+
+  @container sambut (width < 30rem) {
+    .sambut-aksi .tombol {
+      font-size: 1rem;
+    }
+  }
+
+  /* Layar sangat sempit (320 px): isi turun sedikit agar judul tidak tertimpa tombol jeda. Tombol sudah
+     selebar baris; bila labelnya tetap lebih lebar (teks diperbesar), label boleh turun baris, tidak terpotong. */
+  @container sambut (width < 22.5rem) {
+    .sambut-isi {
+      padding-block-start: 3.5rem;
+    }
+
+    .sambut-aksi .tombol {
+      white-space: normal;
+    }
+  }
+
+  /* Pembuka Beranda (tampilan materi): tepat satu layar di bawah kepala; judul, tagline, dan sapaan Nara di kiri,
+     Nara besar di kanan, ajakan gulir di tengah bawah (S4). Tinggi minimum: isi yang lebih tinggi tidak terpotong. */
+  body[data-halaman="beranda"]:is([data-tampilan="materi"], :not([data-tampilan]):has(#materi:target, #materi :target:not(#judul)), :root[data-tampilan-awal="materi"] > :not([data-tampilan])) {
+    .hanya-sambut {
+      display: none;
+    }
+
+    .sambut {
+      min-block-size: calc(100vh - var(--tinggi-kepala));
+      min-block-size: calc(100dvh - var(--tinggi-kepala));
+      padding-block: var(--ruang-6) var(--ruang-4);
+      text-align: start;
+      background:
+        radial-gradient(48% 85% at 88% 35%, var(--warna-seimbang-muda), transparent 72%),
+        radial-gradient(30% 55% at 2% 0%, var(--warna-hak-muda), transparent 72%);
+    }
+
+    /* Rata kiri dan kanan: lebar dan bantalan sama dengan .kepala-isi, jadi tepi kiri judul sejajar logo
+       dan tepi kanan Nara sejajar tombol Menu. Isi mulai dari atas, tidak di tengah: kartu Nara baru tergambar
+       setelah naskahnya dimuat, dan isi yang di tengah akan melompat naik saat kartu muncul (Catatan Bangun). */
+    .sambut-isi {
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ruang-5) var(--ruang-6);
+      align-content: start;
+      inline-size: 100%;
+      max-inline-size: var(--lebar-wadah);
+      margin-inline: auto;
+      padding-block-start: 0;
+      padding-inline: max(var(--ruang-4), env(safe-area-inset-left, 0px)) max(var(--ruang-4), env(safe-area-inset-right, 0px));
+    }
+
+    .sambut-teks {
+      display: grid;
+      gap: var(--ruang-3);
+      justify-items: start;
+      max-inline-size: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sambut-judul {
+      margin-block-start: 0;
+      font-size: clamp(2.625rem, 1.2rem + 3.4cqi, 4.125rem);
+    }
+
+    .sambut-sapa {
+      display: grid;
+      gap: var(--ruang-3);
+      justify-items: start;
+    }
+
+    .hero-nara nw-nara[ukuran="besar"] {
+      inline-size: clamp(10rem, 22cqi, 18rem);
+    }
+  }
+
+  @container sambut (width >= 48rem) {
+    body[data-halaman="beranda"]:is([data-tampilan="materi"], :not([data-tampilan]):has(#materi:target, #materi :target:not(#judul)), :root[data-tampilan-awal="materi"] > :not([data-tampilan])) {
+      /* Laptop: isi tampak di tengah layar dalam keadaan akhirnya (dengan kartu Nara), tetapi jarak atasnya
+         dihitung dari tinggi layar saja (perkiraan tinggi isi bersama kepala dan ajakan gulir: 43rem), bukan dari
+         tinggi isi. Judul dan Nara (rata atas) tidak bergeser saat kartu Nara muncul. */
+      .sambut-isi {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+        padding-block-start: max(0px, 50vh - 21.5rem);
+        padding-block-start: max(0px, 50dvh - 21.5rem);
+      }
+
+      .hero-nara {
+        justify-self: end;
+      }
+    }
   }
 
   .tagline {
     font-size: var(--teks-pengantar);
     font-weight: 700;
-  }
-
-  .subjudul {
-    color: var(--warna-tinta-lembut);
   }
 
   .hero-nara {
@@ -2043,19 +2397,502 @@
     }
   }
 
-  @container hero (width >= 48rem) {
-    .hero-isi {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  /* Dengan JavaScript, Nara besar dan ajakan gulir baru tampak setelah kartu Nara tergambar. Kartu tergambar
+     belakangan (naskahnya diambil dulu) dan mendorong keduanya ke bawah; yang belum tampak tidak terhitung
+     bergeser (CLS), jadi di HP tidak ada yang melompat. Bila kartu tidak muncul sama sekali (naskah gagal dimuat),
+     keduanya tetap tampak setelah 3 detik. Tanpa :has() aturan ini diabaikan dan keduanya langsung tampak. */
+  :root[data-js] .sambut:not(:has(.sambut-sapa nw-tanya:not(:empty))) :is(.hero-nara, .ajak-gulir) {
+    visibility: hidden;
+    animation: tampak-tertunda 0s 3s both;
+  }
 
-      > * {
-        grid-column: 1;
-      }
+  @keyframes tampak-tertunda {
+    to {
+      visibility: visible;
+    }
+  }
 
-      > .hero-nara {
-        grid-column: 2;
-        grid-row: 1 / span 6;
-        align-self: center;
+  /* Ajakan gulir (H-BER-06), menggantikan tombol Mulai Belajar: tautan asli ke #judul-jalur, di tengah bawah.
+     Lingkaran memantul dan cincin melebar hanya memakai translate, scale, dan opacity (S4, MWG motion). */
+  .ajak-gulir {
+    align-self: center;
+    display: grid;
+    justify-items: center;
+    gap: var(--ruang-2);
+    margin-block-start: var(--ruang-5);
+    padding: var(--ruang-2) var(--ruang-4);
+    border-radius: var(--sudut-besar);
+    color: var(--warna-seimbang);
+    font-size: var(--teks-kecil);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    .ajak-lingkar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: 3rem;
+      block-size: 3rem;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      background: var(--warna-seimbang);
+      color: var(--warna-di-atas-merek);
+      box-shadow: 0 0.75rem 1.5rem -0.75rem var(--warna-seimbang);
+      translate: 0px;
+      scale: 1;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border: 2px solid var(--warna-seimbang);
+        border-radius: inherit;
+        opacity: 0;
+        scale: 1;
+        pointer-events: none;
       }
+    }
+
+    .ikon {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      translate: 0px;
+    }
+
+    &:hover .ajak-teks {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.3em;
+    }
+
+    &:hover .ajak-lingkar {
+      background: color-mix(in oklab, var(--warna-seimbang) 84%, black);
+    }
+  }
+
+  /* ---------- Panggung halaman depan: Nara, busur, kerumunan, balon (R5.3) ---------- */
+  .panggung {
+    position: relative;
+    isolation: isolate;
+    flex: 1 0 auto;
+    min-block-size: clamp(16rem, 40svh, 25rem);
+    margin-block-start: clamp(1.25rem, 3svh, 2rem);
+    pointer-events: none;
+  }
+
+  .kerumunan {
+    container-type: inline-size;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Letak, kecepatan, dan kedalaman tiap warga (--lapis) diisi sambut.js lewat style.setProperty("--…") */
+  .orang {
+    --lebar: 6rem;
+    position: absolute;
+    z-index: var(--lapis, 0);
+    inset-inline-start: 0;
+    inset-block-end: var(--dasar, 0px);
+    inline-size: var(--lebar);
+    translate: var(--x, 0px) 0;
+    opacity: var(--pudar, 1);
+
+    svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      overflow: visible;
+    }
+
+    &[data-arah="kiri"] svg {
+      scale: -1 1;
+    }
+  }
+
+  .orang-langkah,
+  .orang-goyang {
+    transform-origin: 50% 100%;
+  }
+
+  .kulit-1 { --kulit: #F1C8A4; }
+  .kulit-2 { --kulit: #C98C5A; }
+  .kulit-3 { --kulit: #8F5A36; }
+  .kulit-4 { --kulit: #6B4428; }
+
+  /* Lencana seimbang yang menempel setelah balon berbalik */
+  .orang-lencana {
+    position: absolute;
+    inset-block-start: 2%;
+    inset-inline-start: 62%;
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--warna-seimbang);
+    color: var(--warna-di-atas-merek);
+    box-shadow: 0 0 0 2.5px var(--warna-permukaan);
+    scale: 0;
+    opacity: 0;
+
+    .ikon {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+    }
+  }
+
+  .orang[data-seimbang] .orang-lencana {
+    scale: 1;
+    opacity: 1;
+  }
+
+  .mercu {
+    position: absolute;
+    z-index: 300;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    inline-size: clamp(4.5rem, 3.5rem + 3cqi, 6rem);
+    translate: -50% 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -14% -14% -6%;
+      border-radius: 50%;
+      background: var(--warna-permukaan);
+      box-shadow:
+        0 0 0 0.375rem color-mix(in srgb, var(--warna-permukaan) 60%, transparent),
+        0 0 0 0.45rem var(--warna-seimbang-muda),
+        0 1.1rem 2rem -1rem var(--warna-seimbang);
+    }
+
+    nw-nara {
+      inline-size: 100%;
+    }
+  }
+
+  .busur {
+    position: absolute;
+    z-index: 250;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    opacity: 0;
+
+    path {
+      fill: none;
+      stroke: var(--warna-seimbang);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 2 7;
+    }
+  }
+
+  /* Titik bergerak di sepanjang busur dengan memutar poros di pusat lingkaran busur (hanya rotate) */
+  .titik-poros {
+    position: absolute;
+    z-index: 260;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 0;
+    block-size: 0;
+    translate: var(--cx) var(--cy);
+    rotate: var(--a0);
+    opacity: 0;
+  }
+
+  .titik {
+    position: absolute;
+    inset-block-start: -0.5rem;
+    inset-inline-start: calc(var(--r) - 0.5rem);
+    inline-size: 1rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid var(--warna-permukaan);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--warna-tinta) 15%, transparent), 0 0 0.75rem currentColor;
+    background: currentColor;
+  }
+
+  .titik-hak { color: var(--warna-hak); }
+  .titik-kewajiban { color: var(--warna-kewajiban); }
+
+  /* Balon PS-1 s.d. PS-7: sisi hak berbalik ke sisi kewajiban (rotate: x 180deg, backface-visibility: hidden) */
+  .balon {
+    position: absolute;
+    z-index: 400;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: max-content;
+    max-inline-size: min(17rem, 86cqi);
+    translate: calc(var(--bx) - 50%) calc(var(--by) - 100%);
+    perspective: 40rem;
+    scale: 0;
+    transform-origin: var(--ekor-x, 50%) 100%;
+    text-align: start;
+  }
+
+  .balon-kartu {
+    display: grid;
+    transform-style: preserve-3d;
+    rotate: x 0deg;
+  }
+
+  .balon-sisi {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem 0.625rem;
+    border-radius: 0.875rem;
+    background: var(--warna-permukaan);
+    border: 1px solid color-mix(in srgb, var(--warna-tinta) 10%, transparent);
+    box-shadow: 0 1.1rem 2.25rem -1.1rem rgb(0 0 0 / 0.45), 0 2px 6px -2px rgb(0 0 0 / 0.12);
+    color: var(--warna-tinta);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    backface-visibility: hidden;
+    text-wrap: pretty;
+  }
+
+  .sisi-kewajiban {
+    rotate: x 180deg;
+  }
+
+  .balon-cip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    justify-self: start;
+    padding: 0.0625rem 0.5rem 0.0625rem 0.375rem;
+    border-radius: var(--sudut-pil);
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    .ikon {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+    }
+  }
+
+  .sisi-hak .balon-cip {
+    background: var(--warna-hak-muda);
+    color: var(--warna-hak);
+  }
+
+  .sisi-kewajiban .balon-cip {
+    background: var(--warna-kewajiban-muda);
+    color: var(--warna-kewajiban);
+  }
+
+  .balon-ekor {
+    position: absolute;
+    inset-block-end: -0.3rem;
+    inset-inline-start: calc(var(--ekor-x, 50%) - 0.32rem);
+    inline-size: 0.64rem;
+    aspect-ratio: 1;
+    rotate: 45deg;
+    background: var(--warna-permukaan);
+    border-inline-end: 1px solid color-mix(in srgb, var(--warna-tinta) 10%, transparent);
+    border-block-end: 1px solid color-mix(in srgb, var(--warna-tinta) 10%, transparent);
+  }
+
+  /* Gambar diam (gerak dikurangi): warga berdiri berjajar, busur, dan satu balon berisi hak dan kewajiban sekaligus */
+  .panggung[data-diam-statis] {
+    .balon {
+      scale: 1;
+    }
+
+    .busur {
+      opacity: 1;
+    }
+
+    .balon-kartu {
+      gap: 0.375rem;
+    }
+
+    .sisi-kewajiban {
+      grid-area: 2 / 1;
+      rotate: none;
+    }
+  }
+
+  /* Layar HP: panggung cukup tinggi untuk Nara, balon, dan kerumunan tanpa saling menutupi */
+  @container sambut (width < 30rem) {
+    .panggung {
+      min-block-size: calc(13rem + 48cqi);
+    }
+
+    .panggung[data-diam-statis] {
+      min-block-size: calc(19.5rem + 48cqi);
+    }
+  }
+
+  /* Tombol jeda (R5.4, H-BER-05): elemen pertama halaman depan, pojok kanan atas, terlihat tanpa menggulir */
+  .tombol-gerak {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: max(var(--ruang-3), env(safe-area-inset-top, 0px));
+    inset-inline-end: max(var(--ruang-3), env(safe-area-inset-right, 0px));
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ruang-2);
+    min-block-size: max(var(--target-size), 2.5rem);
+    padding: var(--ruang-1) var(--ruang-4) var(--ruang-1) var(--ruang-3);
+    border: 1px solid color-mix(in srgb, var(--warna-tinta) 18%, transparent);
+    border-radius: var(--sudut-pil);
+    background: color-mix(in srgb, var(--warna-permukaan) 88%, transparent);
+    color: var(--warna-tinta);
+    font: inherit;
+    font-size: var(--teks-kecil);
+    font-weight: 600;
+    cursor: pointer;
+
+    .ikon {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+  }
+
+  /* display di atas menimpa atribut hidden: tombol tetap tersembunyi tanpa JavaScript dan saat gerak dikurangi */
+  .tombol-gerak[hidden] {
+    display: none;
+  }
+
+  /* Layar sempit: hanya ikon; teks tetap menjadi nama tombol bagi pembaca layar */
+  @container sambut (width < 40rem) {
+    .tombol-gerak {
+      justify-content: center;
+      inline-size: max(var(--target-size), 2.75rem);
+      block-size: max(var(--target-size), 2.75rem);
+      padding: 0;
+
+      span {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+
+  /* ---------- Panel permainan (popover, R5.5, H-BER-04) ---------- */
+  /* Popover bawaan meletakkan panel di tengah layar. Tanpa Popover dan tanpa JavaScript, panel tampil
+     sebagai kartu biasa, jadi tautannya tetap bisa dipakai. */
+  .panel-permainan {
+    inline-size: min(26rem, calc(100vw - 2rem));
+    max-block-size: calc(100vh - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    margin-inline: auto;
+    padding: var(--ruang-5);
+    border: 1px solid var(--warna-garis-halus);
+    border-radius: var(--sudut-besar);
+    background: var(--warna-permukaan);
+    color: var(--warna-tinta);
+    box-shadow: 0 1.5rem 3rem -1.25rem rgb(0 0 0 / 0.45);
+    overflow: auto;
+    text-align: start;
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0.25);
+    }
+  }
+
+  /* Jalur polifil: sembunyikan panel tertutup sebelum polifil selesai dimuat */
+  @supports not selector(:popover-open) {
+    :root[data-js] .panel-permainan:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  /* Masuk dan keluar lapisan atas (MWG animate-to-from-top-layer): memudar 100 md bila gerak dikurangi */
+  .panel-permainan {
+    transition-property: opacity, display, overlay;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .panel-permainan:not(:popover-open, .\:popover-open) {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .panel-permainan:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+    }
+  }
+
+  .panel-judul {
+    margin: 0 0 var(--ruang-3);
+    font-size: var(--judul-3);
+  }
+
+  .daftar-permainan {
+    display: grid;
+    gap: var(--ruang-3);
+    margin: 0 0 var(--ruang-4);
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      gap: var(--ruang-1);
+      padding: var(--ruang-3) var(--ruang-4);
+      border: 1px solid var(--warna-garis-halus);
+      border-radius: var(--sudut);
+      background: var(--warna-kertas);
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ruang-2);
+      min-block-size: var(--target-size);
+      color: var(--warna-seimbang);
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .situs-lain {
+      color: var(--warna-tinta-lembut);
+      font-size: var(--teks-kecil);
+      font-weight: 500;
+    }
+
+    .ikon {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--warna-tinta-lembut);
+      font-size: 0.9375rem;
+    }
+  }
+
+  .panel-tutup {
+    inline-size: 100%;
+  }
+
+  /* ---------- Isi Beranda ---------- */
+  .beranda-isi {
+    padding-block-end: var(--ruang-7);
+
+    > * + * {
+      margin-block-start: var(--ruang-5);
+    }
+
+    /* Judul Jalur Belajar mulai tepat di bawah lipatan layar pembuka (S4 butir 7) */
+    > #jalur {
+      padding-block-start: var(--ruang-7);
     }
   }
 
@@ -2072,10 +2909,180 @@
     }
   }
 
-  .pilihan-peran {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--ruang-3);
+  /* Judul Jalur Belajar: kapital lewat CSS, di tengah, dengan garis tiga warna neraca (S5 butir 1).
+     Teks HTML tetap "Jalur Belajar". Judul ini sasaran ajakan gulir, jadi tidak ikut efek muncul. */
+  #judul-jalur {
+    position: relative;
+    justify-self: center;
+    margin: 0;
+    padding-block-end: var(--ruang-4);
+    font-size: var(--judul-2);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: 50%;
+      inline-size: 4.5rem;
+      block-size: 4px;
+      border-radius: 4px;
+      translate: -50% 0;
+      background: linear-gradient(90deg, var(--warna-hak) 0 33.33%, var(--warna-seimbang) 0 66.66%, var(--warna-kewajiban) 0);
+    }
+  }
+
+  /* Kartu Jalur Belajar: ikon stasiun dalam lingkaran toska muda di pojok (R5.6) */
+  .kisi-jalur .kartu {
+    padding-inline-end: calc(var(--ruang-5) + 3rem);
+  }
+
+  .kisi-jalur .kartu-ikon {
+    position: absolute;
+    inset-block-start: var(--ruang-4);
+    inset-inline-end: var(--ruang-4);
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0.625rem;
+    border-radius: 50%;
+    background: var(--warna-seimbang-muda);
+    color: var(--warna-seimbang);
+    scale: 1;
+  }
+
+  /* Kartu sangat sempit (misalnya 320 px dengan teks 200 %): ikon kembali ke alur, di atas nomor stasiun,
+     agar ruang untuk ikon tidak membuat kartu lebih lebar dari kolomnya */
+  @container jalur (width < 18rem) {
+    .kisi-jalur .kartu {
+      padding-inline-end: var(--ruang-5);
+    }
+
+    .kisi-jalur .kartu-ikon {
+      position: static;
+    }
+  }
+
+  /* Ruang Baca dan Glosarium sebagai tombol hijau berhuruf putih (S6). Warna tetap di kedua tema (G2-6):
+     isi tombol memakai putih yang diwariskan, bukan token tema halaman. Garis tepi transparan agar tepi
+     tombol terlihat di mode forced colors. */
+  .kisi-pintas {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+
+  .kartu-pintas {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    gap: var(--ruang-1) var(--ruang-4);
+    padding: var(--ruang-4) var(--ruang-5);
+    border: 2px solid transparent;
+    border-radius: var(--sudut-besar);
+    background: var(--warna-pintas);
+    color: var(--warna-di-atas-pintas);
+    box-shadow: 0 0.875rem 1.75rem -1.25rem var(--warna-pintas);
+    translate: 0px;
+
+    > * {
+      grid-column: 2;
+    }
+
+    .kartu-judul a {
+      color: inherit;
+    }
+
+    .pintas-ikon {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      inline-size: 3rem;
+      block-size: 3rem;
+      padding: 0.75rem;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 0.16);
+    }
+
+    .pintas-panah {
+      grid-column: 3;
+      grid-row: 1 / span 3;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      translate: 0px;
+    }
+
+    p {
+      font-size: 0.9375rem;
+    }
+
+    .progres-baca {
+      color: inherit;
+
+      progress {
+        appearance: none;
+        block-size: 0.375rem;
+        border: 0;
+        border-radius: var(--sudut-pil);
+        background: rgb(255 255 255 / 0.28);
+        overflow: hidden;
+      }
+    }
+
+    &:has(a:hover) {
+      background: color-mix(in oklab, var(--warna-pintas) 84%, black);
+    }
+  }
+
+  .kartu-pintas .progres-baca progress::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .kartu-pintas .progres-baca progress::-webkit-progress-value {
+    border-radius: var(--sudut-pil);
+    background: var(--warna-di-atas-pintas);
+  }
+
+  .kartu-pintas .progres-baca progress::-moz-progress-bar {
+    border-radius: var(--sudut-pil);
+    background: var(--warna-di-atas-pintas);
+  }
+
+  /* Tombol sempit (HP): ikon, judul, dan panah sebaris; keterangan dan progres selebar tombol */
+  @container kisi-kartu (width < 30rem) {
+    .kartu-pintas {
+      gap: var(--ruang-2) var(--ruang-3);
+      padding: var(--ruang-4);
+
+      > * {
+        grid-column: 1 / -1;
+      }
+
+      .pintas-ikon {
+        grid-column: 1;
+        grid-row: 1;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        padding: 0.625rem;
+      }
+
+      .kartu-judul {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .pintas-panah {
+        grid-column: 3;
+        grid-row: 1;
+      }
+    }
+  }
+
+  /* Tombol sangat sempit (misalnya 320 px dengan teks 200 %): judul turun ke baris sendiri selebar tombol,
+     agar tidak terjepit di antara ikon dan panah */
+  @container kisi-kartu (width < 18rem) {
+    .kartu-pintas .kartu-judul {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
 
   /* Status stasiun, progres Ruang Baca, dan lencana (NW-04 S6.2) */
@@ -2137,6 +3144,420 @@
       color: var(--warna-tinta-lembut);
       font-size: var(--teks-kecil);
     }
+  }
+
+  /* ---------- Beranda: muncul saat masuk layar (S5 butir 3, kode YAN, revisi 10) ---------- */
+  /* Kartu Jalur Belajar dan dua tombol hijau memudar masuk sambil naik 26 px, sekali, selama 1,2 detik (G2-8).
+     Kelas .muncul hanya dipasang beranda.js pada kartu yang belum terlihat, lalu .tampak lewat IntersectionObserver.
+     Tanpa JavaScript, saat dicetak, dan bila gerak dikurangi kartu langsung tampil. Transisi dan jeda kolom hanya
+     bersama .tampak, sehingga kartu tidak memudar keluar saat halaman dibuka dan kartu yang difokus langsung tampil.
+     Gerak dipasang di <li>; angkat 2 px saat disorot ada di kartu di dalamnya, jadi translate tidak berebut. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .muncul {
+      translate: 0px;
+
+      &:not(.tampak, :focus-within) {
+        opacity: 0;
+        translate: 0 1.625rem;
+      }
+
+      &.tampak {
+        transition:
+          opacity 1.2s cubic-bezier(0.2, 0.7, 0.3, 1),
+          translate 1.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+      }
+    }
+
+    /* Jeda per kolom, bukan per urutan, agar baris yang masuk belakangan tidak ikut menunggu */
+    @container jalur (width >= 44rem) {
+      .kisi-jalur > .muncul.tampak:nth-child(3n + 2) {
+        transition-delay: 150ms;
+      }
+
+      .kisi-jalur > .muncul.tampak:nth-child(3n) {
+        transition-delay: 300ms;
+      }
+    }
+
+    @container kisi-kartu (width >= 37rem) {
+      .kisi-pintas > .muncul.tampak:nth-child(2) {
+        transition-delay: 150ms;
+      }
+    }
+  }
+
+  /* ---------- Beranda: gerak (hanya bila gerak tidak dikurangi) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Masuk sekali saat dimuat: judul, pengantar (tunda 140 md), tombol (tunda 220 md) */
+    .sambut-judul,
+    .sambut-pengantar,
+    .sambut-aksi {
+      animation: sambut-naik 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .sambut-pengantar {
+      animation-delay: 140ms;
+    }
+
+    .sambut-aksi {
+      animation-delay: 220ms;
+    }
+
+    /* Ajakan gulir: lingkaran memantul tiga kali dengan cincin melebar, lalu diam (selesai pada 4,7 detik).
+       Efek yang bersamaan memakai elemen atau properti berbeda (MWG individual-transform-properties). */
+    .ajak-gulir .ajak-lingkar {
+      animation: ajak-pantul 1.3s ease-in-out 0.8s 3;
+      transition: scale var(--durasi-cepat) var(--ease-keluar);
+
+      &::after {
+        animation: ajak-cincin 1.3s ease-out 0.8s 3;
+      }
+    }
+
+    .ajak-gulir .ikon {
+      transition: translate 200ms var(--ease-keluar);
+    }
+
+    @media (hover: hover) {
+      .ajak-gulir:hover .ikon {
+        translate: 0 0.1875rem;
+      }
+    }
+
+    .ajak-gulir:active .ajak-lingkar {
+      scale: 0.94;
+    }
+
+    /* Tombol hijau: terangkat 2 px dan panah bergeser saat disorot; ditekan mengecil (aturan kartu) */
+    .kartu-pintas {
+      transition: translate 200ms var(--ease-keluar), scale var(--durasi-cepat) var(--ease-keluar), background-color 200ms var(--ease-keluar);
+
+      .pintas-panah {
+        transition: translate 240ms var(--ease-keluar);
+      }
+    }
+
+    /* Kartu stasiun terangkat 2 px saat disorot; ikon stasiun sedikit membesar dengan pegas */
+    .kisi-jalur .kartu-tautan {
+      translate: 0px;
+      transition: translate 200ms var(--ease-keluar), scale var(--durasi-cepat) var(--ease-keluar), box-shadow 200ms var(--ease-keluar);
+    }
+
+    .kisi-jalur .kartu-ikon {
+      transition: scale 450ms ease-out;
+      transition: scale 450ms linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1);
+    }
+
+    @media (hover: hover) {
+      .kartu-pintas:has(a:hover) {
+        translate: 0 -2px;
+
+        .pintas-panah {
+          translate: 0.25rem 0;
+        }
+      }
+
+      .kisi-jalur .kartu-tautan:has(a:hover) {
+        translate: 0 -2px;
+
+        .kartu-ikon {
+          scale: 1.08;
+        }
+      }
+    }
+
+    /* Kerumunan dan Nara masuk sekali, lalu warga berjalan (animasi CSS; sambut.js hanya mengisi variabel) */
+    .kerumunan {
+      animation: pudar-masuk 900ms ease-out both;
+    }
+
+    .mercu {
+      animation: mercu-muncul 700ms ease-out 400ms both;
+      animation: mercu-muncul 700ms linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1) 400ms both;
+    }
+
+    .orang {
+      animation: berjalan var(--durasi-jalan, 30s) linear var(--tunda, 0s) infinite;
+    }
+
+    .orang[data-arah="kiri"] {
+      animation-direction: reverse;
+    }
+
+    .orang-langkah {
+      translate: 0px;
+      animation: melangkah var(--langkah, 560ms) ease-in-out var(--fase, 0s) infinite alternate;
+    }
+
+    .orang-goyang {
+      rotate: 0deg;
+      animation: bergoyang calc(var(--langkah, 560ms) * 2) ease-in-out var(--fase, 0s) infinite alternate;
+    }
+
+    .orang[data-tokoh="kursi-roda"] :is(.orang-langkah, .orang-goyang) {
+      animation: none;
+    }
+
+    .orang[data-tokoh="kursi-roda"] [data-roda] {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: berputar 2.4s linear infinite;
+    }
+
+    .orang[data-arah="kiri"][data-tokoh="kursi-roda"] [data-roda] {
+      animation-direction: reverse;
+    }
+
+    .orang.berhenti,
+    .orang.berhenti * {
+      animation-play-state: paused;
+    }
+
+    /* Lencana seimbang: pegas pada scale, pudar terpisah (pegas tidak dipakai pada opacity) */
+    .orang[data-seimbang] .orang-lencana {
+      transition: scale 450ms ease-out, opacity 200ms;
+      transition: scale 450ms linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1), opacity 200ms;
+    }
+
+    /* Satu urutan hak lalu kewajiban: 9 detik, semua bagian memakai garis waktu yang sama (R5.3) */
+    .sambut[data-urutan] {
+      .busur { animation: urutan-busur 9s linear both; }
+      .titik-poros.titik-hak { animation: urutan-titik-hak 9s linear both; }
+      .titik-poros.titik-kewajiban { animation: urutan-titik-kewajiban 9s linear both; }
+      .balon { animation: urutan-balon 9s linear both; }
+      .balon-kartu { animation: urutan-balik 9s linear both; }
+      .kata-hak::after { animation: urutan-sorot-hak 9s linear both; }
+      .kata-kewajiban::after { animation: urutan-sorot-kewajiban 9s linear both; }
+      .mercu nw-nara [data-bagian="lengan"] { animation: urutan-lengan 9s linear both; }
+      .mercu nw-nara :is([data-bagian="piring-kiri"], [data-bagian="piring-kanan"]) { animation: urutan-piring 9s linear both; }
+      .mercu nw-nara [data-wajah="menyapa"] { animation: urutan-wajah-sapa 9s step-end both; }
+      .mercu nw-nara [data-wajah="seimbang"] { display: inline; animation: urutan-wajah-seimbang 9s step-end both; }
+    }
+
+    /* Jeda (tombol, tab tersembunyi, panggung di luar layar): semua gerak panggung dan sorotan judul berhenti */
+    .sambut[data-diam] .panggung,
+    .sambut[data-diam] .panggung *,
+    .sambut[data-diam] .sambut-judul em::after {
+      animation-play-state: paused !important;
+    }
+
+    /* Panel permainan: memudar dan membesar dari tengah panel */
+    .panel-permainan {
+      scale: 1;
+      transition-property: opacity, scale, display, overlay;
+      transition-duration: 200ms, 260ms, 260ms, 260ms;
+      transition-timing-function: ease-out, cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .panel-permainan:not(:popover-open, .\:popover-open) {
+      scale: 0.96;
+    }
+
+    @starting-style {
+      .panel-permainan:is(:popover-open, .\:popover-open) {
+        scale: 0.96;
+      }
+    }
+
+    /* Peralihan ke Beranda tanpa View Transitions (cadangan, R5.2): kepala turun dari atas, isi naik.
+       Hanya saat sambut.js berpindah ke Beranda (data-beralih), bukan saat halaman dimuat, dan tidak pernah
+       bersamaan dengan View Transitions (S13.4 butir 7). */
+    :root[data-beralih] body[data-halaman="beranda"] {
+      .kepala {
+        transition-property: translate, display;
+        transition-duration: 520ms;
+        transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition-timing-function: linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1);
+        transition-behavior: allow-discrete;
+
+        @starting-style {
+          translate: 0 -100%;
+        }
+      }
+
+      .hanya-materi {
+        transition-property: opacity, translate, display;
+        transition-duration: 420ms;
+        transition-delay: 120ms;
+        transition-timing-function: ease-out, cubic-bezier(0.2, 0.8, 0.2, 1), linear;
+        transition-behavior: allow-discrete;
+
+        @starting-style {
+          opacity: 0;
+          translate: 0 1rem;
+        }
+      }
+    }
+
+    /* View Transitions satu dokumen (peningkatan, R5.2): judul berpindah, kepala turun saat masuk dan naik saat kembali */
+    .sambut-judul {
+      view-transition-name: judul-utama;
+    }
+
+    body[data-halaman="beranda"] .kepala {
+      view-transition-name: kepala;
+    }
+
+    ::view-transition-group(root) {
+      animation-timing-function: ease-in-out;
+    }
+
+    ::view-transition-group(judul-utama) {
+      animation-duration: 560ms;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    ::view-transition-new(kepala) {
+      animation: kepala-turun 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    ::view-transition-old(kepala) {
+      animation: kepala-naik 280ms ease-in both;
+    }
+
+    ::view-transition-old(root) {
+      animation: pudar-keluar 280ms ease-out both;
+    }
+
+    ::view-transition-new(root) {
+      animation: sambut-naik 460ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms both;
+    }
+  }
+
+  /* Gerak dikurangi: perpindahan tampilan tanpa animasi (sambut.js juga tidak memulai View Transitions) */
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+
+  @keyframes sambut-naik {
+    from { opacity: 0; translate: 0 1rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes pudar-masuk {
+    from { opacity: 0; }
+  }
+
+  @keyframes pudar-keluar {
+    to { opacity: 0; }
+  }
+
+  @keyframes kepala-turun {
+    from { translate: 0 -100%; }
+  }
+
+  @keyframes kepala-naik {
+    to { translate: 0 -100%; }
+  }
+
+  @keyframes ajak-pantul {
+    0%, 100% { translate: 0 0; }
+    40% { translate: 0 0.5rem; }
+    60% { translate: 0 0.125rem; }
+  }
+
+  @keyframes ajak-cincin {
+    0% { opacity: 0.55; scale: 1; }
+    75%, 100% { opacity: 0; scale: 1.6; }
+  }
+
+  @keyframes mercu-muncul {
+    from { scale: 0; }
+  }
+
+  @keyframes berjalan {
+    from { translate: calc(-1 * var(--lebar)) 0; }
+    to { translate: 100cqi 0; }
+  }
+
+  @keyframes melangkah {
+    from { translate: 0 0; }
+    to { translate: 0 -3.5%; }
+  }
+
+  @keyframes bergoyang {
+    from { rotate: -1.2deg; }
+    to { rotate: 1.2deg; }
+  }
+
+  @keyframes berputar {
+    to { rotate: 360deg; }
+  }
+
+  /* Garis waktu urutan (9 detik): 0–5 % busur muncul, 4–12 % titik hak, 12 % balon hak, 50–56 % berbalik,
+     50–60 % titik kewajiban kembali, 58 % Nara seimbang, 90–100 % semua pergi */
+  @keyframes urutan-busur {
+    0% { opacity: 0; }
+    5%, 88% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes urutan-titik-hak {
+    0%, 4% { opacity: 0; rotate: var(--a0); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+    5% { opacity: 1; }
+    12% { opacity: 1; rotate: var(--a1); }
+    14%, 100% { opacity: 0; rotate: var(--a1); }
+  }
+
+  @keyframes urutan-titik-kewajiban {
+    0%, 50% { opacity: 0; rotate: var(--a1); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+    51% { opacity: 1; }
+    59% { opacity: 1; rotate: var(--a0); }
+    61%, 100% { opacity: 0; rotate: var(--a0); }
+  }
+
+  @keyframes urutan-balon {
+    0%, 11% { scale: 0; animation-timing-function: linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1); }
+    18% { scale: 1; }
+    91% { scale: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+    95%, 100% { scale: 0; }
+  }
+
+  @keyframes urutan-balik {
+    0%, 50% { rotate: x 0deg; animation-timing-function: linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1); }
+    57%, 100% { rotate: x 180deg; }
+  }
+
+  @keyframes urutan-sorot-hak {
+    0%, 12% { scale: 0 1; opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+    13% { opacity: 1; }
+    19%, 46% { scale: 1 1; opacity: 1; }
+    52%, 100% { scale: 1 1; opacity: 0; }
+  }
+
+  @keyframes urutan-sorot-kewajiban {
+    0%, 55% { scale: 0 1; opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+    56% { opacity: 1; }
+    62%, 86% { scale: 1 1; opacity: 1; }
+    92%, 100% { scale: 1 1; opacity: 0; }
+  }
+
+  @keyframes urutan-lengan {
+    0%, 12% { rotate: 0deg; animation-timing-function: linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1); }
+    20%, 57% { rotate: 7deg; animation-timing-function: linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1); }
+    66%, 100% { rotate: 0deg; }
+  }
+
+  @keyframes urutan-piring {
+    0%, 12% { rotate: 0deg; animation-timing-function: linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1); }
+    20%, 57% { rotate: -7deg; animation-timing-function: linear(0, 0.142 4.2%, 0.464 8.3%, 0.822 12.5%, 1.109 16.7%, 1.271 20.8%, 1.308 25%, 1.25 29.2%, 1.146 33.3%, 1.037 37.5%, 0.955 41.7%, 0.912 45.8%, 0.906 50%, 0.928 54.2%, 0.961 58.3%, 0.994 62.5%, 1.017 66.7%, 1.028 70.8%, 1.028 75%, 1.021 79.2%, 1.01 83.3%, 1 87.5%, 0.994 91.7%, 0.991 95.8%, 1); }
+    66%, 100% { rotate: 0deg; }
+  }
+
+  @keyframes urutan-wajah-sapa {
+    0% { opacity: 1; }
+    59% { opacity: 0; }
+    92% { opacity: 1; }
+  }
+
+  @keyframes urutan-wajah-seimbang {
+    0% { opacity: 0; }
+    59% { opacity: 1; }
+    92% { opacity: 0; }
   }
 
   /* ---------- Tentang ---------- */

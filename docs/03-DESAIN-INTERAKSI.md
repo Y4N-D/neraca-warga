@@ -81,6 +81,7 @@ Aturan penerapan:
 ### 2.3 Tipografi
 
 - **Huruf:** *Plus Jakarta Sans* (karya Tokotype, Jakarta; lisensi SIL OFL 1.1), versi variabel, di-*hosting* sendiri dalam format WOFF2 dengan *subset* Latin. Berat yang dipakai: 400, 600, 700, 800.
+- **Huruf judul `index.html`** (GT-01): *League Spartan* tebal 700 (lisensi SIL OFL 1.1), satu berkas WOFF2 statis bersubset Latin, hanya untuk `h1#judul` di halaman depan dan Beranda. Ukuran ditulis langsung dengan `font-size-adjust: none`: halaman depan `clamp(2.75rem, 1.2rem + 6cqi, 5.5rem)`, Beranda `clamp(2.625rem, 1.2rem + 3.4cqi, 4.125rem)`; `line-height: 0.82`. Huruf cadangan bermetrik sama dari Arial Bold, jadi judul tidak bergeser saat huruf dimuat. *Hak* dan *Kewajiban* memakai miring buatan peramban karena League Spartan tidak punya versi miring (`docs/spek/GT-01.md` S7).
 - **Cadangan:** `system-ui, "Segoe UI", Roboto, sans-serif` dengan `font-size-adjust` agar tinggi-x stabil saat huruf web dimuat (MWG: `visually-stable-font-fallbacks`).
 - **Ukuran:** semua dalam `rem`, tanpa `px`. Akar dokumen **tidak** diberi `font-size` (MWG: `typography`, `respect-os-text-scale`).
 
@@ -92,7 +93,7 @@ Aturan penerapan:
 | `--judul-3` | `clamp(1.125rem, 1rem + 0.5vw, 1.375rem)` | H3 |
 | `--judul-2` | `clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem)` | H2 |
 | `--judul-1` | `clamp(1.75rem, 1.2rem + 2.6vw, 3rem)` | H1 |
-| `--tampilan` | `clamp(2rem, 1.2rem + 4vw, 4rem)` | Judul Beranda |
+| `--tampilan` | `clamp(2rem, 1.2rem + 4vw, 4rem)` | Judul besar. Sejak GT-01 judul `index.html` memakai ukuran League Spartan di atas |
 | `--proyektor` | `clamp(2.5rem, 1rem + 6vw, 6rem)` | Mode Guru (timer, pernyataan) |
 
 Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (MWG: `typography`).
@@ -100,7 +101,7 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 - `line-height: 1.5` untuk isi, `1.2` untuk judul (tanpa satuan).
 - Lebar teks maksimum `65ch`.
 - `text-wrap: balance` hanya pada H1–H3 dan judul kartu; `text-wrap: pretty` hanya pada paragraf bacaan. Jangan pada `*` (MWG: `improve-text-layout-and-legibility`).
-- Penekanan memakai **tebal**, bukan HURUF KAPITAL. Rata kiri, tanpa *justify*.
+- Penekanan memakai **tebal**, bukan HURUF KAPITAL. Rata kiri, tanpa *justify*. Pengecualian atas permintaan YAN (GT-01): judul *Jalur Belajar* di Beranda tampil kapital dan di tengah, dan ajakan gulir tampil kapital. Keduanya lewat CSS (`text-transform`); teks HTML tetap huruf biasa.
 
 ### 2.4 Ruang, sudut, bayangan
 
@@ -171,7 +172,7 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 
 | Bagian | Perilaku | MWG |
 | --- | --- | --- |
-| Kepala halaman | *Sticky*, satu baris, tinggi < 12% layar. Berisi logo, tautan Jalur, Ruang Baca, Glosarium, tombol Menu. Peningkatan: tersembunyi saat menggulir turun lewat *scroll-state query* (tanpa skrip cadangan; bila tidak didukung, kepala tetap tampil) | `content-first-noise-reduction`, `navbar` |
+| Kepala halaman | *Sticky*, satu baris, tinggi < 12% layar. Berisi logo, tautan Jalur, Ruang Baca, Glosarium, pil *Saya guru* (mulai lebar 768 px), tombol Menu; garis tiga warna (hak · seimbang · kewajiban) di bawahnya. Selalu tampil saat menggulir (GT-01, permintaan YAN; peningkatan "menyingkir saat menggulir turun" dihapus). Peningkatan: bayangan tipis setelah halaman digulir lewat *scroll-state query*. Tampilan halaman depan `index.html` tanpa kepala | `content-first-noise-reduction`, `navbar`, `scroll-position-aware-elements` |
 | Menu (layar sempit) | Laci samping memakai `<dialog>` + `showModal()`; berisi tautan semua halaman, Mode Guru, Tentang, sakelar tema, Hapus data | `navigation-drawer` |
 | Penanda stasiun | "Stasiun 3 dari 6" + enam titik berlabel; titik aktif memakai bentuk berbeda, tidak hanya warna | `accessibility` |
 | Bilah bawah (layar sempit) | Tombol *Sebelumnya* / *Berikutnya*; aman dari *safe area* | `form-factor-adaptation` |
@@ -231,10 +232,13 @@ Kurva pegas ditulis **langsung** di deklarasi, didahului cadangan kata kunci, da
 2. Gerak spasial hanya aktif di dalam `@media (prefers-reduced-motion: no-preference)`. Perubahan warna dan opasitas boleh tetap ada. **Jangan** memakai `animation-duration: 0.01ms` global (MWG: `motion`).
 3. Saat gerak dimatikan, elemen tetap berakhir di keadaan akhirnya. Kode yang menunggu `animationend` harus tetap melanjutkan bila `getAnimations()` kosong.
 4. Tidak ada kedip lebih dari 3 kali per detik, dalam kondisi apa pun.
-5. Animasi yang berjalan lebih dari 5 detik (napas STOP, timer) hanya mulai setelah diketuk dan selalu punya tombol jeda.
+5. Animasi yang berjalan lebih dari 5 detik (napas STOP, timer) hanya mulai setelah diketuk dan selalu punya tombol jeda. **Pengecualian tertulis (GT-01, keputusan YAN P5):** animasi dekoratif di halaman depan (kerumunan warga, IM-34) boleh mulai sendiri bila (a) tombol jeda terlihat di layar pertama dan menjadi kontrol pertama, (b) gerak berhenti sendiri saat tab tidak terlihat atau panggung di luar layar, (c) tidak ada yang berkedip, dan (d) gerak dikurangi menampilkan gambar diam.
 6. Masuk/keluar komponen memakai `@starting-style` + `transition-behavior: allow-discrete` (ditulis terpisah dari *shorthand*) + `overlay` untuk lapisan atas (MWG: `animate-element-entry-exit`, `animate-to-from-top-layer`).
 7. Transisi antarhalaman memakai *cross-document view transitions*, hanya dalam `no-preference`; arah **maju** (ke stasiun berikutnya) bergeser ke kiri, **mundur** bergeser ke kanan (MWG: `cross-document-transitions`, `directional-navigation-transitions`, `consistent-cross-document-transitions`).
 8. Gelembung percakapan masuk dengan geser 8 px + `opacity` dalam `--durasi`. Lengan Nara hanya memakai `rotate`. Goyangan pose *berpikir* berhenti sendiri setelah 3 detik.
+9. Pindah dari halaman depan ke Beranda di `index.html` memakai *View Transitions* satu dokumen (judul berpindah, kepala turun), dengan cadangan `@starting-style` yang hanya berjalan saat pindah, bukan saat halaman dimuat. Gerak dikurangi: langsung tanpa animasi (GT-01).
+10. Efek muncul saat masuk layar (GT-01) memudar dan naik paling jauh 26 px, **sekali**, dalam 1,2 detik. Kelasnya dipasang skrip, jadi tanpa JavaScript, saat gerak dikurangi, dan saat dicetak isi langsung tampil. Elemen yang menerima fokus langsung tampil.
+11. Isi yang dimuat belakangan tidak boleh menggeser isi yang sudah terlihat (anggaran CLS 04 §13). Contoh: pembuka Beranda mulai dari atas, bukan di tengah, dan Nara besar serta ajakan gulir baru tampak setelah kartu Nara tergambar (GT-01). Penahan gulir bawaan peramban dibiarkan aktif, sehingga Beranda yang dibuka ke `#jalur` tetap menampilkan *Jalur Belajar* tepat di bawah kepala walau kartu Nara di atasnya tergambar belakangan (04 §11).
 
 ## 7. Suara dan getar
 
@@ -297,24 +301,41 @@ Kolom **Gerak berkurang** menjelaskan perilaku saat `prefers-reduced-motion: red
 | IM-30 | **Gema jawaban** (kartu isian, LKPD) | Setelah mengirim isian, gelembung jawaban menampilkan tulisan siswa dan Nara mengutip 80 karakter pertamanya | Selalu `textContent`; gelembung berlabel "Jawabanmu:" | Tanpa efek | `security`, `forms` | P0 |
 | IM-31 | **Lengan Nara miring/seimbang** (setiap tanggapan) | Tepat: lengan bergoyang kecil lalu datar. Belum tepat: lengan miring ±8° sesaat lalu kembali datar. Pendapat: anggukan kecil | Makna selalu juga tertulis di tanggapan | Pose berganti tanpa gerak | `physics-based-easing`, `individual-transform-properties` | P0 |
 | IM-32 | **Rekap perjalanan** (Renungkan) | Baris rekap muncul berurutan (jeda 80 md, paling banyak 5 baris), lalu Nara menanyakan bagian favorit | Daftar `<ol>`; fokus ke judul rekap | Langsung tampil | `animate-element-entry-exit`, `motion` | P1 |
+| IM-34 | **Kerumunan warga** (halaman depan) | Warga berjalan di panggung bawah. Satu urutan 9 detik berulang: Nara menyapa, busur putus-putus dari seorang warga ke Nara, balon *Hak* (PS-1 s.d. PS-7) berbalik menjadi *Kewajiban*, kata *Hak* lalu *Kewajiban* di judul disorot, Nara seimbang. Tombol *Jeda gerakan* / *Lanjutkan gerakan* | Panggung `aria-hidden` dan tidak dapat diklik; tombol jeda `<button>` asli, kontrol pertama, terlihat di layar pertama 320–1440 px; berhenti sendiri saat tab tersembunyi atau panggung di luar layar | Gambar diam: warga berdiri berjajar, busur, dan satu balon berisi hak dan kewajiban PS-2; tombol jeda disembunyikan | `motion`, `individual-transform-properties`, `efficient-background-processing` | P1 |
+| IM-35 | **Masuk ke materi** (halaman depan → Beranda) | Ketuk → judul berpindah ke tempatnya di Beranda, kepala turun, isi Beranda masuk; tombol *Kembali* peramban kembali ke halaman depan | Tautan asli `href="#materi"`; fokus pindah ke judul; tanpa JavaScript tetap berfungsi lewat `:target` | Langsung tanpa animasi | `same-document-transitions`, `animate-element-entry-exit` | P1 |
+| IM-36 | **Ajakan gulir** (Beranda, tengah bawah layar pembuka) | Lingkaran panah memantul dan cincinnya melebar tiga kali, berhenti sebelum 5 detik; ketuk → judul Jalur Belajar | Tautan asli ke `#judul-jalur` (`tabindex="-1"`), fokus ikut pindah; tidak tertutup kepala | Tanpa pantul dan cincin; warna dan garis bawah saat disorot tetap | `motion`, `individual-transform-properties` | P1 |
+| IM-37 | **Kartu muncul saat masuk layar** (Beranda: kartu Jalur Belajar dan tombol hijau) | Kartu memudar masuk sambil naik 26 px sekali dalam 1,2 detik; kolom kedua dan ketiga menyusul 150 dan 300 md | Kartu yang menerima fokus langsung tampil; tanpa JavaScript dan saat dicetak selalu tampil | Langsung tampil | `scroll-entry-exit-effects` (dasar cadangan `IntersectionObserver`), `dynamic-sibling-animations` | P1 |
+| IM-38 | **Panel permainan** (halaman depan) | *Pilih permainan* → panel berisi dua tautan permainan Ruang Setara; `Esc`, ketuk di luar, atau *Tutup* menutup | `popover` deklaratif dengan polifil bersyarat; fokus kembali ke tombol; tanpa JavaScript tetap dapat dibuka dan ditutup dengan Popover bawaan | Muncul tanpa geser | `declarative-dialog-popover-control`, `animate-to-from-top-layer` | P1 |
 | IM-33 | **Jeda video bersegmen** (Amati, bila PRD K-12 diisi) | Segmen video berhenti di titik jeda; kartu Nara muncul; setelah menjawab, tombol *Putar bagian berikutnya* memuat ulang *iframe* dengan `start`/`end` berikutnya | Tombol berlabel; fokus ke kartu; ringkasan video tetap tersedia | Tanpa transisi | `lazy-load-video-and-audio`, `privacy` | P2 |
 
 ## 11. Wireframe teks (urutan blok di layar sempit)
 
 ### 11.1 Beranda (`index.html`)
 
+`index.html` punya dua tampilan (GT-01, rincian `docs/spek/GT-01.md` S2, S4): **halaman depan** di alamat utama, tanpa kepala, dan **Beranda** di `#materi`, tujuan semua tautan Beranda dari halaman lain. Keduanya memakai satu `<h1>`.
+
+Halaman depan:
+
+1. Tombol *Jeda gerakan* (kontrol pertama setelah tautan lewati).
+2. Judul nama subbab (*Hak* dan *Kewajiban* berwarna, League Spartan), pengantar H-BER-02, tombol *Masuk ke materi* (IM-35) dan *Pilih permainan* (IM-38).
+3. Panggung kerumunan warga bersama Nara dan balon hak → kewajiban (IM-34).
+4. Kaki halaman.
+
+Beranda:
+
 1. Kepala halaman.
-2. *Hero*: judul "Neraca Warga", tagline *Seimbangkan hak dan kewajibanmu*, subjudul "Pendidikan Pancasila Kelas IX · Tantangan Pemenuhan Hak dan Kewajiban Warga Negara", **Nara sebagai neraca interaktif (IM-02)** dengan kartu percakapan N-BER-01 atau N-BER-02, tombol utama *Mulai Belajar* / *Lanjutkan: {stasiun}*.
-3. **Jalur Belajar**: enam kartu stasiun (nomor, nama, satu kalimat, ilustrasi kecil, status).
-4. Kartu **Ruang Baca** (progres 0–4 bagian) dan **Glosarium**.
-5. Pilihan peran: *Saya siswa* (gulir ke Jalur) · *Saya guru* (ke `guru.html`).
-6. Lencana (bila ada).
-7. Kotak privasi singkat + *Hapus data di perangkat ini* + *Pasang di perangkat* (bila didukung).
-8. Kaki halaman: Tentang, versi, lisensi.
+2. *Pembuka* setinggi satu layar: judul nama subbab, tagline *Seimbangkan hak dan kewajibanmu*, kartu percakapan N-BER-01 atau N-BER-02 (*Lanjutkan: {stasiun}*), **Nara sebagai neraca interaktif (IM-02)**, dan ajakan gulir H-BER-06 di tengah bawah (IM-36). Tidak ada tombol utama dan tidak ada pilihan peran (GT-01, keputusan YAN; *Saya guru* pindah ke kepala).
+3. **Jalur Belajar** (judul kapital di tengah): enam kartu stasiun (nomor, ikon, nama, satu kalimat, status), muncul saat masuk layar (IM-37).
+4. Tombol hijau **Ruang Baca** (progres 0–4 bagian) dan **Glosarium**, berlatar toska tua dan berhuruf putih di kedua tema.
+5. Lencana (bila ada).
+6. Kotak privasi singkat + *Hapus data di perangkat ini* + *Pasang di perangkat* (bila didukung).
+7. Kaki halaman: Tentang, versi, lisensi.
 
-Layar lebar: *hero* dua kolom (teks kiri, neraca kanan); Jalur Belajar 3 × 2.
+Layar lebar: pembuka dua kolom (judul, tagline, dan kartu Nara di kiri; Nara besar di kanan), rata atas; tepi kiri judul sejajar logo dan tepi kanan Nara sejajar tombol Menu. Jalur Belajar 3 × 2; dua tombol hijau berdampingan.
 
-Layar sempit: kartu Nara (dengan avatar 48 px) berada tepat di bawah subjudul agar pertanyaannya terlihat di layar pertama; tombol utama langsung di bawah kartu, lalu Nara besar (IM-02) di bawahnya (NW-04).
+Layar sempit: kartu Nara (dengan avatar 48 px) tepat di bawah tagline agar pertanyaannya terlihat di layar pertama; Nara besar dan ajakan gulir di bawah kartu.
+
+Pembuka mulai dari atas, bukan di tengah, dan Nara besar serta ajakan gulir baru tampak setelah kartu Nara tergambar. Kartu dimuat belakangan, jadi dengan cara ini tidak ada yang melompat saat kartu muncul (§6.2 aturan 11). Di laptop jarak atas pembuka dihitung dari tinggi layar, sehingga isinya tetap tampak di tengah.
 
 ### 11.2 Stasiun (pola umum)
 
@@ -361,10 +382,10 @@ Tugas + N-BRK-01 (bentuk karya) → kriteria (tabel rubrik) → N-BRK-02 dan N-B
 
 | Keadaan | Tampilan |
 | --- | --- |
-| Pertama kali (belum ada progres) | Beranda menampilkan *Mulai Belajar*; kartu stasiun berstatus *Belum mulai* |
+| Pertama kali (belum ada progres) | Alamat utama menampilkan halaman depan; Beranda menampilkan sapaan Nara N-BER-01; kartu stasiun berstatus *Belum mulai*. Siswa yang kembali ditawari *Lanjutkan: {stasiun}* (N-BER-02) |
 | Luring | Pita kecil non-modal "Kamu sedang luring…"; video menampilkan pesan luring + ringkasan |
 | Penyimpanan tidak tersedia (mode privat/penuh) | Pesan sekali per halaman: "Jawaban tidak dapat disimpan di perangkat ini. Salin jawabanmu agar tidak hilang." Semua fitur tetap jalan di memori |
-| JavaScript mati | Teks bacaan dan kasus tetap terbaca dan **semua potongan terbuka**; kartu Nara tidak tampil; widget menampilkan pesan cadangan (`nw-*:not(:defined)`) |
+| JavaScript mati | Teks bacaan dan kasus tetap terbaca dan **semua potongan terbuka**; kartu Nara tidak tampil; widget menampilkan pesan cadangan (`nw-*:not(:defined)`). Halaman depan tanpa kerumunan; *Masuk ke materi* dan tautan Beranda tetap membuka Beranda lewat `:target` |
 | Percakapan suatu halaman sudah selesai | Semua teks terbuka; kartu yang jawabannya disimpan tampil ringkas (pertanyaan, jawaban, tanggapan); tombol *Ulangi percakapan* |
 | Mode kelas aktif | Pita kecil "Mode kelas aktif: jawaban tidak disimpan" + *Matikan* di halaman siswa |
 | Naskah kartu masih draf | Kartu tidak tampil dan halaman berperilaku seperti percakapan selesai, kecuali alamat memuat `?pratinjau=draf` |

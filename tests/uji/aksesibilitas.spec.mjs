@@ -1,13 +1,16 @@
 // AU-06 · axe di semua halaman, tema terang dan gelap, laci tertutup dan terbuka,
-// serta kartu Nara, dialog, dan notifikasi NW-04.
+// serta kartu Nara, dialog, dan notifikasi NW-04; halaman depan GT-01 dengan panel terbuka dan gambar diam.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { HALAMAN } from "../halaman.mjs";
-import { bukaLaci, tungguKartu, tungguTanggapan, pasangHalamanUji, isiPenyimpanan, gantiPenyimpanan, HALAMAN_UJI } from "./bantu.mjs";
+import { bukaLaci, tungguKartu, tungguTanggapan, pasangHalamanUji, isiPenyimpanan, gantiPenyimpanan, jedaHalamanDepan, HALAMAN_UJI } from "./bantu.mjs";
 
 const TAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
 async function periksa(page, testInfo, label) {
+  // Kartu Nara digambar setelah mesin dan naskahnya dimuat. Tunggu jaringan tenang dulu, agar kartu yang baru
+  // memudar masuk tidak diukur di tengah animasinya (kegagalan kontras sesekali saat semua uji berjalan bersamaan).
+  await page.waitForLoadState("networkidle");
   // Tunggu animasi masuk (gelembung, dialog, notifikasi) selesai agar kontras diukur pada keadaan akhir.
   // Animasi yang digerakkan gulir (bilah progres baca NW-05) selalu "running" dan tidak ditunggu.
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || (a.timeline && !(a.timeline instanceof DocumentTimeline))));
@@ -25,11 +28,19 @@ for (const tema of ["light", "dark"]) {
     test(`axe ${h.berkas} tema ${tema}`, async ({ page }, testInfo) => {
       await page.emulateMedia({ colorScheme: tema });
       await page.goto(h.berkas);
+      // GT-01: index.html tanpa jangkar adalah halaman depan; gerak dijeda agar keadaan stabil saat diukur
+      if (h.berkas === "index.html") await jedaHalamanDepan(page);
       await periksa(page, testInfo, `${h.berkas} ${tema}`);
     });
   }
 
-  for (const berkas of ["index.html", "amati.html"]) {
+  test(`axe index.html#materi (Beranda) tema ${tema}`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: tema });
+    await page.goto("index.html#materi");
+    await periksa(page, testInfo, `Beranda ${tema}`);
+  });
+
+  for (const berkas of ["index.html#materi", "amati.html"]) {
     test(`axe ${berkas} tema ${tema} dengan laci terbuka`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width: 360, height: 740 });
       await page.emulateMedia({ colorScheme: tema });
@@ -46,7 +57,7 @@ test.describe("NW-04", () => {
   for (const tema of ["light", "dark"]) {
     test(`axe Beranda dengan pratinjau, kartu terjawab, dialog terbuka (tema ${tema})`, async ({ page }, testInfo) => {
       await page.emulateMedia({ colorScheme: tema });
-      await page.goto("index.html?pratinjau=draf");
+      await page.goto("index.html?pratinjau=draf#materi");
       const el = await tungguKartu(page, "N-BER-01");
       await periksa(page, testInfo, `Beranda pratinjau ${tema}`);
       await el.getByRole("button", { name: "Neracanya tetap seimbang" }).click();
@@ -61,7 +72,7 @@ test.describe("NW-04", () => {
 
     test(`axe notifikasi lencana dan daftar lencana (tema ${tema})`, async ({ page }, testInfo) => {
       await page.emulateMedia({ colorScheme: tema });
-      await page.goto("index.html?pratinjau=draf");
+      await page.goto("index.html?pratinjau=draf#materi");
       await page.evaluate(() => {
         const el = document.createElement("nw-hak-kewajiban");
         document.querySelector("main").append(el);
@@ -126,6 +137,28 @@ test.describe("NW-05", () => {
       await periksa(page, testInfo, `glosarium tersaring ${tema}`);
       await page.getByLabel("Cari istilah").fill("zzz");
       await periksa(page, testInfo, `glosarium kosong ${tema}`);
+    });
+  }
+});
+
+/* ------------------------------ GT-01: halaman depan ------------------------------ */
+
+test.describe("GT-01", () => {
+  for (const tema of ["light", "dark"]) {
+    test(`axe halaman depan dengan panel permainan terbuka (tema ${tema})`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: tema });
+      await page.goto("index.html");
+      await jedaHalamanDepan(page);
+      await page.getByRole("button", { name: "Pilih permainan" }).click();
+      await expect(page.locator("#panel-permainan")).toBeVisible();
+      await periksa(page, testInfo, `halaman depan panel ${tema}`);
+    });
+
+    test(`axe halaman depan saat gerak dikurangi, gambar diam (tema ${tema})`, async ({ page }, testInfo) => {
+      await page.emulateMedia({ colorScheme: tema, reducedMotion: "reduce" });
+      await page.goto("index.html");
+      await expect(page.locator(".panggung .balon .sisi-hak .balon-isi")).not.toBeEmpty();
+      await periksa(page, testInfo, `halaman depan diam ${tema}`);
     });
   }
 });

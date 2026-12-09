@@ -1,7 +1,8 @@
 /* Neraca Warga · app.js
    Dijalankan di setiap halaman. NW-01: menu laci (MWG navigation-drawer) dan sakelar tema
    (MWG dark-mode-toggle). NW-04: Hapus data, pita pesan, progres, lencana, dan pemuat mesin
-   percakapan (dimuat dinamis hanya bila <body data-percakapan>). NW-05: istilah bertitik dan tombol
+   percakapan (dimuat dinamis hanya bila <body data-percakapan>; di halaman depan index.html baru saat Beranda
+   akan tampil, GT-01). NW-05: istilah bertitik dan tombol
    Tandai sudah dibaca (dimuat dinamis bila ada di halaman). Fitur global lain ditambahkan
    oleh fitur pemiliknya (04 §6.1). */
 
@@ -212,14 +213,38 @@ function siapkanProgres({ baruDihapus = false } = {}) {
   });
 }
 
+/** Halaman depan index.html (GT-01): Beranda belum tampil. Aturan alamatnya sama dengan tampilanDariAlamat() di sambut.js. */
+function berandaBelumTampil() {
+  return document.body.dataset.halaman === "beranda" && !(location.hash && location.hash !== "#judul");
+}
+
 function siapkanPercakapan() {
   if (!document.body.dataset.percakapan) return;
-  import("./inti/percakapan.js")
-    .then((modul) => modul.mulaiPercakapan())
-    .catch((galat) => {
-      console.warn(galat);
-      for (const el of document.querySelectorAll("[data-potongan][hidden]")) el.removeAttribute("hidden");
-    });
+  let dimuat = false;
+  const muat = () => {
+    if (dimuat) return;
+    dimuat = true;
+    removeEventListener("hashchange", ikutiAlamat);
+    document.removeEventListener("nw:siapkan-beranda", muat);
+    import("./inti/percakapan.js")
+      .then((modul) => modul.mulaiPercakapan())
+      .catch((galat) => {
+        console.warn(galat);
+        for (const el of document.querySelectorAll("[data-potongan][hidden]")) el.removeAttribute("hidden");
+      });
+  };
+  const ikutiAlamat = () => {
+    if (!berandaBelumTampil()) muat();
+  };
+  if (!berandaBelumTampil()) {
+    muat();
+    return;
+  }
+  // Di halaman depan mesin baru dimuat saat Beranda akan tampil: siswa mengarah ke atau menekan "Masuk ke materi"
+  // (sambut.js memancarkan nw:siapkan-beranda) atau alamat berpindah ke Beranda. Kartu yang sudah digambar sebelum
+  // Beranda tampil tetap tersembunyi dan tidak memindahkan fokus (GT-01 S9). Anggaran JS 04 §13.
+  addEventListener("hashchange", ikutiAlamat);
+  document.addEventListener("nw:siapkan-beranda", muat);
 }
 
 /* ------------------------------ Ruang Baca (NW-05) ------------------------------ */

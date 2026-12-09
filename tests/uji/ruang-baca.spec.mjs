@@ -269,7 +269,7 @@ test.describe("Ruang Baca", () => {
     await page.goto("ruang-baca.html");
     await expect(page.locator("[data-ringkasan-baca]")).toHaveText("4 dari 4 bagian sudah dibaca");
     await expect(page.locator(".hub-bagian .status-dibaca")).toHaveCount(4);
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     await expect(page.locator("[data-ruang-baca]")).toContainText("4 dari 4 bagian sudah dibaca");
     await page.goto("baca-ham.html");
     await expect(page.locator(".tandai-dibaca .status-dibaca")).toHaveText("Sudah dibaca");

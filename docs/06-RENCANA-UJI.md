@@ -47,7 +47,7 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
 - **UJ-G2** 🤖 Diberikan layar sempit → Ketika membuka Menu lalu menekan `Esc` → Maka laci tertutup dan fokus kembali ke tombol Menu.
 - **UJ-G3** 🤖 Diberikan stasiun 3 → Ketika memilih *Berikutnya* → Maka `uji.html` terbuka dan penanda menunjukkan "Stasiun 4 dari 6".
 - **UJ-G4** 🤖 Diberikan tema sistem gelap → Ketika halaman dimuat → Maka token gelap terpakai tanpa kedip tema terang.
-- **UJ-G5** 🤖 Diberikan progres tersimpan → Ketika memilih *Hapus data di perangkat ini* lalu *Hapus data* → Maka kunci `neraca-warga:v1` hilang dan Beranda menampilkan *Mulai Belajar*.
+- **UJ-G5** 🤖 Diberikan progres tersimpan → Ketika memilih *Hapus data di perangkat ini* lalu *Hapus data* → Maka kunci `neraca-warga:v1` hilang dan Beranda menyapa lagi dengan kartu pertama N-BER-01, tanpa tawaran *Lanjutkan* (sejak GT-01; tombol *Mulai Belajar* sudah dihapus).
 - **UJ-G6** 🤖 Diberikan `localStorage` diblokir → Ketika mengisi LKPD → Maka pesan "Jawaban tidak dapat disimpan…" muncul sekali dan fitur tetap berjalan.
 
 ### 4.2 Mulai

@@ -40,7 +40,7 @@ async function ulangi(page) {
 test.describe("Beranda", () => {
   test("UJ-D1: kartu berisi pertanyaan di layar pertama (progres kosong dan ada), tanpa popover", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     const pilihan = (await tungguKartu(page, "N-BER-01")).locator(".tombol-pilihan").first();
     await expect(pilihan).toBeInViewport({ ratio: 1 });
     expect(await page.locator(":popover-open").count()).toBe(0);
@@ -56,7 +56,7 @@ test.describe("Beranda", () => {
   test("N-BER-01 dijawab dengan tiap pilihan lewat Ulangi percakapan", async ({ page }) => {
     await pasangPencatatGerak(page);
     const catatan = pantau(page);
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     const el = await tungguKartu(page, "N-BER-01");
     const pilihan = kartu(BERANDA, "N-BER-01").langkah[0].pilihan;
     for (const [i, p] of pilihan.entries()) {
@@ -82,7 +82,7 @@ test.describe("Beranda", () => {
 
   test("N-BER-02: Lanjutkan membuka halaman terakhir; Lihat semua stasiun memfokus #jalur; K-NW04-1", async ({ page }) => {
     await isiPenyimpanan(page, { progres: { stasiun: { amati: "sedang" }, terakhir: "amati.html" } });
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     let el = await tungguKartu(page, "N-BER-02");
     await el.getByRole("button", { name: "Lihat semua stasiun" }).click();
     await expect(page.locator("#jalur")).toBeFocused();
@@ -99,8 +99,8 @@ test.describe("Beranda", () => {
 
   test("tanpa pratinjau dan naskah draf: tidak ada kartu; naskah disetujui tampil tanpa label Draf", async ({ page }) => {
     await ubahData(page, "percakapan/beranda", semuaStatus("draf"));
-    await page.goto("index.html");
-    await expect(page.locator("[data-tombol-utama]")).toBeVisible();
+    await page.goto("index.html#materi");
+    await expect(page.locator(".ajak-gulir")).toBeVisible();
     await page.waitForTimeout(300);
     await expect(page.locator("nw-tanya .gelembung")).toHaveCount(0);
     await expect(page.locator("nw-tanya").first()).toBeHidden();
@@ -114,7 +114,7 @@ test.describe("Beranda", () => {
 
   test("IM-02: neraca interaktif dapat dipakai dengan keyboard", async ({ page }) => {
     await pasangPencatatGerak(page);
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     const hak = page.getByRole("button", { name: "Miringkan ke hak" });
     const kewajiban = page.getByRole("button", { name: "Miringkan ke kewajiban" });
     await hak.focus();

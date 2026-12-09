@@ -56,14 +56,16 @@ neraca-warga/
 │  │  ├─ inti/   penyimpanan.js  pengumuman.js  gerak.js  data.js  progres.js  polifil.js  istilah.js  baca.js
 │  │  │          percakapan.js  isian.js  teks.js  periksa-lkpd.js
 │  │  ├─ komponen/   nw-*.js   (lihat §6.2)
-│  │  └─ halaman/    beranda.js  mulai.js  amati.js  …  (satu per halaman yang butuh widget)
+│  │  └─ halaman/    beranda.js  sambut.js  mulai.js  amati.js  …  (satu per halaman yang butuh widget;
+│  │                 sambut.js dimuat beranda.js hanya di halaman depan, GT-01)
 │  ├─ data/  *.json            (lihat §7)
 │  │  └─ percakapan/  beranda.json  mulai.json  amati.json  ruang-baca.json  baca-*.json
 │  │                  selidiki.json  lkpd.json  uji.json  renungkan.json  berkarya.json
-│  ├─ font/  plus-jakarta-sans-var-latin.woff2  OFL.txt
+│  ├─ font/  plus-jakarta-sans-var-latin.woff2  OFL.txt  league-spartan-judul-latin.woff2  OFL-league-spartan.txt
 │  ├─ ikon/  sprite.svg  favicon.svg  ikon-192.png  ikon-512.png  ikon-maskable-512.png  apple-touch-icon.png  LISENSI-LUCIDE.txt
 │  ├─ gambar/  logo.svg  mulai.svg  amati.svg  selidiki.svg  uji.svg  renungkan.svg  berkarya.svg
 │  │  │         kasus-1.svg  kasus-2.svg  kasus-3.svg  kasus-4.svg  404.svg  sampul-video.webp
+│  │  │         kerumunan.svg  (warga halaman depan, GT-01)
 │  │  └─ nara/  nara.svg       (pemandu; bagian bernama, tanpa style/script; 03 §2.7)
 │  └─ vendor/  popover-polyfill.min.js   LISENSI-popover-polyfill.txt
 ├─ docs/                        ← dokumen perencanaan (paket ini) + laporan
@@ -170,6 +172,14 @@ Ketentuan:
 body { font-size-adjust: 0.536; }
 ```
 
+- **Huruf judul `index.html`** (GT-01, `docs/spek/GT-01.md` S7). League Spartan 700, satu berkas statis bersubset Latin, hanya untuk `h1#judul` di halaman depan dan Beranda. Hanya `index.html` memuat *preload* kedua, tepat setelah *preload* Plus Jakarta Sans (diperiksa AU-02):
+
+```html
+<link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
+```
+
+  Cadangan bermetrik sama "League Spartan Cadangan" dari `local("Arial Bold"), local("Arial-BoldMT")` dengan `size-adjust: 94.08%`, `ascent-override: 74.40%`, `descent-override: 23.38%`, `line-gap-override: 0%`. Judul memakai `font-size-adjust: none` dan ukuran yang ditulis langsung, karena `font-size-adjust` milik `body` dihitung untuk Plus Jakarta Sans (satu cara penstabil per elemen).
+
 ## 5. Arsitektur CSS
 
 - Satu berkas `utama.css` tanpa `@import`. Lapisan dideklarasikan di baris pertama:
@@ -192,8 +202,8 @@ body { font-size-adjust: 0.536; }
 
 | Berkas | Tanggung jawab |
 | --- | --- |
-| `tema-awal.js` | Skrip klasik < 1 KB di `<head>`: memasang atribut `data-js` pada `<html>`, membaca preferensi tema dari `localStorage`, lalu mengisi `<meta name="color-scheme">` (`light`/`dark`) dan kedua `theme-color` sebelum render (tanpa kedip). CSS memetakan isi `<meta>` itu ke properti `color-scheme` (MWG: `dark-mode-toggle`). Dibungkus `try/catch` |
-| `app.js` | Dijalankan di setiap halaman: menu laci, sakelar tema, penanda stasiun, bilah bawah, status luring, pendaftaran *service worker*, notifikasi pembaruan, lencana, istilah glosarium, pemuat polifil |
+| `tema-awal.js` | Skrip klasik kecil di `<head>` (< 1 KB terkompresi): memasang atribut `data-js` pada `<html>`; di `index.html` dengan jangkar selain `#judul` (misalnya `#materi` dari tautan Beranda) juga `data-tampilan-awal="materi"`, agar Beranda tampil sejak gambar pertama tanpa geser tata letak (GT-01); membaca preferensi tema dari `localStorage`, lalu mengisi `<meta name="color-scheme">` (`light`/`dark`) dan kedua `theme-color` sebelum render (tanpa kedip). CSS memetakan isi `<meta>` itu ke properti `color-scheme` (MWG: `dark-mode-toggle`). Dibungkus `try/catch` |
+| `app.js` | Dijalankan di setiap halaman: menu laci, sakelar tema, penanda stasiun, bilah bawah, status luring, pendaftaran *service worker*, notifikasi pembaruan, lencana, istilah glosarium, pemuat polifil, dan pemuat mesin percakapan bila ada `body[data-percakapan]`. Di halaman depan `index.html` mesin itu baru dimuat saat Beranda akan tampil: peristiwa `nw:siapkan-beranda` dari `sambut.js` atau alamat yang berpindah ke Beranda (GT-01) |
 | `inti/penyimpanan.js` | Pembungkus `localStorage` (§8): `baca(jalur)`, `tulis(jalur, nilai)`, `hapusSemua()`, `tersedia()`; cadangan di memori bila penyimpanan diblokir |
 | `inti/pengumuman.js` | Satu *live region* `polite` per halaman: `umumkan(teks, {tunda})` dengan *debounce* dan jeda kecil agar tidak bertabrakan dengan pengumuman fokus; menahan pengumuman saat dialog modal terbuka |
 | `inti/gerak.js` | `gerakDikurangi()` (`matchMedia`), `setelahAnimasi(el)` yang langsung selesai bila `el.getAnimations()` kosong |
@@ -206,6 +216,8 @@ body { font-size-adjust: 0.536; }
 | `inti/teks.js` | Satu tempat untuk teks antarmuka yang dibuat JavaScript (02 §12 dan butir `H-` di laporan verifikasi), agar mudah diperiksa |
 | `inti/percakapan.js` | Mesin percakapan: memuat `percakapan/{nama}.json` sesuai `data-percakapan`; menentukan kartu aktif dari daftar kartu selesai; menyembunyikan dan membuka potongan (`hidden="until-found"` bila didukung, `hidden` bila tidak; `beforematch` menandai potongan terbuka); menunggu peristiwa widget (`nw:selesai`, `nw:terungkap`); mengisi teks `{…}` dari variabel terizinkan atau detail peristiwa, dengan cadangan; *Tampilkan semua teks*, *Ulangi percakapan*, Mode kelas, pratinjau draf (`?pratinjau=draf`); membuka semua potongan bila alamat memuat jangkar; memancarkan `nw:kartu-selesai` |
 | `inti/periksa-lkpd.js` | Fungsi pemeriksaan bernama untuk kartu `periksa` (02 §15.6): `kolomKosong`, `isianTambahanKosong`, `pasalKosong`, `alasanKosong`, `tanpaPasalHak`, `tanpaPasalKewajiban`, `satuPasal`, `pihakDampakKosong`, `pihakUpayaBelum`, `tanpaPenegakanHukum`. Fungsi hanya mengembalikan hasil dan data pengisi (misalnya daftar pihak); teks tanggapan diambil dari naskah |
+
+Modul halaman (`halaman/{nama}.js`) dimuat tepat setelah `app.js` (§4). `halaman/beranda.js` memuat `halaman/sambut.js` dengan `import()` hanya bila halaman depan tampil, yaitu alamat tanpa jangkar atau `#judul`. Beranda yang dibuka langsung (`index.html#materi`) tidak memuatnya; `beranda.js` sendiri memasang `body[data-tampilan="materi"]` (GT-01, `docs/spek/GT-01.md` R5, S8, dan Catatan Bangun butir 15). Bila jangkarnya berada di bawah pembuka (misalnya `#jalur`) dan peramban tidak mendukung `overflow-anchor`, `beranda.js` juga memasang cadangan penahan gulir `jagaJangkar()` (§11; Catatan Bangun butir 16). `sambut.js` mengatur dua tampilan `index.html` (`body[data-tampilan]`, `pushState`/`popstate`, *View Transitions* dengan cadangan `@starting-style`), kerumunan warga dari `assets/gambar/kerumunan.svg` beserta balon PS-1 s.d. PS-7 dari `pasangan.json` (isi lewat `textContent`), tombol jeda dengan tiga alasan berhenti, dan panel permainan (`popover`). Gerak kerumunan sepenuhnya animasi CSS; skrip hanya mengatur awal dan akhir urutan. Saat siswa mengarahkan penunjuk ke, memfokuskan, atau menekan *Masuk ke materi*, `sambut.js` memancarkan `nw:siapkan-beranda`, dan `app.js` mulai memuat mesin percakapan (anggaran JS §13).
 
 ### 6.2 *Custom elements*
 
@@ -501,7 +513,7 @@ Tombol **Pasang di perangkat** disembunyikan secara bawaan. Tombol muncul hanya 
 
 **Kebijakan:** fitur inti hanya memakai fitur *Baseline Widely available*. Fitur *Newly available* atau *Limited* hanya boleh sebagai peningkatan progresif: konten dan fungsi tetap jalan tanpanya. Kode cadangan buatan sendiri maksimal ±20 baris per fitur. Tidak ada dependensi dari CDN (situs harus luring). Polifil hanya untuk Popover, di-*vendor* di `assets/vendor/` dan dimuat bersyarat.
 
-Status di bawah ini mengikuti panduan MWG (repo `GoogleChrome/modern-web-guidance`, *commit* `2b4aa13`, 23 November 2026). Agen wajib memeriksa ulang status lewat `retrieve` saat membangun.
+Status di bawah ini mengikuti panduan MWG (repo `GoogleChrome/modern-web-guidance`, *commit* `2b4aa13`, 23 November 2026). Agen wajib memeriksa ulang status lewat `retrieve` saat membangun. Diperiksa ulang di GT-01 dengan *skill* `2026_12_03-43a3eefc` (9 Desember 2026): `light-dark()` kini *Widely*; peran *View Transitions*, `@starting-style`, Intersection Observer, dan *scroll-state* diperbarui; `dvh`, `font-size-adjust`, dan `overflow-anchor` ditambahkan.
 
 | Fitur | Status | Peran di situs | Cadangan |
 | --- | --- | --- | --- |
@@ -513,22 +525,26 @@ Status di bawah ini mengikuti panduan MWG (repo `GoogleChrome/modern-web-guidanc
 | `linear()` *easing* | Widely (sejak 2023-12) | Kurva pegas | Deklarasi kata kunci sebelumnya |
 | `color-scheme` | Widely (sejak 2022-02) | Tema | — |
 | Clipboard `writeText` | Widely (sejak 2020-03) | Tombol salin | Pesan "tekan lama untuk menyalin" |
-| Intersection Observer | Widely (sejak 2019-03) | Cadangan pemicu grafik | — |
-| `light-dark()` | Newly (sejak 2024-05) | Token warna | Pola cadangan panduan `dark-mode` |
+| `import()` dinamis | Widely (sejak 2020-01) | Inti: memuat modul yang hanya perlu di sebagian halaman atau tampilan (mesin percakapan, istilah, *Tandai sudah dibaca*, dan `sambut.js` khusus halaman depan sejak GT-01) | — |
+| Intersection Observer | Widely (sejak 2019-03) | Cadangan pemicu grafik; pemicu kartu muncul di Beranda dan penghenti kerumunan saat panggung di luar layar (GT-01) | Kartu langsung tampil; kerumunan tetap berjalan |
+| `svh`, `lvh`, `dvh` | Widely (sejak 2022-12) | Tinggi satu layar halaman depan dan pembuka Beranda (GT-01) | Deklarasi `vh` lebih dulu |
+| `light-dark()` | Widely (sejak 2024-05; *Newly* saat NW-01) | Token warna | Pola cadangan panduan `dark-mode` (tetap ada) |
 | Popover API | Newly (sejak 2025-01) | Definisi istilah, notifikasi | Polifil lokal bersyarat; gaya `:is(:popover-open, .\:popover-open)` |
 | *Mutually exclusive* `<details name>` | Newly (sejak 2024-09) | Akordeon eksklusif | Akordeon tidak eksklusif |
-| `@starting-style`, `transition-behavior` | Newly (sejak 2024-08) | Animasi masuk/keluar | Muncul/hilang tanpa animasi |
+| `@starting-style`, `transition-behavior` | Newly (sejak 2024-08) | Animasi masuk/keluar; cadangan transisi halaman depan → Beranda dan panel permainan (GT-01) | Muncul/hilang tanpa animasi |
+| `font-size-adjust` | Newly (sejak 2024-07) | Penstabil Plus Jakarta Sans (NW-02); dimatikan untuk judul League Spartan (GT-01) | Huruf cadangan bermetrik |
 | `@property` | Newly (sejak 2024-07) | Cincin progres halus | Cincin berubah tanpa interpolasi |
 | `field-sizing: content` | Newly (sejak 2026-06) | Kolom isian membesar sendiri | `rows="4"` + `resize: vertical` |
 | *Scroll-driven animations* | Newly (sejak 2026-10) | Dekoratif: batang tumbuh, bilah progres baca | Tidak ada (dekoratif); dijaga `@supports` |
-| *View transitions* (satu dokumen) | Newly (sejak 2025-10) | Tidak dipakai untuk fungsi | — |
+| *View transitions* (satu dokumen) | Newly (sejak 2025-10) | Peningkatan: pindah dari halaman depan ke Beranda di `index.html` (GT-01); tidak dipakai untuk fungsi | `@starting-style`, atau pindah langsung |
+| `overflow-anchor` (penahan gulir bawaan) | Newly (sejak 2026-09; Safari 27). Tidak disebut panduan MWG; status dari data kompatibilitas MDN | Peningkatan: isi yang tergambar belakangan di atas layar tidak mendorong isi yang sedang dibaca, misalnya kartu Nara saat Beranda dibuka ke `#jalur` (GT-01). GT-01 mencabut `overflow-anchor: none` dari `body` sesuai `state-aware-sticky-headers` | Beranda: `jagaJangkar()` di `beranda.js` mengembalikan sasaran jangkar selama siswa belum menggulir |
 | *Cross-document view transitions* | Limited (tanpa Firefox) | Transisi antarstasiun | Navigasi biasa |
 | Navigation API | Newly (sejak 2026-01) | Menentukan arah transisi | Arah dari atribut tautan (`data-arah`) atau *cross-fade* |
 | *Invoker commands* (`command`, `commandfor`) | Newly (sejak 2025-12) | **Tidak dipakai** | Gunakan `showModal()` dan `popovertarget` |
 | *Anchor positioning* | Belum merata | **Tidak dipakai** | Popover diletakkan tengah/lembar bawah |
 | *Interest invokers*, `popover="hint"` | Limited | **Tidak dipakai** | Ketuk untuk membuka |
 | `ariaNotify()` | Newly (sejak 2026-09) | **Tidak dipakai** | *Live region* |
-| *Scroll-state container queries* | Limited | Kepala tersembunyi saat menggulir | Kepala tetap tampil |
+| *Scroll-state container queries* | Limited (Chrome/Edge 144) | Bayangan kepala setelah halaman digulir (GT-01; sebelumnya kepala menyingkir saat menggulir turun) | Kepala tanpa bayangan; garis tiga warna tetap memisahkan |
 | `beforeinstallprompt` / `navigator.install()` | Limited / belum didukung | Tombol pasang | Tombol disembunyikan |
 | `<meta name="text-scale">` | Limited | Opsional | — |
 | `hidden="until-found"` + `beforematch` | Limited (Chrome/Edge 102, Firefox 148; belum di Safari) | Potongan Ruang Baca yang belum terbuka tetap dapat ditemukan lewat *Cari di halaman* | `hidden` biasa + tombol *Tampilkan semua teks*. Catatan: panduan menyarankan cadangan yang membuka semua isi; di sini sengaja tidak, karena urutan baca sambil ditanya adalah inti pedagogi. Semua potongan tetap dibuka bila halaman dibuka dengan jangkar atau bila JS mati |
@@ -539,7 +555,8 @@ Status di bawah ini mengikuti panduan MWG (repo `GoogleChrome/modern-web-guidanc
 Untuk setiap fitur yang menyentuh HTML/CSS/JS sisi klien, agen **wajib**:
 
 1. **Cari** panduan dengan kueri bahasa Inggris 2–5 kata untuk satu kemampuan:
-   `npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_11_26-0b45137d`
+   `npx -y modern-web-guidance@latest search "<kueri>" --skill-version 2026_12_03-43a3eefc`
+   (Versi *skill* `2026_12_03-43a3eefc` disetujui YAN untuk GT-01, 8 Desember 2026; fitur sebelumnya memakai `2026_11_26-0b45137d`.)
 2. **Ambil** panduan yang cocok beserta panduan disiplin umumnya (`html`, `css`, `accessibility`, `performance`, …):
    `npx -y modern-web-guidance@latest retrieve "<id>,<id>"`
 3. **Terapkan dan cocokkan** kode dengan aturan panduan, termasuk cadangan sesuai §11.
@@ -574,7 +591,7 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | HTML per halaman | ≤ 30 KB |
 | `utama.css` terkompresi | ≤ 25 KB |
 | JS per halaman (app + komponen) terkompresi | ≤ 40 KB |
-| Font WOFF2 | ≤ 90 KB (satu berkas variabel, di-*preload*) |
+| Font WOFF2 | ≤ 90 KB, paling banyak dua berkas di-*preload*: huruf isi (variabel) dan huruf judul halaman depan (League Spartan, hanya `index.html`; GT-01, G2-1) |
 | Gambar per halaman | ≤ 60 KB; SVG ilustrasi ≤ 30 KB per berkas |
 | Total *precache* | ≤ 2 MB |
 | Naskah percakapan per halaman (JSON) | ≤ 20 KB |
@@ -583,6 +600,15 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | Lighthouse seluler | Performance, Accessibility, Best Practices ≥ 90 |
 
 Ketentuan: elemen LCP berupa teks/SVG *inline* di HTML (tanpa *lazy*); gambar di bawah lipatan memakai `loading="lazy"` + `width`/`height`; skrip `type="module"`; tanpa `@import`; `content-visibility` **tidak** dipakai karena halaman kecil (MWG: `performance`).
+
+JS per halaman dihitung dari semua skrip yang dimuat halaman itu, termasuk modul yang dimuat dengan `import()`. `index.html` dihitung per tampilan, karena modul tiap tampilan hanya dimuat bila tampilan itu tampil:
+
+| Tampilan `index.html` | Modul yang hanya dimuat di tampilan itu | JS terukur (GT-01, gzip) |
+| --- | --- | --- |
+| Halaman depan | `sambut.js` | 29,6 KB |
+| Beranda | mesin percakapan | 36,0 KB |
+
+Siswa yang berpindah dari halaman depan ke Beranda memuat keduanya (MWG: `performance`, pemecahan kode).
 
 ## 14. Ketentuan aksesibilitas (ringkas)
 

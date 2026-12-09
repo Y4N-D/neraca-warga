@@ -6,19 +6,55 @@ Pemakaian (dari akar repositori):
 
 Teks yang diperiksa: semua *.html di akar, docs/02-SPESIFIKASI-KONTEN.md
 (tanpa blok kode), serta assets/data/*.json dan assets/data/percakapan/*.json
-bila sudah ada. Prasyarat: pip install fonttools brotli
+bila sudah ada. Huruf judul League Spartan hanya dipakai untuk judul
+index.html (h1#judul), jadi huruf itu diperiksa terhadap teks judul tersebut
+(docs/spek/GT-01.md S7). Berat kedua berkas huruf dijumlah terhadap anggaran
+04 §13. Prasyarat: pip install fonttools brotli
 """
 import glob
 import re
 import sys
 import unicodedata
+from html.parser import HTMLParser
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
 
 AKAR = Path(__file__).resolve().parents[3]
 HURUF = AKAR / "assets/font/plus-jakarta-sans-var-latin.woff2"
+HURUF_JUDUL = AKAR / "assets/font/league-spartan-judul-latin.woff2"
 BATAS_KB = 90
+
+
+class TeksJudul(HTMLParser):
+    """Mengumpulkan teks di dalam elemen ber-id "judul"."""
+
+    KOSONG = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.kedalaman = 0
+        self.ketemu = 0
+        self.teks = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.kedalaman:
+            if tag not in self.KOSONG:
+                self.kedalaman += 1
+        elif dict(attrs).get("id") == "judul":
+            self.ketemu += 1
+            self.kedalaman = 1
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if self.kedalaman:
+            self.kedalaman -= 1
+
+    def handle_data(self, data):
+        if self.kedalaman:
+            self.teks.append(data)
 
 
 def teks_berkas():
@@ -32,23 +68,43 @@ def teks_berkas():
         yield konten, isi
 
 
+def dilewati(ch):
+    return ch in "\n\r\t" or unicodedata.category(ch) in ("Cc", "Cf")
+
+
 def main():
-    if not HURUF.exists():
-        sys.exit(f"Berkas huruf tidak ada: {HURUF.relative_to(AKAR)}")
+    for berkas in (HURUF, HURUF_JUDUL):
+        if not berkas.exists():
+            sys.exit(f"Berkas huruf tidak ada: {berkas.relative_to(AKAR)}")
     cmap = TTFont(HURUF).getBestCmap()
     hilang = {}
     jumlah_berkas = 0
     for berkas, isi in teks_berkas():
         jumlah_berkas += 1
         for ch in isi:
-            if ch in "\n\r\t" or unicodedata.category(ch) in ("Cc", "Cf"):
+            if dilewati(ch):
                 continue
             if ord(ch) not in cmap:
                 hilang.setdefault(ch, set()).add(str(berkas.relative_to(AKAR)))
-    berat = HURUF.stat().st_size
+
     gagal = False
+    pengurai = TeksJudul()
+    pengurai.feed((AKAR / "index.html").read_text(encoding="utf-8"))
+    judul = " ".join("".join(pengurai.teks).split())
+    if pengurai.ketemu != 1 or not judul:
+        print(f"GAGAL: index.html harus punya tepat satu elemen id=\"judul\" berisi teks (ditemukan {pengurai.ketemu})")
+        gagal = True
+    cmap_judul = TTFont(HURUF_JUDUL).getBestCmap()
+    hilang_judul = sorted({ch for ch in judul if not dilewati(ch) and ord(ch) not in cmap_judul})
+    for ch in hilang_judul:
+        print(f"GAGAL: U+{ord(ch):04X} {unicodedata.name(ch, '?')} dari judul index.html tidak ada di League Spartan")
+        gagal = True
+
+    berat_isi = HURUF.stat().st_size
+    berat_judul = HURUF_JUDUL.stat().st_size
+    berat = berat_isi + berat_judul
     if berat > BATAS_KB * 1024:
-        print(f"GAGAL: berat huruf {berat} B melebihi {BATAS_KB} KB")
+        print(f"GAGAL: berat huruf {berat_isi} B + {berat_judul} B = {berat} B melebihi {BATAS_KB} KB")
         gagal = True
     if hilang:
         gagal = True
@@ -56,7 +112,11 @@ def main():
             print(f"GAGAL: U+{ord(ch):04X} {unicodedata.name(ch, '?')} tidak ada di huruf; dipakai di {', '.join(sorted(asal))}")
     if gagal:
         sys.exit(1)
-    print(f"A-06 lulus: {jumlah_berkas} berkas diperiksa, semua karakter tersedia; huruf {berat} B (batas {BATAS_KB} KB).")
+    print(
+        f"A-06 lulus: {jumlah_berkas} berkas diperiksa, semua karakter tersedia; "
+        f"judul index.html ({len(judul)} karakter) tersedia di League Spartan; "
+        f"huruf {berat_isi} B + {berat_judul} B = {berat} B (batas {BATAS_KB} KB)."
+    )
 
 
 if __name__ == "__main__":

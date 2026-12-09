@@ -1,4 +1,4 @@
-/* AU-02 · Pemeriksa kerangka halaman (docs/spek/NW-01.md S11.4).
+/* AU-02 · Pemeriksa kerangka halaman (docs/spek/NW-01.md S11.4; tambahan docs/spek/GT-01.md R5.1, S3, dan S7).
    Menjalankan: node tests/periksa-kerangka.mjs
    Keluar dengan kode 1 bila ada temuan. Tanpa dependensi. */
 import { readFile, readdir, stat } from "node:fs/promises";
@@ -30,6 +30,11 @@ const URUTAN_HEAD = [
   /^<link rel="stylesheet" href="assets\/css\/cetak\.css" media="print">$/,
   /^<script type="module" src="assets\/js\/app\.js"><\/script>$/,
 ];
+// GT-01 S7: huruf judul League Spartan di-preload hanya di index.html, tepat setelah preload Plus Jakarta Sans.
+const PRELOAD_JUDUL = '<link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>';
+const BARIS_PRELOAD_ISI = URUTAN_HEAD.findIndex((pola) => pola.source.includes("plus-jakarta-sans"));
+// GT-01 S3: pil "Saya guru" sebagai butir terakhir menu kepala di semua halaman.
+const PIL_GURU = /<li class="kepala-guru"><a href="guru\.html"(?: aria-current="page")?><svg class="ikon" aria-hidden="true"><use href="assets\/ikon\/sprite\.svg#ikon-guru"><\/use><\/svg>Saya guru<\/a><\/li>\n {8}<\/ul>\n {6}<\/nav>/;
 
 function teksPolos(html) {
   return html
@@ -107,7 +112,13 @@ for (const h of HALAMAN) {
   // 3. Urutan <head>, CSP, <base>, zoom.
   const head = ambil(html, /<head>[\s\S]*?<\/head>/);
   const barisHead = head.split("\n").map((l) => l.trim()).filter((l) => l && l !== "<head>" && l !== "</head>");
-  const tanpaBase = barisHead.filter((l) => !l.startsWith("<base "));
+  let tanpaBase = barisHead.filter((l) => !l.startsWith("<base "));
+  if (b === "index.html") {
+    if (tanpaBase[BARIS_PRELOAD_ISI + 1] !== PRELOAD_JUDUL) catat(b, "preload huruf judul League Spartan harus tepat setelah preload Plus Jakarta Sans (docs/spek/GT-01.md S7)");
+    else tanpaBase = tanpaBase.toSpliced(BARIS_PRELOAD_ISI + 1, 1);
+  } else if (tanpaBase.includes(PRELOAD_JUDUL)) {
+    catat(b, "preload huruf judul League Spartan hanya untuk index.html (docs/spek/GT-01.md S7)");
+  }
   // Modul halaman (docs/spek/NW-04.md S2.1): boleh satu baris tepat setelah app.js.
   const modulHalaman = `<script type="module" src="assets/js/halaman/${h.dataHalaman}.js"></script>`;
   const adaModul = tanpaBase.length === URUTAN_HEAD.length + 1 && tanpaBase.at(-1) === modulHalaman;
@@ -140,10 +151,11 @@ for (const h of HALAMAN) {
   if (kepala && normalKepala !== kepalaAcuan) catat(b, "kepala halaman berbeda dari halaman lain");
   // NW-04 S2.2–S2.4: logo bergambar, tombol Hapus data di laci, dan dialog Hapus data.
   if (kepala) {
-    if (!/<a class="logo" href="index\.html"(?: aria-current="page")?><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="assets\/gambar\/logo\.svg#logo"><\/use><\/svg>Neraca Warga<\/a>/.test(kepala)) catat(b, "logo kepala tidak sesuai docs/spek/NW-04.md S2.2");
+    if (!/<a class="logo" href="index\.html#materi"(?: aria-current="page")?><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="assets\/gambar\/logo\.svg#logo"><\/use><\/svg>Neraca Warga<\/a>/.test(kepala)) catat(b, "logo kepala tidak sesuai docs/spek/NW-04.md S2.2");
     const laci = ambil(kepala, /<dialog class="laci"[\s\S]*?<\/dialog>/) ?? "";
     if (!/<button type="button"[^>]*data-hapus-data[^>]*>/.test(laci)) catat(b, "tombol Hapus data tidak ada di laci");
     if (!kepala.includes('<dialog class="dialog-konfirmasi" id="dialog-hapus"')) catat(b, "dialog #dialog-hapus tidak ada di kepala");
+    if (!PIL_GURU.test(kepala)) catat(b, "pil Saya guru bukan butir terakhir menu kepala (docs/spek/GT-01.md S3)");
   }
   kakiAcuan ??= kaki;
   if (kaki && kaki !== kakiAcuan) catat(b, "kaki halaman berbeda dari halaman lain");
@@ -181,7 +193,7 @@ for (const h of HALAMAN) {
   const htmlTanpaBase = html.replace(/<base [^>]*>/, "");
   for (const m of semua(htmlTanpaBase, /\s(?:href|src|action)="([^"]+)"/g)) {
     const u = m[1];
-    if (u.startsWith("/") || u.includes("y4n-d.github.io")) catat(b, `URL absolut ke situs sendiri: ${u}`);
+    if (u.startsWith("/") || u.includes("y4n-d.github.io/neraca-warga")) catat(b, `URL absolut ke situs sendiri: ${u}`);
   }
 
   // 9. Tautan dan sumber lokal menuju berkas dan jangkar yang ada.
@@ -208,12 +220,14 @@ for (const h of HALAMAN) {
     }
   }
 
-  // 10. aria-current="page" hanya pada tautan ke halaman itu sendiri.
+  // 10. aria-current="page" hanya pada tautan ke halaman itu sendiri. Tautan Beranda selalu index.html#materi (GT-01 R5.1).
+  if (/\shref="index\.html"/.test(html)) catat(b, "tautan Beranda harus index.html#materi (docs/spek/GT-01.md R5.1)");
+  const hrefDiri = b === "index.html" ? "index.html#materi" : b;
   for (const m of semua(html, /<a\b[^>]*aria-current="page"[^>]*>/g)) {
     const href = m[0].match(/href="([^"]+)"/)?.[1];
-    if (href !== b) catat(b, `aria-current="page" pada tautan ke ${href}`);
+    if (href !== hrefDiri) catat(b, `aria-current="page" pada tautan ke ${href}`);
   }
-  const tautanDiri = semua(kepala ?? "", new RegExp(`<a\\b[^>]*href="${b.replace(".", "\\.")}"[^>]*>`, "g"));
+  const tautanDiri = semua(kepala ?? "", new RegExp(`<a\\b[^>]*href="${hrefDiri.replace(".", "\\.")}"[^>]*>`, "g"));
   for (const m of tautanDiri) {
     if (!m[0].includes('aria-current="page"')) catat(b, "tautan ke halaman sendiri di kepala/laci harus aria-current=\"page\"");
   }

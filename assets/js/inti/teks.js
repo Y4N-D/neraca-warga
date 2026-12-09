@@ -24,9 +24,9 @@ export const TEKS = Object.freeze({
   mulaiLagi: "Mulai lagi",
   // 02 §12 · Pratinjau naskah draf
   draf: "Draf",
-  // 02 §12 · Tombol utama Beranda
-  mulaiBelajar: "Mulai Belajar",
-  lanjutkan: (stasiun) => `Lanjutkan: ${stasiun}`,
+  // 02 §12 H-BER-05 · tombol jeda gerakan halaman depan (GT-01 R5.4)
+  jedaGerakan: "Jeda gerakan",
+  lanjutkanGerakan: "Lanjutkan gerakan",
   // 02 §12 · Penyimpanan dan hapus data
   gagalSimpan: "Jawaban tidak dapat disimpan di perangkat ini. Salin jawabanmu agar tidak hilang.",
   dihapus: "Data di perangkat ini sudah dihapus.",

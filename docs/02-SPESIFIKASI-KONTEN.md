@@ -77,6 +77,9 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **Teks HTML berkode H-** (H-UMUM-01, H-UMUM-02, H-MUL-01 s.d. H-MUL-03, H-AMT-01 s.d. H-AMT-03, H-RB-01 s.d. H-RB-03, H-SEL-01, H-UJI-01, H-REN-01, H-REN-02, H-BRK-01) disetujui sesuai teks di bagian masing-masing. Jalur A menyalinnya ke HTML apa adanya.
 - **Perapian gaya.** Delapan belas kartu naskah dirapikan menurut §0.4 dengan persetujuan YAN, tanpa mengubah makna dan tanpa menyentuh kutipan `[MODUL]`: N-BER-01, N-MUL-03, N-MUL-08, N-AMT-02, N-AMT-07, N-AMT-10, N-AMT-11, N-RB1-04, N-RB1-05, N-RB2-01, N-RB2-06, N-RB3-02, N-RB3-03, N-RB3-04, N-RB3-06, N-RB3-07, N-RB4-01, N-BRK-03. Teks di §15 sudah teks barunya.
 - **Tambahan 8 Desember 2026 (sesi Jalur B kedua).** YAN menyetujui teks antarmuka buatan JavaScript H-UMUM-03 s.d. H-UMUM-07 (§12, dari `docs/spek/NW-04.md` S10), penjelasan privasi H-TTG-01 untuk `tentang.html` (§1.10), dan ringkasan video YAN-01 beserta perapian ejaannya (§3.3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
+- **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
+- **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
+- **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
 - **Isian YAN.** Semuanya teks HTML yang dipasang Jalur A:
 
 | Kode | Bagian | Keputusan YAN |
@@ -164,6 +167,7 @@ Melalui pembelajaran tentang tantangan pemenuhan hak dan kewajiban warga negara,
 - NIM dan perguruan tinggi (YAN-03, dikonfirmasi 8 Des 2026): **NIM 2414041001**, **Universitas Pendidikan Ganesha**.
 - Dosen pengampu/pembimbing: dikosongkan (YAN-04, 8 Des 2026). Baris ini tidak tampil di `tentang.html`.
 - Lisensi aset: lihat PRD K-10.
+- Kalimat lisensi di `tentang.html`: "Kode situs: lisensi MIT. Teks dan ilustrasi: CC BY-NC-SA 4.0. Huruf Plus Jakarta Sans: SIL OFL 1.1. Huruf League Spartan: SIL OFL 1.1. Ikon Lucide: lisensi ISC." Bagian "Huruf League Spartan: SIL OFL 1.1." adalah **H-TTG-02** (GT-01), disetujui YAN 9 Desember 2026 bersama keputusan G2-1; kalimat lainnya sudah ada sejak NW-01.
 
 ### 1.10 Penjelasan privasi (untuk `tentang.html`, bagian *Privasi*) `[DRAF]`
 
@@ -1044,7 +1048,6 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 
 | Konteks | Teks |
 | --- | --- |
-| Tombol utama Beranda | Mulai Belajar / Lanjutkan: {nama stasiun} |
 | Navigasi | Sebelumnya · Berikutnya · Kembali ke Beranda |
 | Penanda stasiun | Stasiun {n} dari 6 |
 | Simpan otomatis | Tersimpan di perangkat ini |
@@ -1080,6 +1083,17 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-UMUM-05 | Judul daftar lencana di Beranda | Lencanamu |
 | H-UMUM-06 | Notifikasi lencana | Lencana baru: **{nama}** (diikuti syarat lencana dari `lencana.json`) · tombol **Tutup** · nama wilayah bagi pembaca layar: Notifikasi |
 | H-UMUM-07 | Nara sebagai neraca di Beranda (IM-02) | Nama tombol: Miringkan ke hak · Miringkan ke kewajiban · label di bawah piringan: Hak · Kewajiban |
+
+**Halaman depan dan Beranda (GT-01)** (diusulkan di Gerbang 1 GT-01, 8 Desember 2026; lihat `docs/spek/GT-01.md` P6). **H-BER-02 s.d. H-BER-05 disetujui YAN** (8 Desember 2026) dan dipasang saat GT-01 dibangun; H-BER-01 dihapus atas permintaan YAN; H-BER-06 disetujui YAN di Gerbang 2 (G2-3, 9 Desember 2026). Tombol *Mulai Belajar / Lanjutkan* tidak ada lagi: siswa yang kembali ditawari *Lanjutkan: {stasiunTerakhir}* oleh Nara (N-BER-02). Judul halaman depan adalah nama subbab yang sudah ada; label *Hak*/*Kewajiban* di balon memakai H-UMUM-07; isi balon memakai PS-1 s.d. PS-7 (§4.2). Jadi tidak ada teks baru di judul dan balon.
+
+| Kode | Konteks | Teks |
+| --- | --- | --- |
+| H-BER-01 | Label kecil di atas judul (halaman depan dan Beranda) | *Dihapus atas permintaan YAN (8 Desember 2026); tidak dipakai.* |
+| H-BER-02 | Paragraf pengantar halaman depan | Kenali hakmu, kewajiban yang menyertainya, dan tantangan dalam memenuhi keduanya. Di Neraca Warga, kamu belajar bersama Nara lewat enam stasiun, dari Mulai sampai Berkarya. *(Opsi A, disetujui)* |
+| H-BER-03 | Dua tombol halaman depan | Masuk ke materi · Pilih permainan |
+| H-BER-04 | Panel permainan | Judul: **Permainan dari Ruang Setara** · Sehari Setara: Temani Nara menjalani satu hari dan pilih tindakannya bersama kelas. · Jejak Setara: Masuk dengan kode ruang dari guru, lalu bermain bersama kelas dari perangkatmu. · penanda tautan luar: (situs lain) · tombol **Tutup** |
+| H-BER-05 | Tombol gerak halaman depan (juga nama bagi pembaca layar) | Jeda gerakan · Lanjutkan gerakan |
+| H-BER-06 | Ajakan gulir di tengah bawah layar pembuka Beranda, menggantikan tombol *Mulai Belajar* (juga nama tautan bagi pembaca layar; tampil kapital lewat CSS) | Gulir ke bawah untuk melanjutkan |
 
 **Lencana** (`lencana.json`):
 
@@ -1200,8 +1214,8 @@ Nara di Beranda sekaligus menjadi neraca interaktif IM-02.
 | Neracanya tetap seimbang | belum | Hmm, belum pas. Coba lihat aku. *(lengan miring)* Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu: keduanya harus diisi agar seimbang. |
 | Aku belum tahu | pendapat | Tidak apa-apa. Lihat aku. *(lengan miring)* Kalau satu sisi terus diisi, aku miring. Hak dan kewajiban juga begitu. |
 
-- **Tanggapan bersama:** "Di Neraca Warga, kita belajar menjaga keduanya tetap seimbang. Kalau siap, ketuk *Mulai Belajar*."
-- **Simpan:** — · **Lanjut:** tombol *Mulai Belajar*.
+- **Tanggapan bersama:** "Di Neraca Warga, kita belajar menjaga keduanya tetap seimbang. Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." *(Diubah di GT-01 atas keputusan YAN G2-2, 9 Desember 2026, karena tombol* Mulai Belajar *tidak ada lagi.)*
+- **Simpan:** — · **Lanjut:** ajakan gulir ke Jalur Belajar (H-BER-06).
 
 #### N-BER-02 · Kunjungan kembali · P1
 

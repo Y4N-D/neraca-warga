@@ -21,6 +21,7 @@ Berkas ini mencatat temuan yang tidak diperbaiki di fitur tempat temuan itu munc
 | 11 | 8 Des 2026 | NW-05 P2 Opsi A (izin YAN), S9 | `tests/periksa-naskah.mjs`, 06 §3 | Jalur A menambah pengecualian ritme: elemen bertanda `data-ritme="rujukan"` (daftar bagian, Sumber belajar, Kotak pengayaan di hub) tidak dihitung sebagai teks naratif, beserta uji dirinya | Tinjau perubahan pemeriksa; pertimbangkan agar 02 §0.4 R1 menyebut daftar rujukan secara tersurat | Jalur B | Terbuka |
 | 12 | 8 Des 2026 | Pembangunan NW-05, S2, S3.1 | `baca-*.html` | Jangkar kartu N-RB1-06, N-RB2-05, N-RB2-06, N-RB3-05, N-RB4-04, N-RB4-05 bertanda `data-nanti="NW-07"`; `<nw-pasangan>` dan `<nw-siapa>` kosong; `rb1-kartu` dan Pohon Peradilan hanya berisi komentar; tabel Pasal 28A–28J statis di dalam `<nw-peta-pasal>` | Hapus `data-nanti` setelah widget dibangun; pertahankan tabel statis sebagai cadangan tanpa JavaScript | NW-07 | Terbuka |
 | 13 | 8 Des 2026 | Laporan verifikasi bagian H butir 4 | `amati.html` | Ringkasan video YAN-01 sudah disetujui di 02 §3.3, tetapi isi `amati.html` belum dibangun (halaman itu tidak memuat penanda `TODO-YAN`) | Pasang ringkasan di bawah video saat membangun Amati | NW-06 | Terbuka |
+| 14 | 9 Des 2026 | Pembangunan GT-01, `docs/spek/GT-01.md` Catatan Bangun 18 | `index.html#materi` (kartu stasiun, kotak privasi, kartu Nara NW-04) | Buka Beranda di lebar 320 px dengan ukuran teks peramban 200 %. Kata panjang di kartu stasiun ("antiperundungan", "kelompokmu"), tombol *Hapus data di perangkat ini*, serta gelembung dan pilihan jawaban kartu Nara (273 px di kolom 256 px) lebih lebar dari kolomnya. Sudah ada sebelum GT-01; 320 px saja dan zoom 200 % saja tetap lulus (06 §5) | Beri `overflow-wrap: anywhere` atau `hyphens: auto` pada judul kartu stasiun dan isi kartu Nara, dan izinkan label tombol turun baris | NW-12 (audit aksesibilitas) | Terbuka |
 
 ## Riwayat
 
@@ -29,3 +30,4 @@ Berkas ini mencatat temuan yang tidak diperbaiki di fitur tempat temuan itu munc
 | 7 Des 2026 | Berkas dibuat di NW-04 Gerbang 1 dengan empat temuan dari laporan NW-02 dan NW-03 |
 | 8 Des 2026 | NW-04 Pembangunan: temuan 5 s.d. 7 ditambahkan |
 | 8 Des 2026 | NW-05 Pembangunan: temuan 5 dan 7 selesai; temuan 8 s.d. 13 ditambahkan |
+| 9 Des 2026 | GT-01 Pembangunan: temuan 14 ditambahkan |

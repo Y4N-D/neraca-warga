@@ -13,9 +13,9 @@ async function lebarBerlebih(page) {
 
 test.describe("AU-07 lebar 320 px", () => {
   test.use({ viewport: { width: 320, height: 640 } });
-  for (const h of HALAMAN) {
-    test(`${h.berkas} tanpa gulir horizontal`, async ({ page }) => {
-      await page.goto(h.berkas);
+  for (const berkas of [...HALAMAN.map((h) => h.berkas), "index.html#materi"]) {
+    test(`${berkas} tanpa gulir horizontal`, async ({ page }) => {
+      await page.goto(berkas);
       expect(await lebarBerlebih(page)).toBeLessThanOrEqual(0);
     });
   }
@@ -31,9 +31,9 @@ test.describe("AU-07 lebar 320 px", () => {
 
 test.describe("zoom 200% (setara 1280×768)", () => {
   test.use({ viewport: { width: 640, height: 384 } });
-  for (const h of HALAMAN) {
-    test(`${h.berkas} tanpa gulir horizontal dan judul utuh`, async ({ page }) => {
-      await page.goto(h.berkas);
+  for (const berkas of [...HALAMAN.map((h) => h.berkas), "index.html#materi"]) {
+    test(`${berkas} tanpa gulir horizontal dan judul utuh`, async ({ page }) => {
+      await page.goto(berkas);
       expect(await lebarBerlebih(page)).toBeLessThanOrEqual(0);
       const terpotong = await page.evaluate(() =>
         [...document.querySelectorAll("h1, h2, h3, p, li, a, button, td, th")]
@@ -53,9 +53,9 @@ test.describe("anggaran layar pertama untuk kartu Nara (360×740, sentuh)", () =
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
   for (const h of HALAMAN_SISWA) {
     test(`${h.berkas}: ruang kartu Nara cukup`, async ({ page }, testInfo) => {
-      await page.goto(h.berkas);
+      await page.goto(h.berkas === "index.html" ? "index.html#materi" : h.berkas);
       const ukur = await page.evaluate(() => {
-        const pembuka = document.querySelector(".pembuka") ?? document.querySelector(".hero .subjudul");
+        const pembuka = document.querySelector(".pembuka") ?? document.querySelector(".sambut-sapa .tagline");
         const bilah = document.querySelector(".bilah-bawah");
         return {
           bawahPembuka: pembuka.getBoundingClientRect().bottom,
@@ -74,11 +74,11 @@ test.describe("anggaran layar pertama untuk kartu Nara (360×740, sentuh)", () =
 
 test.describe("target sentuh ≥ 44 px pada layar sentuh", () => {
   const PEMILIH = [".logo", ".kepala-nav a", ".tombol-menu", ".bilah-bawah a", ".tombol", ".kartu-tautan", ".kaki a", ".daftar-bagian a", ".isi-halaman a",
-    ".nav-bagian a", ".hub-bagian a", ".cari-glosarium input", ".definisi a"];
+    ".nav-bagian a", ".hub-bagian a", ".cari-glosarium input", ".definisi a", ".tombol-gerak", ".ajak-gulir"];
   for (const lebar of [360, 1024]) {
     test.describe(`lebar ${lebar}`, () => {
       test.use({ viewport: { width: lebar, height: 800 }, hasTouch: true, isMobile: lebar === 360 });
-      for (const berkas of ["index.html", "amati.html", "ruang-baca.html", "baca-ham.html#isi", "glosarium.html", "tentang.html", "guru.html"]) {
+      for (const berkas of ["index.html", "index.html#materi", "amati.html", "ruang-baca.html", "baca-ham.html#isi", "glosarium.html", "tentang.html", "guru.html"]) {
         test(berkas, async ({ page }) => {
           await page.goto(berkas);
           const kecil = await page.evaluate((pemilih) =>
@@ -114,7 +114,8 @@ test.describe("forced colors", () => {
 
   test("kartu, tombol, kotak, label prinsip, dan titik penanda tetap berbatas", async ({ page }) => {
     for (const [berkas, pemilih] of [
-      ["index.html", [".kartu", ".tombol-utama", ".tombol-menu", ".kotak-info"]],
+      ["index.html", [".tombol-utama", ".tombol-kedua", ".tombol-gerak"]],
+      ["index.html#materi", [".kartu", ".kartu-pintas", ".ajak-lingkar", ".kepala-guru a", ".tombol-menu", ".kotak-info"]],
       ["amati.html", [".chip-prinsip", ".penanda-titik li"]],
       ["tentang.html", [".tabel", ".kotak-bantuan"]],
     ]) {
@@ -147,7 +148,7 @@ test.describe("cincin fokus di dua tema", () => {
   for (const tema of ["light", "dark"]) {
     test(`tema ${tema}: kontras cincin fokus ≥ 3:1 terhadap kertas`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: tema });
-      await page.goto("index.html");
+      await page.goto("index.html#materi");
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       const rasio = await page.evaluate(() => {
@@ -209,7 +210,7 @@ test("tanpa JavaScript: tombol Menu disembunyikan dan tautan kepala tampil di la
   await page.goto("amati.html");
   await expect(page.locator(".tombol-menu")).toBeHidden();
   await expect(page.locator(".kepala-nav")).toBeVisible();
-  await expect(page.locator(".kepala-nav a")).toHaveCount(3);
+  await expect(page.locator(".kepala-nav a")).toHaveCount(4);
   expect(await lebarBerlebih(page)).toBeLessThanOrEqual(0);
   await konteks.close();
 });
@@ -220,7 +221,7 @@ test.describe("NW-04 tampilan", () => {
   test("anggaran layar pertama Beranda dengan pratinjau (360×740, sentuh): pertanyaan dan semua pilihan terlihat", async ({ browser }, testInfo) => {
     const konteks = await browser.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
     const page = await konteks.newPage();
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     const el = await tungguKartu(page, "N-BER-01");
     const kotak = await el.locator(".tombol-pilihan").last().boundingBox();
     testInfo.annotations.push({ type: "anggaran", description: `Beranda: tepi bawah pilihan terakhir ${Math.round(kotak.y + kotak.height)} px` });
@@ -231,7 +232,7 @@ test.describe("NW-04 tampilan", () => {
 
   test("320 px: Beranda dengan kartu terjawab dan halaman uji tanpa gulir horizontal", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     const el = await tungguKartu(page, "N-BER-01");
     await el.getByRole("button", { name: "Aku belum tahu" }).click();
     await tungguTanggapan(page);
@@ -246,7 +247,7 @@ test.describe("NW-04 tampilan", () => {
   test("320 px: notifikasi lencana di dalam layar tanpa gulir horizontal", async ({ browser }) => {
     const konteks = await browser.newContext({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true });
     const page = await konteks.newPage();
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     await page.evaluate(() => {
       const n = document.createElement("nw-hak-kewajiban");
       document.querySelector("main").append(n);
@@ -264,13 +265,13 @@ test.describe("NW-04 tampilan", () => {
   test("lebar: Nara besar di kolom kanan hero; target pilihan ≥ 44 px di layar sentuh", async ({ browser }) => {
     const lebar = await browser.newContext({ viewport: { width: 1366, height: 900 } });
     const page = await lebar.newPage();
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     await tungguKartu(page, "N-BER-01");
     const nara = await page.locator(".hero-nara nw-nara").boundingBox();
     const kartu = await page.locator('nw-tanya[kartu="N-BER-01"]').boundingBox();
     expect(nara.x).toBeGreaterThan(kartu.x + kartu.width);
     expect(nara.width).toBeGreaterThanOrEqual(160);
-    expect(nara.width).toBeLessThanOrEqual(220);
+    expect(nara.width).toBeLessThanOrEqual(18 * 16 + 1);
     await lebar.close();
 
     const sentuh = await browser.newContext({ viewport: { width: 360, height: 800 }, hasTouch: true, isMobile: true });
@@ -289,7 +290,7 @@ test.describe("NW-04 tampilan", () => {
 
   test("forced colors: gelembung, chip, dialog, dan notifikasi tetap berbatas", async ({ page }) => {
     await page.emulateMedia({ forcedColors: "active" });
-    await page.goto("index.html?pratinjau=draf");
+    await page.goto("index.html?pratinjau=draf#materi");
     const el = await tungguKartu(page, "N-BER-01");
     await el.getByRole("button", { name: "Aku belum tahu" }).click();
     await tungguTanggapan(page);
@@ -309,7 +310,7 @@ test.describe("NW-04 tampilan", () => {
 
   test("gerak berkurang: dialog tanpa skala, Nara tanpa animasi lengan", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     await page.getByRole("button", { name: "Miringkan ke hak" }).click();
     expect(await page.locator(".hero-nara nw-nara").evaluate((n) => n.getAnimations({ subtree: true }).length)).toBe(0);
     await expect(page.locator(".nara-label-hak")).toBeVisible();
@@ -319,7 +320,7 @@ test.describe("NW-04 tampilan", () => {
 
   test("tanpa gerak berkurang: lengan Nara berputar saat diketuk", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto("index.html");
+    await page.goto("index.html#materi");
     await page.getByRole("button", { name: "Miringkan ke kewajiban" }).click();
     const nama = await page.locator(".hero-nara nw-nara").evaluate((n) => n.getAnimations({ subtree: true }).map((a) => a.animationName));
     expect(nama).toContain("nara-lengan-kewajiban");

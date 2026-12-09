@@ -26,6 +26,7 @@ Dokumen ini adalah buku pegangan semua aset visual situs: logo, pemandu Nara, il
 | `assets/gambar/kasus-3.svg` | `viewBox` 360 × 240 | 6,0 KB | Dekoratif | Persimpangan jalan dengan zebra cross dan helm di atas sepeda motor yang diparkir. |
 | `assets/gambar/kasus-4.svg` | `viewBox` 360 × 240 | 4,3 KB | Dekoratif | Bukit berhutan dengan mata air yang mengalir menjadi sungai menuju desa. |
 | `assets/gambar/404.svg` | `viewBox` 360 × 240 | 2,4 KB | Dekoratif | Neraca yang miring di samping papan penunjuk arah kosong. |
+| `assets/gambar/kerumunan.svg` | Akar `viewBox` 100 × 100 berisi delapan `<svg data-tokoh>`: siswa, siswi, guru, petani, nakes, lansia, kursi-roda, ibu | 21,9 KB | Dekoratif (panggung halaman depan `aria-hidden`); diambil sekali dan disalin per warga oleh `sambut.js` (GT-01) | Tidak perlu |
 | `assets/gambar/sampul-video.webp` | 1280 × 720 px | 21,2 KB | Dekoratif (`alt=""`) di dalam tombol bernama "Putar video: …" | Tidak perlu |
 | `assets/ikon/sprite.svg` | 48 simbol, `viewBox` 24 × 24 | 15,1 KB | Dekoratif; tombol yang hanya berisi ikon wajib punya nama | Tidak perlu |
 | `assets/ikon/favicon.svg` | `viewBox` 32 × 32 | 0,6 KB | Ikon tab peramban | Tidak perlu |
@@ -34,10 +35,11 @@ Dokumen ini adalah buku pegangan semua aset visual situs: logo, pemandu Nara, il
 | `assets/ikon/ikon-maskable-512.png` | 512 × 512 px | 4,8 KB | Ikon aplikasi (`purpose: maskable`) | Tidak perlu |
 | `assets/ikon/apple-touch-icon.png` | 180 × 180 px, tanpa transparansi | 2,2 KB | Ikon layar utama iPhone dan iPad | Tidak perlu |
 | `assets/font/plus-jakarta-sans-var-latin.woff2` | Berat 400–800 | 18,2 KB | Huruf seluruh situs | Tidak perlu |
-| `assets/font/OFL.txt`, `assets/ikon/LISENSI-LUCIDE.txt` | Teks | 4,4 KB; 3,2 KB | Salinan utuh lisensi | Tidak perlu |
+| `assets/font/league-spartan-judul-latin.woff2` | Berat 700 (statis) | 10,9 KB | Huruf judul `index.html` (halaman depan dan Beranda, GT-01) | Tidak perlu |
+| `assets/font/OFL.txt`, `assets/font/OFL-league-spartan.txt`, `assets/ikon/LISENSI-LUCIDE.txt` | Teks | 4,4 KB; 4,4 KB; 3,2 KB | Salinan utuh lisensi | Tidak perlu |
 | `docs/aset/nara-lembar-pose.png` | 1400 × 800 px | 96,8 KB | Dokumentasi enam pose Nara (200 px dan 48 px, tema terang dan gelap) | Tidak dimuat situs |
 | `docs/aset/sumber/` | Tiga SVG induk | Tidak dibatasi | Induk ikon aplikasi, ikon khusus, dan sampul | Tidak dimuat situs |
-| `docs/aset/alat/` | Tujuh skrip | Tidak dibatasi | Pembuat dan pemeriksa aset (bagian 9) | Tidak dimuat situs |
+| `docs/aset/alat/` | Delapan skrip | Tidak dibatasi | Pembuat dan pemeriksa aset (bagian 9) | Tidak dimuat situs |
 
 ## 3. Aturan warna
 
@@ -48,7 +50,8 @@ Dokumen ini adalah buku pegangan semua aset visual situs: logo, pemandu Nara, il
 5. **Gambar raster dan *favicon*** tidak bisa ikut tema, sehingga memakai nilai tetap: ubin `#0E6B68`, tanda putih, piring `#F6B26B` dan `#8DB5FF`. Sampul video memakai nilai tema gelap.
 6. **Ikon *sprite*** memakai `currentColor`, sehingga warnanya mengikuti teks di sekitarnya.
 7. **Wajah Nara** memakai token `--warna-permukaan`. Di mode kontras tinggi token ini menjadi warna sistem `Canvas`, sehingga fitur wajah tetap kontras terhadap kepala (`LinkText`).
-8. **Mode kontras tinggi**: jangan memakai `forced-color-adjust: none` demi tampilan. Token di `utama.css` sudah dipetakan ke warna sistem, sehingga ilustrasi menjadi gambar garis yang tetap terbaca.
+8. **Kerumunan warga** (GT-01): warna kulit memakai `var(--kulit, <salah satu dari empat warna kulit>)`. Kelas `kulit-1` s.d. `kulit-4` di `utama.css` mengisi `--kulit` per warga dengan empat warna kulit tetap yang sama, sehingga satu tokoh bisa tampil dengan warna kulit berbeda tanpa berkas baru. Warna lain mengikuti aturan 1 dan 2.
+9. **Mode kontras tinggi**: jangan memakai `forced-color-adjust: none` demi tampilan. Token di `utama.css` sudah dipetakan ke warna sistem, sehingga ilustrasi menjadi gambar garis yang tetap terbaca.
 
 Kontras setiap pasangan warna dihitung oleh `periksa-aset.mjs --rinci` dan dicatat di laporan uji. Semua pasangan bernilai paling sedikit 3:1.
 
@@ -85,6 +88,8 @@ nw-nara :is([data-bagian="piring-kiri"], [data-bagian="piring-kanan"]) { transfo
 nw-nara[pose="miring"] [data-bagian="lengan"] { rotate: 8deg; }
 nw-nara[pose="miring"] :is([data-bagian="piring-kiri"], [data-bagian="piring-kanan"]) { rotate: -8deg; }
 ```
+
+**Kerumunan** (GT-01): `halaman/sambut.js` mengambil `kerumunan.svg` sekali dengan `fetch`, mengurainya dengan `DOMParser`, lalu menyalin `<svg data-tokoh>` yang dipilih ke setiap warga dengan `importNode`. Langkah dan perjalanan memakai animasi CSS; letak, kecepatan, kedalaman, dan warna kulit diisi lewat variabel dan kelas CSS (`docs/spek/GT-01.md` R5.3).
 
 **Logo** di kepala halaman:
 
@@ -196,16 +201,44 @@ body { font-size-adjust: 0.536; }
 
 Nilai cadangan lain: Segoe UI `ascent-override: 98.33%; descent-override: 21.03%; size-adjust: 105.56%`; Roboto `ascent-override: 98.66%; descent-override: 21.10%; size-adjust: 105.21%`.
 
+**Huruf judul `index.html`** (GT-01 S7): League Spartan 2.002 (`googlefonts/league-spartan` *commit* `27341b9`, lewat `ofl/leaguespartan/LeagueSpartan[wght].ttf` di repositori Google Fonts). Dibuat satu *instance* statis tebal 700 dengan rentang karakter yang sama, hanya untuk `h1#judul` di halaman depan dan Beranda. Judul memakai `font-size-adjust: none` dan cadangan bermetrik sama dari Arial Bold.
+
+```css
+@font-face {
+  font-family: "League Spartan";
+  src: url("../font/league-spartan-judul-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "League Spartan Cadangan";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  font-style: normal;
+  ascent-override: 74.40%;
+  descent-override: 23.38%;
+  line-gap-override: 0%;
+  size-adjust: 94.08%;
+}
+```
+
+```html
+<!-- hanya di index.html, tepat setelah preload Plus Jakarta Sans -->
+<link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
+```
+
 ## 8. Lisensi
 
 | Aset | Lisensi | Pemegang hak dan tahun |
 | --- | --- | --- |
 | Skrip di `docs/aset/alat/` | MIT, sama dengan kode situs | Neraca Warga, 2026 |
-| Ilustrasi, Nara, logo, *favicon*, ikon aplikasi, sampul video, ikon khusus, dan wajah Cek Perasaan | CC BY-NC-SA 4.0 (keputusan K-10) | Neraca Warga, pengembang media I Wayan Gede Griyawana, 2026; dibuat bersama Claude (agen Jalur C) |
+| Ilustrasi (termasuk kerumunan warga), Nara, logo, *favicon*, ikon aplikasi, sampul video, ikon khusus, dan wajah Cek Perasaan | CC BY-NC-SA 4.0 (keputusan K-10) | Neraca Warga, pengembang media I Wayan Gede Griyawana, 2026; dibuat bersama Claude (agen Jalur C) |
 | Huruf Plus Jakarta Sans | SIL OFL 1.1, salinan utuh di `assets/font/OFL.txt` | The Plus Jakarta Sans Project Authors (Tokotype), 2020 |
+| Huruf League Spartan | SIL OFL 1.1, salinan utuh di `assets/font/OFL-league-spartan.txt` | The League Spartan Project Authors, 2020 |
 | Ikon Lucide 1.87.0 | ISC; 14 ikon turunan Feather (misalnya `x`, `check`, `search`) juga berlisensi MIT; salinan utuh di `assets/ikon/LISENSI-LUCIDE.txt` | Lucide Icons and Contributors, 2026; Cole Bemis (Feather), sejak 2013 |
 
-Setiap berkas SVG buatan Neraca Warga memuat catatan lisensi singkat di dalam komentar. Huruf yang sudah dipangkas tetap bernama Plus Jakarta Sans. Hal ini diizinkan karena huruf tersebut dirilis dengan OFL tanpa *Reserved Font Name*.
+Setiap berkas SVG buatan Neraca Warga memuat catatan lisensi singkat di dalam komentar. Huruf yang sudah dipangkas tetap bernama Plus Jakarta Sans dan League Spartan. Hal ini diizinkan karena kedua huruf tersebut dirilis dengan OFL tanpa *Reserved Font Name*. Kalimat lisensi kedua huruf juga tampil di halaman Tentang (H-TTG-02).
 
 ## 9. Membuat ulang dan memeriksa aset
 
@@ -216,10 +249,11 @@ Alat ini dijalankan oleh agen Jalur C, tidak dimuat situs, dan bukan *build step
 | `buat-ilustrasi.py` | Menggambar ulang sembilan ilustrasi dan induk sampul dari kode (perangkat tokoh dan adegan). `selidiki.svg` dan `kasus-4.svg` digambar langsung sebagai SVG dan disunting langsung | `python3 docs/aset/alat/buat-ilustrasi.py [nama ...]` |
 | `buat-png.py` | Merender ikon aplikasi PNG dan sampul WebP dari induk di `docs/aset/sumber/` | `python3 docs/aset/alat/buat-png.py` |
 | `buat-sprite.mjs` | Menyusun `sprite.svg` dari `lucide-static` 1.87.0 dan `docs/aset/sumber/ikon-khusus.svg` | `node docs/aset/alat/buat-sprite.mjs <folder paket lucide-static>` |
-| `buat-huruf.py` | Memangkas huruf sumber menjadi WOFF2 | `python3 docs/aset/alat/buat-huruf.py <PlusJakartaSans[wght].ttf>` |
+| `buat-kerumunan.py` | Menggambar ulang `kerumunan.svg` (delapan tokoh warga, tampak tiga perempat menghadap kanan) dengan perangkat tokoh dari `buat-ilustrasi.py` (GT-01) | `python3 docs/aset/alat/buat-kerumunan.py` |
+| `buat-huruf.py` | Memangkas huruf sumber menjadi WOFF2: huruf isi (sumbu berat 400–800) atau, dengan `--judul`, huruf judul (*instance* tebal 700, GT-01) | `python3 docs/aset/alat/buat-huruf.py <PlusJakartaSans[wght].ttf>` atau `python3 docs/aset/alat/buat-huruf.py --judul <LeagueSpartan[wght].ttf>` |
 | `lembar-pose.mjs` | Memotret lembar pose Nara; dengan `--etalase <folder>` memotret semua aset pada 360 px dan 1366 px, tema terang, gelap, dan kontras tinggi | `node docs/aset/alat/lembar-pose.mjs` |
 | `periksa-aset.mjs` | Uji A-01, A-02, A-03, A-04 (kontras), A-07, dan A-08; `--rinci` mencetak tabel kontras | `node docs/aset/alat/periksa-aset.mjs` |
-| `periksa-huruf.py` | Uji A-06: semua karakter di halaman, data, naskah, dan 02-SPESIFIKASI-KONTEN tersedia di huruf | `python3 docs/aset/alat/periksa-huruf.py` |
+| `periksa-huruf.py` | Uji A-06: semua karakter di halaman, data, naskah, dan 02-SPESIFIKASI-KONTEN tersedia di huruf isi; judul `index.html` tersedia di League Spartan; berat kedua huruf ≤ 90 KB | `python3 docs/aset/alat/periksa-huruf.py` |
 
 Langkah menambah ilustrasi baru:
 
@@ -232,3 +266,4 @@ Langkah menambah ilustrasi baru:
 | Tanggal | Perubahan |
 | --- | --- |
 | 4 Desember 2026 | NW-02: logo, Nara dengan enam pose, sebelas ilustrasi, sampul video, *sprite* 48 ikon (39 Lucide, 3 ikon khusus, 6 wajah Cek Perasaan), *favicon*, empat ikon aplikasi, huruf Plus Jakarta Sans, tujuh alat, dan lembar pose. |
+| 9 Desember 2026 | GT-01: ilustrasi kerumunan warga (delapan tokoh, `buat-kerumunan.py`), huruf judul League Spartan 700 beserta salinan lisensinya, `buat-huruf.py --judul`, aturan warna kulit kerumunan, serta pemeriksaan kerumunan dan huruf judul di `periksa-aset.mjs` dan `periksa-huruf.py`. |

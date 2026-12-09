@@ -1,13 +1,63 @@
 /* Neraca Warga · halaman/beranda.js
-   Beranda (docs/spek/NW-04.md S6): status stasiun, tombol Mulai/Lanjutkan, progres Ruang Baca,
-   dan daftar lencana. Semua teks dinamis diisi JavaScript, sehingga Beranda tanpa JavaScript tetap utuh
-   dan teks statis halaman tidak bertambah (AU-12). Kartu Nara dijalankan inti/percakapan.js lewat app.js. */
+   Beranda (docs/spek/NW-04.md S6, docs/spek/GT-01.md S5): status stasiun, progres Ruang Baca, daftar lencana,
+   dan kartu yang muncul saat digulir. Semua teks dinamis diisi JavaScript, sehingga Beranda tanpa JavaScript
+   tetap utuh dan teks statis halaman tidak bertambah (AU-12). Kartu Nara dijalankan inti/percakapan.js lewat
+   app.js. Halaman depan (kerumunan, tampilan sambut/materi, panel permainan) ada di halaman/sambut.js. */
 
 import * as penyimpanan from "../inti/penyimpanan.js";
 import * as progres from "../inti/progres.js";
 import { TEKS } from "../inti/teks.js";
 import { ikon } from "../inti/ikon.js";
 import "../komponen/nw-nara.js";
+
+/* Halaman depan (GT-01): sambut.js hanya dimuat bila halaman depan tampil, termasuk saat siswa kembali ke sana lewat
+   tombol Kembali. Beranda yang dibuka langsung (index.html#materi, tujuan semua tautan Beranda) tidak memerlukannya,
+   jadi tidak memuatnya (anggaran JS 04 §13). Aturan alamatnya sama dengan tampilanDariAlamat() di sambut.js. */
+function muatSambut() {
+  removeEventListener("popstate", ikutiAlamat);
+  removeEventListener("hashchange", ikutiAlamat);
+  import("./sambut.js").catch((galat) => console.warn(galat));
+}
+
+function ikutiAlamat() {
+  if (!location.hash) muatSambut(); // #judul (Lewati ke konten utama) tidak mengubah tampilan
+}
+
+/* Beranda dibuka langsung ke jangkar di bawah pembuka, misalnya index.html#jalur (tujuan 47 tautan). Peramban sudah
+   menggulir ke sana, lalu kartu Nara yang tergambar belakangan menambah tinggi pembuka di HP dan mendorong sasaran ke
+   bawah. Penahan gulir bawaan peramban (overflow-anchor, utama.css) mencegahnya. Cadangan untuk peramban tanpa
+   penahan gulir (misalnya Safari 26 ke bawah; 04 §11): selama siswa belum menyentuh, menggulir, atau menekan tombol
+   (paling lama 5 detik), sasaran dikembalikan ke tempatnya. ResizeObserver berjalan sebelum bingkai digambar, jadi
+   lompatannya tidak terlihat. */
+function jagaJangkar() {
+  if (CSS.supports("overflow-anchor", "auto")) return;
+  let id = location.hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // Kode persen rusak (misalnya #%E0%A4%A): id dipakai apa adanya
+  }
+  const sasaran = document.getElementById(id);
+  const pembuka = document.querySelector(".sambut");
+  if (!sasaran || !pembuka || sasaran.contains(pembuka) || pembuka.contains(sasaran)) return;
+  const masukan = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const pengamat = new ResizeObserver(() => sasaran.scrollIntoView());
+  const berhenti = () => {
+    pengamat.disconnect();
+    for (const jenis of masukan) removeEventListener(jenis, berhenti, true);
+  };
+  for (const jenis of masukan) addEventListener(jenis, berhenti, { capture: true, passive: true });
+  pengamat.observe(pembuka);
+  setTimeout(berhenti, 5000);
+}
+
+if (!location.hash || location.hash === "#judul") muatSambut();
+else {
+  document.body.dataset.tampilan = "materi";
+  addEventListener("popstate", ikutiAlamat);
+  addEventListener("hashchange", ikutiAlamat);
+  jagaJangkar();
+}
 
 const IKON_STATUS = { belum: "ikon-putar", sedang: "ikon-jeda", selesai: "ikon-berhasil" };
 
@@ -22,19 +72,6 @@ function perbaruiStatus() {
     }
     p.dataset.status = status;
     p.replaceChildren(ikon(IKON_STATUS[status]), document.createTextNode(TEKS.status[status]));
-  }
-}
-
-function perbaruiTombolUtama() {
-  const tombol = document.querySelector("[data-tombol-utama]");
-  if (!tombol) return;
-  const terakhir = progres.stasiunTerakhir();
-  if (terakhir) {
-    tombol.textContent = TEKS.lanjutkan(terakhir.nama);
-    tombol.href = terakhir.href;
-  } else {
-    tombol.textContent = TEKS.mulaiBelajar;
-    tombol.href = "mulai.html";
   }
 }
 
@@ -94,12 +131,38 @@ async function perbaruiLencana() {
 
 function perbaruiSemua() {
   perbaruiStatus();
-  perbaruiTombolUtama();
   perbaruiRuangBaca();
   perbaruiLencana();
 }
 
+/* Kartu Jalur Belajar dan tombol pintas muncul saat digulir (GT-01 S5, revisi YAN di Gerbang 2).
+   Kelas .muncul hanya dipasang di sini, hanya bila gerak tidak dikurangi, dan hanya pada kartu yang belum
+   terlihat (masih tersembunyi di halaman depan atau berada di bawah layar), sehingga kartu yang sudah tampil
+   tidak berkedip. .tampak diberikan sekali, saat kartu melewati 12 % bawah layar; tanpa JavaScript atau
+   tanpa IntersectionObserver semua kartu langsung tampil. */
+function siapkanMuncul() {
+  const kartuMuncul = document.querySelectorAll(".kisi-jalur > li, .kisi-pintas > li");
+  if (!("IntersectionObserver" in window) || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  const pengamatMuncul = new IntersectionObserver((daftar) => {
+    for (const entri of daftar) {
+      if (!entri.isIntersecting) continue;
+      entri.target.classList.add("tampak");
+      pengamatMuncul.unobserve(entri.target);
+    }
+  }, { rootMargin: "0px 0px -12% 0px" });
+  // Baca semua letak dulu, baru ubah kelas. Kartu yang sudah terlihat tidak disembunyikan.
+  const belumTerlihat = [...kartuMuncul].filter((el) => {
+    const kotak = el.getBoundingClientRect();
+    return kotak.height === 0 || kotak.top > innerHeight;
+  });
+  for (const el of belumTerlihat) {
+    el.classList.add("muncul");
+    pengamatMuncul.observe(el);
+  }
+}
+
 perbaruiSemua();
+siapkanMuncul();
 document.addEventListener("nw:progres-berubah", perbaruiSemua);
 document.addEventListener("nw:lencana", perbaruiLencana);
 window.addEventListener("pageshow", (e) => {

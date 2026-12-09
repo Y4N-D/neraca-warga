@@ -2,7 +2,7 @@
 
 ## 1. Cara kerja: gerbang per fitur
 
-Pekerjaan dipecah menjadi fitur **NW-01 s.d. NW-12**. Awalan *NW* (Neraca Warga) sengaja berbeda dari F-xx dan JS-xx milik Ruang Setara agar tidak tertukar. Setiap fitur melewati gerbang berikut:
+Pekerjaan dipecah menjadi fitur **NW-01 s.d. NW-12**. Awalan *NW* (Neraca Warga) sengaja berbeda dari F-xx dan JS-xx milik Ruang Setara agar tidak tertukar. Perubahan gaya tampilan yang diminta YAN di luar daftar itu memakai awalan **GT** (gaya tampilan), misalnya GT-01 (§4). Setiap fitur melewati gerbang berikut:
 
 | Tahap | Yang dikerjakan agen | Agen berhenti? | Yang diserahkan |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ flowchart LR
   NW03["NW-03 Data Konten dan Naskah"] --> NW04
   NW04 --> NW05["NW-05 Ruang Baca dan Glosarium"]
   NW03 --> NW05
+  NW05 --> GT01["GT-01 Gaya Tampilan Halaman Depan dan Beranda"]
   NW04 --> NW06["NW-06 Mulai dan Amati"]
   NW02 --> NW06
   NW05 --> NW07["NW-07 Interaktif Ruang Baca"]
@@ -153,6 +154,13 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 - **Cakupan:** `sw.js` (04 §9), `offline.html`, manifest final, tombol pasang, notifikasi pembaruan; transisi antardokumen berarah (IM-25); `tests/periksa-sw.mjs`; audit anggaran kinerja; audit aksesibilitas manual; uji perangkat; verifikasi konten akhir oleh YAN; README, CHANGELOG, `v1.0.0`.
 - **Kriteria terima:** uji mode pesawat lulus untuk semua halaman setelah satu kunjungan; naskah `percakapan/*.json` ikut di-*precache*; semua kartu naskah berstatus `disetujui`; Lighthouse seluler ≥ 90 untuk Performance, Accessibility, dan Best Practices di Beranda, Mulai, `kasus-1`, Uji; checklist 02 §14 lengkap; semua butir `draf` sudah diputuskan; YAN menandatangani laporan rilis.
 - **MWG utama:** `install-web-app`, `performance`, `improve-next-page-load-performance`, `cross-document-transitions`, `consistent-cross-document-transitions`, `directional-navigation-transitions`.
+
+### GT-01 — Gaya tampilan halaman depan, kepala, dan Beranda · Jalur A, B, C · L
+
+- **Tujuan:** alamat utama membuka halaman depan yang bersih dengan kerumunan warga dan balon hak → kewajiban, lalu Beranda, kepala, dan Jalur Belajar tampil lebih hidup tanpa mengubah isi materi (permintaan YAN 8 Desember 2026). Satu sesi mengerjakan folder ketiga jalur atas izin YAN. Rincian: `docs/spek/GT-01.md`.
+- **Cakupan:** dua tampilan di `index.html` (halaman depan dan Beranda di `#materi`, tetap berfungsi tanpa JavaScript lewat `:target`); `halaman/sambut.js`; ilustrasi `assets/gambar/kerumunan.svg` (delapan tokoh) dengan balon PS-1 s.d. PS-7 dan tombol jeda (IM-34); transisi masuk (IM-35); panel permainan Ruang Setara (IM-38); kepala bersama yang selalu tampil dengan garis tiga warna dan pil *Saya guru*; pembuka Beranda dengan ajakan gulir H-BER-06 (IM-36) menggantikan *Mulai Belajar* dan pilihan peran; judul *Jalur Belajar* kapital di tengah dan kartu yang muncul saat masuk layar (IM-37); tombol hijau Ruang Baca dan Glosarium; huruf judul League Spartan; tautan Beranda di 21 halaman lain ke `index.html#materi`.
+- **Kriteria terima:** `npm run periksa` lulus (AU-01 s.d. AU-12 yang ada); uji `tests/uji/sambut.spec.mjs` dan uji lama lulus; axe 0 pelanggaran *serious/critical* untuk halaman depan, panel terbuka, gambar diam, dan Beranda di tema terang dan gelap; tombol jeda terlihat di layar pertama 320–1440 px dan menghentikan semua gerak; gerak dikurangi menampilkan gambar diam; isi balon sama persis dengan `pasangan.json`; tanpa gulir mendatar di 320 px; target sentuh ≥ 44 px; pembuka Beranda yang dibuka langsung tidak bergeser (CLS ≤ 0,1, 04 §13); UJ-G5 dan UJ-R6 tetap lulus.
+- **MWG utama:** `motion`, `same-document-transitions`, `animate-element-entry-exit`, `animate-to-from-top-layer`, `efficient-background-processing`, `individual-transform-properties`, `scroll-entry-exit-effects`, `scroll-position-aware-elements`, `visually-stable-font-fallbacks`, `typography`, `card`, `color`, `accessibility`, `declarative-dialog-popover-control`.
 
 ## 5. Tonggak rilis
 

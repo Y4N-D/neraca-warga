@@ -123,6 +123,18 @@ export async function bacaPenyimpanan(page) {
   }, KUNCI_SIMPAN);
 }
 
+/**
+ * Halaman depan (GT-01): menunggu kerumunan tersusun lalu menekan Jeda gerakan, agar keadaan stabil saat diukur.
+ * Saat gerak dikurangi tombolnya tersembunyi dan tidak ada yang bergerak, jadi tidak ada yang perlu dijeda.
+ */
+export async function jedaHalamanDepan(page) {
+  await page.locator(".panggung .kerumunan").waitFor({ state: "attached" });
+  const tombol = page.locator("[data-tombol-gerak]");
+  if (await tombol.isHidden()) return;
+  await tombol.click();
+  await page.waitForFunction(() => document.querySelector(".sambut")?.hasAttribute("data-diam"));
+}
+
 /** Menunggu kartu <nw-tanya> siap (ada isi dan keadaan aktif atau ringkas). */
 export async function tungguKartu(page, id) {
   const el = page.locator(`nw-tanya[kartu="${id}"]`);

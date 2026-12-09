@@ -6,8 +6,8 @@ Bab 2 Hak dan Kewajiban Warga Negara · Subbab D *Tantangan Pemenuhan Hak dan Ke
 | Butir | Isi |
 | --- | --- |
 | Dokumen | Product Requirements Document (PRD) |
-| Versi | 0.2 (draf Gerbang 0b: pola dua arah, menunggu persetujuan) |
-| Tanggal | 29 November 2026 |
+| Versi | 0.3 (FR-11 dan FR-13 diubah di GT-01 atas keputusan YAN) |
+| Tanggal | 9 Desember 2026 |
 | Pemilik produk | I Wayan Gede Griyawana (YAN) |
 | Sumber konten | Modul Ajar Pendidikan Pancasila Kelas IX: Tantangan Pemenuhan Hak dan Kewajiban Warga Negara (Revisi) |
 | Nama situs | **Neraca Warga** (nama kerja; lihat Keputusan Terbuka K-01) |
@@ -152,7 +152,7 @@ Prioritas: **P0** = wajib ada saat rilis, **P1** = sebaiknya ada, **P2** = bila 
 ### 8.1 Peta situs
 
 ```text
-index.html               Beranda
+index.html               Halaman depan dan Beranda (dua tampilan, GT-01)
 ├─ mulai.html            1 Mulai: cek perasaan, Hak atau Kewajiban?, TP, pemantik
 ├─ amati.html            2 Amati: grafik JPPI, video, data PISA, tanggapan awal
 ├─ selidiki.html         3 Selidiki: pilih kasus & peran
@@ -194,10 +194,10 @@ flowchart LR
 
 ### 8.3 Navigasi
 
-- **Kepala halaman ringkas** (< 12% tinggi layar): logo Neraca Warga, tautan Jalur Belajar, Ruang Baca, Glosarium, dan tombol Menu (Mode Guru, Tentang, Pengaturan tema, Hapus data).
+- **Kepala halaman ringkas** (< 12% tinggi layar), menempel di atas saat digulir: logo Neraca Warga, tautan Jalur Belajar, Ruang Baca, Glosarium, pil *Saya guru* (mulai lebar 768 px), dan tombol Menu (Mode Guru, Tentang, Pengaturan tema, Hapus data). Tampilan halaman depan di `index.html` tidak memakai kepala (GT-01).
 - **Penanda stasiun**: "Stasiun 3 dari 6" + titik progres.
 - **Bilah bawah** di layar sempit: tombol *Sebelumnya* dan *Berikutnya* sepanjang jalur, aman dari area sistem (*safe area*).
-- **Beranda** menampilkan kartu enam stasiun dengan status *Belum mulai / Sedang / Selesai* dan tombol *Lanjutkan* ke stasiun terakhir.
+- **Beranda** menampilkan kartu enam stasiun dengan status *Belum mulai / Sedang / Selesai*. Siswa yang kembali ditawari Nara *Lanjutkan: [stasiun]* ke stasiun terakhir (N-BER-02; tombol *Lanjutkan* dihapus di GT-01).
 
 ## 9. Kebutuhan fungsional
 
@@ -237,9 +237,9 @@ Kriteria terima rinci ada di 05-RENCANA-KERJA dan 06-RENCANA-UJI. Isi konten ada
 
 | ID | Kebutuhan | P |
 | --- | --- | --- |
-| FR-11 | Judul, tagline, ilustrasi neraca interaktif, tombol *Mulai Belajar* atau *Lanjutkan: [stasiun]* | P0 |
+| FR-11 | Halaman depan: judul, pengantar, kerumunan warga dengan balon hak dan kewajiban (dapat dijeda), tombol *Masuk ke materi* dan *Pilih permainan*. Beranda: judul, tagline, ilustrasi neraca interaktif, sapaan Nara atau tawaran *Lanjutkan: [stasiun]*, dan ajakan gulir ke Jalur Belajar. Tombol *Mulai Belajar* dihapus (GT-01) | P0 |
 | FR-12 | Kartu enam stasiun + kartu Ruang Baca dengan status progres | P0 |
-| FR-13 | Pilihan *Saya siswa* (jalur) dan *Saya guru* (Mode Guru), tanpa login | P0 |
+| FR-13 | Pil *Saya guru* (Mode Guru) di kepala setiap halaman mulai lebar 768 px; di layar sempit lewat *Menu* → Mode Guru; tanpa login. Pilihan *Saya siswa* dihapus atas keputusan YAN; siswa langsung ke Jalur Belajar (GT-01) | P0 |
 | FR-14 | Catatan privasi satu kalimat + tautan ke Tentang | P0 |
 
 ### 9.3 Stasiun 1 — Mulai (`mulai.html`)
@@ -441,3 +441,4 @@ Situs harus terasa hidup tanpa melelahkan. Setiap interaksi kecil wajib **bermak
 | --- | --- | --- |
 | 0.1 | 23 Nov 2026 | Draf pertama paket dokumen (Gerbang 0) |
 | 0.2 | 29 Nov 2026 | Pola dua arah (Gerbang 0b): pemandu Nara, siklus Tanya–Jawab–Tanggap, latar belakang butir 6, G-9, FR-D1–FR-D10, FR-64, FR-73, §10 ditulis ulang, keselamatan butir 7–8, risiko baru, K-11–K-12 |
+| 0.3 | 9 Des 2026 | GT-01 (keputusan YAN 8–9 Desember 2026): halaman depan dan Beranda dalam satu `index.html`; FR-11 dan FR-13 diubah; §8.1 dan §8.3 disesuaikan |

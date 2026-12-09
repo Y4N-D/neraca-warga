@@ -45,7 +45,7 @@ test("alamat salah di subfolder menampilkan 404 bergaya dengan tautan ke Beranda
   const latar = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect([WARNA.kertasTerang, WARNA.kertasGelap]).toContain(latar);
   const tujuan = await page.getByRole("link", { name: "Ke Beranda" }).evaluate((a) => a.href);
-  expect(tujuan).toBe(new URL("index.html", baseURL).href);
+  expect(tujuan).toBe(new URL("index.html#materi", baseURL).href);
   expect(catatan.gagal).toEqual([]);
   expect(catatan.skrip).toEqual([]);
 });
