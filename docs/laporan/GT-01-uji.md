@@ -1,6 +1,6 @@
 # Laporan Uji GT-01: Gaya tampilan halaman depan, kepala, dan Beranda
 
-Tanggal: 9 Desember 2026 · Versi situs: 0.1.0 · Penguji: agen Jalur A, B, dan C (satu sesi, izin YAN) · Acuan: `docs/spek/GT-01.md` (Rencana R1–R10, Spesifikasi S1–S15, Catatan Bangun 1–18) · Dasar: `main` *commit* `21ab405`
+Tanggal: 9 Desember 2026 · Versi situs: 0.1.0 · Penguji: agen Jalur A, B, dan C (satu sesi, izin YAN) · Acuan: `docs/spek/GT-01.md` (Rencana R1–R10, Spesifikasi S1–S15, Catatan Bangun 1–19) · Dasar: `main` *commit* `21ab405`
 
 ## Ringkasan
 
@@ -24,9 +24,11 @@ Alamat utama situs kini membuka **halaman depan** yang bersih, tanpa kepala. Isi
 
 Isi materi tidak berubah, kecuali teks yang sudah disetujui YAN di Gerbang 1 dan 2.
 
-Semua pemeriksaan statis lulus. Sebanyak 354 uji Playwright lulus di Chrome dan 354 di Edge yang terpasang di laptop, tanpa pengulangan.
+Semua pemeriksaan statis lulus. Sebanyak 356 uji Playwright lulus di Chrome dan 356 di Edge yang terpasang di laptop, tanpa pengulangan.
 
-Selama Bangun ditemukan beberapa masalah, termasuk empat yang sudah ada sebelum GT-01. Semuanya diperbaiki, kecuali tiga yang diterima dan satu yang dicatat untuk NW-12 (lihat *Masalah yang ditemukan*). Yang paling terasa bagi siswa:
+**Hasil GitHub Actions setelah *push* pertama** (*commit* `438f22e`): 475 dari 476 uji lulus. Firefox dan WebKit lulus semua, termasuk uji `#jalur` yang baru. Satu uji Chromium gagal: di lebar 768 px kepala menjadi dua baris. Penyebabnya, isi kepala di lebar itu pas tanpa sisa ruang (0,19 px), sedangkan Chromium di Linux menggambar teks sedikit lebih lebar daripada Windows. Kini jarak antarbutir kepala di lebar tablet (640–895 px) dirapatkan, sehingga ada sisa ruang ±40 px. Ujinya juga diperkuat agar masalah seperti ini sudah gagal di laptop (Catatan Bangun 19). Hasil GitHub Actions setelah *push* perbaikan belum ada.
+
+Selama Bangun ditemukan beberapa masalah, termasuk empat yang sudah ada sebelum GT-01. Semuanya diperbaiki, kecuali tiga yang diterima dan dua yang dicatat untuk NW-12 (lihat *Masalah yang ditemukan*). Yang paling terasa bagi siswa:
 
 - judul *Jalur Belajar* sempat terdorong ke bawah di HP saat Beranda dibuka dari tautan *Jalur Belajar*;
 - label pil *Saya guru* tidak terbaca di mode kontras tinggi Windows.
@@ -67,13 +69,13 @@ Jumlah uji Playwright (`--retries=0`):
 
 | Peramban | Berkas uji | Jumlah | Hasil |
 | --- | --- | --- | --- |
-| Chrome 158 (terpasang) | `aksesibilitas` 72, `asap` 23, `global` 40, `glosarium` 5, `inti` 12, `percakapan` 19, `progres` 11, `ruang-baca` 17, `sambut` 54 (baru), `tampilan` 101 | 354 | ✓ semua lulus |
-| Edge 158 (terpasang) | Sama | 354 | ✓ semua lulus |
-| GitHub Actions: Chromium, Firefox, dan WebKit unduhan Playwright | Semua uji di Chromium; 61 uji `@lintas` di Firefox dan di WebKit | 476 | Berjalan otomatis setelah *push* |
+| Chrome 158 (terpasang) | `aksesibilitas` 72, `asap` 23, `global` 40, `glosarium` 5, `inti` 12, `percakapan` 19, `progres` 11, `ruang-baca` 17, `sambut` 56 (baru), `tampilan` 101 | 356 | ✓ semua lulus |
+| Edge 158 (terpasang) | Sama | 356 | ✓ semua lulus |
+| GitHub Actions: Chromium, Firefox, dan WebKit unduhan Playwright | Semua uji di Chromium; 61 uji `@lintas` di Firefox dan di WebKit | 478 | *Push* pertama: 475 dari 476 lulus (lihat *Ringkasan*). Setelah *push* perbaikan: belum ada hasil |
 
 Putaran lengkap terakhir dijalankan setelah semua perbaikan. Pada putaran pertama, satu uji axe gagal: `baca-ham.html` di tema terang, saat tombol pilihan masih memudar masuk. Masalah ini sudah ada sebelum GT-01. Setelah pemeriksa menunggu jaringan tenang, 12 ulangan uji itu lulus.
 
-Satu uji baru bertanda `@lintas` (Beranda dibuka ke `#jalur`) belum pernah berjalan di Firefox dan WebKit. Bila GitHub Actions gagal di uji itu, mohon tempel pesannya.
+Uji `@lintas` baru (Beranda dibuka ke `#jalur`) sudah lulus di Firefox dan WebKit di GitHub Actions. Bila GitHub Actions gagal lagi setelah *push* perbaikan, mohon tempel pesannya.
 
 ## Anggaran kinerja (04 §13)
 
@@ -83,9 +85,9 @@ Diukur di Chrome dengan `.kerja/alat/ukur-berat.mjs` (semua berkas yang dimuat, 
 | --- | --- | --- |
 | JS halaman depan (`index.html`) | 29,6 KB | 40 KB |
 | JS Beranda (`index.html#materi`) | 36,0 KB | 40 KB |
-| Seluruh halaman depan / Beranda | 95,9 KB / 99,2 KB | 250 KB |
+| Seluruh halaman depan / Beranda | 96,2 KB / 99,5 KB | 250 KB |
 | HTML `index.html` | 14,3 KB (3,5 KB gzip) | 30 KB |
-| `utama.css` | 23,3 KB gzip | 25 KB |
+| `utama.css` | 23,6 KB gzip | 25 KB |
 | Huruf | 29,2 KB | 90 KB |
 | `kerumunan.svg` | 21,9 KB (3,2 KB gzip) | 30 KB |
 | CLS Beranda dibuka langsung (`#materi`) | 0 di 360 × 740, 390 × 844, 1366 × 768, 1440 × 900 | 0,1 |
@@ -99,7 +101,7 @@ Kriteria terima 05 (GT-01), dilengkapi rencana uji R8 dan S12. Uji yang disebut 
 | Kriteria | Hasil | Bukti |
 | --- | --- | --- |
 | `npm run periksa` lulus | ✓ AU-01 s.d. AU-12 yang ada | Bagian *Hasil otomatis* |
-| Uji `sambut.spec.mjs` dan uji lama lulus | ✓ 354 di Chrome, 354 di Edge | Bagian *Hasil otomatis* |
+| Uji `sambut.spec.mjs` dan uji lama lulus | ✓ 356 di Chrome, 356 di Edge | Bagian *Hasil otomatis* |
 | axe: halaman depan, panel terbuka, gambar diam, Beranda; tema terang dan gelap | ✓ 0 pelanggaran *serious/critical* | `aksesibilitas.spec.mjs` (axe `index.html`, `index.html#materi`, laci, kelompok GT-01) |
 | Halaman depan | ✓ Kepala tersembunyi dan tidak bisa difokus. Judul, pengantar, dan dua tombol tampil. Panggung `aria-hidden`. Urutan Tab: *Lewati* → jeda → *Masuk ke materi* → *Pilih permainan* → kaki | "halaman depan"; `gt01-akhir-1-depan-*` |
 | Masuk ke materi | ✓ Klik dan `Enter` → `#materi`, kepala tampil, fokus di judul, N-BER-01 tampil, Jalur Belajar ada; *Kembali* → halaman depan. Juga tanpa *View Transitions* (cadangan), saat gerak dikurangi, dan saat *Kembali* ditekan dua kali cepat | "masuk ke materi" (5 uji); `gt01-akhir-2-beranda-*` |
@@ -119,7 +121,7 @@ Kriteria terima 05 (GT-01), dilengkapi rencana uji R8 dan S12. Uji yang disebut 
 | Layar pembuka (S12) | ✓ 1440 × 900 dan 1366 × 768: ajakan gulir utuh, Jalur Belajar di bawah lipatan, tepi kiri dan kanan rata | 2 uji |
 | Ajakan gulir | ✓ Klik dan `Enter` → `#judul-jalur`, fokus di judul, tidak tertutup kepala; gerak berhenti sendiri sebelum 5 detik; diam saat gerak dikurangi | "ajakan gulir" (4 uji) |
 | Muncul saat masuk layar | ✓ Di 1440 × 900, 1366 × 768, dan 390 × 844 kartu tersembunyi sejak dimuat, memudar masuk sekali, dan semuanya tampil setelah digulir. Kartu yang difokus langsung tampil. Saat gerak dikurangi dan dicetak, semua kartu tampil. Bila dibuka ke `#jalur`, kartu di layar tampil dalam 1,5 detik | "kartu muncul saat masuk layar" (6 uji) |
-| Kepala | ✓ Tetap di atas setelah digulir 1.500 px. Satu baris di 640, 768, 1024, dan 1440 px. Pil *Saya guru* tampil mulai 768 px. *Forced colors*: pil tidak diisi, dan halaman aktif bergaris bawah tebal | "kepala" (6 uji); `gt01-paksa-pil-*` |
+| Kepala | ✓ Tetap di atas setelah digulir 1.500 px. Satu baris di 640, 768, 834, 896, 1024, dan 1440 px setelah huruf termuat, dengan sisa ruang ≥ 32 px (terukur 40 px di 768 px). Pil *Saya guru* tampil mulai 768 px. *Forced colors*: pil tidak diisi, dan halaman aktif bergaris bawah tebal | "kepala" (8 uji); `gt01-paksa-pil-*`, `gt01-lembar-kepala` |
 | Tombol hijau | ✓ Kontras axe lulus di kedua tema; UJ-R6 tetap lulus | `aksesibilitas.spec.mjs`, `ruang-baca.spec.mjs` |
 | Tombol utama lama | ✓ N-BER-01 tampil bila belum ada progres; N-BER-02 menawarkan *Lanjutkan: {stasiun}* | `percakapan.spec.mjs`, `progres.spec.mjs` |
 | Huruf (G2-1) | ✓ Ukuran judul di 390 px (44/42 px) dan 1440 px (88/66 px) di Chrome dan Edge. Judul tidak bergeser saat huruf dimuat, juga bila berkas huruf diblokir | "huruf judul" (6 uji); HURUF |
@@ -176,6 +178,8 @@ Pembaca layar sungguhan (NVDA, TalkBack, VoiceOver) belum dicoba. Mohon YAN atau
 | 12 | Di HP yang diperlambat, kartu Nara muncul ±1,5–2,4 detik setelah *Masuk ke materi* diketuk, karena mesin percakapan baru dimuat saat itu | Ringan | Diterima (Catatan Bangun 15) |
 | 13 | *Masuk ke materi* yang ditekan sebelum `sambut.js` termuat menampilkan Beranda tanpa transisi, dan fokus tidak pindah ke judul | Ringan | Diterima (Catatan Bangun 15) |
 | 14 | Di laptop yang diperlambat, tombol hijau dan kotak info di bawah kartu stasiun masih turun 58–91 px sekitar 1 detik setelah Beranda dibuka ke `#jalur` (CLS 0,018–0,021). Penyebabnya belum ditelusuri | Ringan | Diterima: jauh di bawah batas 0,1 dan lebih baik dari sebelum GT-01 (0,20–0,23) |
+| 15 | GitHub Actions (Linux): kepala dua baris di 768 px. Isi kepala pas tanpa sisa ruang (0,19 px), dan teks di Linux sedikit lebih lebar | Sedang | Diperbaiki: jarak di lebar 640–895 px dirapatkan, sisa ruang ±40 px; uji diperkuat (Catatan Bangun 19) |
+| 16 | Sebelum Plus Jakarta Sans termuat, Chromebook, Android, dan Linux tidak punya Arial untuk huruf cadangan bermetrik, sehingga teks bisa bergeser. Di Linux kepala bisa dua baris sesaat di 640–834 px | Ringan | Dicatat untuk NW-12 (`catatan-masalah.md` no. 15). Belum diuji di perangkat itu |
 
 Tidak ada kesalahan data atau naskah lain yang ditemukan. Ucapan Nara tetap hanya dari 02 §15, dan tidak ada rujukan pasal baru.
 
@@ -189,7 +193,7 @@ Tidak ada kesalahan data atau naskah lain yang ditemukan. Ucapan Nara tetap hany
 | `docs/04-SPESIFIKASI-TEKNIS.md` | Pohon berkas, modul `sambut.js` dan pemuatannya, peristiwa `nw:siapkan-beranda`, status peramban (§11), anggaran JS per tampilan (§13) |
 | `docs/05-RENCANA-KERJA.md`, `docs/06-RENCANA-UJI.md` | Fitur GT-01 dan kriteria terimanya; UJ-G5 tanpa tombol *Lanjutkan* |
 | `docs/aset/README.md` dan alat di `docs/aset/alat/` | `kerumunan.svg`, berkas huruf League Spartan, dan pemeriksanya |
-| `docs/laporan/catatan-masalah.md` | Temuan no. 14 (untuk NW-12) |
+| `docs/laporan/catatan-masalah.md` | Temuan no. 14 dan 15 (untuk NW-12) |
 | `AGENTS.md` | Versi *skill* MWG `2026_12_03-43a3eefc` (izin YAN) |
 
 ### Modern Web Guidance
@@ -253,3 +257,8 @@ Ringkasnya, dalam kata-kata sendiri:
   - polifil Popover hanya dimuat bila diperlukan;
   - tombol hijau tidak diberi `color-scheme` sendiri.
   - Penyimpangan: susunan `nav` kepala dari NW-01 dan NW-04 dipertahankan (S13.5).
+- **Perbaikan setelah CI (Catatan Bangun 19)**: dua kueri baru, tentang baris menu yang turun baris di lebar tablet dan tentang huruf cadangan `local()` di Linux, ChromeOS, dan Android.
+  - `navbar` menyarankan agar skrip mengukur apakah baris menu muat, bukan memakai titik henti tetap. Saran ini tidak dipakai karena titik henti pil 48rem adalah keputusan YAN (G2-4). Sebagai gantinya, kepala diberi sisa ruang ±40 px.
+  - `form-factor-adaptation`: baris menu tetap boleh turun baris sebagai pengaman, tidak dipotong.
+  - `single-line-overflow` dibaca tetapi tidak dipakai, karena label menu tidak boleh dipotong dengan elipsis.
+  - `visually-stable-font-fallbacks` tidak membahas nama huruf `local()` per sistem operasi. Temuan itu dicatat untuk NW-12.

@@ -750,6 +750,33 @@
     }
   }
 
+  /* Kepala selebar tablet (40–56rem, menu kepala tampil): jarak antarbutir dirapatkan agar logo, tiga tautan, pil
+     Saya guru, dan Menu muat satu baris dengan sisa ruang ±40 px. Dengan jarak biasa sisa ruang di 768 px 0 px,
+     sehingga teks yang sedikit lebih lebar (Chromium di Linux, huruf cadangan sebelum Plus Jakarta Sans termuat)
+     membuat kepala dua baris (Catatan Bangun GT-01 butir 19). Titik henti pil tetap 48rem (G2-4). flex-wrap tetap
+     menjadi pengaman: bila teks jauh lebih lebar, menu turun baris dan tidak keluar layar (MWG form-factor-adaptation). */
+  @container kepala (40rem <= width < 56rem) {
+    .kepala-isi {
+      column-gap: var(--ruang-2);
+    }
+
+    .kepala-nav ul {
+      column-gap: var(--ruang-2);
+    }
+
+    .kepala-guru {
+      margin-inline-start: 0;
+    }
+
+    .kepala-nav .kepala-guru a {
+      padding-inline-end: var(--ruang-3);
+    }
+
+    .tombol-menu {
+      padding-inline: 0.625rem;
+    }
+  }
+
   /* Peningkatan (Limited, tanpa skrip cadangan): bilah bawah stasiun menyingkir saat menggulir turun.
      Kepala selalu tampil (GT-01 S3, revisi YAN); setelah halaman digulir kepala diberi bayangan tipis
      (MWG scroll-position-aware-elements). Peramban lain: tanpa bayangan, garis tiga warna tetap ada. */

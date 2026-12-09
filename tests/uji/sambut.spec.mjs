@@ -473,12 +473,29 @@ test.describe("kepala", () => {
     await expect(page.locator(".kepala")).toBeInViewport();
   });
 
-  for (const lebar of [640, 768, 1024, 1440]) {
-    test(`satu baris di ${lebar} px; pil Saya guru tampil mulai 768 px`, async ({ page }) => {
+  /* Satu baris dengan sisa ruang (Catatan Bangun GT-01 butir 19). Di GitHub Actions (Linux) teks kepala tergambar
+     sedikit lebih lebar daripada di Windows: sisa 21 px di 640 px masih cukup, sisa 0 px di 768 px tidak (kepala
+     97 px). Sejak jarak di lebar 40–56rem dirapatkan, sisa ruang terkecil ±40 px (di 768 px). Di Windows dan macOS
+     sisa ruang dijaga ≥ 32 px agar penyempitan sudah gagal di laptop sebelum sampai ke CI; di Linux cukup kepala
+     tetap satu baris. Pengukuran menunggu huruf termuat agar tidak bergantung pada kecepatan unduh. */
+  for (const lebar of [640, 768, 834, 896, 1024, 1440]) {
+    test(`satu baris dengan sisa ruang di ${lebar} px; pil Saya guru tampil mulai 768 px`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width: lebar, height: 800 });
       await page.goto("index.html#materi");
-      const tinggi = await page.locator(".kepala").evaluate((el) => el.getBoundingClientRect().height);
-      expect(tinggi).toBeLessThanOrEqual(64);
+      await page.evaluate(() => document.fonts.ready);
+      const u = await page.evaluate(() => {
+        const isi = document.querySelector(".kepala-isi");
+        const g = getComputedStyle(isi);
+        const anak = [...isi.children].filter((el) => el.tagName !== "DIALOG" && getComputedStyle(el).display !== "none");
+        const terpakai = anak.reduce((jumlah, el) => jumlah + el.getBoundingClientRect().width, 0) + parseFloat(g.columnGap) * (anak.length - 1);
+        return {
+          tinggi: document.querySelector(".kepala").getBoundingClientRect().height,
+          sisa: isi.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight) - terpakai,
+        };
+      });
+      testInfo.annotations.push({ type: "kepala", description: `${lebar} px: tinggi ${Math.round(u.tinggi)} px, sisa ruang ${Math.round(u.sisa)} px` });
+      expect(u.tinggi, "tinggi kepala").toBeLessThanOrEqual(64);
+      expect(u.sisa, "sisa ruang di baris kepala").toBeGreaterThanOrEqual(process.platform === "linux" ? 0 : 32);
       const pil = page.locator(".kepala-guru a");
       if (lebar >= 768) await expect(pil).toBeVisible();
       else await expect(pil).toBeHidden();
