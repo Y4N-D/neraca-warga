@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id" data-pola="c">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Contoh · Tentang Neraca Warga | Neraca Warga</title>
+  <meta name="description" content="Contoh tampilan GT-02, bukan halaman asli: Tentang Neraca Warga dengan pola C (Panggung).">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/ikon/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/js/tema-awal.js"></script>
+  <script src="contoh-awal.js"></script>
+  <link rel="stylesheet" href="../assets/css/utama.css">
+  <link rel="stylesheet" href="contoh.css">
+  <script type="module" src="contoh.js"></script>
+</head>
+<body data-halaman="tentang">
+  <a class="lewati" href="#judul">Lewati ke konten utama</a>
+  <aside class="pita-contoh" aria-label="Catatan contoh">
+    <div class="pita-contoh-isi">
+      <p><strong>CONTOH TAMPILAN — bukan halaman asli</strong> · Pola C: Panggung</p>
+      <a href="index.html">Daftar contoh</a>
+    </div>
+  </aside>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="logo" href="../index.html#materi"><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/gambar/logo.svg#logo"></use></svg>Neraca Warga</a>
+      <nav class="kepala-nav" aria-label="Utama">
+        <ul role="list">
+          <li><a href="../index.html#jalur">Jalur Belajar</a></li>
+          <li><a href="ruang-baca.html">Ruang Baca</a></li>
+          <li><a href="glosarium.html">Glosarium</a></li>
+          <li class="kepala-guru"><a href="guru.html"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-guru"></use></svg>Saya guru</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="laci">Menu</button>
+    </div>
+    <dialog class="laci" id="laci" aria-label="Menu">
+      <div class="laci-gulir">
+        <div class="laci-lembar">
+          <button type="button" class="tombol tombol-kedua laci-tutup" autofocus>Tutup</button>
+          <nav class="laci-nav" aria-label="Semua halaman">
+            <ul role="list">
+              <li><a href="../index.html#materi">Beranda</a></li>
+              <li><span class="laci-kelompok">Jalur Belajar</span>
+                <ol role="list">
+                  <li><a href="mulai.html">1. Mulai</a></li>
+                  <li><a href="amati.html">2. Amati</a></li>
+                  <li><a href="selidiki.html">3. Selidiki</a>
+                    <ul role="list">
+                      <li><a href="kasus-1.html">LKPD 1 — Kebebasan Berekspresi di Media Sosial</a></li>
+                      <li><a href="../kasus-2.html">LKPD 2 — Perundungan dan Tawuran Pelajar</a></li>
+                      <li><a href="../kasus-3.html">LKPD 3 — Pelanggaran Lalu Lintas oleh Pelajar</a></li>
+                      <li><a href="../kasus-4.html">LKPD 4 — Alih Fungsi Hutan Lindung</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="uji.html">4. Uji</a></li>
+                  <li><a href="renungkan.html">5. Renungkan</a></li>
+                  <li><a href="berkarya.html">6. Berkarya</a></li>
+                </ol>
+              </li>
+              <li><a href="ruang-baca.html">Ruang Baca</a>
+                <ul role="list">
+                  <li><a href="../baca-permasalahan.html">Bagian 1</a></li>
+                  <li><a href="../baca-upaya.html">Bagian 2</a></li>
+                  <li><a href="baca-ham.html">Bagian 3</a></li>
+                  <li><a href="../baca-penegakan-hukum.html">Bagian 4</a></li>
+                </ul>
+              </li>
+              <li><a href="glosarium.html">Glosarium</a></li>
+              <li><span class="laci-kelompok">Mode Guru</span>
+                <ul role="list">
+                  <li><a href="guru.html">Alur 120 menit</a></li>
+                  <li><a href="guru-penilaian.html">Penilaian</a></li>
+                </ul>
+              </li>
+              <li><a href="tentang.html" aria-current="page">Tentang</a></li>
+            </ul>
+          </nav>
+          <fieldset class="pilihan-tema">
+            <legend>Tema</legend>
+            <label><input type="radio" name="tema" value="otomatis" checked> Otomatis <span class="tema-sistem-terang">(ikut perangkat: terang)</span><span class="tema-sistem-gelap">(ikut perangkat: gelap)</span></label>
+            <label><input type="radio" name="tema" value="terang"> Terang</label>
+            <label><input type="radio" name="tema" value="gelap"> Gelap</label>
+          </fieldset>
+        </div>
+      </div>
+    </dialog>
+  </header>
+  <main class="stasiun">
+    <div class="tata-stasiun">
+      <div class="alur-stasiun">
+
+        <!-- Pembuka halaman baca: judul dan daftar isi sebagai deretan tautan pil -->
+        <section class="babak babak-pembuka babak-pembuka-baca">
+          <div class="babak-isi">
+            <div class="pembuka">
+              <h1 id="judul" class="judul-baca" tabindex="-1">Tentang Neraca Warga</h1>
+            </div>
+            <nav class="isi-halaman ringkas-hub" aria-label="Isi halaman">
+              <ul role="list">
+                <li><a href="#identitas">Identitas modul</a></li>
+                <li><a href="#kompetensi-awal">Kompetensi awal</a></li>
+                <li><a href="#profil-lulusan">Dimensi profil lulusan</a></li>
+                <li><a href="#pendekatan">Pendekatan, model, metode</a></li>
+                <li><a href="#capaian">Capaian Pembelajaran</a></li>
+                <li><a href="#tujuan">Tujuan pembelajaran</a></li>
+                <li><a href="#pemahaman-bermakna">Pemahaman bermakna</a></li>
+                <li><a href="#cakupan-materi">Cakupan materi</a></li>
+                <li><a href="#sumber-belajar">Sumber belajar</a></li>
+                <li><a href="#pengembang">Pengembang</a></li>
+                <li><a href="#lisensi">Lisensi</a></li>
+                <li><a href="#privasi">Privasi</a></li>
+                <li><a href="#butuh-bantuan">Butuh bantuan?</a></li>
+                <li><a href="#pustaka">Daftar pustaka</a></li>
+                <li><a href="#versi">Versi situs</a></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
+
+        <section class="babak babak-identitas babak-permukaan" id="identitas">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Identitas modul</h2>
+            <div class="bagian-tentang potongan-baca">
+              <table class="tabel">
+                <caption id="tabel-identitas" class="visually-hidden">Identitas modul</caption>
+                <tbody>
+                  <tr><th scope="row">Nama Sekolah</th><td data-asal="modul">SMP ………</td></tr>
+                  <tr><th scope="row">Nama Penyusun</th><td data-asal="modul">I Wayan Gede Griyawana</td></tr>
+                  <tr><th scope="row">Mata Pelajaran</th><td data-asal="modul">Pendidikan Pancasila</td></tr>
+                  <tr><th scope="row">Materi</th><td data-asal="modul">Tantangan Pemenuhan Hak dan Kewajiban Warga Negara</td></tr>
+                  <tr><th scope="row">Bab/Subbab</th><td data-asal="modul">Bab 2 Hak dan Kewajiban Warga Negara / Subbab D</td></tr>
+                  <tr><th scope="row">Kelas/Fase</th><td data-asal="modul">IX/D</td></tr>
+                  <tr><th scope="row">Semester</th><td data-asal="modul">I (Ganjil)</td></tr>
+                  <tr><th scope="row">Alokasi Waktu</th><td data-asal="modul">3 × 40 menit (3 JP), 1 kali pertemuan</td></tr>
+                  <tr><th scope="row">Tahun Ajaran</th><td data-asal="modul">2026/2027</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-kompetensi-awal babak-toska" id="kompetensi-awal">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Kompetensi awal</h2>
+            <div class="bagian-tentang potongan-baca">
+              <p data-asal="modul">Peserta didik telah memahami pengertian hak dan kewajiban, pelaksanaan hak dan kewajiban secara seimbang, serta hak dan kewajiban warga negara dalam UUD NRI Tahun 1945 (Bab 2 subbab A sampai C). Peserta didik juga pernah menjumpai contoh pelanggaran hak dan pengabaian kewajiban di lingkungan sekitar, seperti perundungan, ujaran kebencian di media sosial, dan pelanggaran lalu lintas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-profil-lulusan babak-permukaan" id="profil-lulusan">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Dimensi profil lulusan</h2>
+            <div class="bagian-tentang potongan-baca">
+              <p data-asal="modul">Permendikdasmen Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan merumuskan kembali Profil Pelajar Pancasila menjadi delapan dimensi profil lulusan. Modul ini mengembangkan lima dimensi berikut beserta padanannya dalam Profil Pelajar Pancasila.</p>
+              <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-profil">
+                <table class="tabel tabel-tumpuk">
+                  <caption id="tabel-profil" class="visually-hidden">Dimensi profil lulusan</caption>
+                  <thead>
+                    <tr><th scope="col">Dimensi</th><th scope="col">Deskripsi</th><th scope="col">Padanan Profil Pelajar Pancasila</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row" data-asal="modul">Keimanan dan Ketakwaan terhadap Tuhan YME</th><td data-asal="modul">Peserta didik menghormati martabat sesama manusia sebagai ciptaan Tuhan, termasuk menghormati hak orang lain untuk beribadah menurut agama dan kepercayaannya.</td><td data-asal="modul">Beriman, bertakwa kepada Tuhan YME, dan berakhlak mulia</td></tr>
+                    <tr><th scope="row" data-asal="modul">Kewargaan</th><td data-asal="modul">Peserta didik menyadari hak dan kewajibannya sebagai warga negara, menaati norma dan hukum, serta menghormati hak orang lain.</td><td data-asal="modul">Berkebinekaan global dan elemen akhlak bernegara dari dimensi beriman, bertakwa kepada Tuhan YME, dan berakhlak mulia</td></tr>
+                    <tr><th scope="row" data-asal="modul">Penalaran Kritis</th><td data-asal="modul">Peserta didik mampu menganalisis hak yang terganggu, kewajiban yang diabaikan, dan dampak permasalahan pemenuhan hak dan kewajiban di lingkungan sekitar.</td><td data-asal="modul">Bernalar kritis</td></tr>
+                    <tr><th scope="row" data-asal="modul">Kolaborasi</th><td data-asal="modul">Peserta didik mampu bekerja sama dalam kelompok untuk merumuskan upaya penyelesaian masalah secara adil.</td><td data-asal="modul">Bergotong royong (elemen kolaborasi)</td></tr>
+                    <tr><th scope="row" data-asal="modul">Komunikasi</th><td data-asal="modul">Peserta didik mampu menyampaikan hasil diskusi secara runtut, santun, dan meyakinkan.</td><td data-asal="modul">Bergotong royong (elemen kolaborasi, subelemen komunikasi)</td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-pendekatan babak-toska" id="pendekatan">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Pendekatan, model, metode</h2>
+            <ul class="kisi-pendekatan" role="list">
+              <li><strong>Pendekatan:</strong> <span data-asal="modul">Pembelajaran Mendalam (<i lang="en">Deep Learning</i>)</span>. <span data-asal="modul">Prinsip: berkesadaran, bermakna, dan menggembirakan</span>.</li>
+              <li><strong>Model:</strong> <span data-asal="modul"><i lang="en">Problem Based Learning</i> (PBL)</span>.</li>
+              <li><strong>Metode:</strong> <span data-asal="modul">Diskusi kelompok, tanya jawab, presentasi, dan penugasan</span>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="babak babak-capaian babak-permukaan" id="capaian">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Capaian Pembelajaran</h2>
+            <div class="bagian-tentang potongan-baca">
+              <p data-asal="modul">Pada akhir Fase D, murid memiliki kemampuan sebagai berikut.</p>
+              <p data-asal="modul"><strong>Elemen Undang-Undang Dasar Negara Republik Indonesia Tahun 1945:</strong> Menerapkan norma dan aturan; memahami tata urutan peraturan perundang-undangan yang berlaku di Indonesia; <strong>menggunakan hak dan menerapkan kewajiban sebagai warga negara</strong>; memahami sejarah, fungsi, dan kedudukan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945; mempraktikkan kemerdekaan berpendapat sebagai warga negara dalam era keterbukaan informasi.</p>
+              <p>Keterangan sumber: <span data-asal="modul">Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah. Perubahan melalui Keputusan Kepala BKPDM Nomor 020 Tahun 2026 hanya mencakup mata pelajaran Agama dan Budi Pekerti sehingga CP Pendidikan Pancasila di atas tetap berlaku. Frasa bercetak tebal menjadi fokus modul ini.</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-tujuan babak-toska" id="tujuan">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Tujuan pembelajaran</h2>
+            <div class="bagian-tentang potongan-baca">
+              <h3>Tujuan Pembelajaran Bab 2 (diadaptasi dari Buku Siswa hlm. 32)</h3>
+              <p data-asal="modul">Peserta didik mampu menerapkan hak dan kewajiban warga negara sesuai dengan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 serta melakukan upaya menghormati hak dan kewajiban warga negara. Peserta didik juga mampu menerapkan hak dan kewajiban secara seimbang di berbagai bidang kehidupan.</p>
+              <h3>Tujuan Pembelajaran Pertemuan Ini (Subbab D)</h3>
+              <ol>
+                <li data-asal="modul">Peserta didik mampu menganalisis permasalahan pemenuhan hak dan kewajiban warga negara di Indonesia beserta pasal UUD NRI Tahun 1945 yang terkait melalui diskusi kasus secara berkelompok dengan cermat.</li>
+                <li data-asal="modul">Peserta didik mampu merumuskan minimal dua upaya yang logis untuk menghormati hak dan kewajiban warga negara secara seimbang, termasuk dukungan terhadap penegakan hukum, melalui diskusi kelompok.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-pemahaman-bermakna babak-permukaan" id="pemahaman-bermakna">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Pemahaman bermakna</h2>
+            <div class="bagian-tentang potongan-baca">
+              <p class="pernyataan" data-asal="modul">Melalui pembelajaran tentang tantangan pemenuhan hak dan kewajiban warga negara, peserta didik menyadari bahwa hak dan kewajiban harus dijalankan secara seimbang. Sikap menuntut hak tanpa menunaikan kewajiban, seperti yang tampak pada perundungan, ujaran kebencian di media sosial, pelanggaran lalu lintas, dan perusakan hutan, merugikan hak orang lain serta dapat memicu pertikaian, konflik, dan kekerasan. Pemahaman ini menjadi bekal bagi peserta didik untuk menghormati hak orang lain, menaati norma dan hukum, serta mendukung penegakan hukum sebagai wujud tanggung jawab warga negara yang baik.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-cakupan-materi babak-toska" id="cakupan-materi">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Cakupan materi</h2>
+            <div class="bagian-tentang potongan-baca">
+              <table class="tabel">
+                <caption id="tabel-cakupan" class="visually-hidden">Cakupan materi</caption>
+                <tbody>
+                  <tr><th scope="row">Fakta</th><td data-asal="modul">Data kasus kekerasan di satuan pendidikan tahun 2020-2025 (JPPI); data bentuk perundungan pada riset PISA 2018; contoh permasalahan di media sosial, tawuran pelajar, pelanggaran lalu lintas, dan alih fungsi hutan lindung.</td></tr>
+                  <tr><th scope="row">Konsep</th><td data-asal="modul">Hak, kewajiban, hak asasi manusia, kewajiban dasar manusia (kewajiban asasi), penegakan hukum, lembaga dan aparat penegak hukum (kepolisian, kejaksaan, hakim, dan advokat), serta lembaga peradilan (Mahkamah Agung beserta lingkungan peradilan umum, agama, militer, dan tata usaha negara, serta Mahkamah Konstitusi).</td></tr>
+                  <tr><th scope="row">Prinsip</th><td data-asal="modul">Hak dan kewajiban harus dilaksanakan secara seimbang; HAM dalam demokrasi Pancasila menyeimbangkan hak individu dengan kepentingan umum; setiap orang wajib menghormati HAM orang lain dan tunduk pada pembatasan yang ditetapkan dengan undang-undang (Pasal 28J UUD NRI Tahun 1945).</td></tr>
+                  <tr><th scope="row">Prosedur</th><td data-asal="modul">Langkah menganalisis kasus: mengidentifikasi hak yang terganggu, menentukan kewajiban yang diabaikan, mengaitkannya dengan pasal UUD NRI Tahun 1945, menjelaskan dampak, dan merumuskan upaya penyelesaian.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-sumber-belajar babak-permukaan" id="sumber-belajar">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Sumber belajar</h2>
+            <div class="bagian-tentang potongan-baca">
+              <ul class="sumber-belajar">
+                <li data-asal="modul">Buku Siswa Pendidikan Pancasila untuk SMP/MTs Kelas IX karya Prahara dkk. (2023), Bab 2 subbab C hlm. 45-48 dan subbab D hlm. 49-62.</li>
+                <li data-asal="modul">Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, khususnya Pasal 27, Pasal 28A sampai dengan Pasal 28J, Pasal 30, dan Pasal 31.</li>
+                <li data-asal="modul">Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia.</li>
+                <li data-asal="modul">Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara: <a href="https://www.youtube.com/watch?v=uG8lYTLmUBk" data-alamat>https://www.youtube.com/watch?v=uG8lYTLmUBk</a></li>
+                <li data-asal="modul">Video pengayaan Buku Siswa: <a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/KembaliKeSekolah</a></li>
+                <li data-asal="modul">Berita detikEdu tentang kasus kekerasan di satuan pendidikan tahun 2020-2025 (lihat Daftar Pustaka).</li>
+                <li data-asal="modul">Lingkungan sekitar, yaitu keluarga, sekolah, dan masyarakat, sebagai sumber pengamatan kasus pemenuhan hak dan kewajiban.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pengembang dan Lisensi berdampingan (tautan Lisensi di kaki halaman menuju #lisensi) -->
+        <section class="babak babak-info babak-toska">
+          <div class="babak-isi" data-muncul>
+            <div class="kisi-info">
+              <section class="kartu-info" id="pengembang" aria-labelledby="judul-pengembang">
+                <h2 class="judul-kartu-info" id="judul-pengembang">Pengembang</h2>
+                <p>Penyusun modul dan pengembang media: <strong>I Wayan Gede Griyawana</strong> (NIM 2414041001), mahasiswa S1 Pendidikan Pancasila dan Kewarganegaraan, Universitas Pendidikan Ganesha.</p>
+              </section>
+              <section class="kartu-info" id="lisensi" aria-labelledby="judul-lisensi">
+                <h2 class="judul-kartu-info" id="judul-lisensi">Lisensi</h2>
+                <p>Kode situs: lisensi MIT. Teks dan ilustrasi: CC BY-NC-SA 4.0. Huruf Plus Jakarta Sans: SIL OFL 1.1. Huruf League Spartan: SIL OFL 1.1. Ikon Lucide: lisensi ISC.</p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-privasi babak-permukaan" id="privasi">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Privasi</h2>
+            <div class="bagian-tentang potongan-baca">
+              <p>Neraca Warga tidak memakai akun dan tidak melacakmu. Jawabanmu hanya tersimpan di perangkat ini.</p>
+              <p>Situs ini tidak memakai <i lang="en">cookie</i>, analitik, atau iklan. Video di stasiun Amati baru dimuat dari YouTube setelah kamu mengetuknya.</p>
+            </div>
+
+            <div class="kisi-privasi">
+              <div class="kartu-privasi">
+                <h3 id="privasi-1">Apa yang disimpan di perangkat ini?</h3>
+                <p>Neraca Warga menyimpan beberapa hal di peramban perangkat yang sedang kamu pakai. Data ini tidak dikirim ke mana pun, juga tidak kepada gurumu.</p>
+                <ul>
+                  <li>Progres belajarmu: stasiun yang sudah kamu kunjungi, bagian Ruang Baca yang sudah kamu baca, dan halaman stasiun terakhir yang kamu buka.</li>
+                  <li>Lencana yang sudah kamu dapat.</li>
+                  <li>Jawaban dan isianmu: catatan pemantik, tebakan grafik, tanggapan awal, jawaban LKPD, skor kuis (lima yang terakhir), refleksi, dan rencana karya.</li>
+                  <li>Pilihan tema tampilan.</li>
+                </ul>
+              </div>
+              <div class="kartu-privasi">
+                <h3 id="privasi-2">Apa yang diingat Nara?</h3>
+                <p>Nara bukan kecerdasan buatan. Semua ucapannya sudah ditulis lebih dulu, dan jawabanmu tidak dikirim ke mana pun. Agar bisa menanggapimu di stasiun berikutnya, Nara hanya mengingat percakapan yang sudah selesai dan jawaban berikut:</p>
+                <ul>
+                  <li>tebakanmu tentang jumlah kasus pada 2025;</li>
+                  <li>tanggapan awalmu tentang hak dan kewajiban yang terganggu;</li>
+                  <li>misi yang menurutmu paling menantang;</li>
+                  <li>ide kampanye yang kamu pilih;</li>
+                  <li>masalah yang paling dekat dengan lingkunganmu;</li>
+                  <li>peranmu di kelompok;</li>
+                  <li>bagian LKPD yang paling sulit bagi kelompokmu;</li>
+                  <li>hak dan kewajibanmu sebagai pelajar yang kamu tulis di Ruang Baca.</li>
+                </ul>
+              </div>
+              <div class="kartu-privasi">
+                <h3 id="privasi-3">Apa yang tidak pernah disimpan?</h3>
+                <ul>
+                  <li>Namamu, nama anggota kelompokmu, dan kelasmu. Isian nama di LKPD hanya dipakai untuk dicetak.</li>
+                  <li>Pilihanmu di Cek Perasaan dan jawabanmu tentang perasaan setelah Teknik STOP.</li>
+                  <li>Jawabanmu atas pertanyaan apakah kamu pernah melihat atau mendengar perundungan.</li>
+                  <li>Nilai yang dimasukkan guru ke kalkulator nilai di Mode Guru.</li>
+                  <li>Semua jawaban percakapan saat Mode kelas aktif.</li>
+                </ul>
+              </div>
+              <div class="kartu-privasi">
+                <h3 id="privasi-4">Bagaimana cara menghapusnya?</h3>
+                <ul>
+                  <li>Ketuk <strong>Hapus data di perangkat ini</strong>. Tombolnya ada di Menu, di Beranda, dan di bawah ini.</li>
+                  <li>Pilih <strong>Hapus data</strong> pada kotak konfirmasi. Semua jawaban, progres, lencana, dan pilihan tema di perangkat ini terhapus. Tindakan ini tidak dapat dibatalkan.</li>
+                  <li>Ingin mengulang percakapan di satu halaman saja? Ketuk <strong>Ulangi percakapan</strong> di halaman itu. Jawaban isianmu tetap tersimpan.</li>
+                  <li>Memakai perangkat sekolah atau perangkat bersama? Hapus data setelah selesai belajar agar jawabanmu tidak dibaca orang lain.</li>
+                  <li>Data juga terhapus bila data situs atau riwayat peramban di perangkat ini dihapus.</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="aksi-privasi"><span class="tombol tombol-kedua"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-hapus"></use></svg>Hapus data di perangkat ini</span> <span class="tanda-tiruan">tiruan</span></p>
+          </div>
+        </section>
+
+        <!-- Kotak Butuh bantuan? (FR-07) -->
+        <section class="babak babak-bantuan babak-biru" id="butuh-bantuan">
+          <div class="babak-isi" data-muncul>
+            <div class="kotak-bantuan">
+              <h2 class="judul-bantuan"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-bantuan"></use></svg>Butuh bantuan?</h2>
+              <p>Jika kamu atau temanmu mengalami perundungan atau kekerasan:</p>
+              <ul>
+                <li>Ceritakan kepada guru, wali kelas, guru BK, atau orang tua yang kamu percaya.</li>
+                <li>Hubungi layanan SAPA 129 Kementerian PPPA: telepon <strong>129</strong> atau WhatsApp <strong>08111-129-129</strong>.</li>
+                <li>Dalam keadaan darurat, minta orang dewasa di dekatmu menghubungi <strong>112</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="babak babak-pustaka babak-permukaan" id="pustaka">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Daftar pustaka</h2>
+            <div class="bagian-tentang potongan-baca">
+              <ul class="pustaka">
+                <li data-asal="modul">Anggraena, Y., Ginanto, D., Felicia, N., Andiarti, A., Herutami, I., Alhapip, L., Iswoyo, S., Hartini, Y., &amp; Mahardika, R. L. (2022). <i>Panduan pembelajaran dan asesmen pendidikan anak usia dini, pendidikan dasar, dan menengah</i>. Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.</li>
+                <li data-asal="modul">Badan Kebijakan Pendidikan Dasar dan Menengah. (2026). <i>Keputusan Kepala Badan Kebijakan Pendidikan Dasar dan Menengah Nomor 020 Tahun 2026 tentang Perubahan atas Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah</i>. Kementerian Pendidikan Dasar dan Menengah.</li>
+                <li data-asal="modul">Badan Standar, Kurikulum, dan Asesmen Pendidikan. (2025). <i>Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah</i>. Kementerian Pendidikan Dasar dan Menengah.</li>
+                <li data-asal="modul">detikEdu. (2025, 30 Desember). <i>Miris! Kasus kekerasan di satuan pendidikan naik 600% dalam 6 tahun</i>. <a href="https://www.detik.com/edu/sekolah/d-8284613/miris-kasus-kekerasan-di-satuan-pendidikan-naik-600-dalam-6-tahun" data-alamat>https://www.detik.com/edu/sekolah/d-8284613/miris-kasus-kekerasan-di-satuan-pendidikan-naik-600-dalam-6-tahun</a></li>
+                <li data-asal="modul">Kementerian Pendidikan Dasar dan Menengah. (2025a). <i>Pembelajaran mendalam: Menuju pendidikan bermutu untuk semua</i> [Naskah akademik].</li>
+                <li data-asal="modul">Kementerian Pendidikan Dasar dan Menengah. (2025b). <i>Peraturan Menteri Pendidikan Dasar dan Menengah Nomor 10 Tahun 2025 tentang Standar Kompetensi Lulusan pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah</i>.</li>
+                <li data-asal="modul">Kementerian Pendidikan Dasar dan Menengah. (2025c). <i>Peraturan Menteri Pendidikan Dasar dan Menengah Nomor 13 Tahun 2025 tentang Perubahan atas Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 12 Tahun 2024 tentang Kurikulum pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah</i>.</li>
+                <li data-asal="modul">Prahara, Y. D., Khoiriyaningsih, &amp; Afriansyah, A. (2023). <i>Pendidikan Pancasila untuk SMP/MTs kelas IX</i> (Cet. ke-2, ed. revisi). Pusat Perbukuan, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.</li>
+                <li data-asal="modul">Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.</li>
+                <li data-asal="modul">Undang-Undang Nomor 2 Tahun 2002 tentang Kepolisian Negara Republik Indonesia.</li>
+                <li data-asal="modul">Undang-Undang Nomor 11 Tahun 2021 tentang Perubahan atas Undang-Undang Nomor 16 Tahun 2004 tentang Kejaksaan Republik Indonesia.</li>
+                <li data-asal="modul">Undang-Undang Nomor 16 Tahun 2004 tentang Kejaksaan Republik Indonesia.</li>
+                <li data-asal="modul">Undang-Undang Nomor 18 Tahun 2003 tentang Advokat.</li>
+                <li data-asal="modul">Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia.</li>
+                <li data-asal="modul">Undang-Undang Nomor 41 Tahun 1999 tentang Kehutanan.</li>
+                <li data-asal="modul">Undang-Undang Nomor 48 Tahun 2009 tentang Kekuasaan Kehakiman.</li>
+                <li data-asal="modul">Undang-Undang Nomor 49 Tahun 2009 tentang Perubahan Kedua atas Undang-Undang Nomor 2 Tahun 1986 tentang Peradilan Umum.</li>
+                <li data-asal="modul">UNESCO. (2019). <i lang="en">Behind the numbers: Ending school violence and bullying</i>.</li>
+              </ul>
+
+              <section class="versi-situs" id="versi" aria-labelledby="judul-versi">
+                <h2 class="judul-kartu-info" id="judul-versi">Versi situs</h2>
+                <p>Neraca Warga versi 0.1.0</p>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <p>Neraca Warga · Versi <span data-versi>0.1.0</span></p>
+      <ul role="list">
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="tentang.html#lisensi">Lisensi</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="pengumuman" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

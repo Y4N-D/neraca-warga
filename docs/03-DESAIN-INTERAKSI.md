@@ -81,7 +81,13 @@ Aturan penerapan:
 ### 2.3 Tipografi
 
 - **Huruf:** *Plus Jakarta Sans* (karya Tokotype, Jakarta; lisensi SIL OFL 1.1), versi variabel, di-*hosting* sendiri dalam format WOFF2 dengan *subset* Latin. Berat yang dipakai: 400, 600, 700, 800.
-- **Huruf judul `index.html`** (GT-01): *League Spartan* tebal 700 (lisensi SIL OFL 1.1), satu berkas WOFF2 statis bersubset Latin, hanya untuk `h1#judul` di halaman depan dan Beranda. Ukuran ditulis langsung dengan `font-size-adjust: none`: halaman depan `clamp(2.75rem, 1.2rem + 6cqi, 5.5rem)`, Beranda `clamp(2.625rem, 1.2rem + 3.4cqi, 4.125rem)`; `line-height: 0.82`. Huruf cadangan bermetrik sama dari Arial Bold, jadi judul tidak bergeser saat huruf dimuat. *Hak* dan *Kewajiban* memakai miring buatan peramban karena League Spartan tidak punya versi miring (`docs/spek/GT-01.md` S7).
+- **Huruf judul** (GT-01, GT-02): *League Spartan* tebal 700 (lisensi SIL OFL 1.1), satu berkas WOFF2 statis bersubset Latin. Ukuran ditulis langsung dengan `font-size-adjust: none` (`cqi` mengacu ke wadah `main`):
+  - halaman depan `clamp(2.75rem, 1.2rem + 6cqi, 5.5rem)` dan Beranda `clamp(2.625rem, 1.2rem + 3.4cqi, 4.125rem)`, `line-height: 0.82` (GT-01);
+  - `<h1>` stasiun, LKPD, halaman luring, dan 404: `clamp(2rem, 0.5rem + 6.6cqi, 4.75rem)`, `line-height: 0.95`, yaitu 32 px di HP sampai 76 px di laptop (GT-02);
+  - `<h1>` halaman baca dan info (Ruang Baca, Bagian 1–4, Glosarium, Tentang, Mode Guru), yang judulnya lebih panjang: `clamp(2rem, 1.1rem + 2.8cqi, 3.25rem)`, `line-height: 1.05`, `text-wrap: balance` (GT-02);
+  - angka besar (GT-02): nilai penggeser Amati, nilai hasil Uji dan kalkulator TP, angka timer Mode Guru, nomor LKPD di kartu kelompok, aba-aba napas STOP, dan nomor layanan *Butuh bantuan?*.
+
+  Huruf cadangan bermetrik sama dari Arial Bold, jadi judul tidak bergeser saat huruf dimuat. *Hak* dan *Kewajiban* memakai miring buatan peramban karena League Spartan tidak punya versi miring (`docs/spek/GT-01.md` S7). Setiap halaman yang memakai huruf ini memuat `preload` berkasnya. Fitur pertama yang memasangnya di luar `index.html` juga memperbarui daftar baris `<head>` di `periksa-kerangka.mjs` dan pemeriksaan karakter di `periksa-huruf.py` (`docs/spek/GT-02.md` R10 butir 4).
 - **Cadangan:** `system-ui, "Segoe UI", Roboto, sans-serif` dengan `font-size-adjust` agar tinggi-x stabil saat huruf web dimuat (MWG: `visually-stable-font-fallbacks`).
 - **Ukuran:** semua dalam `rem`, tanpa `px`. Akar dokumen **tidak** diberi `font-size` (MWG: `typography`, `respect-os-text-scale`).
 
@@ -89,10 +95,10 @@ Aturan penerapan:
 | --- | --- | --- |
 | `--teks-kecil` | `0.875rem` | Keterangan, sumber |
 | `--teks-isi` | `1rem` | Paragraf (tidak boleh lebih kecil) |
-| `--teks-pengantar` | `1.125rem` | Paragraf pembuka |
+| `--teks-pengantar` | `1.125rem` | Paragraf pembuka. Di HP (wadah `main` < 40rem) pengantar pembuka halaman pola C memakai `--teks-isi`, kecuali halaman luring dan 404, agar kartu Nara pertama tetap di layar pertama (GT-02) |
 | `--judul-3` | `clamp(1.125rem, 1rem + 0.5vw, 1.375rem)` | H3 |
-| `--judul-2` | `clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem)` | H2 |
-| `--judul-1` | `clamp(1.75rem, 1.2rem + 2.6vw, 3rem)` | H1 |
+| `--judul-2` | `clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem)` | H2. Judul pita pola C memakai `clamp(1.5rem, 1.1rem + 1.6cqi, 2.25rem)` (GT-02) |
+| `--judul-1` | `clamp(1.75rem, 1.2rem + 2.6vw, 3rem)` | H1. Sejak GT-02 `<h1>` halaman pola C memakai ukuran huruf judul di atas |
 | `--tampilan` | `clamp(2rem, 1.2rem + 4vw, 4rem)` | Judul besar. Sejak GT-01 judul `index.html` memakai ukuran League Spartan di atas |
 | `--proyektor` | `clamp(2.5rem, 1rem + 6vw, 6rem)` | Mode Guru (timer, pernyataan) |
 
@@ -101,7 +107,7 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 - `line-height: 1.5` untuk isi, `1.2` untuk judul (tanpa satuan).
 - Lebar teks maksimum `65ch`.
 - `text-wrap: balance` hanya pada H1–H3 dan judul kartu; `text-wrap: pretty` hanya pada paragraf bacaan. Jangan pada `*` (MWG: `improve-text-layout-and-legibility`).
-- Penekanan memakai **tebal**, bukan HURUF KAPITAL. Rata kiri, tanpa *justify*. Pengecualian atas permintaan YAN (GT-01): judul *Jalur Belajar* di Beranda tampil kapital dan di tengah, dan ajakan gulir tampil kapital. Keduanya lewat CSS (`text-transform`); teks HTML tetap huruf biasa.
+- Penekanan memakai **tebal**, bukan HURUF KAPITAL. Rata kiri, tanpa *justify*. Pengecualian atas permintaan YAN: judul *Jalur Belajar* di Beranda dan ajakan gulir (GT-01), serta judul pita (`<h2>` setiap pita) di semua halaman pola C (GT-02), tampil kapital. Judul *Jalur Belajar* dan judul pita juga di tengah, dengan garis tiga warna (hak · seimbang · kewajiban) 4,5rem × 4px di bawahnya. Semuanya lewat CSS (`text-transform`, `letter-spacing: 0.08em`); teks HTML tetap huruf biasa.
 
 ### 2.4 Ruang, sudut, bayangan
 
@@ -160,12 +166,20 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 
 ## 3. Tata letak dan responsif
 
-- **Mobile-first.** Satu kolom di bawah ±48rem. Dua kolom (konten + samping) mulai ±64rem untuk Ruang Baca dan LKPD (samping: daftar langkah atau Peta Pasal mini).
+- **Mobile-first.** Satu kolom di bawah ±48rem. Dua kolom (konten + samping) hanya di panggung LKPD: daftar langkah tegak di samping panel bila panggung ≥ 46rem; lebih sempit dari itu, daftar bergulir mendatar di atas panel. Ruang Baca tidak memakai kolom samping; navigasi antarbagian berupa pita di akhir halaman (GT-02, §11.5).
 - Wadah halaman `max-inline-size: 72rem`; kolom teks `65ch`.
+- **Pola C, *Panggung*** (GT-02, keputusan YAN; contoh di folder `contoh/`, rincian per halaman di §11):
+  - Setiap bagian halaman adalah **pita** selebar layar: `<section>` anak langsung `<main>`, tanpa `100vw` (MWG `css-layout`). Isinya berada di wadah 72rem. Teks dan kartu Nara selebar 65ch, sedangkan panggung kegiatan (widget, tabel lebar, kisi kartu) sampai 56rem. Keduanya di tengah pita, dan teksnya rata kiri.
+  - Teks satu pita dibungkus satu pembungkus, dan batas `65ch` dipasang di pembungkus itu, bukan di tiap anak. Dengan begitu tepi kiri dan kanan teks berukuran lain (pengantar, judul kecil) tetap sejajar.
+  - Latar pita hanya bertukar token, tanpa `color-scheme` per pita (MWG `component-specific-light-dark-theme`). `--warna-permukaan` dan `--warna-seimbang-muda` bergantian; pita lain boleh memakai `--warna-kertas`. Pita *Butuh bantuan?* memakai `--warna-hak-muda`. Dua pita bersebelahan tidak pernah berlatar sama.
+  - Semua token teks (§2.2) ≥ 4,5:1 dan `--warna-garis` ≥ 3:1 terhadap keempat latar itu, di tema terang dan gelap (dihitung di GT-02).
+  - Jarak dalam pita `clamp(2rem, 1rem + 4cqi, 4rem)` atas dan bawah, dengan garis `--warna-garis-halus` di tepi atas pita.
+  - Panggung kegiatan berlatar `--warna-permukaan`, bergaris `--warna-garis-halus`, dengan bayangan `--bayangan-2`.
 - Komponen menyesuaikan diri lewat **container queries**, bukan *media query* lebar layar. *Media query* hanya untuk jenis input (`pointer: coarse`) dan preferensi pengguna (MWG: `form-factor-adaptation`).
 - Kisi kartu: `grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr))`.
 - Target sentuh: minimal 24×24 px, dan **44×44 px** pada `pointer: coarse` (MWG: `form-factor-adaptation`).
 - Tidak ada pengguliran horizontal pada lebar 320 px. Tabel lebar boleh bergulir di wadahnya sendiri (`role="region"`, `tabindex="0"`, nama aksesibel) atau berubah menjadi tumpukan (MWG: `responsive-table`).
+- **Teks diperbesar** (GT-02, layar 320 px dengan teks 200 %): kisi satu kolom ditulis `grid-template-columns: minmax(0, 1fr)`, bukan hanya `display: grid`, agar kolomnya tidak melebar mengikuti kata atau baris terpanjang. Anak kisi yang diratakan `justify-items: start` diberi `max-inline-size: 100%`. Kata panjang lalu dipatahkan oleh `overflow-wrap: break-word` situs. `overflow-wrap: anywhere` hanya untuk tautan dan kode. Tabel kunci-nilai berada di pembungkus bergulir seperti tabel lain (MWG `css-layout`, `form-factor-adaptation`, `respect-os-text-scale`; `docs/spek/GT-02.md` T6 butir 19).
 - `viewport-fit=cover` + `env(safe-area-inset-*)` untuk bilah bawah. `scroll-padding-bottom` setinggi bilah agar elemen terfokus tidak tertutup.
 
 ## 4. Navigasi
@@ -174,8 +188,8 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 | --- | --- | --- |
 | Kepala halaman | *Sticky*, satu baris, tinggi < 12% layar. Berisi logo, tautan Jalur, Ruang Baca, Glosarium, pil *Saya guru* (mulai lebar 768 px), tombol Menu; garis tiga warna (hak · seimbang · kewajiban) di bawahnya. Selalu tampil saat menggulir (GT-01, permintaan YAN; peningkatan "menyingkir saat menggulir turun" dihapus). Peningkatan: bayangan tipis setelah halaman digulir lewat *scroll-state query*. Tampilan halaman depan `index.html` tanpa kepala | `content-first-noise-reduction`, `navbar`, `scroll-position-aware-elements` |
 | Menu (layar sempit) | Laci samping memakai `<dialog>` + `showModal()`; berisi tautan semua halaman, Mode Guru, Tentang, sakelar tema, Hapus data | `navigation-drawer` |
-| Penanda stasiun | "Stasiun 3 dari 6" + enam titik berlabel; titik aktif memakai bentuk berbeda, tidak hanya warna | `accessibility` |
-| Bilah bawah (layar sempit) | Tombol *Sebelumnya* / *Berikutnya*; aman dari *safe area* | `form-factor-adaptation` |
+| Penanda stasiun | "Stasiun 3 dari 6" + enam titik berlabel; titik aktif memakai bentuk berbeda, tidak hanya warna. Pola C (GT-02): bila wadah `main` ≥ 48rem, titik menjadi jalur enam stasiun yang menampilkan nama stasiun; di HP tetap titik | `accessibility` |
+| Bilah bawah (layar sempit) | Tombol *Sebelumnya* / *Berikutnya*; aman dari *safe area*. Pola C (GT-02): *Berikutnya* berupa pil hijau berhuruf putih (`--warna-pintas`, sama di kedua tema); di mode kontras tinggi bergaris 2px `ButtonText` | `form-factor-adaptation` |
 | Tautan lewati | "Lewati ke konten utama", tautan pertama di halaman | `accessibility` §1 |
 | Halaman aktif | `aria-current="page"` + garis bawah tebal | `navbar` |
 
@@ -237,7 +251,7 @@ Kurva pegas ditulis **langsung** di deklarasi, didahului cadangan kata kunci, da
 7. Transisi antarhalaman memakai *cross-document view transitions*, hanya dalam `no-preference`; arah **maju** (ke stasiun berikutnya) bergeser ke kiri, **mundur** bergeser ke kanan (MWG: `cross-document-transitions`, `directional-navigation-transitions`, `consistent-cross-document-transitions`).
 8. Gelembung percakapan masuk dengan geser 8 px + `opacity` dalam `--durasi`. Lengan Nara hanya memakai `rotate`. Goyangan pose *berpikir* berhenti sendiri setelah 3 detik.
 9. Pindah dari halaman depan ke Beranda di `index.html` memakai *View Transitions* satu dokumen (judul berpindah, kepala turun), dengan cadangan `@starting-style` yang hanya berjalan saat pindah, bukan saat halaman dimuat. Gerak dikurangi: langsung tanpa animasi (GT-01).
-10. Efek muncul saat masuk layar (GT-01) memudar dan naik paling jauh 26 px, **sekali**, dalam 1,2 detik. Kelasnya dipasang skrip, jadi tanpa JavaScript, saat gerak dikurangi, dan saat dicetak isi langsung tampil. Elemen yang menerima fokus langsung tampil.
+10. Efek muncul saat masuk layar (GT-01) memudar dan naik paling jauh 26 px, **sekali**, dalam 1,2 detik. Kelasnya dipasang skrip, jadi tanpa JavaScript, saat gerak dikurangi, dan saat dicetak isi langsung tampil. Elemen yang menerima fokus langsung tampil. Di halaman pola C (GT-02), efek ini dipasang pada setiap anak isi pita yang belum terlihat saat halaman dibuka. Garis tiga warna judul pita tergambar dari tengah (`scale`, 0,8 detik, jeda 0,35 detik), hanya di `no-preference`.
 11. Isi yang dimuat belakangan tidak boleh menggeser isi yang sudah terlihat (anggaran CLS 04 §13). Contoh: pembuka Beranda mulai dari atas, bukan di tengah, dan Nara besar serta ajakan gulir baru tampak setelah kartu Nara tergambar (GT-01). Penahan gulir bawaan peramban dibiarkan aktif, sehingga Beranda yang dibuka ke `#jalur` tetap menampilkan *Jalur Belajar* tepat di bawah kepala walau kartu Nara di atasnya tergambar belakangan (04 §11).
 
 ## 7. Suara dan getar
@@ -304,11 +318,13 @@ Kolom **Gerak berkurang** menjelaskan perilaku saat `prefers-reduced-motion: red
 | IM-34 | **Kerumunan warga** (halaman depan) | Warga berjalan di panggung bawah. Satu urutan 9 detik berulang: Nara menyapa, busur putus-putus dari seorang warga ke Nara, balon *Hak* (PS-1 s.d. PS-7) berbalik menjadi *Kewajiban*, kata *Hak* lalu *Kewajiban* di judul disorot, Nara seimbang. Tombol *Jeda gerakan* / *Lanjutkan gerakan* | Panggung `aria-hidden` dan tidak dapat diklik; tombol jeda `<button>` asli, kontrol pertama, terlihat di layar pertama 320–1440 px; berhenti sendiri saat tab tersembunyi atau panggung di luar layar | Gambar diam: warga berdiri berjajar, busur, dan satu balon berisi hak dan kewajiban PS-2; tombol jeda disembunyikan | `motion`, `individual-transform-properties`, `efficient-background-processing` | P1 |
 | IM-35 | **Masuk ke materi** (halaman depan → Beranda) | Ketuk → judul berpindah ke tempatnya di Beranda, kepala turun, isi Beranda masuk; tombol *Kembali* peramban kembali ke halaman depan | Tautan asli `href="#materi"`; fokus pindah ke judul; tanpa JavaScript tetap berfungsi lewat `:target` | Langsung tanpa animasi | `same-document-transitions`, `animate-element-entry-exit` | P1 |
 | IM-36 | **Ajakan gulir** (Beranda, tengah bawah layar pembuka) | Lingkaran panah memantul dan cincinnya melebar tiga kali, berhenti sebelum 5 detik; ketuk → judul Jalur Belajar | Tautan asli ke `#judul-jalur` (`tabindex="-1"`), fokus ikut pindah; tidak tertutup kepala | Tanpa pantul dan cincin; warna dan garis bawah saat disorot tetap | `motion`, `individual-transform-properties` | P1 |
-| IM-37 | **Kartu muncul saat masuk layar** (Beranda: kartu Jalur Belajar dan tombol hijau) | Kartu memudar masuk sambil naik 26 px sekali dalam 1,2 detik; kolom kedua dan ketiga menyusul 150 dan 300 md | Kartu yang menerima fokus langsung tampil; tanpa JavaScript dan saat dicetak selalu tampil | Langsung tampil | `scroll-entry-exit-effects` (dasar cadangan `IntersectionObserver`), `dynamic-sibling-animations` | P1 |
+| IM-37 | **Kartu muncul saat masuk layar** (Beranda: kartu Jalur Belajar dan tombol hijau; sejak GT-02 juga isi pita halaman pola C, §6.2 aturan 10) | Kartu memudar masuk sambil naik 26 px sekali dalam 1,2 detik; kolom kedua dan ketiga menyusul 150 dan 300 md | Kartu yang menerima fokus langsung tampil; tanpa JavaScript dan saat dicetak selalu tampil | Langsung tampil | `scroll-entry-exit-effects` (dasar cadangan `IntersectionObserver`), `dynamic-sibling-animations` | P1 |
 | IM-38 | **Panel permainan** (halaman depan) | *Pilih permainan* → panel berisi dua tautan permainan Ruang Setara; `Esc`, ketuk di luar, atau *Tutup* menutup | `popover` deklaratif dengan polifil bersyarat; fokus kembali ke tombol; tanpa JavaScript tetap dapat dibuka dan ditutup dengan Popover bawaan | Muncul tanpa geser | `declarative-dialog-popover-control`, `animate-to-from-top-layer` | P1 |
 | IM-33 | **Jeda video bersegmen** (Amati, bila PRD K-12 diisi) | Segmen video berhenti di titik jeda; kartu Nara muncul; setelah menjawab, tombol *Putar bagian berikutnya* memuat ulang *iframe* dengan `start`/`end` berikutnya | Tombol berlabel; fokus ke kartu; ringkasan video tetap tersedia | Tanpa transisi | `lazy-load-video-and-audio`, `privacy` | P2 |
 
 ## 11. Wireframe teks (urutan blok di layar sempit)
+
+Sejak GT-02, halaman materi mengikuti contoh di folder `contoh/` (pola C, *Panggung*; keputusan YAN di `docs/spek/GT-02.md`). Contoh menjadi acuan letak dan gaya. Isinya tetap dari 02 dan naskah 02 §15. Widget yang belum dibangun di contoh hanya tiruan. Urutan blok di bawah adalah urutan baca, dan kata **pita** merujuk ke pita pola C (§3). Judul pita bertanda [DRAF] di contoh sudah disetujui YAN dan masuk 02 saat halamannya dibangun (`docs/spek/GT-02.md` T3 dan Keputusan YAN di Tahap 2). Bila contoh berbeda dengan bagian ini, bagian ini yang berlaku, dan perbedaannya dicatat di spesifikasi fitur.
 
 ### 11.1 Beranda (`index.html`)
 
@@ -341,42 +357,204 @@ Pembuka mulai dari atas, bukan di tengah, dan Nara besar serta ajakan gulir baru
 
 Kepala → penanda stasiun → judul + *chip* prinsip → kartu Nara pertama (masih di layar pertama) → blok kegiatan yang diselingi kartu Nara → kotak *Butuh bantuan?* (stasiun tertentu) → kartu penutup Nara + tombol *Berikutnya* → bilah bawah. Tombol *Ulangi percakapan* di kaki konten.
 
+Dengan pola C (GT-02; contoh `contoh/mulai.html`, pola C bawaan, sedangkan `?pola=a` dan `?pola=b` hanya untuk perbandingan):
+
+1. **Kepala** (GT-01).
+2. **Pita pembuka.** Latar `--warna-kertas` dengan dua rona lembut, seperti pembuka Beranda: `--warna-seimbang-muda` di kanan dan `--warna-hak-muda` di kiri atas. Isinya berurutan: penanda stasiun (§4), judul League Spartan (§2.3), *chip* prinsip, pengantar dari 02 (bila ada), lalu kartu Nara pertama.
+   - Bila wadah `main` ≥ 56rem, ilustrasi stasiun atau kasus tampil di kolom kanan, sedangkan judul dan kartu di kiri. Pada wadah yang lebih sempit (HP dan tablet tegak) ilustrasi disembunyikan.
+   - Kartu Nara pertama harus terlihat di layar pertama HP 360 × 740: tepi bawah pembuka ≤ 300 px (NW-01 S4.4). Karena itu, di HP judul 32 px, pengantar 16 px (§2.3), dan jarak atas pembuka kecil (`clamp(0.5rem, 2cqi, 1.5rem)`).
+   - Teks panjang yang menyertai kartu pertama (keterangan latihan Uji, tugas Berkarya, petunjuk LKPD) berada tepat di bawah kartu atau di bawah pembuka, tidak di dalam pembuka.
+   - Gradasi ditulis dengan ruang warna `in oklab` beserta cadangan `@supports` (MWG `visual-effects`). Contoh dan pembuka Beranda (GT-01) belum melakukannya.
+3. **Satu kegiatan, satu pita.** Setiap pita diawali judul `<h2>` kapital di tengah dengan garis tiga warna (§2.3). Kartu Nara pembuka kegiatan berada di awal pita, dan kegiatannya di bawah. Kartu Nara berikutnya menyela di dalam pita sesuai urutan naskah. Latar dan lebar mengikuti §3 (pola C).
+4. **Pita *Butuh bantuan?*** (halaman yang memilikinya): latar `--warna-hak-muda`, judul berikon di tengah, dan nomor layanan dicetak 1,5 kali lebih besar dengan huruf judul. Satu nomor tidak terpenggal, kecuali lebih lebar dari barisnya.
+5. **Pita penutup** (`--warna-seimbang-muda`): kartu Nara penutup, tombol hijau besar ke halaman berikutnya, lalu tombol *Ulangi percakapan*. Tombol hijau memakai komponen `.kartu-pintas` GT-01. Label kecilnya (*Berikutnya* atau *Kembali ke*) berada di atas judul tujuan, juga di HP. Pita penutup langsung bersambung ke bilah bawah.
+6. **Bilah bawah** (HP): *Sebelumnya* berupa tautan teks, *Berikutnya* berupa pil hijau (§4).
+
+Pilihan Nara penutup, tombol hijau, dan bilah bawah tetap ketiganya ada (keputusan YAN, GT-02 Tahap 1). Isi setiap pita muncul saat masuk layar (§6.2 aturan 10).
+
 ### 11.3 Mulai (`mulai.html`)
 
 N-MUL-01 Cek Perasaan → N-MUL-02 ajakan → Hak atau Kewajiban? (kartu besar di tengah, tiga tombol di bawah: Kewajiban | Keduanya | Hak; neraca di atas kartu; penghitung 1/14) → N-MUL-03 → Tujuan belajar + N-MUL-04 → Pemantik N-MUL-05 s.d. N-MUL-08 (catatan keselamatan di gelembung pertama) → N-MUL-09 penutup.
+
+Pita (GT-02; contoh `contoh/mulai.html`):
+
+1. **Pembuka:** pengantar 02 §2.1 dan N-MUL-01. Enam wajah Cek Perasaan tersusun 3 × 2 di kartu sempit dan 6 × 1 di kartu lebar, tidak pernah 5 + 1.
+2. ***Hak atau Kewajiban?***: N-MUL-02, permainan, N-MUL-03.
+3. ***Tujuan belajar***: N-MUL-04, lalu *Yang akan kamu lakukan* dan tautan *Lihat rumusan resmi tujuan pembelajaran* (02 §2.4). Dua misi sudah tampil di gelembung N-MUL-04, jadi daftar *Setelah belajar di sini, kamu bisa* tidak diulang di luar kartu.
+4. ***Pertanyaan pemantik***: N-MUL-05 s.d. N-MUL-08.
+5. ***Butuh bantuan?***
+6. **Penutup:** N-MUL-09 dan tombol hijau ke Amati.
 
 ### 11.4 Amati (`amati.html`)
 
 Grafik JPPI + N-AMT-01 (*slider*) → N-AMT-02, N-AMT-03 → N-AMT-04 → Video (fasad) + ringkasan → N-AMT-05 → Rujukan Gambar 2.9 + N-AMT-06 → Tanggapan awal N-AMT-07 s.d. N-AMT-09 → N-AMT-10 → Data PISA (grafik + catatan) → N-AMT-11 → N-AMT-12 penutup.
 
+Pita (GT-02; contoh `contoh/amati.html`):
+
+1. **Pembuka:** pengantar 02 §3.1 dan N-AMT-01 dengan *slider* tebakan.
+2. ***Tebak dulu!***: grafik JPPI (IM-06) dan N-AMT-02, N-AMT-03. Garis tebakan tetap terlihat sebagai pembanding. Tabel data ada di lipatan *Lihat tabel data*.
+3. ***Video materi***: N-AMT-04, video (fasad bersampul; saat luring, pesan luring §12), ringkasan isi video, N-AMT-05, rujukan Gambar 2.9, dan N-AMT-06.
+4. ***Tanggapan awal***: N-AMT-07 s.d. N-AMT-09.
+5. ***Bentuk perundungan***: N-AMT-10, data PISA (grafik batang mendatar dan catatan; tabel data di lipatan), dan N-AMT-11.
+6. ***Butuh bantuan?***
+7. **Penutup:** N-AMT-12 dan tombol hijau ke Selidiki.
+
 ### 11.5 Ruang Baca — contoh `baca-ham.html`
 
-Bilah progres baca → judul bagian → tombol *Tampilkan semua teks* → N-RB3-01 → potongan teks dan kartu Nara bergantian (N-RB3-02 s.d. N-RB3-07): perbandingan dua kolom, kutipan UU 39/1999 (`figure` + `blockquote`), **Peta Pasal** (cari + kotak), paragraf pasal di luar Bab XA → kalimat penutup Nara → *Tandai sudah dibaca* → navigasi bagian sebelumnya/berikutnya. Layar lebar: daftar isi bagian di samping.
+Bilah progres baca → judul bagian → tombol *Tampilkan semua teks* → N-RB3-01 → potongan teks dan kartu Nara bergantian (N-RB3-02 s.d. N-RB3-07): perbandingan dua kolom, kutipan UU 39/1999 (`figure` + `blockquote`), **Peta Pasal** (cari + kotak), paragraf pasal di luar Bab XA → kalimat penutup Nara → *Tandai sudah dibaca* → navigasi bagian sebelumnya/berikutnya. Sejak GT-02 tidak ada daftar isi bagian di samping, juga di layar lebar; navigasinya berupa pita di akhir halaman.
+
+Pita (GT-02; contoh `contoh/baca-ham.html`, mewakili Bagian 1–4):
+
+1. **Pembuka** tanpa ilustrasi: judul halaman baca (§2.3), tombol *Tampilkan semua teks* di bawah judul, dan N-RB3-01.
+2. **Satu pita per potongan teks**, dengan latar bergantian. Kartu Nara N-RB3-02 s.d. N-RB3-06 berada di pita potongannya.
+3. ***Peta Pasal***: Tebak Pasal (N-RB3-05) dan Peta Pasal, keduanya widget NW-07. Peta Pasal asli memuat 17 entri (05 §4 NW-07). Tiruan di contoh hanya memuat 10 pasal Bab XA dari tabel cadangan, jadi kisi aslinya lebih tinggi.
+4. **Penutup:** N-RB3-07, kalimat penutup Nara, dan *Tandai sudah dibaca*.
+5. ***Bagian Ruang Baca***: kartu bagian sebelumnya dan berikutnya. Judul pitanya terlihat (di halaman NW-05 hanya `aria-label`).
 
 Hub `ruang-baca.html` (NW-05): judul → pengantar hub (H-RB-01) → kartu N-RBH-01 (di layar pertama; tampil setiap kunjungan) → daftar empat bagian dengan estimasi, status *Sudah dibaca*, dan "{n} dari 4 bagian sudah dibaca" → Pengantar bahan bacaan (02 §4.0) → Sumber belajar (02 §4.5) → Kotak pengayaan (02 §4.6). Daftar bagian, Sumber belajar, dan Kotak pengayaan bertanda `data-ritme="rujukan"` (bukan teks naratif, AU-12).
 
+Pita hub (GT-02; contoh `contoh/ruang-baca.html`):
+
+1. **Pembuka** tanpa ilustrasi: judul, pengantar hub, dan N-RBH-01. Pengantar berada di dalam pembuka, agar uji layar pertama ikut mengukurnya.
+2. ***Bagian Ruang Baca***: empat kartu bagian dan ringkasan baca.
+3. **Pengantar bahan bacaan.**
+4. **Sumber belajar** dan kotak pengayaan.
+
+Penataan ulang halaman Ruang Baca yang sudah jadi diusulkan di GT-03 (`docs/spek/GT-02.md` S3).
+
 Sampai NW-07, jangkar kartu yang menunggu widget (N-RB1-06, N-RB2-05, N-RB2-06, N-RB3-05, N-RB4-04, N-RB4-05) diberi `data-nanti="NW-07"`: kartunya tidak tampil, potongannya tetap terbuka, dan Peta Pasal tampil sebagai tabel statis (`docs/spek/NW-05.md` S2, S3.1).
 
-### 11.6 Selidiki — `kasus-n.html`
+### 11.6 Selidiki — `selidiki.html` dan `kasus-n.html`
 
 Judul LKPD + tema → daftar langkah (horizontal bergulir di layar sempit, vertikal di samping pada layar lebar) → langkah aktif (judul, kartu Nara bila ada, pertanyaan, kolom, *Butuh petunjuk?*, tautan Ruang Baca terkait) → *Sebelumnya / Lanjut* (kartu pemeriksaan Nara muncul di atas tombol saat *Lanjut* ditekan) → status tersimpan → (opsional) timer diskusi. Ringkasan: N-LK-11 + dokumen siap cetak + *Cetak/Simpan PDF* + *Salin teks*.
+
+Pita `kasus-n.html` (GT-02; contoh `contoh/kasus-1.html`, mewakili LKPD 1–4):
+
+1. **Pembuka:** judul LKPD dan tema, *chip* prinsip, dan ilustrasi kasus di kanan pada layar lebar.
+2. Lipatan *Petunjuk pengerjaan* (02 §5.3) tepat di bawah pembuka, tertutup.
+3. **Panggung LKPD** dalam satu pita. Daftar langkah bergulir mendatar di HP, dan daftar itu digeser agar langkah aktif terlihat (IM-16). Bila panggung ≥ 46rem, daftar itu tegak di samping panel. Isian kelompok, kelas, dan nama hanya untuk lembar cetak dan tidak disimpan (aturan mutlak 9). Langkah terakhir menampilkan pratinjau lembar cetak A4.
+4. ***Butuh bantuan?***
+5. **Penutup:** tombol hijau ke Uji.
+
+Contoh menampilkan langkah 1 bersama daftar 11 langkah, lalu keadaan penting langkah 2–11, masing-masing satu pita, agar semua keadaan terlihat. Halaman asli tetap menampilkan satu langkah sekaligus.
+
+`selidiki.html` (GT-02; contoh `contoh/selidiki.html`):
+
+1. **Pembuka:** pengantar 02 §5.1 dan N-SEL-01. Memilih kasus langsung membuka LKPD kelompok.
+2. ***Empat kasus***: kartu kasus berilustrasi yang seluruhnya dapat diketuk. Di panggung lebar tersusun 2 × 2 (tidak pernah 3 + 1). Di HP satu kolom, dengan gambar kecil di samping teks.
+3. ***Peran kelompok***.
 
 ### 11.7 Uji (`uji.html`)
 
 N-UJI-01 + catatan latihan → bilah progres soal → kartu soal (nomor, pertanyaan, 4 opsi sebagai tombol besar) → pembahasan dalam gelembung Nara (N-UJI-02) → *Soal berikutnya* → Hasil (skor, batang TP 1 & TP 2, pesan, rekomendasi) + N-UJI-03 (*Ulangi yang belum tepat* · *Ulangi kuis*).
 
+Pita (GT-02; contoh `contoh/uji.html`):
+
+1. **Pembuka:** pengantar 02 §6.1 dan N-UJI-01. Keterangan latihan tepat di bawah N-UJI-01.
+2. ***Kuis***: bilah progres sepuluh ruas (yang terjawab terisi, soal sekarang bergaris tebal), kartu soal, dan pembahasan. Setelah dijawab, opsi terkunci: jawaban tepat bercentang, pilihan yang belum tepat bersilang, opsi lain redup.
+3. ***Hasil***: nilai besar, batang TP 1 dan TP 2 dengan angkanya, pesan, bacaan yang disarankan, dan N-UJI-03.
+4. **Penutup:** tombol hijau ke Renungkan.
+
+Kuis dan hasil memakai satu kolom 46rem, agar baris soal tidak terlalu panjang. Contoh menampilkan soal 2 (tepat) dan soal 4 (belum tepat) di dua pita.
+
 ### 11.8 Renungkan (`renungkan.html`)
 
 N-REN-01 → N-REN-02 + simpulan → N-REN-03 Napas STOP → Refleksi a–d satu per satu (N-REN-04 s.d. N-REN-07) → Catatan Tempel (N-REN-08) → *Salin refleksi* / *Cetak* → Rekap perjalanan (N-REN-09).
+
+Pita (GT-02; contoh `contoh/renungkan.html`):
+
+1. **Pembuka:** N-REN-01. 02 §7 tidak memuat pengantar stasiun.
+2. ***Satu kata***: N-REN-02 dan simpulan.
+3. ***Teknik STOP***: N-REN-03 dan napas STOP (IM-22).
+4. ***Refleksi 4P***: pengantar 02 §7.3, lalu N-REN-04 s.d. N-REN-07, satu pertanyaan per kartu.
+5. ***Catatan Tempel***: N-REN-08, lalu *Salin refleksi* dan *Cetak*.
+6. ***Rekap perjalanan***: N-REN-09.
+7. ***Butuh bantuan?***
+8. **Penutup:** tombol hijau ke Berkarya.
 
 ### 11.9 Berkarya (`berkarya.html`)
 
 Tugas + N-BRK-01 (bentuk karya) → kriteria (tabel rubrik) → N-BRK-02 dan N-BRK-03 + bank data & pasal (kartu dengan tombol salin) → ceklis rencana → N-BRK-04 penutup → (opsional) tautan pengayaan.
 
+Pita (GT-02; contoh `contoh/berkarya.html`):
+
+1. **Pembuka:** N-BRK-01. Tugas (02 §8.1) tepat di bawah N-BRK-01. Bila tugas diletakkan di dalam pembuka, kartu itu terdorong keluar dari layar pertama HP.
+2. ***Kriteria penilaian***: tabel rubrik selebar panggung, bertumpuk menjadi kartu berlabel di HP.
+3. ***Bank data dan pasal***: N-BRK-02, N-BRK-03, dan kartu bank data dengan tombol salin.
+4. ***Ceklis rencana karya***: ceklis. Bila lengkap, N-BRK-04 dan lencana muncul.
+5. **Penutup:** tombol hijau *Kembali ke* Beranda, karena perjalanan selesai.
+
+Tautan pengayaan baru ditampilkan bila 02 memuat isinya.
+
 ### 11.10 Mode Guru (`guru.html`, `guru-penilaian.html`)
 
 `guru.html`: tombol *Tampilan proyektor* + sakelar *Mode kelas* → daftar segmen alur (aktif disorot) → timer besar → panel segmen aktif (misalnya *ice breaking* proyektor, pemantik, pembagian kelompok) → roda giliran (P2).
-`guru-penilaian.html`: tab/bagian Rubrik Sikap · Rubrik Keterampilan · Kalkulator Nilai TP · Rambu Jawaban LKPD · Cetak (LKPD kosong 1–4, soal post-test).
+`guru-penilaian.html`: tab/bagian Rubrik Sikap · Rubrik Keterampilan · Kalkulator Nilai TP · Remedial dan pengayaan · Rambu Jawaban LKPD · Cetak (LKPD kosong 1–4, soal post-test).
+
+Pita `guru.html` (GT-02; contoh `contoh/guru.html`):
+
+1. **Pembuka** tanpa ilustrasi: judul halaman info (§2.3), tombol *Tampilan proyektor*, dan sakelar *Mode kelas*.
+2. ***Segmen pembelajaran***: garis alur yang panjang ruasnya sebanding dengan menit setiap segmen, di atas daftar tujuh segmen. Segmen aktif disorot, segmen yang sudah lewat bercentang.
+3. ***Segmen yang berjalan***: timer besar (*Jeda*, *Segmen berikutnya*) dan panel segmen aktif, berdampingan bila panggung cukup lebar.
+4. ***Kelompok, LKPD, dan peran***: empat kartu kelompok dan daftar peran.
+5. ***Refleksi guru***.
+6. **Penutup:** tombol hijau ke penilaian.
+
+Roda giliran (P2) belum digambar di contoh.
+
+Pita `guru-penilaian.html` (GT-02; contoh `contoh/guru-penilaian.html`). Bagian halaman berupa pita berurutan dengan daftar isi berupa pil di pembuka, bukan tab:
+
+1. **Pembuka** dengan daftar isi pil.
+2. **Rubrik Sikap.**
+3. **Rubrik Keterampilan.** Tabel KKTP selebar panggung, bertumpuk di HP.
+4. **Kalkulator Nilai TP:** lima kolom angka, dan dua kartu nilai TP dengan kategori serta tindak lanjutnya. Masukan tidak pernah disimpan.
+5. ***Remedial dan pengayaan*** (02 §10.6), tepat setelah kalkulator karena isinya tindak lanjut nilai (keputusan YAN, GT-02).
+6. **Rambu Jawaban LKPD:** kalimat pembuka 02 §5.11, lalu satu lipatan `<details>` per LKPD. Hanya butir berstatus `disetujui` yang tampil. Tanda (M) tidak ditampilkan, karena semua pasal di rambu tertulis di modul (keputusan YAN, GT-02).
+7. **Cetak:** lima kartu (LKPD kosong 1–4 dan soal post-test).
+8. **Penutup:** tombol hijau *Kembali ke* alur.
+
+### 11.11 Glosarium (`glosarium.html`)
+
+Halaman NW-05. Pita (GT-02; contoh `contoh/glosarium.html`):
+
+1. **Pembuka** tanpa ilustrasi: judul halaman baca (§2.3) dan kolom cari (`<search>`). Kolom cari kosong saat dibuka; jumlah hasil diumumkan saat mengetik.
+2. **Daftar istilah:** 19 istilah sebagai kartu. Di panggung lebar tersusun dua kolom seperti kamus: urutan abjad turun per kolom, dan kartu tidak terpotong antarkolom. Di HP satu kolom.
+3. **Keterangan sumber**, rata kiri sejajar daftar.
+
+Penataan ulang diusulkan di GT-03.
+
+### 11.12 Tentang dan Lisensi (`tentang.html`)
+
+Halaman NW-01 dan NW-05. Lisensi adalah bagian halaman ini (`tentang.html#lisensi`), bukan halaman sendiri. Pita (GT-02; contoh `contoh/tentang.html`):
+
+1. **Pembuka** tanpa ilustrasi: judul halaman info dan daftar isi berupa deretan pil.
+2. **Satu pita per bagian 02 §1**, berurutan:
+   - Identitas modul;
+   - Kompetensi awal;
+   - Dimensi profil lulusan;
+   - Pendekatan, model, metode, berupa tiga kartu;
+   - Capaian Pembelajaran;
+   - Tujuan pembelajaran;
+   - Pemahaman bermakna, berupa pernyataan besar;
+   - Cakupan materi;
+   - Sumber belajar;
+   - Pengembang dan Lisensi, berupa dua kartu. `#lisensi` tetap menjadi tujuan tautan *Lisensi* di kaki halaman;
+   - Privasi, berupa empat kartu dan tombol *Hapus data di perangkat ini*;
+   - *Butuh bantuan?*;
+   - Daftar pustaka.
+
+Daftar pustaka memakai indentasi gantung tanpa tanda butir, dan versi menjadi catatan kecil di akhirnya. Judul tabel yang sama dengan judul pitanya disembunyikan secara visual, tetapi tetap dibaca pembaca layar. Tabel kunci-nilai berada di pembungkus bergulir (§3). Penataan ulang diusulkan di GT-03.
+
+### 11.13 Halaman luring dan 404 (`offline.html`, `404.html`)
+
+Pita (GT-02; contoh `contoh/offline.html` dan `contoh/404.html`). Satu pita **pembuka** setinggi minimal 70 % layar (`70svh`), dengan isi di tengah:
+
+1. Judul dengan ukuran judul stasiun (§2.3).
+2. Pesan 02 §12. Pengantar tetap 18 px, juga di HP.
+3. Tombol *Ke Beranda*.
+4. Gambar: di kanan pada layar lebar, di bawah tombol di HP. Halaman 404 memakai `404.svg` (neraca miring, §12). Halaman luring memakai lingkaran berikon luring (keputusan YAN, GT-02).
+
+Tanpa kartu Nara, karena 02 §15 tidak punya ucapan untuk halaman ini. Tanpa bilah bawah. Penataan ulang diusulkan di GT-03; halaman luring final di NW-12.
 
 ## 12. Keadaan khusus
 
@@ -391,7 +569,7 @@ Tugas + N-BRK-01 (bentuk karya) → kriteria (tabel rubrik) → N-BRK-02 dan N-B
 | Naskah kartu masih draf | Kartu tidak tampil dan halaman berperilaku seperti percakapan selesai, kecuali alamat memuat `?pratinjau=draf` |
 | Versi baru tersedia | Notifikasi "Versi baru tersedia · Muat ulang" |
 | Data dihapus | Pesan konfirmasi; progres kembali kosong |
-| Halaman tidak ada | `404.html` dengan ilustrasi neraca miring dan tombol ke Beranda |
+| Halaman tidak ada | `404.html` dengan ilustrasi neraca miring dan tombol ke Beranda (§11.13) |
 
 ## 13. Daftar periksa desain (*Definition of Done* visual)
 
@@ -407,3 +585,4 @@ Tugas + N-BRK-01 (bentuk karya) → kriteria (tabel rubrik) → N-BRK-02 dan N-B
 - [ ] Setiap kartu percakapan dapat dijawab dengan sentuhan, keyboard, dan pembaca layar; fokus pindah ke gelembung tanggapan
 - [ ] Pose Nara tidak pernah menjadi satu-satunya pembawa makna; enam pose terbaca pada 48 px
 - [ ] Gelembung Nara dan gelembung jawaban memenuhi kontras di tema terang dan gelap
+- [ ] Halaman pola C sesuai contohnya di folder `contoh/` (§11) di 390 dan 1440 px, tema terang dan gelap; perbedaan dicatat di spesifikasi fitur

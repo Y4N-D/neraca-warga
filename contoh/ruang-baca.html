@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id" data-pola="c">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Contoh · Ruang Baca: Tantangan Pemenuhan Hak dan Kewajiban Warga Negara | Neraca Warga</title>
+  <meta name="description" content="Contoh tampilan GT-02, bukan halaman asli: Ruang Baca dengan pola C (Panggung).">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/ikon/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/js/tema-awal.js"></script>
+  <script src="contoh-awal.js"></script>
+  <link rel="stylesheet" href="../assets/css/utama.css">
+  <link rel="stylesheet" href="contoh.css">
+  <script type="module" src="contoh.js"></script>
+</head>
+<body data-halaman="ruang-baca">
+  <a class="lewati" href="#judul">Lewati ke konten utama</a>
+  <aside class="pita-contoh" aria-label="Catatan contoh">
+    <div class="pita-contoh-isi">
+      <p><strong>CONTOH TAMPILAN — bukan halaman asli</strong> · Pola C: Panggung</p>
+      <a href="index.html">Daftar contoh</a>
+    </div>
+  </aside>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="logo" href="../index.html#materi"><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/gambar/logo.svg#logo"></use></svg>Neraca Warga</a>
+      <nav class="kepala-nav" aria-label="Utama">
+        <ul role="list">
+          <li><a href="../index.html#jalur">Jalur Belajar</a></li>
+          <li><a href="ruang-baca.html" aria-current="page">Ruang Baca</a></li>
+          <li><a href="glosarium.html">Glosarium</a></li>
+          <li class="kepala-guru"><a href="guru.html"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-guru"></use></svg>Saya guru</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="laci">Menu</button>
+    </div>
+    <dialog class="laci" id="laci" aria-label="Menu">
+      <div class="laci-gulir">
+        <div class="laci-lembar">
+          <button type="button" class="tombol tombol-kedua laci-tutup" autofocus>Tutup</button>
+          <nav class="laci-nav" aria-label="Semua halaman">
+            <ul role="list">
+              <li><a href="../index.html#materi">Beranda</a></li>
+              <li><span class="laci-kelompok">Jalur Belajar</span>
+                <ol role="list">
+                  <li><a href="mulai.html">1. Mulai</a></li>
+                  <li><a href="amati.html">2. Amati</a></li>
+                  <li><a href="selidiki.html">3. Selidiki</a>
+                    <ul role="list">
+                      <li><a href="kasus-1.html">LKPD 1 — Kebebasan Berekspresi di Media Sosial</a></li>
+                      <li><a href="../kasus-2.html">LKPD 2 — Perundungan dan Tawuran Pelajar</a></li>
+                      <li><a href="../kasus-3.html">LKPD 3 — Pelanggaran Lalu Lintas oleh Pelajar</a></li>
+                      <li><a href="../kasus-4.html">LKPD 4 — Alih Fungsi Hutan Lindung</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="uji.html">4. Uji</a></li>
+                  <li><a href="renungkan.html">5. Renungkan</a></li>
+                  <li><a href="berkarya.html">6. Berkarya</a></li>
+                </ol>
+              </li>
+              <li><a href="ruang-baca.html" aria-current="page">Ruang Baca</a>
+                <ul role="list">
+                  <li><a href="../baca-permasalahan.html">Bagian 1</a></li>
+                  <li><a href="../baca-upaya.html">Bagian 2</a></li>
+                  <li><a href="baca-ham.html">Bagian 3</a></li>
+                  <li><a href="../baca-penegakan-hukum.html">Bagian 4</a></li>
+                </ul>
+              </li>
+              <li><a href="glosarium.html">Glosarium</a></li>
+              <li><span class="laci-kelompok">Mode Guru</span>
+                <ul role="list">
+                  <li><a href="guru.html">Alur 120 menit</a></li>
+                  <li><a href="guru-penilaian.html">Penilaian</a></li>
+                </ul>
+              </li>
+              <li><a href="tentang.html">Tentang</a></li>
+            </ul>
+          </nav>
+          <fieldset class="pilihan-tema">
+            <legend>Tema</legend>
+            <label><input type="radio" name="tema" value="otomatis" checked> Otomatis <span class="tema-sistem-terang">(ikut perangkat: terang)</span><span class="tema-sistem-gelap">(ikut perangkat: gelap)</span></label>
+            <label><input type="radio" name="tema" value="terang"> Terang</label>
+            <label><input type="radio" name="tema" value="gelap"> Gelap</label>
+          </fieldset>
+        </div>
+      </div>
+    </dialog>
+  </header>
+  <main class="stasiun">
+    <div class="tata-stasiun">
+      <div class="alur-stasiun">
+
+        <!-- Pembuka halaman baca: judul, pengantar hub (H-RB-01), N-RBH-01 di layar pertama (tanpa ilustrasi) -->
+        <section class="babak babak-pembuka babak-pembuka-baca">
+          <div class="babak-isi">
+            <div class="pembuka">
+              <h1 id="judul" class="judul-baca" tabindex="-1">Ruang Baca: Tantangan Pemenuhan Hak dan Kewajiban Warga Negara</h1>
+              <p class="pengantar">Ruang Baca berisi bahan bacaan modul. Buka kapan saja, terutama saat kelompokmu menyelidiki kasus.</p>
+            </div>
+
+            <!-- N-RBH-01 · Hub Ruang Baca -->
+            <div class="kartu-nara kartu-nara-pertama" data-kartu="N-RBH-01">
+              <span class="tanda-tiruan">tiruan</span>
+              <div class="tanya">
+                <nw-nara class="tanya-avatar" ukuran="kecil" pose="bertanya"></nw-nara>
+                <div class="tanya-alur">
+                  <div class="gelembung gelembung-nara" id="n-rbh-01-1-tanya">
+                    <p><span class="visually-hidden">Nara: </span>Kamu sudah membaca 1 dari 4 bagian. Mau lanjut ke bagian mana?</p>
+                  </div>
+                  <div class="pilihan-tanya">
+                    <span class="tombol tombol-pilihan">Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</span>
+                    <span class="tombol tombol-pilihan">Upaya Menghormati Hak dan Kewajiban Warga Negara</span>
+                    <span class="tombol tombol-pilihan">Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</span>
+                    <span class="tombol tombol-pilihan">Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</span>
+                    <span class="tombol tombol-pilihan">Nanti saja</span>
+                  </div>
+                  <p class="catatan-contoh">Tampil setiap kunjungan. Pilihan bagian membuka halamannya.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Daftar empat bagian: estimasi waktu, status Sudah dibaca, ringkasan (teks.js) -->
+        <section class="babak babak-daftar-bagian babak-permukaan">
+          <div class="babak-isi" data-muncul>
+            <nav class="nav-bagian-pita" aria-labelledby="judul-hub-bagian" data-ritme="rujukan">
+              <h2 class="judul-babak" id="judul-hub-bagian">Bagian Ruang Baca <span class="tanda-draf">[DRAF]</span></h2>
+              <ol class="kisi-kartu kisi-bagian" role="list">
+                <li><a class="kartu kartu-bagian sudah" href="../baca-permasalahan.html"><span class="kartu-nomor">Bagian 1</span><span class="kartu-judul">Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</span><span class="kartu-kaki"><span class="estimasi">4 menit</span><span class="status-dibaca"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-centang"></use></svg>Sudah dibaca</span></span></a></li>
+                <li><a class="kartu kartu-bagian" href="../baca-upaya.html"><span class="kartu-nomor">Bagian 2</span><span class="kartu-judul">Upaya Menghormati Hak dan Kewajiban Warga Negara</span><span class="kartu-kaki"><span class="estimasi">4 menit</span></span></a></li>
+                <li><a class="kartu kartu-bagian" href="baca-ham.html"><span class="kartu-nomor">Bagian 3</span><span class="kartu-judul">Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</span><span class="kartu-kaki"><span class="estimasi">6 menit</span></span></a></li>
+                <li><a class="kartu kartu-bagian" href="../baca-penegakan-hukum.html"><span class="kartu-nomor">Bagian 4</span><span class="kartu-judul">Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</span><span class="kartu-kaki"><span class="estimasi">5 menit</span></span></a></li>
+              </ol>
+              <p class="ringkasan-baca-tiruan"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-ruang-baca"></use></svg><span>1 dari 4 bagian sudah dibaca</span> <span class="tanda-tiruan">tiruan</span></p>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Pengantar bahan bacaan (02 §4.0) -->
+        <section class="babak babak-pengantar babak-toska" id="pengantar">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Pengantar bahan bacaan</h2>
+            <div class="potongan-baca">
+              <p data-asal="modul">Pada subbab ini, kalian akan mempelajari berbagai tantangan dalam pemenuhan <span class="istilah" data-istilah="hak">hak</span> dan <span class="istilah" data-istilah="kewajiban">kewajiban</span> <span class="istilah" data-istilah="warga-negara">warga negara</span>. UUD NRI Tahun 1945 sebagai <span class="istilah" data-istilah="konstitusi">konstitusi</span> Indonesia telah mengatur hak dan kewajiban warga negara. Negara akan sejahtera apabila setiap warga negara memahami hak dan kewajibannya serta menerapkannya dalam kehidupan berbangsa dan bernegara. Kondisi negara juga akan terasa aman apabila warga negaranya melaksanakan hak dan kewajiban sesuai dengan ketentuan.</p>
+              <p data-asal="modul">Pelaksanaan hak selalu berkaitan dengan kewajiban. Keduanya harus selaras dan seimbang karena seseorang tidak dapat hanya menuntut haknya sambil mengabaikan kewajibannya. Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan. Kondisi tersebut menjadi tantangan bagi seluruh warga negara untuk senantiasa melaksanakan hak dan kewajiban secara seimbang.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sumber belajar (02 §4.5) dan kotak pengayaan (02 §4.6) -->
+        <section class="babak babak-sumber babak-permukaan">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Sumber belajar</h2>
+            <div class="potongan-baca" data-ritme="rujukan">
+              <ul class="sumber-belajar">
+                <li data-asal="modul">Buku Siswa Pendidikan Pancasila untuk SMP/MTs Kelas IX karya Prahara dkk. (2023), Bab 2 subbab C hlm. 45-48 dan subbab D hlm. 49-62.</li>
+                <li data-asal="modul">Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, khususnya Pasal 27, Pasal 28A sampai dengan Pasal 28J, Pasal 30, dan Pasal 31.</li>
+                <li data-asal="modul">Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia.</li>
+                <li data-asal="modul">Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara: <a href="https://www.youtube.com/watch?v=uG8lYTLmUBk" data-alamat>https://www.youtube.com/watch?v=uG8lYTLmUBk</a></li>
+                <li data-asal="modul">Video pengayaan Buku Siswa: <a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/KembaliKeSekolah</a></li>
+                <li data-asal="modul">Berita detikEdu tentang kasus kekerasan di satuan pendidikan tahun 2020-2025 (lihat Daftar Pustaka).</li>
+                <li data-asal="modul">Lingkungan sekitar, yaitu keluarga, sekolah, dan masyarakat, sebagai sumber pengamatan kasus pemenuhan hak dan kewajiban.</li>
+              </ul>
+            </div>
+
+            <div class="kotak-info kotak-pengayaan" data-ritme="rujukan">
+              <p>Sudah paham? Tantang dirimu: baca Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia, telusuri berita tentang upaya penegakan hukum di Indonesia, lalu tulis analisis singkat tentang hak dan kewajiban yang terkait. Kamu juga dapat menyimak video pengayaan Buku Siswa hlm. 67.</p>
+              <p><a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/KembaliKeSekolah</a></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
+    <div class="bilah-bawah-isi">
+      <a class="bilah-kiri" href="../index.html#materi" data-arah="mundur"><span class="bilah-arah">Kembali ke<span class="visually-hidden">:</span></span> <span class="bilah-tujuan">Beranda</span></a>
+      <a class="bilah-kanan" href="../baca-permasalahan.html" rel="next" data-arah="maju"><span class="bilah-arah">Berikutnya<span class="visually-hidden">:</span></span> <span class="bilah-tujuan">Bagian 1</span></a>
+    </div>
+  </nav>
+  <footer class="kaki">
+    <div class="wadah">
+      <p>Neraca Warga · Versi <span data-versi>0.1.0</span></p>
+      <ul role="list">
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="tentang.html#lisensi">Lisensi</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="pengumuman" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

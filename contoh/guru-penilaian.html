@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id" data-pola="c">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Contoh · Mode Guru: Penilaian | Neraca Warga</title>
+  <meta name="description" content="Contoh tampilan GT-02, bukan halaman asli: Mode Guru (penilaian) dengan pola C (Panggung).">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/ikon/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/js/tema-awal.js"></script>
+  <script src="contoh-awal.js"></script>
+  <link rel="stylesheet" href="../assets/css/utama.css">
+  <link rel="stylesheet" href="contoh.css">
+  <script type="module" src="contoh.js"></script>
+</head>
+<body data-halaman="guru-penilaian">
+  <a class="lewati" href="#judul">Lewati ke konten utama</a>
+  <aside class="pita-contoh" aria-label="Catatan contoh">
+    <div class="pita-contoh-isi">
+      <p><strong>CONTOH TAMPILAN — bukan halaman asli</strong> · Pola C: Panggung</p>
+      <a href="index.html">Daftar contoh</a>
+    </div>
+  </aside>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="logo" href="../index.html#materi"><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/gambar/logo.svg#logo"></use></svg>Neraca Warga</a>
+      <nav class="kepala-nav" aria-label="Utama">
+        <ul role="list">
+          <li><a href="../index.html#jalur">Jalur Belajar</a></li>
+          <li><a href="ruang-baca.html">Ruang Baca</a></li>
+          <li><a href="glosarium.html">Glosarium</a></li>
+          <li class="kepala-guru"><a href="guru.html"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-guru"></use></svg>Saya guru</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="laci">Menu</button>
+    </div>
+    <dialog class="laci" id="laci" aria-label="Menu">
+      <div class="laci-gulir">
+        <div class="laci-lembar">
+          <button type="button" class="tombol tombol-kedua laci-tutup" autofocus>Tutup</button>
+          <nav class="laci-nav" aria-label="Semua halaman">
+            <ul role="list">
+              <li><a href="../index.html#materi">Beranda</a></li>
+              <li><span class="laci-kelompok">Jalur Belajar</span>
+                <ol role="list">
+                  <li><a href="mulai.html">1. Mulai</a></li>
+                  <li><a href="amati.html">2. Amati</a></li>
+                  <li><a href="selidiki.html">3. Selidiki</a>
+                    <ul role="list">
+                      <li><a href="kasus-1.html">LKPD 1 — Kebebasan Berekspresi di Media Sosial</a></li>
+                      <li><a href="../kasus-2.html">LKPD 2 — Perundungan dan Tawuran Pelajar</a></li>
+                      <li><a href="../kasus-3.html">LKPD 3 — Pelanggaran Lalu Lintas oleh Pelajar</a></li>
+                      <li><a href="../kasus-4.html">LKPD 4 — Alih Fungsi Hutan Lindung</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="uji.html">4. Uji</a></li>
+                  <li><a href="renungkan.html">5. Renungkan</a></li>
+                  <li><a href="berkarya.html">6. Berkarya</a></li>
+                </ol>
+              </li>
+              <li><a href="ruang-baca.html">Ruang Baca</a>
+                <ul role="list">
+                  <li><a href="../baca-permasalahan.html">Bagian 1</a></li>
+                  <li><a href="../baca-upaya.html">Bagian 2</a></li>
+                  <li><a href="baca-ham.html">Bagian 3</a></li>
+                  <li><a href="../baca-penegakan-hukum.html">Bagian 4</a></li>
+                </ul>
+              </li>
+              <li><a href="glosarium.html">Glosarium</a></li>
+              <li><span class="laci-kelompok">Mode Guru</span>
+                <ul role="list">
+                  <li><a href="guru.html">Alur 120 menit</a></li>
+                  <li><a href="guru-penilaian.html" aria-current="page">Penilaian</a></li>
+                </ul>
+              </li>
+              <li><a href="tentang.html">Tentang</a></li>
+            </ul>
+          </nav>
+          <fieldset class="pilihan-tema">
+            <legend>Tema</legend>
+            <label><input type="radio" name="tema" value="otomatis" checked> Otomatis <span class="tema-sistem-terang">(ikut perangkat: terang)</span><span class="tema-sistem-gelap">(ikut perangkat: gelap)</span></label>
+            <label><input type="radio" name="tema" value="terang"> Terang</label>
+            <label><input type="radio" name="tema" value="gelap"> Gelap</label>
+          </fieldset>
+        </div>
+      </div>
+    </dialog>
+  </header>
+  <main class="stasiun">
+    <div class="tata-stasiun">
+      <div class="alur-stasiun">
+
+        <!-- Pembuka: judul dan daftar isi (bagian 03 §11.10) sebagai deretan tautan pil -->
+        <section class="babak babak-pembuka babak-pembuka-baca">
+          <div class="babak-isi">
+            <div class="pembuka">
+              <h1 id="judul" class="judul-baca" tabindex="-1">Mode Guru: Penilaian</h1>
+            </div>
+            <nav class="isi-halaman ringkas-hub" aria-label="Isi halaman">
+              <ul role="list">
+                <li><a href="#rubrik-sikap">Rubrik sikap</a></li>
+                <li><a href="#rubrik-keterampilan">Rubrik keterampilan</a></li>
+                <li><a href="#kalkulator">Kalkulator nilai TP</a></li>
+                <li><a href="#remedial">Remedial dan pengayaan</a></li>
+                <li><a href="#rambu">Rambu jawaban LKPD</a></li>
+                <li><a href="#cetak">Cetak</a></li>
+              </ul>
+              <span class="tanda-draf">[DRAF]</span>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Rubrik sikap (02 §10.3) -->
+        <section class="babak babak-rubrik-sikap babak-permukaan" id="rubrik-sikap">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Rubrik sikap <span class="tanda-draf">[DRAF]</span></h2>
+            <section class="tabel-responsif tabel-lebar" tabindex="0" aria-labelledby="tabel-sikap">
+              <table class="tabel tabel-tumpuk tabel-rubrik" data-asal="modul">
+                <caption id="tabel-sikap" class="visually-hidden">Rubrik sikap</caption>
+                <thead>
+                  <tr><th scope="col">Indikator</th><th scope="col">4 (Sangat Baik)</th><th scope="col">3 (Baik)</th><th scope="col">2 (Cukup)</th><th scope="col">1 (Perlu Bimbingan)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Tanggung jawab</th><td>Menyelesaikan tugas kelompok tepat waktu tanpa diingatkan</td><td>Menyelesaikan tugas tepat waktu dengan sesekali diingatkan</td><td>Menyelesaikan sebagian tugas setelah diingatkan</td><td>Belum menyelesaikan tugas meskipun sudah diingatkan</td></tr>
+                  <tr><th scope="row">Kerja sama</th><td>Aktif membantu anggota kelompok sepanjang diskusi</td><td>Membantu anggota kelompok pada sebagian besar diskusi</td><td>Membantu anggota kelompok ketika diminta</td><td>Belum terlibat dalam kerja kelompok</td></tr>
+                  <tr><th scope="row">Kesantunan berpendapat</th><td>Menyampaikan pendapat dengan bahasa santun dan menunggu giliran berbicara tanpa perlu diingatkan</td><td>Menyampaikan pendapat dengan bahasa santun dan menunggu giliran berbicara, tetapi sesekali perlu diingatkan</td><td>Sering perlu diingatkan untuk berbahasa santun atau menunggu giliran berbicara</td><td>Berbahasa kurang santun atau memotong pembicaraan teman meskipun sudah diingatkan</td></tr>
+                  <tr><th scope="row">Menghargai pendapat teman</th><td>Mendengarkan dan menanggapi pendapat teman dengan hormat</td><td>Mendengarkan pendapat teman dengan hormat</td><td>Kadang-kadang mengabaikan pendapat teman</td><td>Sering mengabaikan atau meremehkan pendapat teman</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <div class="potongan-baca">
+              <p data-asal="modul">Predikat sikap ditentukan dari rata-rata skor keempat indikator: 3,50-4,00 Sangat Baik; 2,50-3,49 Baik; 1,50-2,49 Cukup; dan 1,00-1,49 Perlu Bimbingan. Predikat ini dilaporkan secara deskriptif dan tidak dihitung dalam KKTP.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rubrik keterampilan (02 §10.4) -->
+        <section class="babak babak-rubrik-keterampilan babak-toska" id="rubrik-keterampilan">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Rubrik keterampilan <span class="tanda-draf">[DRAF]</span></h2>
+            <section class="tabel-responsif tabel-lebar" tabindex="0" aria-labelledby="tabel-keterampilan">
+              <table class="tabel tabel-tumpuk tabel-rubrik" data-asal="modul">
+                <caption id="tabel-keterampilan" class="visually-hidden">Rubrik keterampilan</caption>
+                <thead>
+                  <tr><th scope="col">Indikator</th><th scope="col">4 (Sangat Baik)</th><th scope="col">3 (Baik)</th><th scope="col">2 (Cukup)</th><th scope="col">1 (Perlu Bimbingan)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1. Ketepatan analisis hak, kewajiban, dan dampak</th><td>Mengidentifikasi hak yang terganggu, kewajiban yang diabaikan, dan dampaknya secara lengkap dan tepat</td><td>Mengidentifikasi sebagian besar hak, kewajiban, dan dampak dengan tepat</td><td>Mengidentifikasi sebagian kecil hak, kewajiban, dan dampak</td><td>Belum mampu mengidentifikasi hak, kewajiban, dan dampak</td></tr>
+                  <tr><th scope="row">2. Ketepatan pasal UUD NRI Tahun 1945</th><td>Mengaitkan kasus dengan dua pasal atau lebih secara tepat</td><td>Mengaitkan kasus dengan satu pasal secara tepat</td><td>Menyebutkan pasal, tetapi kurang tepat</td><td>Belum menyebutkan pasal</td></tr>
+                  <tr><th scope="row">3. Kualitas upaya penyelesaian</th><td>Minimal dua upaya yang logis, konkret, dapat dilaksanakan pihak yang ditanyakan, menyeimbangkan hak dan kewajiban semua pihak, serta memuat dukungan terhadap penegakan hukum</td><td>Minimal dua upaya yang logis dan memuat dukungan terhadap penegakan hukum, tetapi kurang konkret atau kurang menyeimbangkan hak dan kewajiban semua pihak</td><td>Upaya kurang sesuai dengan masalah, hanya satu upaya, atau tanpa dukungan terhadap penegakan hukum</td><td>Belum merumuskan upaya</td></tr>
+                  <tr><th scope="row">4. Kejelasan poster dan penyajian</th><td>Poster informatif; penyajian runtut, jelas, dan mampu menjawab pertanyaan</td><td>Poster cukup informatif; penyajian jelas, tetapi kurang mampu menjawab pertanyaan</td><td>Poster kurang informatif atau penyajian kurang runtut</td><td>Poster dan penyajian tidak jelas</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <p class="rumus-rubrik"><span data-asal="modul">Nilai keterampilan = (jumlah skor perolehan : 16) × 100. Indikator 1 dan 2 menjadi bukti TP 1, indikator 3 menjadi bukti TP 2, dan indikator 4 menjadi bukti dimensi komunikasi.</span></p>
+          </div>
+        </section>
+
+        <!-- KKTP dan kalkulator nilai TP (02 §10.5) -->
+        <section class="babak babak-kalkulator babak-permukaan" id="kalkulator">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Kalkulator nilai TP <span class="tanda-draf">[DRAF]</span></h2>
+            <div class="potongan-baca">
+              <p data-asal="modul">KKTP disusun dengan memadukan pendekatan deskripsi kriteria dan interval nilai (Anggraena dkk., 2022). Ketercapaian ditentukan untuk setiap TP berdasarkan bukti pada tabel berikut dengan rumus nilai TP = (2 × nilai post-test + nilai rubrik) : 3. Nilai post-test diambil dari butir yang menjadi bukti TP tersebut (setiap butir benar bernilai 20), sedangkan nilai rubrik = (jumlah skor indikator TP tersebut : jumlah skor maksimal indikator TP tersebut) × 100, yaitu 8 untuk TP 1 dan 4 untuk TP 2. Bobot post-test lebih besar karena post-test merupakan bukti individual, sedangkan LKPD, poster, dan presentasi merupakan hasil kerja kelompok. Predikat sikap tidak dihitung dalam KKTP dan dilaporkan secara deskriptif.</p>
+            </div>
+
+            <section class="tabel-responsif tabel-lebar" tabindex="0" aria-labelledby="tabel-kktp">
+              <table class="tabel tabel-tumpuk tabel-kktp" data-asal="modul">
+                <caption id="tabel-kktp" class="visually-hidden">Kriteria ketercapaian tujuan pembelajaran</caption>
+                <thead>
+                  <tr><th scope="col">Tujuan Pembelajaran</th><th scope="col">Kriteria Ketercapaian</th><th scope="col">Bukti dan Instrumen</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">TP 1: menganalisis permasalahan pemenuhan hak dan kewajiban beserta pasal UUD NRI Tahun 1945</th><td><ul><li>Mengidentifikasi hak yang terganggu dan kewajiban yang diabaikan dalam kasus secara tepat</li><li>Mengaitkan kasus dengan minimal satu pasal UUD NRI Tahun 1945 yang sesuai</li><li>Menjelaskan dampak pelaksanaan hak dan kewajiban yang tidak seimbang</li></ul></td><td><ul><li>LKPD pertanyaan 1 dan 2</li><li>rubrik keterampilan indikator 1 dan 2</li><li>post-test nomor 1-5</li></ul></td></tr>
+                  <tr><th scope="row">TP 2: merumuskan upaya menghormati hak dan kewajiban secara seimbang</th><td><ul><li>Merumuskan minimal dua upaya yang logis, konkret, dan dapat dilaksanakan oleh pihak yang ditanyakan dalam kasus</li><li>Memuat dukungan terhadap penegakan hukum, termasuk peran lembaga atau aparat penegak hukum yang relevan</li><li>Upaya yang dirumuskan menyeimbangkan hak dan kewajiban semua pihak dalam kasus</li></ul></td><td><ul><li>LKPD pertanyaan 3</li><li>rubrik keterampilan indikator 3</li><li>post-test nomor 6-10</li></ul></td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <div class="potongan-baca">
+              <ul data-asal="adaptasi">
+                <li>Nilai post-test TP 1 = jumlah benar butir 1–5 × 20; nilai post-test TP 2 = jumlah benar butir 6–10 × 20.</li>
+                <li>Nilai rubrik TP 1 = (skor indikator 1 + skor indikator 2) : 8 × 100; nilai rubrik TP 2 = skor indikator 3 : 4 × 100.</li>
+                <li>Nilai TP = (2 × nilai post-test + nilai rubrik) : 3, lalu dibulatkan ke bilangan bulat terdekat (setengah dibulatkan ke atas) sebelum dibandingkan dengan interval.</li>
+              </ul>
+            </div>
+
+            <div class="kegiatan kalkulator-tiruan">
+              <div class="kalkulator-tata">
+                <div class="kalkulator-masukan">
+                  <p class="kolom-angka"><span class="label-kolom">Benar 1–5</span><span class="kolom-tiruan">4</span></p>
+                  <p class="kolom-angka"><span class="label-kolom">Benar 6–10</span><span class="kolom-tiruan">5</span></p>
+                  <p class="kolom-angka"><span class="label-kolom">Ind. 1</span><span class="kolom-tiruan">3</span></p>
+                  <p class="kolom-angka"><span class="label-kolom">Ind. 2</span><span class="kolom-tiruan">3</span></p>
+                  <p class="kolom-angka"><span class="label-kolom">Ind. 3</span><span class="kolom-tiruan">4</span></p>
+                </div>
+                <div class="kalkulator-hasil">
+                  <div class="hasil-tp">
+                <p class="kartu-nomor">Nilai TP 1</p>
+                <p class="hasil-tp-angka"><strong>78</strong></p>
+                <p class="hasil-tp-uraian">(2×80 + 75) : 3 = 78,33 → <strong>78</strong> (sudah mencapai)</p>
+                <p class="hasil-tp-lanjut" data-asal="adaptasi"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-berhasil"></use></svg>Sudah mencapai · Tidak perlu remedial</p>
+              </div>
+                  <div class="hasil-tp">
+                <p class="kartu-nomor">Nilai TP 2</p>
+                <p class="hasil-tp-angka"><strong>100</strong></p>
+                <p class="hasil-tp-uraian">(2×100 + 100) : 3 = <strong>100</strong> (pengayaan)</p>
+                <p class="hasil-tp-lanjut" data-asal="adaptasi"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-berhasil"></use></svg>Sudah mencapai · Pengayaan atau tantangan lebih</p>
+              </div>
+                  <p class="keterangan-hasil"><strong>Keterangan:</strong> Pengayaan, karena kedua TP tercapai dan TP 2 ≥ 86</p>
+                </div>
+              </div>
+              <p class="catatan-contoh">Angka contoh: Kasus A di 02 §10.5. Nilai langsung dihitung saat angka diubah; masukan kalkulator tidak pernah disimpan.</p>
+            </div>
+
+            <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-interval">
+              <table class="tabel tabel-tumpuk tabel-interval" data-asal="adaptasi">
+                <caption id="tabel-interval" class="visually-hidden">Interval nilai dan tindak lanjut</caption>
+                <thead>
+                  <tr><th scope="col">Interval</th><th scope="col">Kategori</th><th scope="col">Tindak lanjut</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">0–40</th><td>Belum mencapai</td><td>Remedial di seluruh bagian</td></tr>
+                  <tr><th scope="row">41–65</th><td>Belum mencapai</td><td>Remedial di bagian yang diperlukan</td></tr>
+                  <tr><th scope="row">66–85</th><td>Sudah mencapai</td><td>Tidak perlu remedial</td></tr>
+                  <tr><th scope="row">86–100</th><td>Sudah mencapai</td><td>Pengayaan atau tantangan lebih</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <div class="potongan-baca">
+              <p class="keterangan" data-asal="adaptasi">Batas interval dapat disesuaikan dengan kebijakan satuan pendidikan. Pengayaan diberikan setelah peserta didik mencapai KKTP pada kedua TP.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Remedial dan pengayaan (02 §10.6) -->
+        <section class="babak babak-remedial babak-toska" id="remedial">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Remedial dan pengayaan <span class="tanda-draf">[DRAF]</span></h2>
+            <div class="kisi-info">
+              <section class="kartu-info" aria-labelledby="judul-remedial">
+                <h3 class="judul-kartu-info" id="judul-remedial">Remedial</h3>
+                <p data-asal="modul">Peserta didik yang belum mencapai KKTP pada suatu TP (nilai 0-65) diberikan remedial teaching pada TP tersebut. Peserta didik dengan nilai 0-40 mendapat penjelasan ulang seluruh materi TP tersebut dengan contoh kasus yang lebih sederhana, sedangkan peserta didik dengan nilai 41-65 mendapat bimbingan tutor sebaya pada bagian yang belum dikuasai. Peserta didik selanjutnya mengerjakan soal perbaikan yang setara dengan post-test dan menganalisis satu kasus sederhana secara individual yang dinilai dengan rubrik keterampilan.</p>
+              </section>
+              <section class="kartu-info" aria-labelledby="judul-pengayaan">
+                <h3 class="judul-kartu-info" id="judul-pengayaan">Pengayaan</h3>
+                <p data-asal="modul">Peserta didik yang telah mencapai KKTP pada kedua TP dan memperoleh nilai 86-100 pada sekurang-kurangnya satu TP diberikan pengayaan berupa penelusuran berita tentang upaya penegakan hukum di Indonesia melalui buku, surat kabar, atau internet, lalu menuliskan analisis singkat tentang hak dan kewajiban yang terkait. Peserta didik juga dapat menyimak video pengayaan pada Buku Siswa hlm. 67 melalui tautan berikut. <a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/<wbr>KembaliKeSekolah</a></p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rambu jawaban LKPD, khusus Mode Guru (02 §5.11) -->
+        <section class="babak babak-rambu babak-permukaan" id="rambu">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Rambu jawaban LKPD <span class="tanda-draf">[DRAF]</span></h2>
+            <div class="potongan-baca">
+              <p>Rambu ini adalah <strong>kemungkinan jawaban</strong>, bukan kunci tunggal.</p>
+            </div>
+
+            <div class="daftar-rambu">
+              <details class="rambu-lkpd" open>
+                <summary><span class="rambu-nomor">LKPD 1</span> <span data-asal="modul">Kebebasan Berekspresi di Media Sosial</span></summary>
+                <dl class="rambu-isi">
+                  <div class="rambu-butir"><dt>Hak terganggu</dt><dd>korban — perlindungan kehormatan, martabat, dan rasa aman (28G); anak terlindung dari kekerasan dan diskriminasi (28B); pendidikan, karena korban tidak masuk sekolah (28C, 31 ayat (1)).</dd></div>
+                  <div class="rambu-butir"><dt>Hak yang diklaim pelaku</dt><dd>kebebasan mengeluarkan pendapat (28E) dan berkomunikasi (28F), yang tidak mutlak.</dd></div>
+                  <div class="rambu-butir"><dt>Kewajiban diabaikan</dt><dd>menghormati HAM orang lain dan tunduk pada pembatasan undang-undang (28J).</dd></div>
+                  <div class="rambu-butir"><dt>Dampak</dt><dd>korban malu, tertekan, tidak masuk sekolah; pelaku terancam sanksi dan kehilangan kepercayaan; kelas terpecah dan akun kelas tercoreng; sekolah kehilangan rasa aman dan nama baik.</dd></div>
+                  <div class="rambu-butir"><dt>Contoh upaya</dt><dd>menghapus unggahan dan meminta maaf; menyusun aturan bersama akun kelas; tidak ikut berkomentar atau membagikan; melapor kepada wali kelas/guru BK lewat kanal yang aman; bila berlanjut, mendukung penanganan oleh pihak berwenang sesuai hukum.</dd></div>
+                </dl>
+              </details>
+              <details class="rambu-lkpd">
+                <summary><span class="rambu-nomor">LKPD 2</span> <span data-asal="modul">Perundungan dan Tawuran Pelajar</span></summary>
+                <dl class="rambu-isi">
+                  <div class="rambu-butir"><dt>Hak terganggu</dt><dd>adik kelas — rasa aman dan bebas dari ancaman (28G), perlindungan anak dari kekerasan (28B), pendidikan (31 ayat (1)); siswa yang terluka — hak hidup dan rasa aman (28A, 28G); pemilik warung — hak milik pribadi (28H).</dd></div>
+                  <div class="rambu-butir"><dt>Kewajiban diabaikan</dt><dd>menghormati HAM orang lain (28J); menjunjung hukum (27 ayat (1)).</dd></div>
+                  <div class="rambu-butir"><dt>Dampak</dt><dd>korban takut dan tidak bersekolah; pelaku terancam sanksi; sekolah tidak aman dan tercoreng; masyarakat dirugikan dan merasa tidak aman.</dd></div>
+                  <div class="rambu-butir"><dt>Contoh upaya</dt><dd>siswa menolak ajakan dan melapor; sekolah menyediakan kanal pelaporan yang aman, pembinaan, mediasi, dan kegiatan positif antarsekolah; aparat melakukan patroli dan menegakkan hukum; pelaku bertanggung jawab atas kerugian lewat musyawarah atau jalur hukum.</dd></div>
+                </dl>
+              </details>
+              <details class="rambu-lkpd">
+                <summary><span class="rambu-nomor">LKPD 3</span> <span data-asal="modul">Pelanggaran Lalu Lintas oleh Pelajar</span></summary>
+                <dl class="rambu-isi">
+                  <div class="rambu-butir"><dt>Hak yang ingin dipenuhi</dt><dd>pendidikan (31 ayat (1), 28C).</dd></div>
+                  <div class="rambu-butir"><dt>Hak terganggu</dt><dd>lansia — hak hidup dan rasa aman (28A, 28G); pengguna jalan lain — rasa aman (28G).</dd></div>
+                  <div class="rambu-butir"><dt>Kewajiban diabaikan</dt><dd>menaati peraturan lalu lintas sebagai bentuk menjunjung hukum (27 ayat (1)); menghormati hak orang lain (28J).</dd></div>
+                  <div class="rambu-butir"><dt>Dampak</dt><dd>pengendara terluka dan terancam sanksi; korban patah tulang; masyarakat resah dan jalan tidak aman.</dd></div>
+                  <div class="rambu-butir"><dt>Contoh upaya</dt><dd>pelajar tidak mengendarai motor tanpa SIM dan berangkat bersama; orang tua mengantar bergiliran; sekolah bekerja sama dengan polisi untuk edukasi lalu lintas; pemerintah desa mengusahakan angkutan sekolah dan rambu penyeberangan.</dd></div>
+                </dl>
+              </details>
+              <details class="rambu-lkpd">
+                <summary><span class="rambu-nomor">LKPD 4</span> <span data-asal="modul">Alih Fungsi Hutan Lindung</span></summary>
+                <dl class="rambu-isi">
+                  <div class="rambu-butir"><dt>Hak yang dituntut</dt><dd>pekerjaan dan penghidupan yang layak (27 ayat (2)), hak untuk bekerja (28D).</dd></div>
+                  <div class="rambu-butir"><dt>Hak terganggu</dt><dd>lingkungan hidup yang baik dan sehat (28H ayat (1)); rasa aman dan harta benda (28G); hak milik pribadi (28H).</dd></div>
+                  <div class="rambu-butir"><dt>Kewajiban diabaikan</dt><dd>menghormati HAM orang lain dan tunduk pada pembatasan undang-undang tentang kawasan hutan lindung (28J); menjunjung hukum (27 ayat (1)).</dd></div>
+                  <div class="rambu-butir"><dt>Dampak</dt><dd>warga hilir kekurangan air, terkena banjir dan longsor; ekosistem dan fungsi hutan lindung rusak; hubungan warga hulu dan hilir memanas.</dd></div>
+                  <div class="rambu-butir"><dt>Contoh upaya</dt><dd>warga bermusyawarah, menghentikan pembukaan lahan, dan menanam kembali; pemerintah menegakkan aturan kehutanan dan membantu mencari sumber penghidupan lain; pelajar berkampanye menjaga hutan dan menyampaikan aspirasi secara santun.</dd></div>
+                </dl>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cetak: LKPD kosong 1–4 dan soal post-test (03 §11.10) -->
+        <section class="babak babak-cetak babak-toska" id="cetak">
+          <div class="babak-isi" data-muncul>
+            <h2 class="judul-babak">Cetak <span class="tanda-draf">[DRAF]</span></h2>
+            <ul class="kisi-cetak" role="list">
+              <li><span class="kartu-cetak"><svg class="ikon cetak-ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-cetak"></use></svg><span class="kartu-nomor">LKPD 1</span><span class="cetak-judul" data-asal="modul">Kebebasan Berekspresi di Media Sosial</span></span></li>
+              <li><span class="kartu-cetak"><svg class="ikon cetak-ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-cetak"></use></svg><span class="kartu-nomor">LKPD 2</span><span class="cetak-judul" data-asal="modul">Perundungan dan Tawuran Pelajar</span></span></li>
+              <li><span class="kartu-cetak"><svg class="ikon cetak-ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-cetak"></use></svg><span class="kartu-nomor">LKPD 3</span><span class="cetak-judul" data-asal="modul">Pelanggaran Lalu Lintas oleh Pelajar</span></span></li>
+              <li><span class="kartu-cetak"><svg class="ikon cetak-ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-cetak"></use></svg><span class="kartu-nomor">LKPD 4</span><span class="cetak-judul" data-asal="modul">Alih Fungsi Hutan Lindung</span></span></li>
+              <li><span class="kartu-cetak"><svg class="ikon cetak-ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-cetak"></use></svg><span class="kartu-nomor">Post-test</span><span class="cetak-judul">Soal post-test <span class="tanda-draf">[DRAF]</span></span></span></li>
+            </ul>
+            <p class="catatan-contoh">Mengetuk kartu membuka lembar cetak (LKPD kosong 1–4 atau soal post-test) dengan tata letak kertas A4. <span class="tanda-tiruan">tiruan</span></p>
+          </div>
+        </section>
+
+        <section class="babak babak-penutup babak-permukaan">
+          <div class="babak-isi" data-muncul>
+            <ul class="kisi-kartu kisi-pintas tombol-berikutnya" role="list">
+              <li>
+                <article class="kartu kartu-tautan kartu-pintas">
+                  <svg class="ikon pintas-ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-guru"></use></svg>
+                  <svg class="ikon pintas-panah" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-berikutnya"></use></svg>
+                  <p class="kartu-nomor" aria-hidden="true">Kembali ke <span class="tanda-draf">[DRAF]</span></p>
+                  <p class="kartu-judul"><a href="guru.html"><span class="visually-hidden">Kembali ke: </span>Mode Guru: Alur 120 menit</a></p>
+                  <p>Daftar segmen, timer, dan panel segmen aktif <span class="tanda-draf">[DRAF]</span></p>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <p>Neraca Warga · Versi <span data-versi>0.1.0</span></p>
+      <ul role="list">
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="tentang.html#lisensi">Lisensi</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="pengumuman" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

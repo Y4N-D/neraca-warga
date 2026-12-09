@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id" data-pola="c">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Contoh · Glosarium | Neraca Warga</title>
+  <meta name="description" content="Contoh tampilan GT-02, bukan halaman asli: Glosarium dengan pola C (Panggung).">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1720" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/ikon/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/js/tema-awal.js"></script>
+  <script src="contoh-awal.js"></script>
+  <link rel="stylesheet" href="../assets/css/utama.css">
+  <link rel="stylesheet" href="contoh.css">
+  <script type="module" src="contoh.js"></script>
+</head>
+<body data-halaman="glosarium">
+  <a class="lewati" href="#judul">Lewati ke konten utama</a>
+  <aside class="pita-contoh" aria-label="Catatan contoh">
+    <div class="pita-contoh-isi">
+      <p><strong>CONTOH TAMPILAN — bukan halaman asli</strong> · Pola C: Panggung</p>
+      <a href="index.html">Daftar contoh</a>
+    </div>
+  </aside>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="logo" href="../index.html#materi"><svg class="logo-gambar" viewBox="0 0 120 120" aria-hidden="true"><use href="../assets/gambar/logo.svg#logo"></use></svg>Neraca Warga</a>
+      <nav class="kepala-nav" aria-label="Utama">
+        <ul role="list">
+          <li><a href="../index.html#jalur">Jalur Belajar</a></li>
+          <li><a href="ruang-baca.html">Ruang Baca</a></li>
+          <li><a href="glosarium.html" aria-current="page">Glosarium</a></li>
+          <li class="kepala-guru"><a href="guru.html"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-guru"></use></svg>Saya guru</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="laci">Menu</button>
+    </div>
+    <dialog class="laci" id="laci" aria-label="Menu">
+      <div class="laci-gulir">
+        <div class="laci-lembar">
+          <button type="button" class="tombol tombol-kedua laci-tutup" autofocus>Tutup</button>
+          <nav class="laci-nav" aria-label="Semua halaman">
+            <ul role="list">
+              <li><a href="../index.html#materi">Beranda</a></li>
+              <li><span class="laci-kelompok">Jalur Belajar</span>
+                <ol role="list">
+                  <li><a href="mulai.html">1. Mulai</a></li>
+                  <li><a href="amati.html">2. Amati</a></li>
+                  <li><a href="selidiki.html">3. Selidiki</a>
+                    <ul role="list">
+                      <li><a href="kasus-1.html">LKPD 1 — Kebebasan Berekspresi di Media Sosial</a></li>
+                      <li><a href="../kasus-2.html">LKPD 2 — Perundungan dan Tawuran Pelajar</a></li>
+                      <li><a href="../kasus-3.html">LKPD 3 — Pelanggaran Lalu Lintas oleh Pelajar</a></li>
+                      <li><a href="../kasus-4.html">LKPD 4 — Alih Fungsi Hutan Lindung</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="uji.html">4. Uji</a></li>
+                  <li><a href="renungkan.html">5. Renungkan</a></li>
+                  <li><a href="berkarya.html">6. Berkarya</a></li>
+                </ol>
+              </li>
+              <li><a href="ruang-baca.html">Ruang Baca</a>
+                <ul role="list">
+                  <li><a href="../baca-permasalahan.html">Bagian 1</a></li>
+                  <li><a href="../baca-upaya.html">Bagian 2</a></li>
+                  <li><a href="baca-ham.html">Bagian 3</a></li>
+                  <li><a href="../baca-penegakan-hukum.html">Bagian 4</a></li>
+                </ul>
+              </li>
+              <li><a href="glosarium.html" aria-current="page">Glosarium</a></li>
+              <li><span class="laci-kelompok">Mode Guru</span>
+                <ul role="list">
+                  <li><a href="guru.html">Alur 120 menit</a></li>
+                  <li><a href="guru-penilaian.html">Penilaian</a></li>
+                </ul>
+              </li>
+              <li><a href="tentang.html">Tentang</a></li>
+            </ul>
+          </nav>
+          <fieldset class="pilihan-tema">
+            <legend>Tema</legend>
+            <label><input type="radio" name="tema" value="otomatis" checked> Otomatis <span class="tema-sistem-terang">(ikut perangkat: terang)</span><span class="tema-sistem-gelap">(ikut perangkat: gelap)</span></label>
+            <label><input type="radio" name="tema" value="terang"> Terang</label>
+            <label><input type="radio" name="tema" value="gelap"> Gelap</label>
+          </fieldset>
+        </div>
+      </div>
+    </dialog>
+  </header>
+  <main class="stasiun">
+    <div class="tata-stasiun">
+      <div class="alur-stasiun">
+
+        <!-- Pembuka halaman baca: judul dan kolom cari (IM nw-glosarium) -->
+        <section class="babak babak-pembuka babak-pembuka-baca">
+          <div class="babak-isi">
+            <div class="pembuka">
+              <h1 id="judul" class="judul-baca" tabindex="-1">Glosarium</h1>
+            </div>
+            <div class="cari-glosarium ringkas-hub">
+              <span class="label-kolom">Cari istilah</span>
+              <span class="cari-tiruan"><svg class="ikon" aria-hidden="true"><use href="../assets/ikon/sprite.svg#ikon-cari"></use></svg></span>
+              <p class="catatan-contoh">Mengetik di kolom langsung menyaring 19 istilah di bawah. Jumlah hasil tampil di bawah kolom dan diumumkan untuk pembaca layar.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Daftar istilah (dl) sebagai kisi kartu; urutan abjad dari halaman asli -->
+        <section class="babak babak-istilah babak-toska">
+          <div class="babak-isi" data-muncul>
+            <dl class="glosarium glosarium-kisi">
+              <div class="glosarium-butir" id="advokat">
+                <dt>advokat</dt>
+                <dd data-asal="modul">Orang yang berprofesi memberi jasa hukum, baik di dalam maupun di luar pengadilan, dan berstatus sebagai penegak hukum.</dd>
+              </div>
+              <div class="glosarium-butir" id="alih-fungsi-lahan">
+                <dt>alih fungsi lahan</dt>
+                <dd data-asal="modul">Perubahan peruntukan lahan dari fungsi semula, misalnya hutan lindung, menjadi fungsi lain seperti perkebunan.</dd>
+              </div>
+              <div class="glosarium-butir" id="hak">
+                <dt>hak</dt>
+                <dd data-asal="modul">Kekuasaan untuk menerima atau melakukan sesuatu yang semestinya diterima atau dilakukan oleh pihak tertentu, misalnya hak untuk hidup dan hak memperoleh pendidikan.</dd>
+              </div>
+              <div class="glosarium-butir" id="ham">
+                <dt>hak asasi manusia (HAM)</dt>
+                <dd data-asal="modul">Seperangkat hak yang melekat pada hakikat dan keberadaan manusia sebagai makhluk Tuhan Yang Maha Esa dan merupakan anugerah-Nya yang wajib dihormati, dijunjung tinggi, dan dilindungi oleh negara, hukum, pemerintah, dan setiap orang demi kehormatan serta perlindungan harkat dan martabat manusia.</dd>
+              </div>
+              <div class="glosarium-butir" id="hakim">
+                <dt>hakim</dt>
+                <dd data-asal="modul">Pejabat negara yang melakukan kekuasaan kehakiman dan berwenang memeriksa, mengadili, serta memutus perkara di pengadilan.</dd>
+              </div>
+              <div class="glosarium-butir" id="hutan-lindung">
+                <dt>hutan lindung</dt>
+                <dd data-asal="modul">Kawasan hutan yang mempunyai fungsi pokok sebagai perlindungan sistem penyangga kehidupan, seperti mengatur tata air, mencegah banjir, dan mengendalikan erosi (Pasal 1 angka 8 Undang-Undang Nomor 41 Tahun 1999).</dd>
+              </div>
+              <div class="glosarium-butir" id="kebebasan-berekspresi">
+                <dt>kebebasan berekspresi</dt>
+                <dd data-asal="modul">Kebebasan setiap orang untuk menyatakan pikiran, sikap, dan pendapat, termasuk melalui media sosial, yang wajib dijalankan dengan menghormati hak dan martabat orang lain.</dd>
+              </div>
+              <div class="glosarium-butir" id="kejaksaan">
+                <dt>kejaksaan</dt>
+                <dd data-asal="modul">Lembaga pemerintahan yang fungsinya berkaitan dengan kekuasaan kehakiman dan melaksanakan kekuasaan negara di bidang penuntutan serta kewenangan lain berdasarkan undang-undang.</dd>
+              </div>
+              <div class="glosarium-butir" id="kepolisian">
+                <dt>kepolisian</dt>
+                <dd data-asal="modul">Lembaga penegak hukum yang bertugas memelihara keamanan dan ketertiban masyarakat, menegakkan hukum, serta memberikan perlindungan, pengayoman, dan pelayanan kepada masyarakat.</dd>
+              </div>
+              <div class="glosarium-butir" id="kewajiban">
+                <dt>kewajiban</dt>
+                <dd data-asal="modul">Beban untuk memberikan sesuatu yang semestinya diberikan oleh pihak tertentu dan pada prinsipnya dapat dituntut oleh pihak yang berkepentingan, misalnya menaati hukum dan menghormati hak orang lain.</dd>
+              </div>
+              <div class="glosarium-butir" id="kewajiban-dasar-manusia">
+                <dt>kewajiban dasar manusia</dt>
+                <dd data-asal="modul">Seperangkat kewajiban yang apabila tidak dilaksanakan, tidak memungkinkan terlaksana dan tegaknya hak asasi manusia; sering disebut kewajiban asasi.</dd>
+              </div>
+              <div class="glosarium-butir" id="konstitusi">
+                <dt>konstitusi</dt>
+                <dd data-asal="modul">Asas-asas dasar serta hukum suatu bangsa atau negara yang menentukan kekuasaan dan tugas pemerintah serta menjamin hak-hak tertentu warganya.</dd>
+              </div>
+              <div class="glosarium-butir" id="lembaga-peradilan">
+                <dt>lembaga peradilan</dt>
+                <dd data-asal="modul">Badan yang melaksanakan kekuasaan kehakiman, yaitu Mahkamah Agung beserta badan peradilan di bawahnya dalam lingkungan peradilan umum, peradilan agama, peradilan militer, dan peradilan tata usaha negara, serta Mahkamah Konstitusi.</dd>
+              </div>
+              <div class="glosarium-butir" id="media-sosial">
+                <dt>media sosial</dt>
+                <dd data-asal="modul">Media untuk bersosialisasi secara daring yang memungkinkan setiap orang saling berkomunikasi.</dd>
+              </div>
+              <div class="glosarium-butir" id="norma">
+                <dt>norma</dt>
+                <dd data-asal="modul">Aturan atau ketentuan yang mengikat warga kelompok dalam masyarakat.</dd>
+              </div>
+              <div class="glosarium-butir" id="penegakan-hukum">
+                <dt>penegakan hukum</dt>
+                <dd data-asal="modul">Upaya agar norma hukum benar-benar berfungsi sebagai pedoman perilaku dalam kehidupan bermasyarakat, berbangsa, dan bernegara, yang dijalankan oleh lembaga dan aparat penegak hukum serta lembaga peradilan dan didukung oleh kepatuhan setiap warga negara terhadap hukum.</dd>
+              </div>
+              <div class="glosarium-butir" id="perundungan">
+                <dt>perundungan (<span lang="en">bullying</span>)</dt>
+                <dd data-asal="modul">Perilaku agresif yang dilakukan secara sengaja dan berulang dalam relasi kuasa yang tidak seimbang, misalnya menghina, mengancam, memukul, atau mengucilkan, sehingga merendahkan martabat korban (UNESCO, 2019); termasuk tindakan tidak terpuji dan pelanggaran hak asasi manusia.</dd>
+              </div>
+              <div class="glosarium-butir" id="tawuran">
+                <dt>tawuran</dt>
+                <dd data-asal="modul">Perkelahian massal antarkelompok, misalnya antarpelajar, yang mengganggu keamanan dan ketertiban.</dd>
+              </div>
+              <div class="glosarium-butir" id="warga-negara">
+                <dt>warga negara</dt>
+                <dd data-asal="modul">Orang yang secara hukum ditetapkan sebagai anggota resmi suatu negara berdasarkan peraturan perundang-undangan sehingga memiliki hak dan kewajiban terhadap negara tersebut.</dd>
+              </div>
+            </dl>
+
+            <p class="keterangan" data-asal="modul">Sebagian pengertian diadaptasi dari Glosarium dan uraian materi Buku Siswa Pendidikan Pancasila Kelas IX (Prahara dkk., 2023) serta peraturan perundang-undangan yang tercantum dalam daftar pustaka.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah">
+      <p>Neraca Warga · Versi <span data-versi>0.1.0</span></p>
+      <ul role="list">
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="tentang.html#lisensi">Lisensi</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="pengumuman" class="visually-hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

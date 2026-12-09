@@ -2,7 +2,7 @@
 
 ## 1. Cara kerja: gerbang per fitur
 
-Pekerjaan dipecah menjadi fitur **NW-01 s.d. NW-12**. Awalan *NW* (Neraca Warga) sengaja berbeda dari F-xx dan JS-xx milik Ruang Setara agar tidak tertukar. Perubahan gaya tampilan yang diminta YAN di luar daftar itu memakai awalan **GT** (gaya tampilan), misalnya GT-01 (§4). Setiap fitur melewati gerbang berikut:
+Pekerjaan dipecah menjadi fitur **NW-01 s.d. NW-12**. Awalan *NW* (Neraca Warga) sengaja berbeda dari F-xx dan JS-xx milik Ruang Setara agar tidak tertukar. Perubahan gaya tampilan yang diminta YAN di luar daftar itu memakai awalan **GT** (gaya tampilan), misalnya GT-01 dan GT-02 (§4). Setiap fitur melewati gerbang berikut:
 
 | Tahap | Yang dikerjakan agen | Agen berhenti? | Yang diserahkan |
 | --- | --- | --- | --- |
@@ -25,8 +25,11 @@ flowchart LR
   NW04 --> NW05["NW-05 Ruang Baca dan Glosarium"]
   NW03 --> NW05
   NW05 --> GT01["GT-01 Gaya Tampilan Halaman Depan dan Beranda"]
+  GT01 --> GT02["GT-02 Contoh Tampilan Halaman Materi"]
+  GT02 -.-> GT03["GT-03 Pola C untuk Halaman yang Sudah Jadi (usulan)"]
   NW04 --> NW06["NW-06 Mulai dan Amati"]
   NW02 --> NW06
+  GT02 --> NW06
   NW05 --> NW07["NW-07 Interaktif Ruang Baca"]
   NW06 --> NW07
   NW07 --> NW08["NW-08 Selidiki LKPD"]
@@ -161,6 +164,37 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 - **Cakupan:** dua tampilan di `index.html` (halaman depan dan Beranda di `#materi`, tetap berfungsi tanpa JavaScript lewat `:target`); `halaman/sambut.js`; ilustrasi `assets/gambar/kerumunan.svg` (delapan tokoh) dengan balon PS-1 s.d. PS-7 dan tombol jeda (IM-34); transisi masuk (IM-35); panel permainan Ruang Setara (IM-38); kepala bersama yang selalu tampil dengan garis tiga warna dan pil *Saya guru*; pembuka Beranda dengan ajakan gulir H-BER-06 (IM-36) menggantikan *Mulai Belajar* dan pilihan peran; judul *Jalur Belajar* kapital di tengah dan kartu yang muncul saat masuk layar (IM-37); tombol hijau Ruang Baca dan Glosarium; huruf judul League Spartan; tautan Beranda di 21 halaman lain ke `index.html#materi`.
 - **Kriteria terima:** `npm run periksa` lulus (AU-01 s.d. AU-12 yang ada); uji `tests/uji/sambut.spec.mjs` dan uji lama lulus; axe 0 pelanggaran *serious/critical* untuk halaman depan, panel terbuka, gambar diam, dan Beranda di tema terang dan gelap; tombol jeda terlihat di layar pertama 320–1440 px dan menghentikan semua gerak; gerak dikurangi menampilkan gambar diam; isi balon sama persis dengan `pasangan.json`; tanpa gulir mendatar di 320 px; target sentuh ≥ 44 px; pembuka Beranda yang dibuka langsung tidak bergeser (CLS ≤ 0,1, 04 §13); UJ-G5 dan UJ-R6 tetap lulus.
 - **MWG utama:** `motion`, `same-document-transitions`, `animate-element-entry-exit`, `animate-to-from-top-layer`, `efficient-background-processing`, `individual-transform-properties`, `scroll-entry-exit-effects`, `scroll-position-aware-elements`, `visually-stable-font-fallbacks`, `typography`, `card`, `color`, `accessibility`, `declarative-dialog-popover-control`.
+
+### GT-02 — Contoh tampilan halaman materi · Jalur A, B, C · M
+
+- **Tujuan:** YAN melihat dan memutuskan tampilan semua halaman materi dalam gaya GT-01 **sebelum** halaman aslinya dibangun atau diubah, agar tidak ada revisi besar seperti di GT-01 (permintaan YAN 9 Desember 2026). Hasilnya hanya contoh (purwarupa) di folder `contoh/`; halaman asli tidak berubah. Satu sesi mengerjakan folder ketiga jalur atas izin YAN. Rincian: `docs/spek/GT-02.md`.
+- **Cakupan:**
+  - Folder `contoh/`, yang tidak ditautkan dari situs, ber-`noindex`, dan berpita "CONTOH TAMPILAN — bukan halaman asli".
+  - Isi folder: daftar contoh; Mulai dengan tiga pola (`?pola=a|b|c`); Amati, Selidiki, LKPD 1, Uji, Renungkan, Berkarya, Ruang Baca, Bagian 3, Glosarium, Tentang (dengan Lisensi), Mode Guru (alur dan penilaian), halaman luring, dan 404 dengan pola C; serta `contoh.css`, `contoh.js`, dan `contoh-awal.js`.
+  - Widget yang belum dibangun berupa tiruan statis. Kartu Nara berupa tiruan tanpa mesin percakapan, jadi contoh tidak menyimpan apa pun. Teks antarmuka baru bertanda [DRAF].
+  - Keputusan akhir dipindah ke 03 (§2.3, §3, §4, §6.2, §11, §13).
+- **Keputusan YAN:**
+  - pola C (*Panggung*) untuk semua halaman materi;
+  - judul halaman memakai League Spartan, dan judul pita kapital di tengah;
+  - tiga jalan ke stasiun berikutnya tetap ada;
+  - semua keputusan per halaman dan teks [DRAF] Tahap 2 disetujui;
+  - tanda (M) disembunyikan di rambu jawaban, dan *Remedial dan pengayaan* diletakkan setelah kalkulator;
+  - halaman luring memakai lingkaran berikon luring;
+  - di HP, judul 32 px dan pengantar 16 px.
+- **Kriteria terima:**
+  - Halaman asli, `assets/data/`, `assets/js/`, dan 02 tidak berubah.
+  - `npm run periksa` dan uji Playwright tetap lulus. Pemeriksa itu tidak membaca `contoh/`.
+  - Contoh lulus `html-validate`, CSP 04 §4, dan axe tanpa pelanggaran.
+  - Tanpa gulir mendatar di lebar 320–1440 px, target sentuh ≥ 44 px, anggaran layar pertama halaman siswa terpenuhi, dan tidak ada data yang tersimpan.
+  - Hasilnya di `docs/spek/GT-02.md` R8, T5, dan S4.
+- **MWG utama:** `css-layout`, `responsive-design`, `form-factor-adaptation`, `size-aware-styling`, `content-first-noise-reduction`, `state-aware-sticky-headers`, `card`, `forms`, `responsive-table`, `progress`, `lazy-load-video-and-audio`, `typography`, `improve-text-layout-and-legibility`, `scroll-entry-exit-effects`, `motion`, `dark-mode`, `accessibility`, `fluid-scaling`, `respect-os-text-scale`.
+
+### GT-03 — Pola C untuk halaman yang sudah jadi · Jalur A · M · usulan
+
+- **Status:** usulan dari GT-02, **belum disetujui YAN**. Bila disetujui, GT-03 dimulai dari Gerbang 1.
+- **Tujuan:** Ruang Baca, Bagian 1–4, Glosarium, Tentang (dengan Lisensi), halaman luring, dan 404 tampil seperti contoh pola C GT-02, tanpa mengubah isi.
+- **Cakupan dan kriteria terima usulan:** `docs/spek/GT-02.md`, bagian Tahap 3 S3. Cakupannya termasuk dasar pola C di `utama.css` dan temuan GT-02 di `docs/laporan/catatan-masalah.md`.
+- **Urutan yang diusulkan:** sebelum NW-06, agar NW-06 s.d. NW-11 memakai dasar pola C yang sudah diuji.
 
 ## 5. Tonggak rilis
 
