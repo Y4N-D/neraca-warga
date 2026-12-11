@@ -192,7 +192,7 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 
 ### GT-03 — Pola C untuk halaman yang sudah jadi · Jalur A · M
 
-- **Status:** disetujui YAN sebagai fitur (11 Desember 2026), dikerjakan sebelum NW-06. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Gerbang 1 (Rencana) menunggu persetujuan. Rincian: `docs/spek/GT-03.md`.
+- **Status:** disetujui YAN sebagai fitur (11 Desember 2026), dikerjakan sebelum NW-06. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Gerbang 1 (Rencana) disetujui YAN 11 Desember 2026 beserta jawaban P1–P3. Gerbang 2 (Spesifikasi) menunggu persetujuan. Rincian: `docs/spek/GT-03.md`.
 - **Tujuan:** Ruang Baca, Bagian 1–4, Glosarium, Tentang (dengan Lisensi), halaman luring, dan 404 tampil seperti contoh pola C GT-02, tanpa mengubah isi.
 - **Cakupan dan kriteria terima:** usulan `docs/spek/GT-02.md` S3 (butir 1–8 dan daftar "Tidak termasuk"), disetujui YAN sebagai lingkup. Cakupannya termasuk dasar pola C di `utama.css` dan temuan GT-02 di `docs/laporan/catatan-masalah.md`. Acuan tampilan adalah folder `contoh/`, yang disimpan sampai NW-11 selesai.
 - **Urutan:** sebelum NW-06 (keputusan YAN), agar NW-06 s.d. NW-11 memakai dasar pola C yang sudah diuji.
