@@ -26,7 +26,8 @@ flowchart LR
   NW03 --> NW05
   NW05 --> GT01["GT-01 Gaya Tampilan Halaman Depan dan Beranda"]
   GT01 --> GT02["GT-02 Contoh Tampilan Halaman Materi"]
-  GT02 -.-> GT03["GT-03 Pola C untuk Halaman yang Sudah Jadi (usulan)"]
+  GT02 --> GT03["GT-03 Pola C untuk Halaman yang Sudah Jadi"]
+  GT03 --> NW06
   NW04 --> NW06["NW-06 Mulai dan Amati"]
   NW02 --> NW06
   GT02 --> NW06
@@ -189,12 +190,12 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
   - Hasilnya di `docs/spek/GT-02.md` R8, T5, dan S4.
 - **MWG utama:** `css-layout`, `responsive-design`, `form-factor-adaptation`, `size-aware-styling`, `content-first-noise-reduction`, `state-aware-sticky-headers`, `card`, `forms`, `responsive-table`, `progress`, `lazy-load-video-and-audio`, `typography`, `improve-text-layout-and-legibility`, `scroll-entry-exit-effects`, `motion`, `dark-mode`, `accessibility`, `fluid-scaling`, `respect-os-text-scale`.
 
-### GT-03 — Pola C untuk halaman yang sudah jadi · Jalur A · M · usulan
+### GT-03 — Pola C untuk halaman yang sudah jadi · Jalur A · M
 
-- **Status:** usulan dari GT-02, **belum disetujui YAN**. Bila disetujui, GT-03 dimulai dari Gerbang 1.
+- **Status:** disetujui YAN sebagai fitur (11 Desember 2026), dikerjakan sebelum NW-06. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Gerbang 1 (Rencana) menunggu persetujuan. Rincian: `docs/spek/GT-03.md`.
 - **Tujuan:** Ruang Baca, Bagian 1–4, Glosarium, Tentang (dengan Lisensi), halaman luring, dan 404 tampil seperti contoh pola C GT-02, tanpa mengubah isi.
-- **Cakupan dan kriteria terima usulan:** `docs/spek/GT-02.md`, bagian Tahap 3 S3. Cakupannya termasuk dasar pola C di `utama.css` dan temuan GT-02 di `docs/laporan/catatan-masalah.md`.
-- **Urutan yang diusulkan:** sebelum NW-06, agar NW-06 s.d. NW-11 memakai dasar pola C yang sudah diuji.
+- **Cakupan dan kriteria terima:** usulan `docs/spek/GT-02.md` S3 (butir 1–8 dan daftar "Tidak termasuk"), disetujui YAN sebagai lingkup. Cakupannya termasuk dasar pola C di `utama.css` dan temuan GT-02 di `docs/laporan/catatan-masalah.md`. Acuan tampilan adalah folder `contoh/`, yang disimpan sampai NW-11 selesai.
+- **Urutan:** sebelum NW-06 (keputusan YAN), agar NW-06 s.d. NW-11 memakai dasar pola C yang sudah diuji.
 
 ## 5. Tonggak rilis
 
