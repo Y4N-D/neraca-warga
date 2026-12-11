@@ -175,6 +175,8 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
   - Semua token teks (§2.2) ≥ 4,5:1 dan `--warna-garis` ≥ 3:1 terhadap keempat latar itu, di tema terang dan gelap (dihitung di GT-02).
   - Jarak dalam pita `clamp(2rem, 1rem + 4cqi, 4rem)` atas dan bawah, dengan garis `--warna-garis-halus` di tepi atas pita.
   - Panggung kegiatan berlatar `--warna-permukaan`, bergaris `--warna-garis-halus`, dengan bayangan `--bayangan-2`.
+  - **Dasar di `utama.css`** (GT-03, lapisan `pola-c` sesudah `halaman`): `<main class="halaman-babak">` (wadah *container query*), pita `section.babak` dengan isi `div.babak-isi`; pembuka `babak-pembuka` (halaman baca: `babak-pembuka-baca`; halaman luring dan 404: `babak-pembuka-khusus`); latar `babak-permukaan`, `babak-toska`, `babak-biru`; judul `judul-baca`, `judul-stasiun`, `judul-babak`; bacaan `potongan-baca`. Isi pita bertanda `data-muncul` memudar masuk saat digulir (`inti/muncul.js`, cara GT-01); isi yang berisi tautan atau tombol hanya memudar, tanpa naik. NW-06 s.d. NW-11 memakai kelas yang sama.
+  - **Pita yang belum terbuka** (kartu Nara belum dicapai dan potongan `hidden="until-found"`) menciut tanpa jarak dan garis, tetapi tidak pernah `display: none`, agar *Cari di halaman* tetap menemukan potongannya. Selama kartu Nara pertama belum tergambar, pita di bawah pembuka belum terlihat (paling lama 3 detik), agar kartu yang datang belakangan tidak menggeser isi (CLS; `docs/spek/GT-03.md` S5).
 - Komponen menyesuaikan diri lewat **container queries**, bukan *media query* lebar layar. *Media query* hanya untuk jenis input (`pointer: coarse`) dan preferensi pengguna (MWG: `form-factor-adaptation`).
 - Kisi kartu: `grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr))`.
 - Target sentuh: minimal 24×24 px, dan **44×44 px** pada `pointer: coarse` (MWG: `form-factor-adaptation`).
@@ -409,7 +411,9 @@ Pita (GT-02; contoh `contoh/baca-ham.html`, mewakili Bagian 1–4):
 2. **Satu pita per potongan teks**, dengan latar bergantian. Kartu Nara N-RB3-02 s.d. N-RB3-06 berada di pita potongannya.
 3. ***Peta Pasal***: Tebak Pasal (N-RB3-05) dan Peta Pasal, keduanya widget NW-07. Peta Pasal asli memuat 17 entri (05 §4 NW-07). Tiruan di contoh hanya memuat 10 pasal Bab XA dari tabel cadangan, jadi kisi aslinya lebih tinggi.
 4. **Penutup:** N-RB3-07, kalimat penutup Nara, dan *Tandai sudah dibaca*.
-5. ***Bagian Ruang Baca***: kartu bagian sebelumnya dan berikutnya. Judul pitanya terlihat (di halaman NW-05 hanya `aria-label`).
+5. ***Bagian Ruang Baca***: empat kartu bagian, kartu halaman ini `aria-current="page"` (garis tepi lebih tebal). Judul pitanya terlihat (H-RB-07; di halaman NW-05 hanya `aria-label`).
+
+Sejak GT-03 keempat halaman bagian memakai susunan ini. Potongan setelah kartu pertama menjadi pita pertama; setiap kartu Nara berikutnya membuka pita bersama potongan yang dibukanya; latar bergantian sampai pita *Bagian Ruang Baca*. Judul *Peta Pasal* serta *a.* dan *b.* Bagian 4 tampil sebagai judul pita di dalam potongannya; *Fakta Terkini* tetap judul kotak (`docs/spek/GT-03.md` S4.2, keputusan P3).
 
 Hub `ruang-baca.html` (NW-05): judul → pengantar hub (H-RB-01) → kartu N-RBH-01 (di layar pertama; tampil setiap kunjungan) → daftar empat bagian dengan estimasi, status *Sudah dibaca*, dan "{n} dari 4 bagian sudah dibaca" → Pengantar bahan bacaan (02 §4.0) → Sumber belajar (02 §4.5) → Kotak pengayaan (02 §4.6). Daftar bagian, Sumber belajar, dan Kotak pengayaan bertanda `data-ritme="rujukan"` (bukan teks naratif, AU-12).
 
@@ -420,7 +424,7 @@ Pita hub (GT-02; contoh `contoh/ruang-baca.html`):
 3. **Pengantar bahan bacaan.**
 4. **Sumber belajar** dan kotak pengayaan.
 
-Penataan ulang halaman Ruang Baca yang sudah jadi diusulkan di GT-03 (`docs/spek/GT-02.md` S3).
+Hub dan keempat bagian memakai pola C sejak GT-03 (`docs/spek/GT-03.md` S4.1, S4.2). Status *Sudah dibaca* tampil di kaki kartu bagian; tinggi kakinya dicadangkan agar kartu tidak berubah tinggi.
 
 Sampai NW-07, jangkar kartu yang menunggu widget (N-RB1-06, N-RB2-05, N-RB2-06, N-RB3-05, N-RB4-04, N-RB4-05) diberi `data-nanti="NW-07"`: kartunya tidak tampil, potongannya tetap terbuka, dan Peta Pasal tampil sebagai tabel statis (`docs/spek/NW-05.md` S2, S3.1).
 
@@ -521,7 +525,7 @@ Halaman NW-05. Pita (GT-02; contoh `contoh/glosarium.html`):
 2. **Daftar istilah:** 19 istilah sebagai kartu. Di panggung lebar tersusun dua kolom seperti kamus: urutan abjad turun per kolom, dan kartu tidak terpotong antarkolom. Di HP satu kolom.
 3. **Keterangan sumber**, rata kiri sejajar daftar.
 
-Penataan ulang diusulkan di GT-03.
+Memakai pola C sejak GT-03. Kolom cari dipasang `nw-glosarium` di tempat yang disiapkan di pembuka (atribut `tempat-cari`), dan tempat itu dicadangkan setinggi kolom agar daftar tidak bergeser (`docs/spek/GT-03.md` S4.3).
 
 ### 11.12 Tentang dan Lisensi (`tentang.html`)
 
@@ -543,7 +547,7 @@ Halaman NW-01 dan NW-05. Lisensi adalah bagian halaman ini (`tentang.html#lisens
    - *Butuh bantuan?*;
    - Daftar pustaka.
 
-Daftar pustaka memakai indentasi gantung tanpa tanda butir, dan versi menjadi catatan kecil di akhirnya. Judul tabel yang sama dengan judul pitanya disembunyikan secara visual, tetapi tetap dibaca pembaca layar. Tabel kunci-nilai berada di pembungkus bergulir (§3). Penataan ulang diusulkan di GT-03.
+Daftar pustaka memakai indentasi gantung tanpa tanda butir, dan versi menjadi catatan kecil di akhirnya. Judul tabel yang sama dengan judul pitanya disembunyikan secara visual, tetapi tetap dibaca pembaca layar. Tabel kunci-nilai berada di pembungkus bergulir (§3). Memakai pola C sejak GT-03.
 
 ### 11.13 Halaman luring dan 404 (`offline.html`, `404.html`)
 
@@ -554,7 +558,7 @@ Pita (GT-02; contoh `contoh/offline.html` dan `contoh/404.html`). Satu pita **pe
 3. Tombol *Ke Beranda*.
 4. Gambar: di kanan pada layar lebar, di bawah tombol di HP. Halaman 404 memakai `404.svg` (neraca miring, §12). Halaman luring memakai lingkaran berikon luring (keputusan YAN, GT-02).
 
-Tanpa kartu Nara, karena 02 §15 tidak punya ucapan untuk halaman ini. Tanpa bilah bawah. Penataan ulang diusulkan di GT-03; halaman luring final di NW-12.
+Tanpa kartu Nara, karena 02 §15 tidak punya ucapan untuk halaman ini. Tanpa bilah bawah. Memakai pola C sejak GT-03; perilaku luring final di NW-12.
 
 ## 12. Keadaan khusus
 

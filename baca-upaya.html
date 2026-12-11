@@ -15,6 +15,7 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
@@ -98,33 +99,58 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah bacaan">
+  <main class="halaman-babak">
     <div class="bilah-baca" aria-hidden="true"></div>
-    <div class="tata-baca">
-      <article class="artikel-baca" aria-labelledby="judul">
+    <section class="babak babak-pembuka babak-pembuka-baca">
+      <div class="babak-isi">
         <div class="pembuka">
-          <h1 id="judul" tabindex="-1">Bagian 2 — Upaya Menghormati Hak dan Kewajiban Warga Negara</h1>
+          <h1 id="judul" class="judul-baca" tabindex="-1">Bagian 2 — Upaya Menghormati Hak dan Kewajiban Warga Negara</h1>
         </div>
         <div class="alat-baca" data-alat-percakapan></div>
-        <nw-tanya kartu="N-RB2-01"></nw-tanya>
-        <div data-potongan="rb2-p1a">
+        <nw-tanya class="kartu-nara-pertama" kartu="N-RB2-01"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <div class="potongan-baca" data-potongan="rb2-p1a">
           <p class="paragraf-sambung" data-asal="modul"><span data-istilah="hak">Hak</span> dan <span data-istilah="kewajiban">kewajiban</span> saling berkaitan sehingga pelaksanaannya harus seimbang. Menurut Notonegoro (dalam Prahara dkk., 2023, hlm. 35 dan 37), hak adalah kekuasaan untuk menerima atau melakukan sesuatu yang semestinya diterima atau dilakukan oleh pihak tertentu, sedangkan kewajiban adalah beban untuk memberikan sesuatu yang semestinya diberikan oleh pihak tertentu.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB2-02"></nw-tanya>
-        <div data-potongan="rb2-p1b">
+        <div class="potongan-baca" data-potongan="rb2-p1b">
           <p class="paragraf-sambung" data-asal="modul">Hak seseorang selalu disertai kewajiban orang lain untuk menghormatinya.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB2-03"></nw-tanya>
-        <div data-potongan="rb2-p1c">
+        <div class="potongan-baca" data-potongan="rb2-p1c">
           <p class="paragraf-sambung" data-asal="modul">Pelaksanaan hak juga tidak bersifat mutlak karena setiap orang wajib menghormati hak asasi orang lain dan tunduk pada pembatasan yang ditetapkan dengan undang-undang (Pasal 28J UUD NRI Tahun 1945). Hak tertentu, seperti hak untuk hidup, bahkan sudah dimiliki sejak manusia berada dalam kandungan (Pasal 53 ayat (1) Undang-Undang Nomor 39 Tahun 1999).</p>
           <p data-asal="modul">Pelaksanaan hak dan kewajiban yang tidak seimbang berpotensi menimbulkan permasalahan dalam kehidupan bermasyarakat, berbangsa, dan bernegara. <span data-istilah="warga-negara">Warga negara</span> yang baik semestinya menghormati hak orang lain dengan cara melaksanakan kewajibannya di berbagai aspek kehidupan.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB2-04"></nw-tanya>
-        <div data-potongan="rb2-p3">
+        <div class="potongan-baca" data-potongan="rb2-p3">
           <p data-asal="modul">Sebagai seorang anak, kamu berhak memperoleh kasih sayang dan perlindungan dari orang tua sekaligus berkewajiban menghormati dan membantu orang tua. Sebagai seorang pelajar, kamu berhak memperoleh pendidikan dan pengajaran sekaligus berkewajiban belajar dengan sungguh-sungguh serta menghormati guru.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB2-05" data-nanti="NW-07"></nw-tanya>
-        <div data-potongan="rb2-contoh">
+        <div class="potongan-baca" data-potongan="rb2-contoh">
           <p data-asal="modul">Contoh keseimbangan hak dan kewajiban dalam kehidupan sehari-hari sebagai berikut.</p>
           <ol class="daftar-huruf" type="a">
             <li id="contoh-a" data-asal="modul">Hak untuk hidup sehat diimbangi dengan kewajiban menjaga lingkungan, misalnya membuang sampah pada tempatnya.</li>
@@ -138,24 +164,40 @@
             <!-- NW-07: permainan Pasangan Seimbang (IM-11). -->
           </nw-pasangan>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB2-06" data-nanti="NW-07"></nw-tanya>
-        <div data-potongan="rb2-p5">
+        <div class="potongan-baca" data-potongan="rb2-p5">
           <p data-asal="modul">Upaya menghormati hak dan kewajiban tersebut merupakan wujud partisipasi dan dukungan terhadap terciptanya stabilitas keamanan guna mencapai pembangunan bangsa yang dicita-citakan. Pembangunan berbagai fasilitas umum, seperti jalan Trans Papua Barat, merupakan wujud pemenuhan hak warga negara oleh pemerintah. Setiap warga negara berhak menggunakan fasilitas umum tersebut dan berkewajiban merawatnya. Membayar pajak juga merupakan salah satu kewajiban warga negara sebagai bentuk partisipasi dalam membangun bangsa dan negara.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-selesai babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <div data-penutup-percakapan></div>
         <div class="tandai-dibaca">
           <button type="button" class="tombol tombol-utama" data-tandai-dibaca="upaya">Tandai sudah dibaca</button>
         </div>
-      </article>
-    <nav class="nav-bagian" aria-label="Bagian Ruang Baca">
-      <ol role="list">
-        <li><a href="baca-permasalahan.html">1. Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</a></li>
-        <li><a href="baca-upaya.html" aria-current="page">2. Upaya Menghormati Hak dan Kewajiban Warga Negara</a></li>
-        <li><a href="baca-ham.html">3. Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</a></li>
-        <li><a href="baca-penegakan-hukum.html">4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</a></li>
-      </ol>
-    </nav>
-    </div>
+      </div>
+    </section>
+
+    <section class="babak babak-nav-bagian babak-toska">
+      <div class="babak-isi" data-muncul>
+        <nav class="nav-bagian nav-bagian-pita" aria-labelledby="judul-nav-bagian">
+          <h2 class="judul-babak" id="judul-nav-bagian">Bagian Ruang Baca</h2>
+          <ol class="kisi-kartu kisi-bagian" role="list">
+            <li><a class="kartu kartu-bagian" href="baca-permasalahan.html"><span class="kartu-nomor">Bagian 1</span> <span class="kartu-judul">Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-upaya.html" aria-current="page"><span class="kartu-nomor">Bagian 2</span> <span class="kartu-judul">Upaya Menghormati Hak dan Kewajiban Warga Negara</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-ham.html"><span class="kartu-nomor">Bagian 3</span> <span class="kartu-judul">Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-penegakan-hukum.html"><span class="kartu-nomor">Bagian 4</span> <span class="kartu-judul">Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

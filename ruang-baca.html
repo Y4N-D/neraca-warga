@@ -15,6 +15,7 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
@@ -99,42 +100,60 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <h1 id="judul" tabindex="-1">Ruang Baca: Tantangan Pemenuhan Hak dan Kewajiban Warga Negara</h1>
-    </div>
-    <p class="pengantar">Ruang Baca berisi bahan bacaan modul. Buka kapan saja, terutama saat kelompokmu menyelidiki kasus.</p>
-    <nw-tanya kartu="N-RBH-01" data-setiap-kunjungan></nw-tanya>
-    <nav class="hub-bagian" aria-label="Bagian Ruang Baca" data-ritme="rujukan">
-      <ol class="daftar-bagian" role="list">
-        <li><a href="baca-permasalahan.html">1. Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</a> <span class="estimasi">4 menit</span></li>
-        <li><a href="baca-upaya.html">2. Upaya Menghormati Hak dan Kewajiban Warga Negara</a> <span class="estimasi">4 menit</span></li>
-        <li><a href="baca-ham.html">3. Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</a> <span class="estimasi">6 menit</span></li>
-        <li><a href="baca-penegakan-hukum.html">4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</a> <span class="estimasi">5 menit</span></li>
-      </ol>
-      <p class="ringkasan-baca" data-ringkasan-baca hidden></p>
-    </nav>
-    <section class="bagian-hub" id="pengantar" aria-labelledby="judul-pengantar-bacaan">
-      <h2 id="judul-pengantar-bacaan">Pengantar bahan bacaan</h2>
-      <p data-asal="modul">Pada subbab ini, kalian akan mempelajari berbagai tantangan dalam pemenuhan <span data-istilah="hak">hak</span> dan <span data-istilah="kewajiban">kewajiban</span> <span data-istilah="warga-negara">warga negara</span>. UUD NRI Tahun 1945 sebagai <span data-istilah="konstitusi">konstitusi</span> Indonesia telah mengatur hak dan kewajiban warga negara. Negara akan sejahtera apabila setiap warga negara memahami hak dan kewajibannya serta menerapkannya dalam kehidupan berbangsa dan bernegara. Kondisi negara juga akan terasa aman apabila warga negaranya melaksanakan hak dan kewajiban sesuai dengan ketentuan.</p>
-      <p data-asal="modul">Pelaksanaan hak selalu berkaitan dengan kewajiban. Keduanya harus selaras dan seimbang karena seseorang tidak dapat hanya menuntut haknya sambil mengabaikan kewajibannya. Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan. Kondisi tersebut menjadi tantangan bagi seluruh warga negara untuk senantiasa melaksanakan hak dan kewajiban secara seimbang.</p>
+  <main class="halaman-babak">
+    <section class="babak babak-pembuka babak-pembuka-baca">
+      <div class="babak-isi">
+        <div class="pembuka">
+          <h1 id="judul" class="judul-baca" tabindex="-1">Ruang Baca: Tantangan Pemenuhan Hak dan Kewajiban Warga Negara</h1>
+          <p class="pengantar">Ruang Baca berisi bahan bacaan modul. Buka kapan saja, terutama saat kelompokmu menyelidiki kasus.</p>
+        </div>
+        <nw-tanya class="kartu-nara-pertama" kartu="N-RBH-01" data-setiap-kunjungan></nw-tanya>
+      </div>
     </section>
-    <section class="bagian-hub" aria-labelledby="judul-sumber-belajar" data-ritme="rujukan">
-      <h2 id="judul-sumber-belajar">Sumber belajar</h2>
-      <ul class="sumber-belajar">
-        <li data-asal="modul">Buku Siswa Pendidikan Pancasila untuk SMP/MTs Kelas IX karya Prahara dkk. (2023), Bab 2 subbab C hlm. 45-48 dan subbab D hlm. 49-62.</li>
-        <li data-asal="modul">Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, khususnya Pasal 27, Pasal 28A sampai dengan Pasal 28J, Pasal 30, dan Pasal 31.</li>
-        <li data-asal="modul">Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia.</li>
-        <li data-asal="modul">Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara: <a href="https://www.youtube.com/watch?v=uG8lYTLmUBk" data-alamat>https://www.youtube.com/watch?v=uG8lYTLmUBk</a></li>
-        <li data-asal="modul">Video pengayaan Buku Siswa: <a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/KembaliKeSekolah</a></li>
-        <li data-asal="modul">Berita detikEdu tentang kasus kekerasan di satuan pendidikan tahun 2020-2025 (lihat Daftar Pustaka).</li>
-        <li data-asal="modul">Lingkungan sekitar, yaitu keluarga, sekolah, dan masyarakat, sebagai sumber pengamatan kasus pemenuhan hak dan kewajiban.</li>
-      </ul>
+    <section class="babak babak-daftar-bagian babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <nav class="hub-bagian nav-bagian-pita" aria-labelledby="judul-hub-bagian" data-ritme="rujukan">
+          <h2 class="judul-babak" id="judul-hub-bagian">Bagian Ruang Baca</h2>
+          <ol class="kisi-kartu kisi-bagian" role="list">
+            <li><a class="kartu kartu-bagian" href="baca-permasalahan.html"><span class="kartu-nomor">Bagian 1</span> <span class="kartu-judul">Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</span> <span class="kartu-kaki"><span class="estimasi">4 menit</span></span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-upaya.html"><span class="kartu-nomor">Bagian 2</span> <span class="kartu-judul">Upaya Menghormati Hak dan Kewajiban Warga Negara</span> <span class="kartu-kaki"><span class="estimasi">4 menit</span></span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-ham.html"><span class="kartu-nomor">Bagian 3</span> <span class="kartu-judul">Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</span> <span class="kartu-kaki"><span class="estimasi">6 menit</span></span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-penegakan-hukum.html"><span class="kartu-nomor">Bagian 4</span> <span class="kartu-judul">Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</span> <span class="kartu-kaki"><span class="estimasi">5 menit</span></span></a></li>
+          </ol>
+          <p class="ringkasan-baca" data-ringkasan-baca hidden></p>
+        </nav>
+      </div>
     </section>
-    <div class="kotak-info kotak-pengayaan" data-ritme="rujukan">
-      <p>Sudah paham? Tantang dirimu: baca Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia, telusuri berita tentang upaya penegakan hukum di Indonesia, lalu tulis analisis singkat tentang hak dan kewajiban yang terkait. Kamu juga dapat menyimak video pengayaan Buku Siswa hlm. 67." Tautan: https://buku.kemdikbud.go.id/s/KembaliKeSekolah</p>
-      <p><a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/KembaliKeSekolah</a></p>
-    </div>
+    <section class="babak babak-pengantar babak-toska" id="pengantar">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Pengantar bahan bacaan</h2>
+        <div class="potongan-baca">
+          <p data-asal="modul">Pada subbab ini, kalian akan mempelajari berbagai tantangan dalam pemenuhan <span data-istilah="hak">hak</span> dan <span data-istilah="kewajiban">kewajiban</span> <span data-istilah="warga-negara">warga negara</span>. UUD NRI Tahun 1945 sebagai <span data-istilah="konstitusi">konstitusi</span> Indonesia telah mengatur hak dan kewajiban warga negara. Negara akan sejahtera apabila setiap warga negara memahami hak dan kewajibannya serta menerapkannya dalam kehidupan berbangsa dan bernegara. Kondisi negara juga akan terasa aman apabila warga negaranya melaksanakan hak dan kewajiban sesuai dengan ketentuan.</p>
+          <p data-asal="modul">Pelaksanaan hak selalu berkaitan dengan kewajiban. Keduanya harus selaras dan seimbang karena seseorang tidak dapat hanya menuntut haknya sambil mengabaikan kewajibannya. Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan. Kondisi tersebut menjadi tantangan bagi seluruh warga negara untuk senantiasa melaksanakan hak dan kewajiban secara seimbang.</p>
+        </div>
+      </div>
+    </section>
+    <section class="babak babak-sumber babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Sumber belajar</h2>
+        <div class="potongan-baca" data-ritme="rujukan">
+          <ul class="sumber-belajar">
+            <li data-asal="modul">Buku Siswa Pendidikan Pancasila untuk SMP/MTs Kelas IX karya Prahara dkk. (2023), Bab 2 subbab C hlm. 45-48 dan subbab D hlm. 49-62.</li>
+            <li data-asal="modul">Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, khususnya Pasal 27, Pasal 28A sampai dengan Pasal 28J, Pasal 30, dan Pasal 31.</li>
+            <li data-asal="modul">Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia.</li>
+            <li data-asal="modul">Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara: <a href="https://www.youtube.com/watch?v=uG8lYTLmUBk" data-alamat>https://www.youtube.com/watch?v=uG8lYTLmUBk</a></li>
+            <li data-asal="modul">Video pengayaan Buku Siswa: <a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/KembaliKeSekolah</a></li>
+            <li data-asal="modul">Berita detikEdu tentang kasus kekerasan di satuan pendidikan tahun 2020-2025 (lihat Daftar Pustaka).</li>
+            <li data-asal="modul">Lingkungan sekitar, yaitu keluarga, sekolah, dan masyarakat, sebagai sumber pengamatan kasus pemenuhan hak dan kewajiban.</li>
+          </ul>
+        </div>
+
+        <div class="kotak-info kotak-pengayaan" data-ritme="rujukan">
+          <p>Sudah paham? Tantang dirimu: baca Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia, telusuri berita tentang upaya penegakan hukum di Indonesia, lalu tulis analisis singkat tentang hak dan kewajiban yang terkait. Kamu juga dapat menyimak video pengayaan Buku Siswa hlm. 67.</p>
+          <p><a href="https://buku.kemdikbud.go.id/s/KembaliKeSekolah" data-alamat>https://buku.kemdikbud.go.id/s/KembaliKeSekolah</a></p>
+        </div>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

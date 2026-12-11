@@ -20,12 +20,14 @@ Laporan ini disusun dari isi berkas JSON dan dijaga pemeriksa otomatis: setiap b
 
 **Tambahan 9 Desember 2026 (GT-01, keputusan Gerbang 2).** YAN menyetujui Gerbang 2 dengan semua usulan bawaan (*"Gerbang 2 GT-01 disetujui. Lanjutkan."*). Akibatnya H-BER-06 **Setuju** (G2-3); tanggapan bersama N-BER-01 diubah menurut G2-2 di `beranda.json` dan 02 §15.2; kalimat lisensi huruf H-TTG-02 **Setuju** (G2-1) dan ditambahkan di bagian Tentang.
 
+**Tambahan 11 Desember 2026 (GT-03).** Empat teks antarmuka Ruang Baca yang sudah tampil sejak NW-05 (H-RB-04 s.d. H-RB-07) ditambahkan ke 02 §12 dan ke bagian C laporan ini dengan status **Setuju**, atas keputusan YAN di Gerbang 1 GT-03 (P2: *"ya usulan mu dapat saya terima"*). Kata-katanya tidak berubah. H-RB-07 *Bagian Ruang Baca* kini juga judul pita yang terlihat; teks itu adalah satu-satunya teks [DRAF] dari contoh pola C yang dipakai GT-03, dan sudah disetujui di GT-02 Tahap 2 (T3). Catatan masalah no. 8 ditutup.
+
 | Bagian | Jumlah baris | Setuju | Ubah | Hapus | Belum diputuskan |
 | --- | --- | --- | --- | --- | --- |
 | A. Diisi YAN | 5 | 4 (YAN-01, YAN-03 s.d. YAN-05) | — | — | YAN-02 ditunda |
 | B. Rambu jawaban LKPD dan verifikasi pasal | 19 | 19 | 0 | 0 | 0 |
 | C. Teks [DRAF] di luar naskah (berkas JSON) | 50 | 50 | 0 | 0 | 0 |
-| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 29 | 28 | 0 | 1 (H-BER-01, GT-01) | 0 |
+| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 33 | 32 | 0 | 1 (H-BER-01, GT-01) | 0 |
 | D. Naskah Nara (76 kartu + penutup Ruang Baca) | 77 | 59 | 18 | 0 | 0 |
 | E. Teks tanpa tanda asal (untuk diketahui) | 7 | 7 | 0 | 0 | 0 |
 | F. Temuan kesetiaan modul dan pengecualian AU-04 (untuk diketahui) | 10 | 10 | 0 | 0 | 0 |
@@ -135,6 +137,10 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 | `H-RB-01` | ruang-baca.html (Jalur A) · 02 §4 | **Pengantar hub:** "Ruang Baca berisi bahan bacaan modul. Buka kapan saja, terutama saat kelompokmu menyelidiki kasus." | Setuju |  |
 | `H-RB-02` | baca-permasalahan.html (Jalur A) · 02 §4.1 | Judul Kartu Masalah: KM-a *Berekspresi tanpa menghormati* · KM-b *Kekerasan: perundungan dan tawuran* · KM-c *Melanggar aturan lalu lintas* · KM-d *Hutan lindung beralih fungsi* | Setuju | Judul yang sama menjadi label pilihan kartu N-RB1-06. |
 | `H-RB-03` | baca-ham.html (Jalur A) · 02 §4.3 | Judul kolom Perbandingan: *HAM dalam demokrasi liberal* · *HAM dalam demokrasi Pancasila* | Setuju |  |
+| `H-RB-04` | baca-*.html, ruang-baca.html (Jalur A, teks.js dan HTML) · 02 §12 | Tombol: "Tandai sudah dibaca" · status: "Sudah dibaca" | Setuju | Dari NW-05 S8. Disetujui YAN di GT-03 (P2, 11 Des 2026); teks persis seperti di situs. |
+| `H-RB-05` | glosarium.html (Jalur A, teks.js) · 02 §12 | Label: "Cari istilah" · "{n} istilah ditemukan." · "Tidak ada istilah yang cocok." | Setuju | Dari NW-05 S8. Disetujui YAN di GT-03 (P2, 11 Des 2026). |
+| `H-RB-06` | Definisi istilah (Jalur A, teks.js) · 02 §12 | "Lihat di Glosarium" · tombol "Tutup" (sama dengan H-UMUM-06) | Setuju | Dari NW-05 S8. Disetujui YAN di GT-03 (P2, 11 Des 2026). |
+| `H-RB-07` | ruang-baca.html, baca-*.html (Jalur A, HTML) · 02 §12 | "Bagian Ruang Baca" (judul pita navigasi bagian dan nama wilayahnya) | Setuju | Dari NW-05 S8 sebagai nama wilayah. Sebagai judul pita terlihat: teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di GT-03 (P2, 11 Des 2026). |
 
 ### Selidiki dan LKPD
 

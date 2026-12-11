@@ -6,10 +6,11 @@ Pemakaian (dari akar repositori):
 
 Teks yang diperiksa: semua *.html di akar, docs/02-SPESIFIKASI-KONTEN.md
 (tanpa blok kode), serta assets/data/*.json dan assets/data/percakapan/*.json
-bila sudah ada. Huruf judul League Spartan hanya dipakai untuk judul
-index.html (h1#judul), jadi huruf itu diperiksa terhadap teks judul tersebut
-(docs/spek/GT-01.md S7). Berat kedua berkas huruf dijumlah terhadap anggaran
-04 §13. Prasyarat: pip install fonttools brotli
+bila sudah ada. Huruf judul League Spartan dipakai untuk judul index.html
+(h1#judul, docs/spek/GT-01.md S7) serta judul halaman pola C dan nomor layanan
+di pita Butuh bantuan? (<main class="halaman-babak">, docs/spek/GT-03.md S8),
+jadi huruf itu diperiksa terhadap teks tersebut. Berat kedua berkas huruf
+dijumlah terhadap anggaran 04 §13. Prasyarat: pip install fonttools brotli
 """
 import glob
 import re
@@ -24,6 +25,36 @@ AKAR = Path(__file__).resolve().parents[3]
 HURUF = AKAR / "assets/font/plus-jakarta-sans-var-latin.woff2"
 HURUF_JUDUL = AKAR / "assets/font/league-spartan-judul-latin.woff2"
 BATAS_KB = 90
+
+
+class TeksBantuan(HTMLParser):
+    """Mengumpulkan teks <strong> di dalam .kotak-bantuan (nomor layanan, GT-03)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.kotak = 0
+        self.kuat = 0
+        self.teks = []
+
+    def handle_starttag(self, tag, attrs):
+        kelas = (dict(attrs).get("class") or "").split()
+        if self.kotak:
+            if tag not in TeksJudul.KOSONG:
+                self.kotak += 1
+            if tag == "strong":
+                self.kuat += 1
+        elif "kotak-bantuan" in kelas:
+            self.kotak = 1
+
+    def handle_endtag(self, tag):
+        if self.kotak:
+            self.kotak -= 1
+            if tag == "strong" and self.kuat:
+                self.kuat -= 1
+
+    def handle_data(self, data):
+        if self.kuat:
+            self.teks.append(data)
 
 
 class TeksJudul(HTMLParser):
@@ -99,6 +130,21 @@ def main():
     for ch in hilang_judul:
         print(f"GAGAL: U+{ord(ch):04X} {unicodedata.name(ch, '?')} dari judul index.html tidak ada di League Spartan")
         gagal = True
+    # Halaman pola C (GT-03 S8): judul halaman dan nomor layanan di pita Butuh bantuan?
+    jumlah_pola_c = 0
+    for nama in sorted(glob.glob(str(AKAR / "*.html"))):
+        html = Path(nama).read_text(encoding="utf-8")
+        if '<main class="halaman-babak">' not in html:
+            continue
+        jumlah_pola_c += 1
+        p_judul, p_bantuan = TeksJudul(), TeksBantuan()
+        p_judul.feed(html)
+        if 'babak-bantuan' in html:
+            p_bantuan.feed(html)
+        teks = "".join(p_judul.teks) + "".join(p_bantuan.teks)
+        for ch in sorted({ch for ch in teks if not dilewati(ch) and ord(ch) not in cmap_judul}):
+            print(f"GAGAL: U+{ord(ch):04X} {unicodedata.name(ch, '?')} dari judul {Path(nama).name} tidak ada di League Spartan")
+            gagal = True
 
     berat_isi = HURUF.stat().st_size
     berat_judul = HURUF_JUDUL.stat().st_size
@@ -114,7 +160,7 @@ def main():
         sys.exit(1)
     print(
         f"A-06 lulus: {jumlah_berkas} berkas diperiksa, semua karakter tersedia; "
-        f"judul index.html ({len(judul)} karakter) tersedia di League Spartan; "
+        f"judul index.html ({len(judul)} karakter) dan judul {jumlah_pola_c} halaman pola C tersedia di League Spartan; "
         f"huruf {berat_isi} B + {berat_judul} B = {berat} B (batas {BATAS_KB} KB)."
     )
 

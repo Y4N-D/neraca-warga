@@ -100,13 +100,51 @@ nw-tanya,
 .bilah-baca,
 .wadah-definisi,
 .cari-glosarium,
+.tempat-cari,
 .hasil-cari,
 .hub-bagian .status-dibaca {
   display: none !important;
 }
 
-.tata-baca {
-  display: block;
+/* ---------- Pita pola C (GT-03 S3.7) ---------- */
+/* Pita tanpa latar, gradasi, dan jarak besar; garis hiasan judul tidak dicetak. Pita yang menunggu kartu Nara
+   pertama tetap tercetak. */
+.babak {
+  padding-block: 0.4cm 0 !important;
+  border: 0 !important;
+  background: none !important;
+  visibility: visible !important;
+  animation: none !important;
+}
+
+.babak-isi {
+  padding-inline: 0 !important;
+}
+
+.babak-pembuka-khusus {
+  min-block-size: 0 !important;
+}
+
+.judul-babak {
+  padding-block-end: 0 !important;
+}
+
+.judul-babak::after,
+.ilustrasi-khusus {
+  display: none !important;
+}
+
+.judul-baca,
+.judul-stasiun {
+  font-size: 20pt !important;
+}
+
+.kartu-info,
+.kartu-privasi,
+.kisi-pendekatan li {
+  break-inside: avoid;
+  border-color: #000 !important;
+  background: #fff !important;
 }
 
 .istilah {

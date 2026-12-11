@@ -2,8 +2,7 @@
    Satu tempat untuk teks antarmuka yang dibuat JavaScript (docs/spek/NW-04.md S10).
    - Teks bertanda 02 §12 disalin apa adanya dari docs/02-SPESIFIKASI-KONTEN.md §12 (kode H-UMUM-02).
    - Teks H-UMUM-03 s.d. H-UMUM-07 tertulis di 02 §12 (disetujui YAN 8 Des 2026).
-   - Teks H-RB-04 s.d. H-RB-07 (NW-05) berstatus [DRAF]: belum ada di 02 dan dicatat untuk Jalur B
-     di docs/laporan/catatan-masalah.md.
+   - Teks H-RB-04 s.d. H-RB-07 (NW-05) tertulis di 02 §12 (disetujui YAN 11 Des 2026, GT-03 P2).
    Ucapan Nara, label pilihan, dan nama lencana TIDAK pernah ditulis di sini; semuanya dari naskah/data. */
 
 export const TEKS = Object.freeze({
@@ -52,15 +51,15 @@ export const TEKS = Object.freeze({
   hak: "Hak",
   kewajiban: "Kewajiban",
 
-  // [DRAF] H-RB-04 · tombol dan status Ruang Baca (01 FR-40, FR-45; 02 §15.5 aturan 6)
+  // 02 §12 H-RB-04 · tombol dan status Ruang Baca (01 FR-40, FR-45; 02 §15.5 aturan 6)
   tandaiDibaca: "Tandai sudah dibaca",
   sudahDibaca: "Sudah dibaca",
-  // [DRAF] H-RB-05 · pencarian glosarium
+  // 02 §12 H-RB-05 · pencarian glosarium
   cariIstilah: "Cari istilah",
   hasilCari: (n) => `${n} istilah ditemukan.`,
   hasilKosong: "Tidak ada istilah yang cocok.",
-  // [DRAF] H-RB-06 · definisi istilah ("Tutup" sama dengan H-UMUM-06)
+  // 02 §12 H-RB-06 · definisi istilah ("Tutup" sama dengan H-UMUM-06)
   lihatGlosarium: "Lihat di Glosarium",
-  // [DRAF] H-RB-07 · nama wilayah daftar bagian
+  // 02 §12 H-RB-07 · judul dan nama wilayah pita navigasi bagian
   wilayahBagian: "Bagian Ruang Baca",
 });

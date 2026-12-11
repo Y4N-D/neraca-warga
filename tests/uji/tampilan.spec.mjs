@@ -54,6 +54,22 @@ test.describe("anggaran layar pertama untuk kartu Nara (360×740, sentuh)", () =
   for (const h of HALAMAN_SISWA) {
     test(`${h.berkas}: ruang kartu Nara cukup`, async ({ page }, testInfo) => {
       await page.goto(h.berkas === "index.html" ? "index.html#materi" : h.berkas);
+      // GT-03 S7 K3 (catatan masalah no. 19): di halaman pola C yang diukur gelembung Nara pertama, bukan .pembuka,
+      // karena pengantar dan alat baca kini ada di pita pembuka bersama kartu.
+      if (await page.locator("main.halaman-babak .babak-pembuka nw-tanya").count()) {
+        const gelembung = page.locator(".babak-pembuka nw-tanya .gelembung").first();
+        await expect(gelembung).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        const g = await page.evaluate(() => {
+          const k = document.querySelector(".babak-pembuka nw-tanya .gelembung").getBoundingClientRect();
+          const bilah = document.querySelector(".bilah-bawah");
+          return { atas: k.top, bawah: k.bottom, atasBilah: bilah ? bilah.getBoundingClientRect().top : innerHeight };
+        });
+        testInfo.annotations.push({ type: "anggaran", description: `${h.berkas}: gelembung Nara pertama ${Math.round(g.atas)}–${Math.round(g.bawah)} px, bilah bawah mulai ${Math.round(g.atasBilah)} px` });
+        expect(g.atas, "tepi atas gelembung Nara pertama").toBeLessThanOrEqual(380);
+        expect(g.bawah, "gelembung Nara pertama utuh di atas bilah bawah").toBeLessThanOrEqual(g.atasBilah);
+        return;
+      }
       const ukur = await page.evaluate(() => {
         const pembuka = document.querySelector(".pembuka") ?? document.querySelector(".sambut-sapa .tagline");
         const bilah = document.querySelector(".bilah-bawah");
@@ -348,13 +364,22 @@ test.describe("NW-05 tampilan", () => {
     await expect(page.locator(".tabel-pasal td").nth(0)).toHaveCSS("display", "block");
   });
 
-  test("1366 px: tabel berkolom dan daftar bagian di samping", async ({ page }) => {
+  // GT-03 (03 §11.5): daftar bagian di samping diganti pita kartu Bagian Ruang Baca di akhir halaman bagian
+  test("1366 px: tabel berkolom dan navigasi bagian berupa pita kartu di akhir", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto("baca-ham.html#isi");
     expect(await page.locator("table.tabel-pasal").first().evaluate((el) => getComputedStyle(el).display)).toBe("table");
-    const artikel = await page.locator(".artikel-baca").boundingBox();
-    const nav = await page.locator(".nav-bagian").boundingBox();
-    expect(nav.x).toBeGreaterThan(artikel.x + artikel.width - 1);
+    const nav = page.locator("nav.nav-bagian");
+    await expect(nav).toHaveAccessibleName("Bagian Ruang Baca");
+    await expect(nav.getByRole("heading", { level: 2, name: "Bagian Ruang Baca" })).toBeVisible();
+    const pita = await nav.evaluate((el) => {
+      const babak = el.closest("section.babak");
+      const semua = [...document.querySelectorAll("main > section.babak")];
+      return { terakhir: semua.at(-1) === babak, kini: el.querySelectorAll('a[aria-current="page"]').length };
+    });
+    expect(pita).toEqual({ terakhir: true, kini: 1 });
+    const kartu = await nav.locator(".kartu-bagian").evaluateAll((el) => el.map((a) => Math.round(a.getBoundingClientRect().top)));
+    expect(new Set(kartu).size, "empat kartu dalam dua baris").toBe(2);
   });
 
   test("definisi istilah: lembar bawah di HP, kartu tengah di laptop", async ({ page }) => {

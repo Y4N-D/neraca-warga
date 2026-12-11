@@ -172,7 +172,7 @@ Ketentuan:
 body { font-size-adjust: 0.536; }
 ```
 
-- **Huruf judul `index.html`** (GT-01, `docs/spek/GT-01.md` S7). League Spartan 700, satu berkas statis bersubset Latin, hanya untuk `h1#judul` di halaman depan dan Beranda. Hanya `index.html` memuat *preload* kedua, tepat setelah *preload* Plus Jakarta Sans (diperiksa AU-02):
+- **Huruf judul** (GT-01, `docs/spek/GT-01.md` S7; GT-03 S3.2). League Spartan 700, satu berkas statis bersubset Latin, untuk `h1#judul` di halaman depan dan Beranda, serta judul halaman (`h1.judul-baca`, `h1.judul-stasiun`) dan nomor layanan *Butuh bantuan?* di halaman pola C (`<main class="halaman-babak">`). `index.html` dan setiap halaman pola C memuat *preload* kedua, tepat setelah *preload* Plus Jakarta Sans (diperiksa AU-02; karakternya diperiksa A-06):
 
 ```html
 <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -185,10 +185,11 @@ body { font-size-adjust: 0.536; }
 - Satu berkas `utama.css` tanpa `@import`. Lapisan dideklarasikan di baris pertama:
 
 ```css
-@layer reset, token, dasar, tata-letak, komponen, halaman, utilitas;
+@layer reset, token, dasar, tata-letak, komponen, halaman, pola-c, utilitas;
 ```
 
 - `token`: semua variabel dari 03-DESAIN-INTERAKSI §2 dan §6.
+- `pola-c` (GT-03): dasar pola C (03 §3), sesudah `halaman` agar menimpa gaya halaman lama tanpa menaikkan spesifisitas. Semua pemilihnya bertumpu pada `main.halaman-babak` atau kelas `babak`, jadi halaman lain tidak terpengaruh.
 - `reset`: reset terarah per elemen, **tanpa** selektor `*` (MWG: `css` "No global resets").
 - Selektor memakai `:where()` untuk *default* yang mudah ditimpa, `:has()` untuk gaya berdasarkan anak, dan *nesting* asli. Tanpa konvensi BEM.
 - Properti logis (`margin-inline`, `padding-block`) kecuali posisi hak (kanan) dan kewajiban (kiri) yang sengaja fisik.
@@ -589,9 +590,9 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | --- | --- |
 | Berat halaman kunjungan pertama (terkompresi, tanpa video) | ≤ 250 KB |
 | HTML per halaman | ≤ 30 KB |
-| `utama.css` terkompresi | ≤ 25 KB |
+| `utama.css` terkompresi | ≤ 32 KB (dinaikkan dari 25 KB atas keputusan YAN di GT-03, P1; ditinjau lagi di NW-12) |
 | JS per halaman (app + komponen) terkompresi | ≤ 40 KB |
-| Font WOFF2 | ≤ 90 KB, paling banyak dua berkas di-*preload*: huruf isi (variabel) dan huruf judul halaman depan (League Spartan, hanya `index.html`; GT-01, G2-1) |
+| Font WOFF2 | ≤ 90 KB, paling banyak dua berkas di-*preload*: huruf isi (variabel) dan huruf judul (League Spartan, di `index.html` dan halaman pola C; GT-01, G2-1; GT-03) |
 | Gambar per halaman | ≤ 60 KB; SVG ilustrasi ≤ 30 KB per berkas |
 | Total *precache* | ≤ 2 MB |
 | Naskah percakapan per halaman (JSON) | ≤ 20 KB |

@@ -16,6 +16,7 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
@@ -99,12 +100,17 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <h1 id="judul" tabindex="-1">Halaman tidak ditemukan</h1>
-    </div>
-    <p>Mungkin tautannya keliru.</p>
-    <p><a class="tombol tombol-utama" href="index.html#materi">Ke Beranda</a></p>
+  <main class="halaman-babak">
+    <section class="babak babak-pembuka babak-pembuka-khusus">
+      <div class="babak-isi">
+        <div class="pembuka">
+          <h1 id="judul" class="judul-stasiun" tabindex="-1">Halaman tidak ditemukan</h1>
+          <p class="pengantar">Mungkin tautannya keliru.</p>
+          <p class="aksi-khusus"><a class="tombol tombol-utama" href="index.html#materi">Ke Beranda</a></p>
+        </div>
+        <svg class="ilustrasi ilustrasi-khusus" viewBox="0 0 360 240" aria-hidden="true"><use href="assets/gambar/404.svg#gambar"></use></svg>
+      </div>
+    </section>
   </main>
   <footer class="kaki">
     <div class="wadah">

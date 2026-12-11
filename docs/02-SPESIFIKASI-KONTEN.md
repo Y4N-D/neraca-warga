@@ -77,6 +77,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **Teks HTML berkode H-** (H-UMUM-01, H-UMUM-02, H-MUL-01 s.d. H-MUL-03, H-AMT-01 s.d. H-AMT-03, H-RB-01 s.d. H-RB-03, H-SEL-01, H-UJI-01, H-REN-01, H-REN-02, H-BRK-01) disetujui sesuai teks di bagian masing-masing. Jalur A menyalinnya ke HTML apa adanya.
 - **Perapian gaya.** Delapan belas kartu naskah dirapikan menurut §0.4 dengan persetujuan YAN, tanpa mengubah makna dan tanpa menyentuh kutipan `[MODUL]`: N-BER-01, N-MUL-03, N-MUL-08, N-AMT-02, N-AMT-07, N-AMT-10, N-AMT-11, N-RB1-04, N-RB1-05, N-RB2-01, N-RB2-06, N-RB3-02, N-RB3-03, N-RB3-04, N-RB3-06, N-RB3-07, N-RB4-01, N-BRK-03. Teks di §15 sudah teks barunya.
 - **Tambahan 8 Desember 2026 (sesi Jalur B kedua).** YAN menyetujui teks antarmuka buatan JavaScript H-UMUM-03 s.d. H-UMUM-07 (§12, dari `docs/spek/NW-04.md` S10), penjelasan privasi H-TTG-01 untuk `tentang.html` (§1.10), dan ringkasan video YAN-01 beserta perapian ejaannya (§3.3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
+- **Tambahan 11 Desember 2026 (GT-03).** YAN menyetujui teks antarmuka Ruang Baca H-RB-04 s.d. H-RB-07 (§12) dengan kata-kata persis seperti yang sudah tampil di situs (GT-03 P2). H-RB-07 *Bagian Ruang Baca* kini tampil sebagai judul pita navigasi bagian (teks [DRAF] contoh pola C yang disetujui di GT-02 Tahap 2, T3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
 - **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
@@ -1083,6 +1084,15 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-UMUM-05 | Judul daftar lencana di Beranda | Lencanamu |
 | H-UMUM-06 | Notifikasi lencana | Lencana baru: **{nama}** (diikuti syarat lencana dari `lencana.json`) · tombol **Tutup** · nama wilayah bagi pembaca layar: Notifikasi |
 | H-UMUM-07 | Nara sebagai neraca di Beranda (IM-02) | Nama tombol: Miringkan ke hak · Miringkan ke kewajiban · label di bawah piringan: Hak · Kewajiban |
+
+**Ruang Baca dan Glosarium (NW-05, GT-03)** `[DRAF]` (dari `docs/spek/NW-05.md` S8; dimasukkan ke sini di GT-03 atas keputusan YAN, 11 Desember 2026, P2). Teksnya persis seperti yang sudah tampil di situs (`assets/js/inti/teks.js` dan HTML). H-RB-07 kini juga judul pita yang terlihat (keputusan GT-02 Tahap 2, T3).
+
+| Kode | Konteks | Teks |
+| --- | --- | --- |
+| H-RB-04 | Akhir halaman bagian dan kartu bagian di hub Ruang Baca | Tombol: Tandai sudah dibaca · status: Sudah dibaca |
+| H-RB-05 | Kolom cari Glosarium | Label: Cari istilah · pengumuman dan baris hasil: {n} istilah ditemukan. · Tidak ada istilah yang cocok. |
+| H-RB-06 | Definisi istilah bertitik | Tautan: Lihat di Glosarium · tombol: Tutup (sama dengan H-UMUM-06) |
+| H-RB-07 | Pita navigasi bagian di hub dan di akhir halaman bagian (judul dan nama wilayah) | Bagian Ruang Baca |
 
 **Halaman depan dan Beranda (GT-01)** (diusulkan di Gerbang 1 GT-01, 8 Desember 2026; lihat `docs/spek/GT-01.md` P6). **H-BER-02 s.d. H-BER-05 disetujui YAN** (8 Desember 2026) dan dipasang saat GT-01 dibangun; H-BER-01 dihapus atas permintaan YAN; H-BER-06 disetujui YAN di Gerbang 2 (G2-3, 9 Desember 2026). Tombol *Mulai Belajar / Lanjutkan* tidak ada lagi: siswa yang kembali ditawari *Lanjutkan: {stasiunTerakhir}* oleh Nara (N-BER-02). Judul halaman depan adalah nama subbab yang sudah ada; label *Hak*/*Kewajiban* di balon memakai H-UMUM-07; isi balon memakai PS-1 s.d. PS-7 (§4.2). Jadi tidak ada teks baru di judul dan balon.
 

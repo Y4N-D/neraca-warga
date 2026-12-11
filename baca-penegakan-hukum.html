@@ -15,6 +15,7 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
@@ -98,21 +99,31 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah bacaan">
+  <main class="halaman-babak">
     <div class="bilah-baca" aria-hidden="true"></div>
-    <div class="tata-baca">
-      <article class="artikel-baca" aria-labelledby="judul">
+    <section class="babak babak-pembuka babak-pembuka-baca">
+      <div class="babak-isi">
         <div class="pembuka">
-          <h1 id="judul" tabindex="-1">Bagian 4 — Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</h1>
+          <h1 id="judul" class="judul-baca" tabindex="-1">Bagian 4 — Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</h1>
         </div>
         <div class="alat-baca" data-alat-percakapan></div>
-        <nw-tanya kartu="N-RB4-01"></nw-tanya>
-        <div data-potongan="rb4-p1">
+        <nw-tanya class="kartu-nara-pertama" kartu="N-RB4-01"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <div class="potongan-baca" data-potongan="rb4-p1">
           <p data-asal="modul">Upaya pemenuhan <span data-istilah="hak">hak</span> dan <span data-istilah="kewajiban">kewajiban</span> penting dilakukan untuk menciptakan stabilitas keamanan dalam kehidupan bermasyarakat, berbangsa, dan bernegara. <span data-istilah="penegakan-hukum">Penegakan hukum</span> demi mewujudkan keseimbangan hak dan kewajiban <span data-istilah="warga-negara">warga negara</span> memerlukan lembaga dan aparat penegak hukum serta <span data-istilah="lembaga-peradilan">lembaga peradilan</span>.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB4-02"></nw-tanya>
-        <div data-potongan="rb4-lembaga">
-          <h2 id="lembaga">a. Lembaga dan aparat penegak hukum</h2>
+        <div class="potongan-baca" data-potongan="rb4-lembaga">
+          <h2 id="lembaga" class="judul-babak">a. Lembaga dan aparat penegak hukum</h2>
           <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-lembaga">
             <table class="tabel tabel-tumpuk tabel-lembaga">
               <caption id="tabel-lembaga">Lembaga dan aparat penegak hukum</caption>
@@ -129,9 +140,14 @@
           </section>
           <p data-asal="modul">Lembaga lain yang memiliki kewenangan penegakan hukum sesuai undang-undang antara lain Komisi Pemberantasan Korupsi (KPK), Direktorat Jenderal Bea dan Cukai, Direktorat Jenderal Pajak, dan Direktorat Jenderal Imigrasi.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB4-03"></nw-tanya>
-        <div data-potongan="rb4-peradilan">
-          <h2 id="peradilan">b. Lembaga peradilan</h2>
+        <div class="potongan-baca" data-potongan="rb4-peradilan">
+          <h2 id="peradilan" class="judul-babak">b. Lembaga peradilan</h2>
           <p data-asal="modul">Kekuasaan kehakiman dilakukan oleh Mahkamah Agung beserta badan peradilan yang berada di bawahnya dan oleh Mahkamah Konstitusi (Pasal 24 ayat (2) UUD NRI Tahun 1945). Komisi Yudisial berperan menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku <span data-istilah="hakim">hakim</span>. Lingkungan peradilan di bawah Mahkamah Agung sebagai berikut.</p>
           <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-peradilan">
             <table class="tabel tabel-tumpuk tabel-peradilan">
@@ -149,32 +165,53 @@
           </section>
           <!-- NW-07: Pohon Peradilan (IM-13) dipasang di sini. -->
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB4-04" data-nanti="NW-07"></nw-tanya>
-        <div data-potongan="rb4-siapa">
+        <div class="potongan-baca" data-potongan="rb4-siapa">
           <nw-siapa>
             <!-- NW-07: permainan Siapa yang Menangani? (IM-14). -->
           </nw-siapa>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB4-05" data-nanti="NW-07"></nw-tanya>
-        <div data-potongan="rb4-tutup">
+        <div class="potongan-baca" data-potongan="rb4-tutup">
           <div class="kotak-info kotak-penutup">
             <p data-asal="modul">Keberadaan lembaga dan aparat penegak hukum serta lembaga peradilan merupakan wujud upaya negara untuk menjamin pemenuhan hak dan pelaksanaan kewajiban setiap warga negara. Kita sebagai warga negara wajib menghormati dan menaati peraturan serta hukum yang berlaku sesuai dengan ketentuan peraturan perundang-undangan sebagai wujud tanggung jawab warga negara yang baik.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-selesai babak-toska">
+      <div class="babak-isi" data-muncul>
         <div data-penutup-percakapan></div>
         <div class="tandai-dibaca">
           <button type="button" class="tombol tombol-utama" data-tandai-dibaca="penegakanHukum">Tandai sudah dibaca</button>
         </div>
-      </article>
-    <nav class="nav-bagian" aria-label="Bagian Ruang Baca">
-      <ol role="list">
-        <li><a href="baca-permasalahan.html">1. Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</a></li>
-        <li><a href="baca-upaya.html">2. Upaya Menghormati Hak dan Kewajiban Warga Negara</a></li>
-        <li><a href="baca-ham.html">3. Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</a></li>
-        <li><a href="baca-penegakan-hukum.html" aria-current="page">4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</a></li>
-      </ol>
-    </nav>
-    </div>
+      </div>
+    </section>
+
+    <section class="babak babak-nav-bagian babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <nav class="nav-bagian nav-bagian-pita" aria-labelledby="judul-nav-bagian">
+          <h2 class="judul-babak" id="judul-nav-bagian">Bagian Ruang Baca</h2>
+          <ol class="kisi-kartu kisi-bagian" role="list">
+            <li><a class="kartu kartu-bagian" href="baca-permasalahan.html"><span class="kartu-nomor">Bagian 1</span> <span class="kartu-judul">Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-upaya.html"><span class="kartu-nomor">Bagian 2</span> <span class="kartu-judul">Upaya Menghormati Hak dan Kewajiban Warga Negara</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-ham.html"><span class="kartu-nomor">Bagian 3</span> <span class="kartu-judul">Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-penegakan-hukum.html" aria-current="page"><span class="kartu-nomor">Bagian 4</span> <span class="kartu-judul">Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

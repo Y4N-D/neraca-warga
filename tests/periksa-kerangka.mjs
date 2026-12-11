@@ -30,7 +30,8 @@ const URUTAN_HEAD = [
   /^<link rel="stylesheet" href="assets\/css\/cetak\.css" media="print">$/,
   /^<script type="module" src="assets\/js\/app\.js"><\/script>$/,
 ];
-// GT-01 S7: huruf judul League Spartan di-preload hanya di index.html, tepat setelah preload Plus Jakarta Sans.
+// GT-01 S7: huruf judul League Spartan di-preload di index.html, tepat setelah preload Plus Jakarta Sans.
+// GT-03 S8: juga di halaman pola C.
 const PRELOAD_JUDUL = '<link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>';
 const BARIS_PRELOAD_ISI = URUTAN_HEAD.findIndex((pola) => pola.source.includes("plus-jakarta-sans"));
 // GT-01 S3: pil "Saya guru" sebagai butir terakhir menu kepala di semua halaman.
@@ -113,11 +114,13 @@ for (const h of HALAMAN) {
   const head = ambil(html, /<head>[\s\S]*?<\/head>/);
   const barisHead = head.split("\n").map((l) => l.trim()).filter((l) => l && l !== "<head>" && l !== "</head>");
   let tanpaBase = barisHead.filter((l) => !l.startsWith("<base "));
-  if (b === "index.html") {
-    if (tanpaBase[BARIS_PRELOAD_ISI + 1] !== PRELOAD_JUDUL) catat(b, "preload huruf judul League Spartan harus tepat setelah preload Plus Jakarta Sans (docs/spek/GT-01.md S7)");
+  // GT-03 S8: halaman pola C (<main class="halaman-babak">) memakai judul League Spartan, jadi wajib mem-preload-nya.
+  const polaC = /<main class="halaman-babak">/.test(html);
+  if (b === "index.html" || polaC) {
+    if (tanpaBase[BARIS_PRELOAD_ISI + 1] !== PRELOAD_JUDUL) catat(b, "preload huruf judul League Spartan harus tepat setelah preload Plus Jakarta Sans (docs/spek/GT-01.md S7, GT-03 S8)");
     else tanpaBase = tanpaBase.toSpliced(BARIS_PRELOAD_ISI + 1, 1);
   } else if (tanpaBase.includes(PRELOAD_JUDUL)) {
-    catat(b, "preload huruf judul League Spartan hanya untuk index.html (docs/spek/GT-01.md S7)");
+    catat(b, "preload huruf judul League Spartan hanya untuk index.html dan halaman pola C (docs/spek/GT-01.md S7, GT-03 S8)");
   }
   // Modul halaman (docs/spek/NW-04.md S2.1): boleh satu baris tepat setelah app.js.
   const modulHalaman = `<script type="module" src="assets/js/halaman/${h.dataHalaman}.js"></script>`;

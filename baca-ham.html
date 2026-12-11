@@ -15,6 +15,7 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
@@ -98,21 +99,31 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah bacaan">
+  <main class="halaman-babak">
     <div class="bilah-baca" aria-hidden="true"></div>
-    <div class="tata-baca">
-      <article class="artikel-baca" aria-labelledby="judul">
+    <section class="babak babak-pembuka babak-pembuka-baca">
+      <div class="babak-isi">
         <div class="pembuka">
-          <h1 id="judul" tabindex="-1">Bagian 3 — Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</h1>
+          <h1 id="judul" class="judul-baca" tabindex="-1">Bagian 3 — Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</h1>
         </div>
         <div class="alat-baca" data-alat-percakapan></div>
-        <nw-tanya kartu="N-RB3-01"></nw-tanya>
-        <div data-potongan="rb3-p1">
+        <nw-tanya class="kartu-nara-pertama" kartu="N-RB3-01"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <div class="potongan-baca" data-potongan="rb3-p1">
           <p data-asal="modul">Globalisasi memunculkan kesadaran baru masyarakat dunia tentang pentingnya penghormatan terhadap <span data-istilah="ham">hak asasi manusia</span> (HAM). Isu HAM mendapat tempat utama dan harus direalisasikan di seluruh dunia karena HAM merupakan nilai yang bersifat universal, tidak terkecuali di Indonesia.</p>
           <p class="paragraf-sambung" data-asal="modul">HAM di Indonesia berlandaskan Pancasila sehingga berbeda dengan HAM yang dianut negara penganut demokrasi liberal. Negara demokrasi liberal lebih mementingkan kepentingan individu, sedangkan di Indonesia nilai gotong royong menjadi ciri khas yang memperkuat asas kerakyatan dan kebangsaan. HAM dalam demokrasi Pancasila menyeimbangkan <span data-istilah="hak">hak</span> individu dengan hak masyarakat dengan mengedepankan musyawarah untuk mencapai kesepakatan.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB3-02"></nw-tanya>
-        <div data-potongan="rb3-p2b">
+        <div class="potongan-baca" data-potongan="rb3-p2b">
           <p data-asal="modul">Kebebasan individu di Indonesia tidak lebih tinggi daripada kepentingan bersama atau kepentingan umum. Meskipun demikian, pembatasan terhadap kebebasan individu hanya dapat dilakukan dengan undang-undang untuk menjamin penghormatan atas hak dan kebebasan orang lain serta memenuhi tuntutan yang adil (Pasal 28J ayat (2) UUD NRI Tahun 1945).</p>
           <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-banding">
             <table class="tabel tabel-tumpuk tabel-banding">
@@ -126,21 +137,36 @@
             </table>
           </section>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB3-03"></nw-tanya>
-        <div data-potongan="rb3-kutipan">
+        <div class="potongan-baca" data-potongan="rb3-kutipan">
           <figure class="kutipan">
             <blockquote data-asal="modul"><p>Hak Asasi Manusia adalah seperangkat hak yang melekat pada hakikat dan keberadaan manusia sebagai makhluk Tuhan Yang Maha Esa dan merupakan anugerah-Nya yang wajib dihormati, dijunjung tinggi dan dilindungi oleh negara, hukum, Pemerintah, dan setiap orang demi kehormatan serta perlindungan harkat dan martabat manusia.</p></blockquote>
             <figcaption>Pasal 1 angka 1 Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB3-04"></nw-tanya>
-        <div data-potongan="rb3-p3">
+        <div class="potongan-baca" data-potongan="rb3-p3">
           <p data-asal="modul">Hak asasi harus berjalan beriringan dengan <span data-istilah="kewajiban-dasar-manusia">kewajiban dasar manusia</span> yang sering disebut <span data-istilah="kewajiban">kewajiban</span> asasi, yaitu seperangkat kewajiban yang apabila tidak dilaksanakan, tidak memungkinkan terlaksana dan tegaknya hak asasi manusia (Pasal 1 angka 2 Undang-Undang Nomor 39 Tahun 1999). Sebagai negara hukum, Indonesia mengatur HAM dalam Bab XA UUD NRI Tahun 1945 yang terdiri atas Pasal 28A sampai dengan Pasal 28J sebagai berikut.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB3-05" data-nanti="NW-07"></nw-tanya>
-        <div data-potongan="rb3-peta">
+        <div class="potongan-baca" data-potongan="rb3-peta">
           <section class="peta-pasal-bagian" aria-labelledby="judul-peta-pasal">
-            <h2 id="judul-peta-pasal">Peta Pasal</h2>
+            <h2 id="judul-peta-pasal" class="judul-babak">Peta Pasal</h2>
             <nw-peta-pasal mode="jelajah" id="peta-pasal">
               <!-- NW-07: komponen Peta Pasal (IM-12). Tabel di bawah tetap menjadi cadangan tanpa JavaScript. -->
               <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-pasal-xa">
@@ -166,8 +192,13 @@
             </nw-peta-pasal>
           </section>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-toska">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB3-06"></nw-tanya>
-        <div data-potongan="rb3-p4">
+        <div class="potongan-baca" data-potongan="rb3-p4">
           <p data-asal="modul">UUD NRI Tahun 1945 juga mengatur hak dan kewajiban <span data-istilah="warga-negara">warga negara</span> di luar Bab XA, antara lain Pasal 27 ayat (1) tentang kewajiban menjunjung hukum dan pemerintahan, Pasal 27 ayat (2) tentang hak atas pekerjaan dan penghidupan yang layak, Pasal 27 ayat (3) dan Pasal 30 ayat (1) tentang hak dan kewajiban dalam upaya pembelaan negara serta usaha pertahanan dan keamanan negara, serta Pasal 31 ayat (1) dan ayat (2) tentang hak mendapat pendidikan dan kewajiban mengikuti pendidikan dasar. Ketentuan tentang HAM di Indonesia diatur lebih lanjut, antara lain, dalam Undang-Undang Nomor 39 Tahun 1999 tentang Hak Asasi Manusia. Pengaturan tersebut perlu dipahami agar setiap warga negara dapat melaksanakan hak dan kewajiban secara seimbang dalam kehidupan sehari-hari.</p>
           <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-pasal-luar">
             <table class="tabel tabel-tumpuk tabel-pasal">
@@ -186,21 +217,32 @@
             </table>
           </section>
         </div>
+      </div>
+    </section>
+
+    <section class="babak babak-selesai babak-permukaan">
+      <div class="babak-isi" data-muncul>
         <nw-tanya kartu="N-RB3-07"></nw-tanya>
         <div data-penutup-percakapan></div>
         <div class="tandai-dibaca">
           <button type="button" class="tombol tombol-utama" data-tandai-dibaca="ham">Tandai sudah dibaca</button>
         </div>
-      </article>
-    <nav class="nav-bagian" aria-label="Bagian Ruang Baca">
-      <ol role="list">
-        <li><a href="baca-permasalahan.html">1. Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</a></li>
-        <li><a href="baca-upaya.html">2. Upaya Menghormati Hak dan Kewajiban Warga Negara</a></li>
-        <li><a href="baca-ham.html" aria-current="page">3. Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</a></li>
-        <li><a href="baca-penegakan-hukum.html">4. Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</a></li>
-      </ol>
-    </nav>
-    </div>
+      </div>
+    </section>
+
+    <section class="babak babak-nav-bagian babak-toska">
+      <div class="babak-isi" data-muncul>
+        <nav class="nav-bagian nav-bagian-pita" aria-labelledby="judul-nav-bagian">
+          <h2 class="judul-babak" id="judul-nav-bagian">Bagian Ruang Baca</h2>
+          <ol class="kisi-kartu kisi-bagian" role="list">
+            <li><a class="kartu kartu-bagian" href="baca-permasalahan.html"><span class="kartu-nomor">Bagian 1</span> <span class="kartu-judul">Permasalahan Pemenuhan Hak dan Kewajiban di Indonesia</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-upaya.html"><span class="kartu-nomor">Bagian 2</span> <span class="kartu-judul">Upaya Menghormati Hak dan Kewajiban Warga Negara</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-ham.html" aria-current="page"><span class="kartu-nomor">Bagian 3</span> <span class="kartu-judul">Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia</span></a></li>
+            <li><a class="kartu kartu-bagian" href="baca-penegakan-hukum.html"><span class="kartu-nomor">Bagian 4</span> <span class="kartu-judul">Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

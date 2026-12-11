@@ -1,10 +1,12 @@
 /* Neraca Warga · komponen/nw-glosarium.js
    Pencarian glosarium (docs/spek/NW-05.md S5; 01 FR-90). Daftar 19 istilah sudah ada di HTML (P5);
    komponen ini hanya menambahkan <search> dan menyaring butir. Jumlah hasil diumumkan lewat
-   #pengumuman dengan debounce (MWG accessibility §8, html: <search>). */
+   #pengumuman dengan debounce (MWG accessibility §8, html: <search>). GT-03 S4.3: bila atribut tempat-cari
+   menunjuk elemen yang ada (di pembuka pola C), kolom cari dan baris hasil dipasang di sana. */
 
 import { TEKS } from "../inti/teks.js";
 import { umumkan } from "../inti/pengumuman.js";
+import { ikon } from "../inti/ikon.js";
 
 const JEDA_UMUMKAN = 500;
 
@@ -22,7 +24,9 @@ class NwGlosarium extends HTMLElement {
     const daftar = this.querySelector("dl");
     if (!daftar) return;
 
-    if (!this.querySelector(".cari-glosarium")) {
+    const tempat = document.getElementById(this.getAttribute("tempat-cari") ?? "");
+    const wadahCari = tempat ?? this;
+    if (!wadahCari.querySelector(".cari-glosarium")) {
       const cari = document.createElement("search");
       cari.className = "cari-glosarium";
       const label = document.createElement("label");
@@ -37,11 +41,16 @@ class NwGlosarium extends HTMLElement {
       hasil.className = "hasil-cari";
       hasil.setAttribute("aria-hidden", "true");
       hasil.hidden = true;
-      cari.append(label, kolom);
-      daftar.before(cari, hasil);
+      // Kolom berikon kaca pembesar (dekoratif), sama dengan contoh pola C (GT-03 S4.3)
+      const bingkai = document.createElement("span");
+      bingkai.className = "kolom-cari";
+      bingkai.append(ikon("ikon-cari"), kolom);
+      cari.append(label, bingkai);
+      if (tempat) tempat.append(cari, hasil);
+      else daftar.before(cari, hasil);
     }
-    this.#kolom = this.querySelector("#cari-istilah");
-    this.#hasil = this.querySelector(".hasil-cari");
+    this.#kolom = wadahCari.querySelector("#cari-istilah");
+    this.#hasil = wadahCari.querySelector(".hasil-cari");
 
     this.#kolom.addEventListener("input", () => this.#saring({ umumkan: true }), { signal });
     window.addEventListener("hashchange", () => this.#keJangkar(), { signal });

@@ -3,7 +3,8 @@
    (MWG dark-mode-toggle). NW-04: Hapus data, pita pesan, progres, lencana, dan pemuat mesin
    percakapan (dimuat dinamis hanya bila <body data-percakapan>; di halaman depan index.html baru saat Beranda
    akan tampil, GT-01). NW-05: istilah bertitik dan tombol
-   Tandai sudah dibaca (dimuat dinamis bila ada di halaman). Fitur global lain ditambahkan
+   Tandai sudah dibaca (dimuat dinamis bila ada di halaman). GT-03: efek muncul pita pola C (dimuat dinamis bila
+   ada [data-muncul]). Fitur global lain ditambahkan
    oleh fitur pemiliknya (04 §6.1). */
 
 import * as penyimpanan from "./inti/penyimpanan.js";
@@ -266,3 +267,5 @@ siapkanHapusData();
 siapkanProgres({ baruDihapus: periksaTandaDihapus() });
 siapkanPercakapan();
 siapkanRuangBaca();
+// Pita pola C (GT-03 S3.5): modul kecil dimuat hanya di halaman yang memakainya
+if (document.querySelector("[data-muncul]")) import("./inti/muncul.js").catch((galat) => console.warn(galat));

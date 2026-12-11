@@ -37,6 +37,8 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 | AU-11 | Naskah percakapan lengkap dan aman | `tests/periksa-naskah.mjs` | 0 temuan: setiap pilihan bertanggapan; tidak ada kartu buntu atau tak terjangkau; `buka` dan `<nw-tanya kartu>` merujuk elemen yang ada; variabel dan `{…}` hanya dari daftar terizinkan; setiap ingatan punya cadangan; kartu sensitif tidak menyimpan; setiap stasiun punya ingatan |
 | AU-12 | Ritme dua arah | `tests/periksa-naskah.mjs --ritme` | Tidak ada potongan > 150 kata tanpa tanda `potonganPanjang`; tidak ada teks naratif > 120 kata tanpa kartu di halaman siswa (teks kasus LKPD, tabel, dan daftar rujukan bertanda `data-ritme="rujukan"` dikecualikan) |
 
+**Uji pola C (GT-03, `tests/uji/pola-c.spec.mjs`).** Untuk halaman `<main class="halaman-babak">`: pita anak langsung `<main>`, satu `<h1>`, judul tidak melompat, dua pita bersebelahan tidak berlatar sama (tema terang dan gelap), judul League Spartan termuat dan di-*preload*; CLS ≤ 0,1 saat dimuat dengan CPU diperlambat 4 kali (HP 360 × 740 dan laptop 1440 × 900, Chromium); pita yang belum terbuka menciut tanpa disembunyikan dan fragmen teks (*Cari di halaman*) membuka potongannya; gerak dikurangi tanpa efek muncul; mode kontras tinggi: tombol utama satu kotak bergaris; 320 px dengan teks 200 % tanpa judul atau kartu yang keluar layar; kolom cari Glosarium di pembuka; status *Sudah dibaca* di kartu bagian hub. Tanda `@lintas` juga dijalankan di Firefox dan WebKit.
+
 ## 4. Skenario uji penerimaan
 
 Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. Skenario bertanda 🤖 diotomasi dengan Playwright.
@@ -129,7 +131,7 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
 
 ### 4.10 Dua arah (percakapan Nara)
 
-- **UJ-D1** 🤖 Diberikan halaman siswa mana pun (Beranda, enam stasiun, Ruang Baca, LKPD) pada layar 360×740 → Ketika halaman dimuat → Maka kartu Nara berisi pertanyaan terlihat di layar pertama, tanpa *pop-up*.
+- **UJ-D1** 🤖 Diberikan halaman siswa mana pun (Beranda, enam stasiun, Ruang Baca, LKPD) pada layar 360×740 → Ketika halaman dimuat → Maka kartu Nara berisi pertanyaan terlihat di layar pertama, tanpa *pop-up*. Di halaman pola C (GT-03) yang diukur gelembung Nara pertama: tepi atasnya ≤ 380 px dan gelembungnya utuh di atas bilah bawah (`tests/uji/tampilan.spec.mjs`); di halaman lain tepi bawah pembuka ≤ 300 px seperti sebelumnya.
 - **UJ-D2** 🤖 Ketika menjawab N-MUL-07 dengan setiap pilihan secara bergantian (memakai *Ulangi percakapan*) → Maka tampil tiga tanggapan berbeda sesuai naskah, dan kutipan modul tampil persis.
 - **UJ-D3** 🤖 Diberikan kunjungan pertama ke `baca-permasalahan.html` → Maka butir a–d belum tampil; Ketika menjawab N-RB1-01 → Maka `rb1-p0` dan `rb1-pa` terbuka dan fokus berada di gelembung tanggapan.
 - **UJ-D4** 🤖 Ketika menekan *Tampilkan semua teks* → Maka semua potongan terbuka dan kartu tetap dapat dijawab; Diberikan tautan `baca-ham.html#peta-pasal` → Maka semua teks langsung terbuka dan Peta Pasal terlihat.
