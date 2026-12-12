@@ -3961,22 +3961,12 @@
   }
 
   /* Kisi satu kolom minmax(0, 1fr): alamat panjang tidak boleh melebarkan kotak di layar 320 px */
-  .kotak-pengayaan,
-  .peta-pasal-bagian {
+  .kotak-pengayaan {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .kotak-pengayaan a {
     overflow-wrap: anywhere;
-  }
-
-  .peta-pasal-bagian {
-    display: grid;
-    gap: var(--ruang-3);
-
-    > * {
-      margin: 0;
-    }
   }
 
   nw-peta-pasal,
@@ -4284,8 +4274,9 @@
     }
   }
 
-  /* Alat percakapan yang belum berisi tombol (hidden dari mesin) tidak menambah jarak kisi pita */
-  main.halaman-babak .alat-percakapan[hidden] {
+  /* Alat percakapan yang belum berisi tombol (hidden dari mesin) tidak menambah jarak kisi: di halaman pola C
+     (GT-03) dan di pembuka Beranda (catatan masalah no. 26, disetujui YAN di NW-07) */
+  .alat-percakapan[hidden] {
     display: none;
   }
 

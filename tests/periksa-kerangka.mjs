@@ -131,6 +131,14 @@ for (const h of HALAMAN) {
   } else if (tanpaBase.includes(CSS_STASIUN)) {
     catat(b, "stasiun.css hanya untuk halaman stasiun pola C (docs/spek/NW-06.md P1)");
   }
+  // NW-07 P2: empat halaman bagian Ruang Baca memuat baca.css tepat setelah utama.css; halaman lain tidak.
+  const CSS_BACA = '<link rel="stylesheet" href="assets/css/baca.css">';
+  if (/^baca-/.test(b)) {
+    if (tanpaBase[barisUtama + 1] !== CSS_BACA) catat(b, "halaman bagian Ruang Baca harus memuat baca.css tepat setelah utama.css (docs/spek/NW-07.md P2)");
+    else tanpaBase = tanpaBase.toSpliced(barisUtama + 1, 1);
+  } else if (tanpaBase.includes(CSS_BACA)) {
+    catat(b, "baca.css hanya untuk halaman bagian Ruang Baca (docs/spek/NW-07.md P2)");
+  }
   // Modul halaman (docs/spek/NW-04.md S2.1): boleh satu baris tepat setelah app.js.
   const modulHalaman = `<script type="module" src="assets/js/halaman/${h.dataHalaman}.js"></script>`;
   const adaModul = tanpaBase.length === URUTAN_HEAD.length + 1 && tanpaBase.at(-1) === modulHalaman;

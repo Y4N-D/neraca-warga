@@ -440,3 +440,34 @@ test.describe("NW-05 tampilan", () => {
     await expect(page.locator(".bilah-baca")).toHaveCSS("display", "none");
   });
 });
+
+// NW-07 S9: kontrol kegiatan Ruang Baca (kartu pasangan, kotak pasal, kolom cari, summary, pilihan Siapa) ≥ 44 px.
+test.describe("target sentuh kegiatan Ruang Baca (NW-07)", () => {
+  const PEMILIH = [".ps-kartu", ".kotak-pasal", "#cari-pasal", ".kartu-masalah summary", ".pohon summary", ".pohon-daun", ".sm-pilihan", ".sm-lanjut"];
+  for (const lebar of [360, 1024]) {
+    test(`lebar ${lebar}`, async ({ browser }) => {
+      const konteks = await browser.newContext({ viewport: { width: lebar, height: 800 }, hasTouch: true, isMobile: lebar === 360 });
+      const page = await konteks.newPage();
+      const kecil = [];
+      for (const berkas of ["baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html"]) {
+        await page.goto(berkas);
+        await page.locator(".babak-pembuka nw-tanya .gelembung").first().waitFor();
+        // Potongan dibuka langsung: yang diuji ukuran kontrol, bukan alur kartu
+        await page.evaluate(() => { for (const d of document.querySelectorAll("[data-potongan][hidden]")) d.hidden = false; });
+        if (berkas === "baca-upaya.html") await page.locator("nw-pasangan .ps-kartu").first().waitFor();
+        if (berkas === "baca-ham.html") await page.locator(".kotak-pasal").first().waitFor();
+        if (berkas === "baca-penegakan-hukum.html") await page.locator(".sm-pilihan").first().waitFor();
+        kecil.push(...await page.evaluate((pemilih) =>
+          pemilih.flatMap((p) =>
+            [...document.querySelectorAll(p)]
+              .filter((el) => el.offsetParent !== null)
+              .map((el) => ({ p, r: el.getBoundingClientRect() }))
+              .filter(({ r }) => r.width > 0 && (r.height < 43.5 || r.width < 43.5))
+              .map(({ p, r }) => `${location.pathname.split("/").pop()} ${p} ${Math.round(r.width)}×${Math.round(r.height)}`),
+          ), PEMILIH));
+      }
+      await konteks.close();
+      expect(kecil).toEqual([]);
+    });
+  }
+});

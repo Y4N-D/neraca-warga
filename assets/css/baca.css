@@ -1,0 +1,932 @@
+/* Neraca Warga · baca.css
+   Gaya kegiatan Ruang Baca (NW-07; docs/spek/NW-07.md P2, S6, S7): Kartu Masalah, Pasangan Seimbang, Peta Pasal,
+   Pohon Peradilan, Siapa yang Menangani?. Dimuat sesudah utama.css hanya di empat halaman bagian. Memakai lapisan
+   yang sudah dinyatakan utama.css (komponen < pola-c), jadi urutan prioritas tidak berubah. */
+
+@layer komponen {
+  /* ---------- Cadangan tanpa JavaScript ---------- */
+  .cadangan {
+    margin: 0;
+    color: var(--warna-tinta-lembut);
+    font-size: var(--teks-kecil);
+  }
+
+  /* Bagian kegiatan yang disembunyikan skrip (hidden) tidak ditimpa display milik kelasnya */
+  .kegiatan [hidden] {
+    display: none;
+  }
+
+  /* ---------- Panggung kegiatan (sama dengan stasiun.css, NW-06 S6) ---------- */
+  .kegiatan {
+    container: kegiatan / inline-size;
+    box-sizing: border-box;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-4);
+    margin: 0;
+    padding: var(--ruang-5);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut-besar);
+    background: var(--warna-permukaan);
+    box-shadow: var(--bayangan-1);
+
+    :where(p, h3, ul, ol) {
+      margin: 0;
+    }
+
+    > * {
+      max-inline-size: none;
+    }
+  }
+
+  .judul-kegiatan {
+    display: flex;
+    align-items: center;
+    gap: var(--ruang-2);
+    font-size: var(--judul-3);
+    font-weight: 800;
+    line-height: 1.2;
+
+    .ikon {
+      flex: none;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      color: var(--warna-seimbang);
+    }
+  }
+
+  .petunjuk-kegiatan {
+    color: var(--warna-tinta-lembut);
+  }
+
+  /* Umpan balik permainan: ikon + teks, garis hijau bila tepat (pola hk-umpan NW-06) */
+  .umpan-kegiatan {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--ruang-3);
+    padding: var(--ruang-3) var(--ruang-4);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut);
+    background: var(--warna-kertas);
+
+    > .ikon {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      color: var(--warna-tinta-lembut);
+    }
+
+    > div > * {
+      margin: 0;
+    }
+
+    > div > * + * {
+      margin-block-start: var(--ruang-1);
+    }
+
+    &.tepat {
+      border-color: var(--warna-berhasil);
+
+      > .ikon {
+        color: var(--warna-berhasil);
+      }
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  /* Ikon centang di pojok tombol terpilih (tanda bukan-warna, MWG card) */
+  .centang-pojok {
+    position: absolute;
+    inset-block-start: var(--ruang-1);
+    inset-inline-end: var(--ruang-1);
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  /* ---------- Kartu Masalah (IM-10): lipatan asli, tidak eksklusif ---------- */
+  .kisi-masalah {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--ruang-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  @container kegiatan (width >= 36rem) {
+    .kisi-masalah {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .kartu-masalah {
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+
+    > summary {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--ruang-2);
+      min-block-size: max(var(--target-size), 3.5rem);
+      padding: var(--ruang-2) var(--ruang-4);
+      border-radius: inherit;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      > .ikon {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        color: var(--warna-seimbang);
+        rotate: -90deg;
+      }
+
+      &:hover {
+        background: var(--warna-seimbang-muda);
+      }
+    }
+
+    &[open] {
+      border-color: var(--warna-seimbang);
+      outline: 2px solid var(--warna-seimbang);
+      outline-offset: -1px;
+
+      > summary > .ikon {
+        rotate: 0deg;
+      }
+    }
+  }
+
+  .km-huruf {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    background: var(--warna-seimbang-muda);
+    color: var(--warna-seimbang);
+    font-size: var(--teks-kecil);
+  }
+
+  .km-isi {
+    display: grid;
+    gap: var(--ruang-3);
+    padding: 0 var(--ruang-4) var(--ruang-4);
+
+    > p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+  }
+
+  .tautan-lkpd {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--ruang-2);
+    min-block-size: var(--target-size);
+    font-weight: 700;
+
+    .ikon {
+      flex: none;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+    }
+  }
+
+  /* Gerak buka (MWG animate-to-intrinsic-sizes, accordion): interpolate-size hanya pada lipatan kegiatan */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.kartu-masalah, .pohon details) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size var(--durasi-lambat) var(--ease-keluar),
+          content-visibility var(--durasi-lambat) allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+
+    .kartu-masalah > summary > .ikon {
+      transition: rotate var(--durasi) var(--ease-keluar);
+    }
+  }
+
+  /* ---------- Pasangan Seimbang (IM-11) ---------- */
+  .ps-kepala {
+    display: flex;
+    align-items: center;
+    gap: var(--ruang-3);
+
+    nw-nara,
+    .ps-nara {
+      flex: none;
+      inline-size: 4rem;
+    }
+  }
+
+  .ps-hitung {
+    color: var(--warna-tinta-lembut);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Aturan tangan modul: Kewajiban di kiri, Hak di kanan (03 §2.1). Dua kolom di semua lebar (P4 = A). */
+  .ps-kolom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--ruang-3);
+  }
+
+  .ps-kelompok {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .ps-judul {
+    display: flex;
+    align-items: center;
+    gap: var(--ruang-1);
+    font-weight: 800;
+
+    .ikon {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+    }
+  }
+
+  .ps-kelompok-kewajiban .ps-judul {
+    color: var(--warna-kewajiban);
+  }
+
+  .ps-kelompok-hak .ps-judul {
+    color: var(--warna-hak);
+  }
+
+  .ps-kartu {
+    position: relative;
+    justify-content: flex-start;
+    min-block-size: max(var(--target-size), 3rem);
+    padding: var(--ruang-2) var(--ruang-6) var(--ruang-2) var(--ruang-3);
+    border-width: 1px;
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+    color: var(--warna-tinta);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: start;
+    hyphens: auto;
+  }
+
+  /* Layar 320 px: dua kolom tetap (P4), jadi ruang isi kartu dilebarkan agar kata panjang tidak meluber */
+  @container kegiatan (width < 20rem) {
+    .ps-kartu {
+      padding-inline: var(--ruang-2) 1.25rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .ps-kelompok-kewajiban .ps-kartu {
+    border-color: var(--warna-kewajiban);
+    border-inline-start-width: 4px;
+  }
+
+  .ps-kelompok-hak .ps-kartu {
+    border-color: var(--warna-hak);
+    border-inline-start-width: 4px;
+  }
+
+  /* Terpilih: latar sisi, garis luar 2 px, ikon centang; ukuran tidak berubah (MWG card) */
+  .ps-kelompok-kewajiban .ps-kartu[aria-pressed="true"] {
+    background: var(--warna-kewajiban-muda);
+    outline: 2px solid var(--warna-kewajiban);
+  }
+
+  .ps-kelompok-hak .ps-kartu[aria-pressed="true"] {
+    background: var(--warna-hak-muda);
+    outline: 2px solid var(--warna-hak);
+  }
+
+  .ps-kartu:not([aria-pressed="true"]) > .centang-pojok {
+    display: none;
+  }
+
+  /* Pasangan yang sudah seimbang: satu baris Kewajiban · neraca · Hak */
+  .ps-selesai {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-2);
+    padding: 0;
+    list-style: none;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .ps-pasangan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--ruang-2);
+    padding: var(--ruang-2) var(--ruang-3);
+    border: 1px solid var(--warna-seimbang);
+    border-radius: var(--sudut);
+    background: var(--warna-seimbang-muda);
+    font-size: var(--teks-kecil);
+    font-weight: 600;
+
+    > .ikon {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      color: var(--warna-seimbang);
+    }
+
+    .ps-sisi-kewajiban {
+      color: var(--warna-tinta);
+    }
+
+    .ps-sisi-hak {
+      text-align: end;
+    }
+  }
+
+  .ps-akhir {
+    display: grid;
+    justify-items: start;
+    gap: var(--ruang-3);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ps-kartu[aria-pressed="true"] {
+      translate: 0 -2px;
+      box-shadow: var(--bayangan-2);
+    }
+
+    .ps-kartu.keliru {
+      animation: ps-goyang 280ms ease-in-out;
+    }
+
+    .ps-pasangan {
+      transition: opacity var(--durasi) var(--ease-keluar), scale var(--durasi-lambat) ease-out;
+      transition: opacity var(--durasi) var(--ease-keluar), scale var(--durasi-lambat) linear(0, 0.45 15%, 1.08 35%, 0.97 55%, 1.01 75%, 1);
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.94;
+      }
+    }
+  }
+
+  @keyframes ps-goyang {
+    0%, 100% { translate: 0 0; }
+    25% { translate: -4px 0; }
+    75% { translate: 4px 0; }
+  }
+
+  /* ---------- Peta Pasal (IM-12), dari contoh Bagian 3 ---------- */
+  .cari-pasal {
+    display: grid;
+    gap: var(--ruang-1);
+    max-inline-size: 24rem;
+
+    label {
+      font-weight: 700;
+    }
+
+    .cari-kolom {
+      position: relative;
+
+      > .ikon {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: var(--ruang-3);
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        translate: 0 -50%;
+        color: var(--warna-tinta-lembut);
+        pointer-events: none;
+      }
+    }
+
+    input {
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: 2.75rem;
+      padding-inline: 2.5rem var(--ruang-3);
+      border: 1px solid var(--warna-garis);
+      border-radius: var(--sudut-pil);
+      background: var(--warna-permukaan);
+      color: var(--warna-tinta);
+      font: inherit;
+    }
+  }
+
+  .kelompok-pasal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-2);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .judul-kisi-pasal {
+    font-size: var(--teks-isi);
+    font-weight: 700;
+
+    span {
+      color: var(--warna-tinta-lembut);
+      font-weight: 400;
+    }
+  }
+
+  .kisi-pasal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: var(--ruang-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li[hidden] {
+      display: none;
+    }
+  }
+
+  .kotak-pasal {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: start;
+    row-gap: 0.125rem;
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+    padding: var(--ruang-2) var(--ruang-6) var(--ruang-2) var(--ruang-3);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+    color: var(--warna-tinta);
+    text-align: start;
+
+    .pasal-label {
+      font-weight: 700;
+    }
+
+    .tanda-dibuka {
+      position: absolute;
+      inset-block-start: var(--ruang-2);
+      inset-inline-end: var(--ruang-2);
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      color: var(--warna-seimbang);
+    }
+
+    &.dibuka {
+      border-color: var(--warna-seimbang);
+    }
+  }
+
+  .pasal-jenis {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ruang-1);
+    color: var(--warna-tinta-lembut);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    .ikon {
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    &[data-jenis="hak"] .ikon { color: var(--warna-hak); }
+    &[data-jenis="kewajiban"] .ikon { color: var(--warna-kewajiban); }
+    &[data-jenis="keduanya"] .ikon { color: var(--warna-seimbang); }
+    &[data-jenis="kelembagaan"] .ikon { color: var(--warna-tinta-lembut); }
+  }
+
+  .kosong-pasal[hidden] {
+    display: none;
+  }
+
+  /* Dialog pasal (MWG dialog, animate-to-from-top-layer, prevent-page-scroll-under-modal-dialog) */
+  .dialog-pasal {
+    box-sizing: border-box;
+    inline-size: min(30rem, calc(100vw - 2 * var(--ruang-4)));
+    padding: var(--ruang-5);
+    border: 2px solid var(--warna-seimbang);
+    border-radius: var(--sudut-besar);
+    background: var(--warna-permukaan);
+    color: var(--warna-tinta);
+    box-shadow: var(--bayangan-2);
+
+    form {
+      display: grid;
+      gap: var(--ruang-3);
+    }
+
+    :where(p, h2) {
+      margin: 0;
+    }
+
+    .pasal-jenis {
+      font-size: var(--teks-kecil);
+      font-weight: 700;
+
+      .ikon {
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+      }
+    }
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0.5);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+  }
+
+  .dialog-pasal:modal {
+    overscroll-behavior: contain;
+  }
+
+  .dialog-pasal-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ruang-2);
+  }
+
+  .dialog-pasal-judul {
+    font-size: var(--judul-3);
+  }
+
+  .dialog-pasal,
+  .dialog-pasal::backdrop {
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: var(--durasi);
+    transition-timing-function: var(--ease-keluar);
+    transition-behavior: allow-discrete;
+  }
+
+  .dialog-pasal[open],
+  .dialog-pasal[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .dialog-pasal[open],
+    .dialog-pasal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dialog-pasal {
+      scale: 0.96;
+      transition-property: opacity, scale, overlay, display;
+    }
+
+    .dialog-pasal[open] {
+      scale: 1;
+    }
+
+    @starting-style {
+      .dialog-pasal[open] {
+        scale: 0.96;
+      }
+    }
+  }
+
+  /* ---------- Pohon Peradilan (IM-13): lipatan bersarang, garis cabang dari CSS ---------- */
+  .pohon,
+  .pohon ul {
+    display: grid;
+    gap: var(--ruang-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pohon ul {
+    position: relative;
+    margin-block-start: var(--ruang-2);
+    margin-inline-start: 0.875rem;
+    padding-inline-start: var(--ruang-5);
+    border-inline-start: 2px solid var(--warna-seimbang);
+  }
+
+  .pohon ul > li {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 1.375rem;
+      inset-inline-start: calc(-1 * var(--ruang-5));
+      inline-size: calc(var(--ruang-5) - var(--ruang-1));
+      border-block-start: 2px solid var(--warna-seimbang);
+    }
+  }
+
+  .pohon summary,
+  .pohon-daun {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ruang-1) var(--ruang-2);
+    min-block-size: max(var(--target-size), 2.75rem);
+    padding: var(--ruang-1) var(--ruang-3);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+    font-weight: 700;
+    box-sizing: border-box;
+  }
+
+  .pohon summary {
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    > .ikon {
+      flex: none;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      color: var(--warna-seimbang);
+      rotate: -90deg;
+    }
+
+    &:hover {
+      background: var(--warna-seimbang-muda);
+    }
+  }
+
+  .pohon details[open] > summary {
+    border-color: var(--warna-seimbang);
+
+    > .ikon {
+      rotate: 0deg;
+    }
+  }
+
+  .pohon-akar > details > summary {
+    background: var(--warna-seimbang-muda);
+  }
+
+  .pohon-dasar {
+    color: var(--warna-tinta-lembut);
+    font-size: var(--teks-kecil);
+    font-weight: 400;
+  }
+
+  /* Jenjang pengadilan: daftar berurutan dengan panah dari CSS yang tidak dibacakan */
+  .pohon-jenjang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ruang-1) var(--ruang-2);
+    margin: var(--ruang-2) 0 0;
+    padding: var(--ruang-2) var(--ruang-3);
+    list-style: none;
+    border-radius: var(--sudut);
+    background: var(--warna-kertas);
+    font-size: var(--teks-kecil);
+
+    > li + li::before {
+      content: "→" / "";
+      margin-inline-end: var(--ruang-2);
+      color: var(--warna-seimbang);
+      font-weight: 700;
+    }
+  }
+
+  .pohon-catatan {
+    padding: var(--ruang-3) var(--ruang-4);
+    border-inline-start: 4px solid var(--warna-seimbang);
+    border-radius: var(--sudut-kecil);
+    background: var(--warna-kertas);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pohon summary > .ikon {
+      transition: rotate var(--durasi) var(--ease-keluar);
+    }
+
+    .pohon details[open] > ul {
+      animation: pohon-cabang var(--durasi-lambat) var(--ease-keluar) both;
+    }
+  }
+
+  @keyframes pohon-cabang {
+    from { opacity: 0; translate: 0 -0.25rem; }
+  }
+
+  /* ---------- Siapa yang Menangani? (IM-14) ---------- */
+  .sm-babak {
+    font-size: var(--judul-3);
+  }
+
+  .sm-posisi {
+    color: var(--warna-tinta-lembut);
+    font-size: var(--teks-kecil);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sm-situasi {
+    padding: var(--ruang-5) var(--ruang-4);
+    border: 2px solid var(--warna-garis);
+    border-radius: var(--sudut-besar);
+    background: var(--warna-kertas);
+    font-size: var(--teks-pengantar);
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: pretty;
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
+  .sm-pilih {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-2);
+  }
+
+  @container kegiatan (width >= 34rem) {
+    .sm-pilih {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .sm-pilihan {
+    position: relative;
+    justify-content: flex-start;
+    min-block-size: max(var(--target-size), 3rem);
+    padding-inline-end: var(--ruang-6);
+    border-radius: var(--sudut);
+    text-align: start;
+
+    &[aria-disabled="true"] {
+      cursor: default;
+    }
+
+    /* Setelah menjawab: pilihan lain redup; pilihan siswa dan jawaban tepat tetap jelas (seperti contoh Uji) */
+    &:is(.dipilih, .jawaban-tepat) {
+      opacity: 1;
+    }
+
+    &.dipilih {
+      outline: 2px solid var(--warna-tinta-lembut);
+      color: var(--warna-tinta);
+    }
+
+    &.jawaban-tepat {
+      border-color: var(--warna-berhasil);
+      background: var(--warna-seimbang-muda);
+      outline: 2px solid var(--warna-berhasil);
+      color: var(--warna-tinta);
+    }
+
+    > .ikon-tanda {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: var(--ruang-3);
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      translate: 0 -50%;
+    }
+
+    &.jawaban-tepat > .ikon-tanda {
+      color: var(--warna-berhasil);
+    }
+  }
+
+  .sm-lanjut {
+    justify-self: start;
+  }
+
+  .sm-hasil {
+    display: flex;
+    align-items: center;
+    gap: var(--ruang-3);
+    font-size: var(--judul-3);
+    font-weight: 800;
+
+    nw-nara,
+    .sm-nara {
+      flex: none;
+      inline-size: 3.5rem;
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sm-situasi {
+      transition: opacity var(--durasi) var(--ease-keluar), translate var(--durasi) var(--ease-keluar);
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 0.5rem;
+      }
+    }
+  }
+
+  /* ---------- Mode kontras tinggi ---------- */
+  @media (forced-colors: active) {
+    .ps-kartu[aria-pressed="true"],
+    .sm-pilihan.dipilih,
+    .kartu-masalah[open] {
+      outline-color: Highlight;
+    }
+
+    .pohon ul,
+    .pohon ul > li::before {
+      border-color: CanvasText;
+    }
+  }
+}
+
+@layer pola-c {
+  /* Potongan yang memuat panggung kegiatan: panggung selebar 56rem, teks di dalamnya tetap 65ch */
+  .babak:not(.babak-pembuka) .babak-isi > .potongan-baca:has(> .kegiatan) {
+    max-inline-size: none;
+
+    > :not(.kegiatan, [data-tombol-kartu]) {
+      max-inline-size: var(--lebar-teks);
+      margin-inline: auto;
+    }
+  }
+
+  /* nw-peta-pasal, nw-pasangan, nw-siapa diberi display: block di lapisan halaman (NW-05); panggungnya tetap kisi */
+  .babak .kegiatan {
+    display: grid;
+    padding: clamp(var(--ruang-4), 0.5rem + 2.5cqi, var(--ruang-6));
+    border-color: var(--warna-garis-halus);
+    box-shadow: var(--bayangan-2);
+  }
+
+  /* Tombol kartu yang ditaruh di bawah panggung (data-tombol-kartu, NW-07 S5.1) */
+  [data-tombol-kartu] {
+    max-inline-size: var(--lebar-teks);
+    margin-inline: auto;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  /* Pita berjudul yang menunggu kartunya (Peta Pasal, Siapa yang Menangani?): sebelum kartu dicapai dan
+     potongannya masih tersembunyi, judul tidak tampil dan pita menciut seperti pita lain (GT-03 S5) */
+  :root[data-js] .babak:has(> .babak-isi > [data-judul-kartu] + nw-tanya:empty + [data-potongan][hidden]) {
+    padding-block: 0;
+    border-block-start: 0;
+
+    > .babak-isi {
+      gap: 0;
+
+      > [data-judul-kartu] {
+        display: none;
+      }
+    }
+  }
+}

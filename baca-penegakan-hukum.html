@@ -18,8 +18,10 @@
   <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/baca.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/baca-penegakan-hukum.js"></script>
 </head>
 <body data-halaman="baca-penegakan-hukum" data-percakapan="baca-penegakan-hukum">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
@@ -163,25 +165,42 @@
               </tbody>
             </table>
           </section>
-          <!-- NW-07: Pohon Peradilan (IM-13) dipasang di sini. -->
+          <figure class="kegiatan" aria-labelledby="judul-pohon">
+            <figcaption class="judul-kegiatan" id="judul-pohon"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-lembaga"></use></svg>Pohon Peradilan</figcaption>
+            <ul class="pohon" role="list">
+              <li class="pohon-akar"><details open><summary><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-buka"></use></svg>Kekuasaan kehakiman <span class="pohon-dasar">(Pasal 24 ayat (2) UUD NRI Tahun 1945)</span></summary>
+                <ul role="list">
+                  <li><details open><summary><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-buka"></use></svg>Mahkamah Agung</summary>
+                    <ul role="list">
+                      <li><details><summary><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-buka"></use></svg>Peradilan Umum</summary><ol class="pohon-jenjang"><li>Pengadilan Negeri</li><li>Pengadilan Tinggi</li><li>Mahkamah Agung</li></ol></details></li>
+                      <li><details><summary><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-buka"></use></svg>Peradilan Agama</summary><ol class="pohon-jenjang"><li>Pengadilan Agama</li><li>Pengadilan Tinggi Agama</li></ol></details></li>
+                      <li><span class="pohon-daun">Peradilan Militer</span></li>
+                      <li><span class="pohon-daun">Peradilan Tata Usaha Negara</span></li>
+                    </ul>
+                  </details></li>
+                  <li><span class="pohon-daun">Mahkamah Konstitusi</span></li>
+                </ul>
+              </details></li>
+            </ul>
+            <p class="pohon-catatan"><strong>Komisi Yudisial:</strong> menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim</p>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="babak babak-toska">
+    <section class="babak babak-siapa babak-toska" aria-labelledby="judul-siapa">
       <div class="babak-isi" data-muncul>
-        <nw-tanya kartu="N-RB4-04" data-nanti="NW-07"></nw-tanya>
+        <h2 id="judul-siapa" class="judul-babak" data-judul-kartu>Siapa yang Menangani?</h2>
+        <nw-tanya kartu="N-RB4-04"></nw-tanya>
         <div class="potongan-baca" data-potongan="rb4-siapa">
-          <nw-siapa>
-            <!-- NW-07: permainan Siapa yang Menangani? (IM-14). -->
-          </nw-siapa>
+          <nw-siapa class="kegiatan"><p class="cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p></nw-siapa>
         </div>
       </div>
     </section>
 
     <section class="babak babak-permukaan">
       <div class="babak-isi" data-muncul>
-        <nw-tanya kartu="N-RB4-05" data-nanti="NW-07"></nw-tanya>
+        <nw-tanya kartu="N-RB4-05"></nw-tanya>
         <div class="potongan-baca" data-potongan="rb4-tutup">
           <div class="kotak-info kotak-penutup">
             <p data-asal="modul">Keberadaan lembaga dan aparat penegak hukum serta lembaga peradilan merupakan wujud upaya negara untuk menjamin pemenuhan hak dan pelaksanaan kewajiban setiap warga negara. Kita sebagai warga negara wajib menghormati dan menaati peraturan serta hukum yang berlaku sesuai dengan ketentuan peraturan perundang-undangan sebagai wujud tanggung jawab warga negara yang baik.</p>

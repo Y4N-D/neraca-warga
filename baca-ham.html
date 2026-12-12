@@ -18,8 +18,10 @@
   <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/baca.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/baca-ham.js"></script>
 </head>
 <body data-halaman="baca-ham" data-percakapan="baca-ham">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
@@ -161,14 +163,13 @@
       </div>
     </section>
 
-    <section class="babak babak-permukaan">
+    <section class="babak babak-peta babak-permukaan" aria-labelledby="judul-peta-pasal">
       <div class="babak-isi" data-muncul>
-        <nw-tanya kartu="N-RB3-05" data-nanti="NW-07"></nw-tanya>
+        <h2 id="judul-peta-pasal" class="judul-babak" data-judul-kartu>Peta Pasal</h2>
+        <nw-tanya kartu="N-RB3-05"></nw-tanya>
         <div class="potongan-baca" data-potongan="rb3-peta">
-          <section class="peta-pasal-bagian" aria-labelledby="judul-peta-pasal">
-            <h2 id="judul-peta-pasal" class="judul-babak">Peta Pasal</h2>
-            <nw-peta-pasal mode="jelajah" id="peta-pasal">
-              <!-- NW-07: komponen Peta Pasal (IM-12). Tabel di bawah tetap menjadi cadangan tanpa JavaScript. -->
+            <nw-peta-pasal mode="jelajah" id="peta-pasal" class="kegiatan">
+              <!-- Tabel Bab XA: cadangan tanpa JavaScript (NW-07 S2.3). -->
               <section class="tabel-responsif" tabindex="0" aria-labelledby="tabel-pasal-xa">
                 <table class="tabel tabel-tumpuk tabel-pasal">
                   <caption id="tabel-pasal-xa">Bab XA UUD NRI Tahun 1945</caption>
@@ -190,7 +191,7 @@
                 </table>
               </section>
             </nw-peta-pasal>
-          </section>
+          <div data-tombol-kartu="N-RB3-05"></div>
         </div>
       </div>
     </section>

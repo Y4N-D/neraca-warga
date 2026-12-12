@@ -1,14 +1,15 @@
 // Uji NW-05 Ruang Baca (docs/spek/NW-05.md S11): UJ-D1, UJ-D3, UJ-D4, UJ-D5, UJ-D8, UJ-D9, UJ-R2, UJ-R6,
-// kartu NW-07 yang ditunda, kalimat penutup, kartu hub, cetak, dan tanpa JavaScript.
+// kartu yang menunggu kegiatan NW-07, kalimat penutup, kartu hub, cetak, dan tanpa JavaScript.
 // Status naskah dipaksa "disetujui" lewat page.route, sehingga uji tidak bergantung pada status sungguhan.
 import { test, expect } from "@playwright/test";
 import { ubahData, semuaStatus, isiPenyimpanan, bacaPenyimpanan, tungguKartu, tungguTanggapan, gantiPenyimpanan, tombolTab } from "./bantu.mjs";
+import { PASANGAN, mainkanPasangan, mainkanSiapa } from "./bantu-baca.mjs";
 
 const BAGIAN = [
-  { berkas: "baca-permasalahan.html", naskah: "baca-permasalahan", kunci: "permasalahan", n: 1, pertama: "N-RB1-01", nanti: ["N-RB1-06"] },
-  { berkas: "baca-upaya.html", naskah: "baca-upaya", kunci: "upaya", n: 2, pertama: "N-RB2-01", nanti: ["N-RB2-05", "N-RB2-06"] },
-  { berkas: "baca-ham.html", naskah: "baca-ham", kunci: "ham", n: 3, pertama: "N-RB3-01", nanti: ["N-RB3-05"] },
-  { berkas: "baca-penegakan-hukum.html", naskah: "baca-penegakan-hukum", kunci: "penegakanHukum", n: 4, pertama: "N-RB4-01", nanti: ["N-RB4-04", "N-RB4-05"] },
+  { berkas: "baca-permasalahan.html", naskah: "baca-permasalahan", kunci: "permasalahan", n: 1, pertama: "N-RB1-01", menunggu: ["N-RB1-06"] },
+  { berkas: "baca-upaya.html", naskah: "baca-upaya", kunci: "upaya", n: 2, pertama: "N-RB2-01", menunggu: ["N-RB2-05", "N-RB2-06"] },
+  { berkas: "baca-ham.html", naskah: "baca-ham", kunci: "ham", n: 3, pertama: "N-RB3-01", menunggu: ["N-RB3-05"] },
+  { berkas: "baca-penegakan-hukum.html", naskah: "baca-penegakan-hukum", kunci: "penegakanHukum", n: 4, pertama: "N-RB4-01", menunggu: ["N-RB4-04", "N-RB4-05"] },
 ];
 
 /** Memaksa semua naskah Ruang Baca (dan penutupnya) berstatus disetujui. */
@@ -52,11 +53,25 @@ async function jawabAktif(page) {
   await page.evaluate(() => document.activeElement?.blur());
 }
 
-/** Menjawab semua kartu sampai kalimat penutup bagian tampil. */
+/** Menjawab semua kartu sampai kalimat penutup bagian tampil. Kartu yang menunggu kegiatan (NW-07) dilanjutkan
+    dengan memainkan kegiatannya; tombol Lanjut kartu yang ditaruh di bawah peta ditekan. */
 async function selesaikanBagian(page) {
   for (let i = 0; i < 20; i++) {
     if (await page.locator("[data-penutup-percakapan] .gelembung").count()) return;
-    await page.locator('nw-tanya[data-keadaan="aktif"] :is(.tombol-pilihan, input, textarea)').first().waitFor({ timeout: 5000 });
+    const kontrol = page.locator('nw-tanya[data-keadaan="aktif"] :is(.tombol-pilihan, input, textarea), [data-tombol-kartu] button');
+    try {
+      await kontrol.first().waitFor({ timeout: 2500 });
+    } catch {
+      if (await page.locator("nw-pasangan .ps-kartu").first().isVisible()) await mainkanPasangan(page);
+      else if (await page.locator("nw-siapa .sm-pilihan").first().isVisible()) await mainkanSiapa(page);
+      else throw new Error("tidak ada kartu atau kegiatan yang bisa dijawab");
+      continue;
+    }
+    if (await page.locator("[data-tombol-kartu] button").count()) {
+      await page.locator("[data-tombol-kartu] button").click();
+      await page.locator('nw-tanya[data-keadaan="aktif"] .tombol-pilihan').first().waitFor();
+      continue;
+    }
     await jawabAktif(page);
   }
   throw new Error("kalimat penutup tidak muncul");
@@ -102,13 +117,14 @@ test.describe("Ruang Baca", () => {
     await expect(el).toContainText("Tepat!");
   });
 
-  test("UJ-D4: tautan baca-ham.html#peta-pasal membuka semua teks dan tabel pasal terlihat @lintas", async ({ page }) => {
+  test("UJ-D4: tautan baca-ham.html#peta-pasal membuka semua teks dan Peta Pasal 17 kotak terlihat @lintas", async ({ page }) => {
     await page.goto("baca-ham.html#peta-pasal");
     await tungguKartu(page, "N-RB3-01");
     expect(await page.locator("[data-potongan][hidden]").count()).toBe(0);
-    await expect(page.locator("#peta-pasal table")).toBeVisible();
-    await expect(page.locator("#peta-pasal caption")).toHaveText("Bab XA UUD NRI Tahun 1945");
-    await expect(page.locator("#peta-pasal tbody tr")).toHaveCount(10);
+    await expect(page.locator("#peta-pasal .kotak-pasal")).toHaveCount(17);
+    await expect(page.locator("#peta-pasal .kotak-pasal").first()).toBeVisible();
+    await expect(page.locator("#peta-pasal table")).toHaveCount(0);
+    await expect(page.locator("#judul-peta-pasal")).toBeVisible();
   });
 
   test("UJ-D5: N-RB1-05 menyebut tebakan 400; tanpa data memakai cadangan", async ({ page }) => {
@@ -128,15 +144,15 @@ test.describe("Ruang Baca", () => {
   });
 
   for (const b of BAGIAN) {
-    test(`alur penuh ${b.berkas}: kartu NW-07 tidak tampil, kalimat penutup, kunjungan ulang`, async ({ page }) => {
+    test(`alur penuh ${b.berkas}: kartu kegiatan NW-07 tampil, kalimat penutup, kunjungan ulang`, async ({ page }) => {
       const konsol = pantauKonsol(page);
       await page.goto(b.berkas);
       await tungguKartu(page, b.pertama);
       await selesaikanBagian(page);
       await expect(page.locator("[data-penutup-percakapan]")).toContainText(`Bagian ${b.n} selesai! Ketuk Tandai sudah dibaca, lalu lanjut ke bagian berikutnya.`);
-      for (const id of b.nanti) {
-        await expect(page.locator(`nw-tanya[kartu="${id}"]`)).toHaveAttribute("data-nanti", "NW-07");
-        expect(await page.locator(`nw-tanya[kartu="${id}"]`).evaluate((e) => e.childElementCount)).toBe(0);
+      for (const id of b.menunggu) {
+        await expect(page.locator(`nw-tanya[kartu="${id}"]`)).not.toHaveAttribute("data-nanti");
+        expect(await page.locator(`nw-tanya[kartu="${id}"]`).evaluate((e) => e.childElementCount)).toBeGreaterThan(0);
       }
       expect(await page.locator("[data-potongan][hidden]").count()).toBe(0);
       await expect(page.getByRole("button", { name: "Ulangi percakapan" })).toBeVisible();
@@ -154,10 +170,10 @@ test.describe("Ruang Baca", () => {
     const tab = tombolTab(browserName);
     await page.goto("baca-upaya.html");
     await tungguKartu(page, "N-RB2-01");
-    const tabKe = async (cek) => {
-      for (let i = 0; i < 80; i++) {
-        await page.keyboard.press(tab);
-        if (await page.evaluate(cek)) return;
+    const tabKe = async (cek, arg, mundur = false) => {
+      for (let i = 0; i < 200; i++) {
+        await page.keyboard.press(mundur ? tab.replace("Tab", "Shift+Tab") : tab);
+        if (await page.evaluate(cek, arg)) return;
       }
       throw new Error("fokus tidak sampai");
     };
@@ -176,6 +192,25 @@ test.describe("Ruang Baca", () => {
     await tungguTanggapan(page);
     await expect(page.locator('nw-tanya[kartu="N-RB2-04"]')).toContainText('Hakmu: "Belajar di kelas"');
     await tabKe(() => document.activeElement?.matches('nw-tanya[kartu="N-RB2-04"] .tombol-pilihan'));
+    await page.keyboard.press("Enter");
+    await tungguTanggapan(page);
+    // NW-07: N-RB2-05 membuka Pasangan Seimbang dan menunggu sampai selesai; kartu dimainkan dengan Tab dan Enter.
+    await tabKe(() => document.activeElement?.matches('nw-tanya[kartu="N-RB2-05"] .tombol-pilihan'));
+    await page.keyboard.press("Enter");
+    await tungguTanggapan(page);
+    // Kolom Kewajiban berada sebelum kolom Hak (P4): dari kartu hak ke kartu kewajiban dengan Shift+Tab.
+    // Setelah pasangan tepat, fokus sudah berada di kartu hak berikutnya, jadi diperiksa dulu sebelum menekan Tab.
+    const diKartu = ([s, t]) => document.activeElement?.matches(`nw-pasangan .ps-kelompok-${s} .ps-kartu`) && document.activeElement.textContent.includes(t);
+    for (const p of PASANGAN.pasangan) {
+      for (const [sisi, teks] of [["hak", p.hak], ["kewajiban", p.kewajiban]]) {
+        if (!(await page.evaluate(diKartu, [sisi, teks]))) await tabKe(diKartu, [sisi, teks], sisi === "kewajiban");
+        await page.keyboard.press("Enter");
+      }
+    }
+    await expect(page.locator("nw-pasangan .ps-pasangan")).toHaveCount(PASANGAN.pasangan.length);
+    await tabKe(() => document.activeElement?.matches('nw-tanya[kartu="N-RB2-06"] input[type="checkbox"]'));
+    await page.keyboard.press("Space");
+    await tabKe(() => document.activeElement?.closest('nw-tanya[kartu="N-RB2-06"]') && document.activeElement.textContent === "Kirim jawaban");
     await page.keyboard.press("Enter");
     await tungguTanggapan(page);
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);

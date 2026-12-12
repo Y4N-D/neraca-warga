@@ -208,6 +208,7 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 | Notifikasi (*toast*) | `popover="manual"`; hanya untuk lencana dan pembaruan versi; isinya juga tersedia di tempat lain; tidak muncul saat dialog modal terbuka | `persistent-toast-notifications` |
 | Status simpan | Teks kecil "Tersimpan di perangkat ini" di bawah kolom (`.status-simpan`, terlihat), dan diumumkan sekali per sesi ketik lewat satu *live region* halaman (`#pengumuman`), dengan *debounce* (`<nw-simpan>`, NW-06) | `accessibility` §8 |
 | Akordeon | `<details>`/`<summary>`, tanpa judul di dalam `summary`; eksklusif dengan atribut `name` sebagai peningkatan; animasi buka lewat `::details-content` sebagai peningkatan | `accordion`, `animate-to-intrinsic-sizes` |
+| Kegiatan Ruang Baca (NW-07) | Panggung putih `.kegiatan` seperti stasiun (`baca.css`). Keadaan terpilih dan selesai ditandai ikon, warna, dan garis luar, tanpa mengubah ukuran. Umpan balik permainan berikon (centang hijau bila tepat, info bila belum). Pilihan *Siapa* yang sudah dijawab: pilihan siswa bergaris dan bersilang bila belum tepat, jawaban tepat bergaris hijau, pilihan lain redup. Dialog pasal sama dengan dialog Hapus data | `card`, `accordion`, `dialog`, `animate-to-from-top-layer` |
 | Bilah progres | `<progress>` bergaya kustom; label teks di dekatnya | `progress` |
 | Cincin progres | Untuk timer dan ringkasan progres; `@property` sebagai peningkatan | `progress-ring` |
 | *Slider* tebakan | `<input type="range">` asli dengan label dan nilai tampil besar; nilai berformat di `aria-valuetext`. Jalur 0,5 rem, isi toska mengikuti nilai, pegangan 1,5 rem bertepi putih seperti contoh (gaya `::-webkit-slider-*` dan `::-moz-range-*` terpisah); tinggi kotak 2,75 rem untuk target sentuh; di mode kontras tinggi kembali ke tampilan asli peramban (NW-06) | `slider`, `brand-consistent-forms` |
@@ -296,7 +297,7 @@ Kolom **Gerak berkurang** menjelaskan perilaku saat `prefers-reduced-motion: red
 | IM-08 | **Fasad video** (Amati) | Ketuk gambar sampul (berkas lokal) → *iframe* `youtube-nocookie.com` dimuat dan siap diputar; fokus pindah ke *iframe* | Tombol "Putar video: …"; *iframe* ber-`title`; ringkasan teks di bawah | Tanpa transisi | `lazy-load-video-and-audio`, `privacy` | P0 |
 | IM-09 | **Chip tanggapan** (Amati, LKPD) | Ketuk *chip* → ikon centang "muncul" dan warna berubah | Kotak centang asli dalam `fieldset` | Tanpa efek muncul | `checkbox` | P0 |
 | IM-10 | **Kartu Masalah** (Ruang Baca 1) | Ketuk kartu → isi masalah terbuka di tempat dengan transisi tinggi; tombol "Selidiki kasusnya" muncul | Tombol `aria-expanded` atau `<details>`; isi tetap ada di DOM | Buka tanpa transisi | `accordion`, `animate-to-intrinsic-sizes` | P1 |
-| IM-11 | **Pasangan Seimbang** (Ruang Baca 2) | Ketuk hak (terpilih, terangkat) → ketuk kewajiban. Tepat: kedua kartu menyatu, neraca mini tetap datar, "Seimbang!". Belum tepat: kartu bergoyang pelan, neraca mini miring sesaat. (P2: seret dengan *pointer capture* sebagai alternatif) | Semua kartu `<button>` dengan `aria-pressed`; hasil di `role="status"`; urutan fokus logis | Tanpa goyang/miring; hanya ikon + teks | `physics-based-easing`; P2: `drag-and-drop` (pola *pointer capture* & `Escape`) | P0 |
+| IM-11 | **Pasangan Seimbang** (Ruang Baca 2) | Ketuk hak (terpilih, terangkat) → ketuk kewajiban. Tepat: kedua kartu menyatu, neraca mini tetap datar, "Seimbang!". Belum tepat: kartu bergoyang pelan, neraca mini miring sesaat. (P2: seret dengan *pointer capture* sebagai alternatif) | Semua kartu `<button>` dengan `aria-pressed`; hasil di `role="status"`; urutan fokus sama dengan urutan tampil (kolom Kewajiban lalu Hak), boleh mulai dari kolom mana pun (NW-07 P4) | Tanpa goyang/miring; hanya ikon + teks | `physics-based-easing`; P2: `drag-and-drop` (pola *pointer capture* & `Escape`), tidak dibuat di NW-07 (P5) | P0 |
 | IM-12 | **Peta Pasal** (Ruang Baca 3, LKPD) | Kotak 28A–28J + pasal lain; ketuk → dialog berisi pokok pengaturan dan jenis (hak/kewajiban/keduanya); kotak yang sudah dibuka diberi centang; kolom cari menyaring kotak secara langsung | `<search>` + label; dialog native; jumlah hasil diumumkan dengan *debounce* | Dialog muncul tanpa membesar | `dialog`, `html` (`<search>`), `accessibility` §8 | P0 |
 | IM-13 | **Pohon Peradilan** (Ruang Baca 4) | Cabang dapat dibuka-tutup; garis cabang tergambar saat dibuka | `<details>` bersarang, tanpa judul di `summary` | Tanpa gambar garis bergerak | `accordion` | P1 |
 | IM-14 | **Siapa yang Menangani?** (Ruang Baca 4) | Kartu situasi + pilihan lembaga; pilih → umpan balik + alasan; skor akhir | Grup tombol; hasil di `role="status"` | Tanpa transisi kartu | `animate-element-entry-exit` | P1 |
@@ -414,7 +415,7 @@ Pita (GT-02; contoh `contoh/baca-ham.html`, mewakili Bagian 1–4):
 
 1. **Pembuka** tanpa ilustrasi: judul halaman baca (§2.3), tombol *Tampilkan semua teks* di bawah judul, dan N-RB3-01.
 2. **Satu pita per potongan teks**, dengan latar bergantian. Kartu Nara N-RB3-02 s.d. N-RB3-06 berada di pita potongannya.
-3. ***Peta Pasal***: Tebak Pasal (N-RB3-05) dan Peta Pasal, keduanya widget NW-07. Peta Pasal asli memuat 17 entri (05 §4 NW-07). Tiruan di contoh hanya memuat 10 pasal Bab XA dari tabel cadangan, jadi kisi aslinya lebih tinggi.
+3. ***Peta Pasal***: judul pita, kartu Tebak Pasal (N-RB3-05), lalu Peta Pasal di panggung putih, dan tombol *Lanjut* Tebak Pasal di bawah peta (02 §15.5). Peta Pasal asli memuat 17 entri dalam dua kelompok, *Bab XA UUD NRI Tahun 1945* (10) dan *Pasal di luar Bab XA* (7, termasuk Pasal 24 ayat (2) berjenis *Kelembagaan* dengan ikon gedung), sejak awal (NW-07 P3). Tiruan di contoh hanya memuat 10 pasal. Judul pita dan pitanya menciut sampai kartu N-RB3-05 dicapai (`data-judul-kartu`).
 4. **Penutup:** N-RB3-07, kalimat penutup Nara, dan *Tandai sudah dibaca*.
 5. ***Bagian Ruang Baca***: empat kartu bagian, kartu halaman ini `aria-current="page"` (garis tepi lebih tebal). Judul pitanya terlihat (H-RB-07; di halaman NW-05 hanya `aria-label`).
 
@@ -431,7 +432,12 @@ Pita hub (GT-02; contoh `contoh/ruang-baca.html`):
 
 Hub dan keempat bagian memakai pola C sejak GT-03 (`docs/spek/GT-03.md` S4.1, S4.2). Status *Sudah dibaca* tampil di kaki kartu bagian; tinggi kakinya dicadangkan agar kartu tidak berubah tinggi.
 
-Sampai NW-07, jangkar kartu yang menunggu widget (N-RB1-06, N-RB2-05, N-RB2-06, N-RB3-05, N-RB4-04, N-RB4-05) diberi `data-nanti="NW-07"`: kartunya tidak tampil, potongannya tetap terbuka, dan Peta Pasal tampil sebagai tabel statis (`docs/spek/NW-05.md` S2, S3.1).
+Kegiatan NW-07 (`docs/spek/NW-07.md`; rancangan keempat kegiatan tanpa contoh disetujui YAN lewat purwarupa di Gerbang 2):
+
+- **Bagian 1, Kartu Masalah** (pita N-RB1-06): panggung berjudul *Kartu Masalah* dengan empat lipatan `<details>` (dua kolom di panggung lebar). Ringkasan lipatan: huruf butir dan judul H-RB-02; isinya butir modul a–d dan tautan *Selidiki kasusnya di LKPD {n}*. Tidak eksklusif, tertutup saat dibuka.
+- **Bagian 2, Pasangan Seimbang** (pita N-RB2-05): di bawah daftar a–f. Kolom *Kewajiban* (kiri, diacak) dan *Hak* (kanan) di semua lebar (P4), Nara kecil sebagai neraca mini, penghitung, baris pasangan yang sudah seimbang di atas kolom. N-RB2-06 baru muncul setelah ketujuh pasangan seimbang.
+- **Bagian 4, Pohon Peradilan**: panggung setelah tabel lingkungan peradilan, lipatan bersarang bergaris toska; akar dan Mahkamah Agung terbuka sejak awal. ***Siapa yang Menangani?***: pita sendiri berjudul seperti *Peta Pasal*, kartu N-RB4-04, lalu permainan dua babak. N-RB4-05 muncul setelah hasil.
+- Tanpa JavaScript: Peta Pasal berupa tabel Bab XA, lipatan tetap bekerja, Pasangan Seimbang dan *Siapa* menampilkan pesan butuh JavaScript.
 
 ### 11.6 Selidiki — `selidiki.html` dan `kasus-n.html`
 

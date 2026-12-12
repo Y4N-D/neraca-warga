@@ -41,6 +41,8 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 
 **Uji stasiun (NW-06, `tests/uji/mulai.spec.mjs` dan `tests/uji/amati.spec.mjs`).** UJ-M1 s.d. UJ-M6, UJ-A1 s.d. UJ-A6, UJ-S1, UJ-S2 sesuai `docs/spek/NW-06.md` S9. Pernyataan permainan dijawab dengan mencari butir yang tampil di `hak-kewajiban.json`, jadi urutan acak tidak membuat uji goyah. Uji video memblokir semua asal luar dan mencatat setiap permintaan. `percakapan.spec.mjs` memuat UJ-D2 dan UJ-D8 di `mulai.html` asli dan uji naskah gagal dimuat (S5.5); `aksesibilitas.spec.mjs` memeriksa Mulai dan Amati di keadaan semua kartu terjawab; `tampilan.spec.mjs` memeriksa target sentuh wajah, tombol permainan, penggeser, sampul video, dan lipatan tabel data.
 
+**Uji kegiatan Ruang Baca (NW-07, `tests/uji/baca-interaktif.spec.mjs`, pembantu `tests/uji/bantu-baca.mjs`).** UJ-R3 s.d. UJ-R5 dan UJ-R7 s.d. UJ-R11 sesuai `docs/spek/NW-07.md` S9, ditambah axe tema terang dan gelap untuk kegiatan selesai dan dialog pasal terbuka. Kartu pasangan dicari lewat teks dari `pasangan.json`, jadi urutan acak tidak membuat uji goyah. `ruang-baca.spec.mjs` kini memainkan kegiatan dalam alur penuh, dan UJ-D4 memeriksa 17 kotak Peta Pasal.
+
 ## 4. Skenario uji penerimaan
 
 Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. Skenario bertanda 🤖 diotomasi dengan Playwright.
@@ -82,10 +84,15 @@ Catatan UJ-A1: penggeser melangkah 10, jadi batas rentang 591 dan 691 di naskah 
 
 - **UJ-R1** 🤖 Ketika mengetik "hak" di pencarian glosarium → Maka hanya istilah yang mengandung "hak" yang tampil dan jumlahnya diumumkan sekali.
 - **UJ-R2** 🤖 Ketika mengaktifkan istilah bertitik dengan `Enter` → Maka definisi tampil; `Esc` menutupnya dan fokus kembali ke istilah.
-- **UJ-R3** 🤖 Pasangan Seimbang: keliru dua kali pada PS-1 → Maka petunjuk muncul; 7 pasangan tepat → pesan selesai.
+- **UJ-R3** 🤖 Pasangan Seimbang: keliru dua kali pada PS-1 → Maka petunjuk muncul; 7 pasangan tepat → pesan selesai (diotomasi di NW-07).
 - **UJ-R4** 🤖 Peta Pasal: mengetik "28J" → hanya Pasal 28J yang tampil; membukanya → dialog menampilkan "Kewajiban menghormati HAM orang lain…".
 - **UJ-R5** 🤖 Siapa yang Menangani?: SM-06 dijawab "Peradilan Tata Usaha Negara" → umpan balik benar dengan alasan.
 - **UJ-R6** 🤖 *Tandai sudah dibaca* pada 4 bagian → lencana *Penjelajah Pasal* didapat dan hub menunjukkan 4/4.
+- **UJ-R7 (NW-07)** 🤖 Keenam jangkar kartu tanpa `data-nanti`; N-RB2-06 dan N-RB4-05 baru muncul setelah `nw:selesai` permainan.
+- **UJ-R8 (NW-07)** 🤖 Tebak Pasal tiga soal dengan jumlah tepat; judul *Peta Pasal* tersembunyi sebelum kartu dicapai; tombol *Lanjut* di bawah peta dan fokus ke N-RB3-06.
+- **UJ-R9 (NW-07)** 🤖 Kartu Masalah: empat lipatan tertutup, isi sama dengan butir modul, tautan LKPD; Pohon Peradilan: empat lingkungan terlihat, cabang jenjang dibuka dengan keyboard.
+- **UJ-R10 (NW-07)** 🤖 Pasangan Seimbang, Peta Pasal, dan *Siapa* dengan keyboard saja; fokus tidak hilang.
+- **UJ-R11 (NW-07)** 🤖 Mode kelas tidak menyimpan `ruangBaca`; tanpa JavaScript tabel dan lipatan tetap ada; gerak dikurangi tanpa gerak spasial.
 
 ### 4.5 Selidiki (LKPD)
 

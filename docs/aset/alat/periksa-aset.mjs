@@ -42,7 +42,8 @@ const TOKOH_KERUMUNAN = ["siswa", "siswi", "guru", "petani", "nakes", "lansia", 
 const IKON_LUCIDE = ["menu", "tutup", "sebelumnya", "berikutnya", "buka", "ruang-baca", "glosarium", "guru", "tautan-luar", "cari",
   "tema-otomatis", "tema-terang", "tema-gelap", "salin", "centang", "cetak", "hapus", "ulangi", "putar", "jeda", "pasang", "muat-ulang",
   "berhasil", "info", "peringatan", "bahaya", "luring", "lencana", "petunjuk", "bantuan", "telepon", "timer", "kelompok",
-  "stasiun-mulai", "stasiun-amati", "stasiun-selidiki", "stasiun-uji", "stasiun-renungkan", "stasiun-berkarya"];
+  "stasiun-mulai", "stasiun-amati", "stasiun-selidiki", "stasiun-uji", "stasiun-renungkan", "stasiun-berkarya",
+  "lembaga"];
 const IKON_KHUSUS = ["hak", "kewajiban", "neraca", "wajah-senang", "wajah-biasa", "wajah-lelah", "wajah-cemas", "wajah-sedih", "wajah-kesal"];
 
 // ---------- pengurai XML kecil (cukup untuk SVG sederhana tanpa DOCTYPE dan CDATA) ----------
@@ -359,7 +360,7 @@ function ukuranWebp(jalur) {
     const simbol = sprite.anak.filter((e) => e.nama === "symbol");
     const ids = simbol.map((e) => e.atribut.id);
     const harap = [...IKON_LUCIDE, ...IKON_KHUSUS].map((n) => `ikon-${n}`);
-    if (simbol.length !== 48 || [...ids].sort().join() !== [...harap].sort().join()) m.push(`simbol: ${simbol.length}, id tidak sesuai S6`);
+    if (simbol.length !== 49 || [...ids].sort().join() !== [...harap].sort().join()) m.push(`simbol: ${simbol.length}, id tidak sesuai S6`);
     if (daftarId(sprite).length !== simbol.length) m.push("ada id di luar <symbol>");
     const gaya = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round" };
     for (const s of simbol) for (const [k, v] of Object.entries(gaya)) if (s.atribut[k] !== v) m.push(`${s.atribut.id}: ${k}="${s.atribut[k]}"`);

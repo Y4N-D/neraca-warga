@@ -425,7 +425,9 @@ export function periksaRitme(namaBerkas, pohon, json) {
   for (const e of cariSemua(main, (x) => "data-potongan" in x.atribut)) {
     const id = e.atribut["data-potongan"];
     if (panjang.has(id)) continue;
-    const n = hitungKata(teksDari(e, lewatiHitung));
+    /* NW-07 S2.1: blok data-ritme="rujukan" di dalam potongan (misalnya Kartu Masalah yang mengulang butir a–d)
+       juga tidak dihitung di batas 150 kata, sama dengan hitungan 120 kata di bawah. */
+    const n = hitungKata(teksDari(e, (x) => lewatiHitung(x) || ["kasus", "rujukan"].includes(x.atribut?.["data-ritme"])));
     if (n > 150) masalah.push([namaBerkas, id, `potongan berisi ${n} kata (batas 150) tanpa tanda potonganPanjang.`, "Pecah potongannya atau tandai potonganPanjang bila memuat tabel rujukan."]);
   }
   let hitung = 0;
@@ -513,6 +515,10 @@ function ujiDiri(konteksAsli) {
   const rujukan = (tanda) => bacaHtml(`<main><nw-tanya kartu="N-X-01"></nw-tanya><ul${tanda}><li>${kata(200)}</li></ul><p>${kata(50)}</p></main>`);
   if (periksaRitme("contoh-rujukan.html", rujukan(' data-ritme="rujukan"'), json).length) gagalUji.push('daftar bertanda data-ritme="rujukan" masih dihitung sebagai teks naratif');
   if (!periksaRitme("contoh-rujukan-tanpa-tanda.html", rujukan(""), json).some((m) => /lebih dari 120 kata/.test(m[2]))) gagalUji.push('contoh rusak "daftar 200 kata tanpa tanda rujukan" tidak tertangkap');
+  /* NW-07: blok data-ritme="rujukan" di dalam potongan tidak dihitung di batas 150 kata; tanpa tanda tetap dihitung */
+  const potonganRujukan = (tanda) => bacaHtml(`<main><nw-tanya kartu="N-X-01"></nw-tanya><div data-potongan="uji-r"><p>${kata(40)}</p><ul${tanda}><li>${kata(160)}</li></ul></div></main>`);
+  if (periksaRitme("contoh-potongan-rujukan.html", potonganRujukan(' data-ritme="rujukan"'), json).length) gagalUji.push('potongan berisi blok data-ritme="rujukan" masih dihitung melewati 150 kata');
+  if (!periksaRitme("contoh-potongan-tanpa-tanda.html", potonganRujukan(""), json).some((m) => /batas 150/.test(m[2]))) gagalUji.push('contoh rusak "potongan 200 kata tanpa tanda rujukan" tidak tertangkap');
   return gagalUji;
 }
 

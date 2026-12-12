@@ -467,6 +467,8 @@ async function jalankanKartu(k, el) {
       }
       await jalankanTindakan(t.tindakan, ctx, el);
     });
+    // NW-07 S5.1
+    document.querySelector(`[data-tombol-kartu="${CSS.escape(k.id)}"]`)?.append(baris);
   }
   if (tombolLanjut < 0) telusuri(berikut(k));
   else perbaruiAlat();
@@ -613,7 +615,9 @@ async function langkahPilih(k, L, i, el, ctx) {
   const label = isiLabel(k, p.label, ctx);
   const jawaban = ctx.jawabanDiKomponen ? null : label;
   ctx.jawabanDiKomponen = false;
-  return tanggapiPilihan(k, L, el, ctx, { ...p, label }, { tanggapanBersama: L.tanggapanBersama, jawaban });
+  const hasil = await tanggapiPilihan(k, L, el, ctx, { ...p, label }, { tanggapanBersama: L.tanggapanBersama, jawaban });
+  bukaPotongan(L.buka); // NW-07
+  return hasil;
 }
 
 function isiLabel(k, label, ctx) {
@@ -904,8 +908,8 @@ function siapkanCetak() {
   window.addEventListener("beforeprint", () => {
     dibukaUntukCetak = (st.naskah?.potongan ?? []).filter((id) => elemenPotongan(id)?.hasAttribute("hidden"));
     for (const id of dibukaUntukCetak) elemenPotongan(id)?.removeAttribute("hidden");
-    // Tabel data grafik ikut tercetak (NW-06 S10)
-    detailDibuka = [...document.querySelectorAll("details.rincian-data:not([open])")];
+    // Lipatan tabel data (NW-06 S10), Kartu Masalah, dan Pohon Peradilan (NW-07 S5.2) ikut tercetak
+    detailDibuka = [...document.querySelectorAll(":is(details.rincian-data, details.kartu-masalah, .pohon details):not([open])")];
     for (const d of detailDibuka) d.open = true;
   });
   window.addEventListener("afterprint", () => {
@@ -951,6 +955,7 @@ function ulangiPercakapan() {
   st.peristiwa = {};
   st.potonganTerbuka.clear();
   for (const el of document.querySelectorAll("nw-tanya:not([data-dalam])")) el.kosongkan?.();
+  for (const el of document.querySelectorAll("[data-tombol-kartu]")) el.replaceChildren();
   hapusPenutup();
   sembunyikanPotongan();
   sembunyikanTunggu();

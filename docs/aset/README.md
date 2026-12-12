@@ -28,7 +28,7 @@ Dokumen ini adalah buku pegangan semua aset visual situs: logo, pemandu Nara, il
 | `assets/gambar/404.svg` | `viewBox` 360 × 240 | 2,4 KB | Dekoratif | Neraca yang miring di samping papan penunjuk arah kosong. |
 | `assets/gambar/kerumunan.svg` | Akar `viewBox` 100 × 100 berisi delapan `<svg data-tokoh>`: siswa, siswi, guru, petani, nakes, lansia, kursi-roda, ibu | 21,9 KB | Dekoratif (panggung halaman depan `aria-hidden`); diambil sekali dan disalin per warga oleh `sambut.js` (GT-01) | Tidak perlu |
 | `assets/gambar/sampul-video.webp` | 1280 × 720 px | 21,2 KB | Dekoratif (`alt=""`) di dalam tombol bernama "Putar video: …" | Tidak perlu |
-| `assets/ikon/sprite.svg` | 48 simbol, `viewBox` 24 × 24 | 15,1 KB | Dekoratif; tombol yang hanya berisi ikon wajib punya nama | Tidak perlu |
+| `assets/ikon/sprite.svg` | 49 simbol, `viewBox` 24 × 24 | 15,5 KB | Dekoratif; tombol yang hanya berisi ikon wajib punya nama | Tidak perlu |
 | `assets/ikon/favicon.svg` | `viewBox` 32 × 32 | 0,6 KB | Ikon tab peramban | Tidak perlu |
 | `assets/ikon/ikon-192.png` | 192 × 192 px | 2,6 KB | Ikon aplikasi (`purpose: any`) | Tidak perlu |
 | `assets/ikon/ikon-512.png` | 512 × 512 px | 5,4 KB | Ikon aplikasi (`purpose: any`) | Tidak perlu |
@@ -152,6 +152,7 @@ Semua simbol memakai `viewBox="0 0 24 24"`, garis 2, ujung bulat, dan `currentCo
 | Status | `ikon-berhasil` → `circle-check`; `ikon-info` → `info`; `ikon-peringatan` → `triangle-alert`; `ikon-bahaya` → `circle-x`; `ikon-luring` → `wifi-off`; `ikon-lencana` → `award` | Umpan balik berwarna (warna tidak pernah sendirian), status luring, lencana |
 | Belajar | `ikon-petunjuk` → `lightbulb`; `ikon-bantuan` → `life-buoy`; `ikon-telepon` → `phone`; `ikon-timer` → `timer`; `ikon-kelompok` → `users` | Petunjuk, kartu bantuan, nomor layanan, pengatur waktu dan "ikon jam" IM-26, kerja kelompok |
 | Stasiun | `ikon-stasiun-mulai` → `hand`; `ikon-stasiun-amati` → `eye`; `ikon-stasiun-selidiki` → `file-search`; `ikon-stasiun-uji` → `clipboard-check`; `ikon-stasiun-renungkan` → `sprout`; `ikon-stasiun-berkarya` → `megaphone` | Kartu Beranda dan rekap perjalanan |
+| Ruang Baca | `ikon-lembaga` → `landmark` | Jenis *Kelembagaan* di Peta Pasal (Pasal 24 ayat (2)) dan judul Pohon Peradilan (NW-07, keputusan YAN P1) |
 
 | Ikon khusus | Gambar | Warna yang disarankan |
 | --- | --- | --- |

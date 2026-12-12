@@ -158,7 +158,6 @@ nw-tanya,
 
 .kutipan,
 .glosarium-butir,
-.peta-pasal-bagian,
 .tabel-responsif {
   break-inside: avoid;
 }
@@ -213,4 +212,42 @@ nw-hak-kewajiban,
 
 nw-grafik-tebak .batang:last-child .batang-isi {
   block-size: calc(var(--nilai, 0) * 0.1%) !important;
+}
+
+/* ---------- Kegiatan Ruang Baca (NW-07 S10) ---------- */
+/* Yang dicetak: pasangan yang sudah seimbang, kotak pasal, Kartu Masalah, dan Pohon Peradilan (lipatan dibuka
+   mesin saat beforeprint). Kontrol permainan, kolom cari, dan dialog tidak dicetak. Pita Siapa yang Menangani?
+   hanya berisi kartu Nara dan permainan, jadi pitanya tidak dicetak sama sekali (judul tanpa isi). */
+.cari-pasal,
+.kosong-pasal,
+.dialog-pasal,
+.ps-kolom,
+.ps-akhir .tombol,
+.umpan-kegiatan,
+nw-siapa,
+.babak-siapa,
+[data-tombol-kartu],
+.kegiatan .cadangan,
+.kartu-masalah > summary > .ikon,
+.pohon summary > .ikon {
+  display: none !important;
+}
+
+.kegiatan {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.kotak-pasal,
+.ps-pasangan,
+.kartu-masalah,
+.pohon summary,
+.pohon-daun,
+.pohon-catatan {
+  break-inside: avoid;
+  border-color: #000 !important;
+  background: #fff !important;
+  color: #000 !important;
 }

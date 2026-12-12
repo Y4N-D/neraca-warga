@@ -36,6 +36,7 @@ const LUCIDE = [
   ["ikon-kelompok", "users"],
   ["ikon-stasiun-mulai", "hand"], ["ikon-stasiun-amati", "eye"], ["ikon-stasiun-selidiki", "file-search"],
   ["ikon-stasiun-uji", "clipboard-check"], ["ikon-stasiun-renungkan", "sprout"], ["ikon-stasiun-berkarya", "megaphone"],
+  ["ikon-lembaga", "landmark"],
 ];
 const ATR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 
