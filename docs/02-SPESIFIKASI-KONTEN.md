@@ -81,6 +81,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **Tambahan 12 Desember 2026 (NW-06).** YAN menyetujui teks antarmuka contoh Mulai dan Amati (GT-02 R7 dan T3) sebagai H-UMUM-08, H-MUL-04 s.d. H-MUL-07, dan H-AMT-04 s.d. H-AMT-07 (§12), dengan kata-kata persis seperti di contoh pola C (`docs/spek/NW-06.md` P2). Ringkasan video (§3.3) diberi tanda `data-ritme="rujukan"` di HTML karena ia pengganti video yang dibaca utuh, sehingga tidak dihitung batas ritme R1. Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
 - **NW-07, Gerbang 1 (12 Desember 2026).** Teks antarmuka kegiatan Ruang Baca H-RB-08 s.d. H-RB-17 (§12) dicatat. H-RB-08 dan H-RB-09 sudah disetujui YAN di GT-02 Tahap 2 (T3). H-RB-10 s.d. H-RB-17 diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN. Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
 - **NW-07, keputusan Gerbang 1 (12 Desember 2026).** YAN menyetujui Rencana tanpa keberatan atas usulan, sehingga H-RB-10 s.d. H-RB-17 disetujui apa adanya (`docs/spek/NW-07.md`, Keputusan YAN di Gerbang 1, P6).
+- **NW-08, Gerbang 1 (12 Desember 2026).** Teks antarmuka Selidiki dan LKPD H-SEL-02 s.d. H-SEL-18 (§12) dicatat. H-SEL-02 s.d. H-SEL-11 adalah teks [DRAF] contoh Selidiki dan LKPD 1 yang sudah disetujui YAN di GT-02 Tahap 2 (T3), disalin persis, jadi berstatus disetujui. H-SEL-12 dan H-SEL-13 tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini; H-SEL-14 s.d. H-SEL-18 teks baru. Keduanya diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-08.md` R7, P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru. "Letak" N-LK-01 (§15.6) diperbarui setelah YAN memilih letaknya (keputusan K1, `docs/spek/NW-08.md` P1 dan P2).
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
 - **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
@@ -1125,6 +1126,28 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-RB-15 | Tanggapan setelah memilih di *Siapa yang Menangani?*, sesudah penanda tepat/belum (§0.4) dan sebelum alasan (`skenario.json`) | Yang menangani: {jawaban}. |
 | H-RB-16 | Tombol *Siapa yang Menangani?* | Situasi berikutnya · Lanjut ke babak 2 · Lihat hasil |
 | H-RB-17 | Hasil akhir *Siapa yang Menangani?* | Kamu menjawab {benar} dari 10 situasi dengan tepat. |
+
+**Selidiki dan LKPD (NW-08)** `[DRAF]` (dicatat di Gerbang 1 NW-08, 12 Desember 2026; `docs/spek/NW-08.md` R7). **H-SEL-02 s.d. H-SEL-11** adalah teks [DRAF] contoh Selidiki dan LKPD 1 (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-SEL-12 dan H-SEL-13** tertulis di contoh tanpa tanda [DRAF]; **H-SEL-14 s.d. H-SEL-18** teks baru. Keduanya berstatus draf dan belum tampil di situs sampai disetujui YAN. Judul langkah, penuntun, peran, cek mandiri, kerangka poster, evaluasi proses, pihak, dan label kolom diambil dari §5 dan `lkpd.json`; *Cari pasal* dari H-RB-08; *Berikutnya* dari H-UMUM-08, jadi tidak tercantum di sini.
+
+| Kode | Konteks | Teks |
+| --- | --- | --- |
+| H-SEL-02 | Judul pita `selidiki.html` | Empat kasus · Peran kelompok |
+| H-SEL-03 | Lipatan petunjuk di pembuka LKPD (§5.3) | Petunjuk pengerjaan |
+| H-SEL-04 | Penanda langkah LKPD | Langkah {n} dari 11 (contoh: Langkah 1 dari 11) |
+| H-SEL-05 | Keterangan isian L0 | Isian ini hanya untuk lembar cetak dan tidak disimpan di perangkat. |
+| H-SEL-06 | Label isian L0 (juga di lembar cetak) | Kelompok · Kelas · Nama anggota dan perannya |
+| H-SEL-07 | Penghitung pertanyaan penuntun (§5.7) | Petunjuk {n}/3 (contoh: Petunjuk 1/3) |
+| H-SEL-08 | Judul tautan bacaan terkait (§5.4) | Bacaan terkait di Ruang Baca |
+| H-SEL-09 | Petunjuk langkah pasal L4 | Pilih pasal, lalu tulis alasan singkat untuk setiap pasal |
+| H-SEL-10 | Langkah upaya L6 | {n} upaya · minimal 2 (contoh: 0 upaya · minimal 2) · Upaya {n} · Tambah upaya |
+| H-SEL-11 | Kepala lembar cetak (03 §9) | Neraca Warga · LKPD {n} · Kelompok … (titik tiga diganti nama kelompok dari L0 bila diisi) |
+| H-SEL-12 | Keterangan tombol hijau penutup LKPD | Stasiun 4 · Seberapa paham kamu? |
+| H-SEL-13 | Panggung LKPD | Nama daftar langkah: Langkah LKPD · keterangan tersembunyi pada langkah selesai: (selesai) · nama lembar ringkasan: Pratinjau lembar cetak · label tautan bacaan terkait: Bagian {b}, masalah {x} · Bagian 3, Peta Pasal · Bagian 4 |
+| H-SEL-14 | Label kolom dampak L5 (juga di lembar cetak) | Dampak bagi {pihak} (contoh: Dampak bagi korban) |
+| H-SEL-15 | Label kolom alasan pasal L4 | Alasan memilih {pasal} (contoh: Alasan memilih Pasal 28G) |
+| H-SEL-16 | Nama tombol nama pasal di pemilih pasal L4, bagi pembaca layar | Pokok pengaturan {pasal} (contoh: Pokok pengaturan Pasal 28G) |
+| H-SEL-17 | Penghitung upaya setelah syarat terpenuhi (IM-17) | {n} upaya · minimal terpenuhi (contoh: 2 upaya · minimal terpenuhi) |
+| H-SEL-18 | Pesan galat L6 setelah *Lanjut* | Upaya {n} masih kosong. Tulis minimal dua upaya. (contoh: Upaya 2 masih kosong. Tulis minimal dua upaya.) |
 
 **Halaman depan dan Beranda (GT-01)** (diusulkan di Gerbang 1 GT-01, 8 Desember 2026; lihat `docs/spek/GT-01.md` P6). **H-BER-02 s.d. H-BER-05 disetujui YAN** (8 Desember 2026) dan dipasang saat GT-01 dibangun; H-BER-01 dihapus atas permintaan YAN; H-BER-06 disetujui YAN di Gerbang 2 (G2-3, 9 Desember 2026). Tombol *Mulai Belajar / Lanjutkan* tidak ada lagi: siswa yang kembali ditawari *Lanjutkan: {stasiunTerakhir}* oleh Nara (N-BER-02). Judul halaman depan adalah nama subbab yang sudah ada; label *Hak*/*Kewajiban* di balon memakai H-UMUM-07; isi balon memakai PS-1 s.d. PS-7 (§4.2). Jadi tidak ada teks baru di judul dan balon.
 

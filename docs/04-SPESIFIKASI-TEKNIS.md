@@ -249,7 +249,7 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 | `<nw-kuis>` | Uji | `kuis.json` | `nw:selesai` `{skor, tp1, tp2}`, ditambah `{ulang: true, jumlah, tepat}` setelah mengulang soal yang belum tepat; metode `mulai({ mode })` (`mode: "belum-tepat"`); menampilkan kartu N-UJI-02 dengan `penandaSoal` |
 | `<nw-napas>` | Renungkan | — | `nw:selesai` setelah tiga siklus; metode `mulai()` |
 | `<nw-salin>` | Berkarya, Ringkasan LKPD, Renungkan | atribut `untuk="#id"` atau teks anak | — |
-| `<nw-timer>` | LKPD, Mode Guru | atribut `menit` | `nw:habis` |
+| `<nw-timer>` | Mode Guru (NW-11). Timer diskusi LKPD (FR-57) ditunda dari NW-08 ke NW-11 (keputusan YAN K2, 12 Desember 2026) | atribut `menit` | `nw:habis` |
 | `<nw-alur-guru>` | Mode Guru | `alur-guru.json` | — |
 | `<nw-roda>` | Mode Guru (P2) | — | — |
 | `<nw-kalkulator-tp>` | Mode Guru | `rubrik.json` (parameter KKTP) | — ; **tidak menyimpan apa pun** |

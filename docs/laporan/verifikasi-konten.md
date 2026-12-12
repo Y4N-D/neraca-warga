@@ -28,12 +28,14 @@ Laporan ini disusun dari isi berkas JSON dan dijaga pemeriksa otomatis: setiap b
 
 **Tambahan 12 Desember 2026 (NW-07, keputusan Gerbang 1).** YAN menyetujui Rencana NW-07 (*"lanjut ke Gerbang 2"*) tanpa keberatan atas usulan, sehingga H-RB-10 s.d. H-RB-17 **Setuju** apa adanya (usul P6).
 
+**Tambahan 12 Desember 2026 (NW-08, Gerbang 1).** Tujuh belas teks antarmuka Selidiki dan LKPD ditambahkan ke 02 §12 dan ke bagian C *Selidiki dan LKPD* laporan ini. H-SEL-02 s.d. H-SEL-11 adalah teks [DRAF] contoh Selidiki dan LKPD 1 (GT-02 T3) yang sudah disetujui YAN di GT-02 Tahap 2, disalin persis, jadi langsung **Setuju**. H-SEL-12 dan H-SEL-13 (tertulis di contoh tanpa tanda [DRAF]) serta H-SEL-14 s.d. H-SEL-18 (teks baru) ditambahkan dengan kolom *Keputusan YAN* kosong; teks ini belum tampil di situs sampai disetujui (`docs/spek/NW-08.md` P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru. Jumlah baris kode H- di tabel bawah juga dibetulkan: sembilan baris NW-06 belum terhitung, jadi sebelum NW-08 jumlahnya 52 (51 Setuju, 1 Hapus), bukan 43.
+
 | Bagian | Jumlah baris | Setuju | Ubah | Hapus | Belum diputuskan |
 | --- | --- | --- | --- | --- | --- |
 | A. Diisi YAN | 5 | 4 (YAN-01, YAN-03 s.d. YAN-05) | — | — | YAN-02 ditunda |
 | B. Rambu jawaban LKPD dan verifikasi pasal | 19 | 19 | 0 | 0 | 0 |
 | C. Teks [DRAF] di luar naskah (berkas JSON) | 50 | 50 | 0 | 0 | 0 |
-| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 43 | 42 | 0 | 1 (H-BER-01, GT-01) | 0 |
+| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 69 | 61 | 0 | 1 (H-BER-01, GT-01) | 7 (H-SEL-12 s.d. H-SEL-18, NW-08) |
 | D. Naskah Nara (76 kartu + penutup Ruang Baca) | 77 | 59 | 18 | 0 | 0 |
 | E. Teks tanpa tanda asal (untuk diketahui) | 7 | 7 | 0 | 0 | 0 |
 | F. Temuan kesetiaan modul dan pengecualian AU-04 (untuk diketahui) | 10 | 10 | 0 | 0 | 0 |
@@ -183,6 +185,23 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 | `LK-PENUNTUN-L5` | lkpd.json · 02 §5.7 · L5 | (1) Apa akibatnya bagi setiap pihak yang disebut dalam pertanyaan?<br>(2) Apa yang terjadi jika masalah ini dibiarkan?<br>(3) Ingat: hak dan kewajiban yang tidak seimbang dapat memicu pertikaian, konflik, permusuhan, dan kekerasan. | Setuju |  |
 | `LK-PENUNTUN-L6` | lkpd.json · 02 §5.7 · L6 | (1) Apa yang bisa dilakukan setiap pihak yang ditanyakan?<br>(2) Apakah upayamu adil bagi semua pihak, termasuk pelaku dan korban?<br>(3) Bagian mana dari upayamu yang mendukung penegakan hukum? Lihat peran lembaga dan aparat di Ruang Baca bagian 4. | Setuju |  |
 | `LK-POSTER` | lkpd.json · 02 §5.9 | Judul poster (ajakan singkat) · Masalah dalam satu kalimat · Hak yang perlu dihormati · Kewajiban yang perlu dijalankan · Pasal pendukung · Dua upaya utama · Ajakan penutup<br>**Catatan:** "Poster dibuat di kertas plano selama ±10 menit. Kerangka ini membantu kalian merencanakan isinya." | Setuju |  |
+| `H-SEL-02` | selidiki.html (Jalur A, HTML, NW-08) · 02 §12 | Judul pita: "Empat kasus" · "Peran kelompok" | Setuju | Contoh pola C Selidiki (GT-02 T3), disetujui YAN di GT-02 Tahap 2. Dicatat di Gerbang 1 NW-08 (12 Des 2026). |
+| `H-SEL-03` | kasus-1…4.html (Jalur A, HTML, NW-08) · 02 §12 | Lipatan: "Petunjuk pengerjaan" | Setuju | Contoh pola C LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. |
+| `H-SEL-04` | kasus-1…4.html (Jalur A, teks-lkpd.js, NW-08) · 02 §12 | Penanda langkah: "Langkah {n} dari 11" | Setuju | Contoh LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. |
+| `H-SEL-05` | kasus-1…4.html, L0 (Jalur A, NW-08) · 02 §12 | "Isian ini hanya untuk lembar cetak dan tidak disimpan di perangkat." | Setuju | Contoh LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. |
+| `H-SEL-06` | kasus-1…4.html, L0 dan lembar cetak (Jalur A, NW-08) · 02 §12 | Label isian: "Kelompok" · "Kelas" · "Nama anggota dan perannya" | Setuju | Contoh LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. Isian tidak pernah disimpan. |
+| `H-SEL-07` | kasus-1…4.html (Jalur A, NW-08) · 02 §12 | Penghitung penuntun: "Petunjuk {n}/3" | Setuju | Contoh LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. |
+| `H-SEL-08` | kasus-1…4.html (Jalur A, NW-08) · 02 §12 | "Bacaan terkait di Ruang Baca" | Setuju | Contoh LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. |
+| `H-SEL-09` | kasus-1…4.html, L4 (Jalur A, NW-08) · 02 §12 | "Pilih pasal, lalu tulis alasan singkat untuk setiap pasal" | Setuju | Contoh LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. |
+| `H-SEL-10` | kasus-1…4.html, L6 (Jalur A, NW-08) · 02 §12 | "{n} upaya · minimal 2" · "Upaya {n}" · "Tambah upaya" | Setuju | Contoh LKPD 1 (GT-02 T3: "0 upaya · minimal 2 · Upaya 1 · Upaya 2 · Tambah upaya"), disetujui YAN di GT-02 Tahap 2. |
+| `H-SEL-11` | kasus-1…4.html, lembar cetak (Jalur A, NW-08) · 02 §12 | Kepala: "Neraca Warga · LKPD {n} · Kelompok …" | Setuju | Contoh LKPD 1 (GT-02 T3), disetujui YAN di GT-02 Tahap 2. Titik tiga diganti nama kelompok dari L0 bila diisi (tidak disimpan). |
+| `H-SEL-12` | kasus-1…4.html, tombol hijau penutup (Jalur A, HTML, NW-08) · 02 §12 | "Stasiun 4 · Seberapa paham kamu?" |  | Tertulis di contoh LKPD 1 tanpa tanda [DRAF], tetapi belum ada di 02. Pola sama dengan H-MUL-07 dan H-AMT-07. Usulan Gerbang 1 NW-08 (P7). |
+| `H-SEL-13` | kasus-1…4.html, panggung LKPD (Jalur A, NW-08) · 02 §12 | Nama daftar langkah: "Langkah LKPD" · keterangan tersembunyi langkah selesai: "(selesai)" · nama lembar ringkasan: "Pratinjau lembar cetak" · label tautan bacaan: "Bagian {b}, masalah {x}" · "Bagian 3, Peta Pasal" · "Bagian 4" |  | Tertulis di contoh LKPD 1 tanpa tanda [DRAF]. Usulan Gerbang 1 NW-08 (P7). |
+| `H-SEL-14` | kasus-1…4.html, L5 dan lembar cetak (Jalur A, NW-08) · 02 §12 | Label kolom dampak: "Dampak bagi {pihak}" (contoh: "Dampak bagi korban") |  | Teks baru; langkah dampak tidak digambar di contoh. Susunannya dari label kolom modul 02 §5.5. Usulan Gerbang 1 NW-08 (P7). |
+| `H-SEL-15` | kasus-1…4.html, L4 (Jalur A, NW-08) · 02 §12 | Label kolom alasan: "Alasan memilih {pasal}" (contoh: "Alasan memilih Pasal 28G") |  | Teks baru (02 §5.6 L4). Usulan Gerbang 1 NW-08 (P7). |
+| `H-SEL-16` | kasus-1…4.html, L4 (Jalur A, NW-08) · 02 §12 | Nama tombol nama pasal bagi pembaca layar: "Pokok pengaturan {pasal}" |  | Teks baru, agar tombol pembuka dialog tidak bernama sama dengan kotak centang pasal (IM-12). Usulan Gerbang 1 NW-08 (P7). |
+| `H-SEL-17` | kasus-1…4.html, L6 (Jalur A, NW-08) · 02 §12 | Penghitung setelah syarat terpenuhi: "{n} upaya · minimal terpenuhi" |  | Teks baru dari IM-17 dan catatan contoh langkah 7. Usulan Gerbang 1 NW-08 (P7). |
+| `H-SEL-18` | kasus-1…4.html, L6 (Jalur A, NW-08) · 02 §12 | Pesan galat setelah *Lanjut*: "Upaya {n} masih kosong. Tulis minimal dua upaya." |  | Teks baru untuk UJ-S4 (02 §5.6 L6, 05 §4). Usulan Gerbang 1 NW-08 (P7). |
 
 ### Uji
 
