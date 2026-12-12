@@ -82,6 +82,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **NW-07, Gerbang 1 (12 Desember 2026).** Teks antarmuka kegiatan Ruang Baca H-RB-08 s.d. H-RB-17 (§12) dicatat. H-RB-08 dan H-RB-09 sudah disetujui YAN di GT-02 Tahap 2 (T3). H-RB-10 s.d. H-RB-17 diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN. Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
 - **NW-07, keputusan Gerbang 1 (12 Desember 2026).** YAN menyetujui Rencana tanpa keberatan atas usulan, sehingga H-RB-10 s.d. H-RB-17 disetujui apa adanya (`docs/spek/NW-07.md`, Keputusan YAN di Gerbang 1, P6).
 - **NW-08, Gerbang 1 (12 Desember 2026).** Teks antarmuka Selidiki dan LKPD H-SEL-02 s.d. H-SEL-18 (§12) dicatat. H-SEL-02 s.d. H-SEL-11 adalah teks [DRAF] contoh Selidiki dan LKPD 1 yang sudah disetujui YAN di GT-02 Tahap 2 (T3), disalin persis, jadi berstatus disetujui. H-SEL-12 dan H-SEL-13 tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini; H-SEL-14 s.d. H-SEL-18 teks baru. Keduanya diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-08.md` R7, P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru. "Letak" N-LK-01 (§15.6) diperbarui setelah YAN memilih letaknya (keputusan K1, `docs/spek/NW-08.md` P1 dan P2).
+- **NW-08, keputusan Gerbang 1 (12 Desember 2026).** YAN menyetujui Rencana ("disetujui") tanpa keberatan atas usulan, sehingga H-SEL-12 s.d. H-SEL-18 disetujui apa adanya (P7). Letak N-LK-01 (§15.6) dipindah ke pembuka halaman LKPD, di bawah judul dan di atas *Petunjuk pengerjaan*, tetap sebelum isian L0 (K1, P1 = A); setelah peran dipilih LKPD tetap di L0 (P2 = A). Kata-kata Nara tidak berubah.
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
 - **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
@@ -1127,7 +1128,7 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-RB-16 | Tombol *Siapa yang Menangani?* | Situasi berikutnya · Lanjut ke babak 2 · Lihat hasil |
 | H-RB-17 | Hasil akhir *Siapa yang Menangani?* | Kamu menjawab {benar} dari 10 situasi dengan tepat. |
 
-**Selidiki dan LKPD (NW-08)** `[DRAF]` (dicatat di Gerbang 1 NW-08, 12 Desember 2026; `docs/spek/NW-08.md` R7). **H-SEL-02 s.d. H-SEL-11** adalah teks [DRAF] contoh Selidiki dan LKPD 1 (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-SEL-12 dan H-SEL-13** tertulis di contoh tanpa tanda [DRAF]; **H-SEL-14 s.d. H-SEL-18** teks baru. Keduanya berstatus draf dan belum tampil di situs sampai disetujui YAN. Judul langkah, penuntun, peran, cek mandiri, kerangka poster, evaluasi proses, pihak, dan label kolom diambil dari §5 dan `lkpd.json`; *Cari pasal* dari H-RB-08; *Berikutnya* dari H-UMUM-08, jadi tidak tercantum di sini.
+**Selidiki dan LKPD (NW-08)** `[DRAF]` (dicatat di Gerbang 1 NW-08, 12 Desember 2026; `docs/spek/NW-08.md` R7). **H-SEL-02 s.d. H-SEL-11** adalah teks [DRAF] contoh Selidiki dan LKPD 1 (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-SEL-12 dan H-SEL-13** tertulis di contoh tanpa tanda [DRAF]; **H-SEL-14 s.d. H-SEL-18** teks baru. Keduanya disetujui YAN di Gerbang 1 NW-08 (12 Desember 2026, usul P7 dipakai karena YAN menyetujui tanpa keberatan). Judul langkah, penuntun, peran, cek mandiri, kerangka poster, evaluasi proses, pihak, dan label kolom diambil dari §5 dan `lkpd.json`; *Cari pasal* dari H-RB-08; *Berikutnya* dari H-UMUM-08, jadi tidak tercantum di sini.
 
 | Kode | Konteks | Teks |
 | --- | --- | --- |
@@ -1892,7 +1893,7 @@ Buka: `rb4-tutup`.
 
 #### N-LK-01 · Peran di kelompok · P0
 
-- **Letak:** langkah L0, setelah isian kelompok (isian itu tetap tidak disimpan).
+- **Letak:** pembuka `kasus-n.html`, tepat di bawah judul LKPD dan *chip* prinsip, di atas lipatan *Petunjuk pengerjaan*, sehingga tampil sebelum isian kelompok L0 (isian itu tetap tidak disimpan). Kartu pertama halaman, di layar pertama HP (keputusan YAN K1 dan `docs/spek/NW-08.md` P1, 12 Desember 2026).
 - **Jenis:** tanya-pilih.
 - **Nara:** "Selamat datang di kasus {n}: {tema}. Apa peranmu di kelompok?"
 
@@ -1903,7 +1904,7 @@ Buka: `rb4-tutup`.
 | Penyaji | pendapat | Sebagai penyaji, tugasmu mempresentasikan poster dan hasil diskusi. Ikuti diskusi baik-baik, ya. |
 | Pencari informasi | pendapat | Sebagai pencari informasi, tugasmu mencari bahan di Ruang Baca dan Buku Siswa. Peta Pasal adalah alat utamamu. |
 
-- **Simpan:** `peran` · **Lanjut:** L1.
+- **Simpan:** `peran` · **Lanjut:** LKPD tetap di L0; kelompok mengisi isian L0 (boleh kosong) lalu menekan *Lanjut* (`docs/spek/NW-08.md` P2).
 
 #### N-LK-02 · Setelah membaca kasus · P0
 
