@@ -79,6 +79,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **Tambahan 8 Desember 2026 (sesi Jalur B kedua).** YAN menyetujui teks antarmuka buatan JavaScript H-UMUM-03 s.d. H-UMUM-07 (§12, dari `docs/spek/NW-04.md` S10), penjelasan privasi H-TTG-01 untuk `tentang.html` (§1.10), dan ringkasan video YAN-01 beserta perapian ejaannya (§3.3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
 - **Tambahan 11 Desember 2026 (GT-03).** YAN menyetujui teks antarmuka Ruang Baca H-RB-04 s.d. H-RB-07 (§12) dengan kata-kata persis seperti yang sudah tampil di situs (GT-03 P2). H-RB-07 *Bagian Ruang Baca* kini tampil sebagai judul pita navigasi bagian (teks [DRAF] contoh pola C yang disetujui di GT-02 Tahap 2, T3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
 - **Tambahan 12 Desember 2026 (NW-06).** YAN menyetujui teks antarmuka contoh Mulai dan Amati (GT-02 R7 dan T3) sebagai H-UMUM-08, H-MUL-04 s.d. H-MUL-07, dan H-AMT-04 s.d. H-AMT-07 (§12), dengan kata-kata persis seperti di contoh pola C (`docs/spek/NW-06.md` P2). Ringkasan video (§3.3) diberi tanda `data-ritme="rujukan"` di HTML karena ia pengganti video yang dibaca utuh, sehingga tidak dihitung batas ritme R1. Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
+- **NW-07, Gerbang 1 (12 Desember 2026).** Teks antarmuka kegiatan Ruang Baca H-RB-08 s.d. H-RB-17 (§12) dicatat. H-RB-08 dan H-RB-09 sudah disetujui YAN di GT-02 Tahap 2 (T3). H-RB-10 s.d. H-RB-17 diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN. Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
 - **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
@@ -1108,6 +1109,21 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-AMT-05 | Judul ringkasan video (§3.3) | Ringkasan isi video |
 | H-AMT-06 | Lipatan tabel data grafik JPPI dan PISA | Lihat tabel data |
 | H-AMT-07 | Keterangan tombol hijau penutup Amati | Stasiun 3 · Bedah kasus bersama kelompokmu |
+
+**Ruang Baca interaktif (NW-07)** `[DRAF]` (diusulkan di Gerbang 1 NW-07, 12 Desember 2026; `docs/spek/NW-07.md` R7). H-RB-08 dan H-RB-09 sudah disetujui YAN di GT-02 Tahap 2 (T3) dan hanya dicatat. H-RB-10 s.d. H-RB-17 **menunggu keputusan YAN** dan belum tampil di situs. Judul kegiatan, nama jenis pasal, isi Pohon Peradilan, judul babak, petunjuk dan umpan balik Pasangan Seimbang, serta situasi dan alasan *Siapa yang Menangani?* diambil dari §4 dan berkas JSON yang sudah disetujui, jadi tidak tercantum di sini.
+
+| Kode | Konteks | Teks |
+| --- | --- | --- |
+| H-RB-08 | Label kolom cari Peta Pasal (Bagian 3; nanti juga LKPD) | Cari pasal |
+| H-RB-09 | Jumlah pasal di samping judul kelompok Peta Pasal | {n} pasal (contoh: 10 pasal) |
+| H-RB-10 | Pengumuman dan baris hasil pencarian Peta Pasal | {n} pasal ditemukan. · Tidak ada pasal yang cocok. |
+| H-RB-11 | Keterangan bagi pembaca layar pada kotak pasal yang pernah dibuka (tanda centang) | sudah dibuka |
+| H-RB-12 | Tautan di setiap Kartu Masalah (Bagian 1) | Selidiki kasusnya di LKPD {n} |
+| H-RB-13 | Penghitung Pasangan Seimbang · keterangan bagi pembaca layar pada pasangan yang sudah menyatu | {n} dari 7 pasangan seimbang · sudah seimbang |
+| H-RB-14 | Penanda posisi *Siapa yang Menangani?* | Babak {b} dari 2 · Situasi {n} dari 5 |
+| H-RB-15 | Tanggapan setelah memilih di *Siapa yang Menangani?*, sesudah penanda tepat/belum (§0.4) dan sebelum alasan (`skenario.json`) | Yang menangani: {jawaban}. |
+| H-RB-16 | Tombol *Siapa yang Menangani?* | Situasi berikutnya · Lanjut ke babak 2 · Lihat hasil |
+| H-RB-17 | Hasil akhir *Siapa yang Menangani?* | Kamu menjawab {benar} dari 10 situasi dengan tepat. |
 
 **Halaman depan dan Beranda (GT-01)** (diusulkan di Gerbang 1 GT-01, 8 Desember 2026; lihat `docs/spek/GT-01.md` P6). **H-BER-02 s.d. H-BER-05 disetujui YAN** (8 Desember 2026) dan dipasang saat GT-01 dibangun; H-BER-01 dihapus atas permintaan YAN; H-BER-06 disetujui YAN di Gerbang 2 (G2-3, 9 Desember 2026). Tombol *Mulai Belajar / Lanjutkan* tidak ada lagi: siswa yang kembali ditawari *Lanjutkan: {stasiunTerakhir}* oleh Nara (N-BER-02). Judul halaman depan adalah nama subbab yang sudah ada; label *Hak*/*Kewajiban* di balon memakai H-UMUM-07; isi balon memakai PS-1 s.d. PS-7 (§4.2). Jadi tidak ada teks baru di judul dan balon.
 
