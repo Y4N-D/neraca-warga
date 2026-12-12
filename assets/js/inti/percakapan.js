@@ -244,6 +244,24 @@ function setiapKunjungan(k) {
   return jangkar(k.id)?.hasAttribute("data-setiap-kunjungan") ?? false;
 }
 
+/* Elemen yang menunggu kartu (NW-06 S5.3): <… data-tunggu-kartu="N-…"> tersembunyi sampai kartunya mencapai
+   langkah tunggu, dan langsung terbuka bila kartu itu sudah selesai. Hanya berlaku bila naskah berhasil dimuat. */
+function sembunyikanTunggu() {
+  for (const el of document.querySelectorAll("[data-tunggu-kartu]")) {
+    const k = st.peta.get(el.dataset.tungguKartu);
+    if (k && bolehTampil(k) && jangkar(k.id) && !sudahSelesai(k.id)) el.hidden = true;
+  }
+}
+
+function bukaTunggu(k) {
+  for (const el of document.querySelectorAll(`[data-tunggu-kartu="${k.id}"]`)) el.hidden = false;
+}
+
+/* Mesin gagal atau tanpa kartu (NW-06 S5.5): stasiun.css menampilkan kembali isi pengganti kartu. */
+function tandaiGagal() {
+  document.documentElement.setAttribute("data-percakapan-gagal", "");
+}
+
 function pastikanAlat() {
   if (st.alat?.isConnected) return st.alat;
   const tempat = document.querySelector("[data-alat-percakapan]");
@@ -386,12 +404,14 @@ function telusuri(k) {
     if (k.dalam || !bolehTampil(k) || !el || (k.syarat && !syarat(k.syarat, {}))) {
       if (!el && !k.dalam && bolehTampil(k) && !jangkarDitunda(k.id)) console.warn(`[Neraca Warga] Jangkar <nw-tanya kartu="${k.id}"> tidak ada di halaman.`);
       bukaPotongan(k.buka);
+      bukaTunggu(k);
       k = berikut(k);
       continue;
     }
     if (sudahSelesai(k.id) && !sapaan(k)) {
       tampilkanRingkas(k, el);
       bukaPotongan(k.buka);
+      bukaTunggu(k);
       k = berikut(k);
       continue;
     }
@@ -575,6 +595,12 @@ async function langkahPilih(k, L, i, el, ctx) {
       return null;
     }
     if (komp.hidden) komp.hidden = false;
+    // NW-06 S5.1: komponen bertanda data-dalam-kartu dipindah ke dalam kartu; jawabannya tidak digelembungkan.
+    if (komp.dataset.dalamKartu === k.id) {
+      el.pasangKomponen(komp);
+      ctx.jawabanDiKomponen = true;
+    }
+    komp.siapkanTanya?.(); // NW-06 S5.2
     id = (await tungguPeristiwa(komp, "nw:dipilih")).id;
   } else {
     const label = pilihan.map((p) => ({ id: p.id, label: isiLabel(k, p.label, ctx) }));
@@ -584,7 +610,10 @@ async function langkahPilih(k, L, i, el, ctx) {
   if (!p) return null;
   if (p.nilai === "tepat") ctx.jumlahTepat = (ctx.jumlahTepat ?? 0) + 1;
   ctx.nilaiLangkah[i] = { nilai: p.id };
-  return tanggapiPilihan(k, L, el, ctx, { ...p, label: isiLabel(k, p.label, ctx) }, { tanggapanBersama: L.tanggapanBersama });
+  const label = isiLabel(k, p.label, ctx);
+  const jawaban = ctx.jawabanDiKomponen ? null : label;
+  ctx.jawabanDiKomponen = false;
+  return tanggapiPilihan(k, L, el, ctx, { ...p, label }, { tanggapanBersama: L.tanggapanBersama, jawaban });
 }
 
 function isiLabel(k, label, ctx) {
@@ -651,6 +680,7 @@ async function langkahGeser(k, L, i, el, ctx) {
       return null;
     }
     if (komp.hidden) komp.hidden = false;
+    komp.siapkanTanya?.(); // NW-06 S5.2
     n = Number((await tungguPeristiwa(komp, "nw:terungkap")).tebakan);
   } else {
     const g = L.geser ?? {};
@@ -818,7 +848,12 @@ function tampilkanRingkas(k, el) {
       el.pose(poseUntuk(k, L, p.nilai, p.pose));
     }
   } else if (L.jenis === "tanya-banyak" && Array.isArray(nilai)) {
-    const label = nilai.map((id) => (L.pilihan ?? []).find((x) => x.id === id)?.label).filter(Boolean);
+    // Teks "Lainnya (tulis sendiri)" yang tersimpan menggantikan labelnya, sama dengan saat menjawab (NW-06 UJ-A4)
+    const lainnya = JALUR_LAINNYA[k.simpan] ? penyimpanan.baca(JALUR_LAINNYA[k.simpan]) : null;
+    const label = nilai.map((id) => {
+      const p = (L.pilihan ?? []).find((x) => x.id === id);
+      return p?.tulisSendiri && typeof lainnya === "string" && lainnya.trim() ? lainnya : p?.label;
+    }).filter(Boolean);
     ctx.jawaban = label;
     jawaban = label.join(", ");
     const a = (L.aturan ?? []).find((x) => cocokAturanBanyak(x.syarat, nilai, L.pilihan ?? []));
@@ -835,6 +870,7 @@ function tampilkanRingkas(k, el) {
   }
   if (jawaban !== null) el.tambahJawaban(jawaban);
   for (const blok of bangunTanggapan(k, tanggapan, ctx, el).blok) el.tambahNara(blok);
+  if (L.komponen) document.querySelector(L.komponen)?.pulihkan?.(nilai); // NW-06 S5.2
 }
 
 /* ------------------------------ penutup bagian (NW-05 S3.3) ------------------------------ */
@@ -862,11 +898,15 @@ function hapusPenutup() {
 /* ------------------------------ cetak (NW-05 S3.4) ------------------------------ */
 
 let dibukaUntukCetak = [];
+let detailDibuka = [];
 
 function siapkanCetak() {
   window.addEventListener("beforeprint", () => {
     dibukaUntukCetak = (st.naskah?.potongan ?? []).filter((id) => elemenPotongan(id)?.hasAttribute("hidden"));
     for (const id of dibukaUntukCetak) elemenPotongan(id)?.removeAttribute("hidden");
+    // Tabel data grafik ikut tercetak (NW-06 S10)
+    detailDibuka = [...document.querySelectorAll("details.rincian-data:not([open])")];
+    for (const d of detailDibuka) d.open = true;
   });
   window.addEventListener("afterprint", () => {
     for (const id of dibukaUntukCetak) {
@@ -877,6 +917,8 @@ function siapkanCetak() {
       else el.hidden = true;
     }
     dibukaUntukCetak = [];
+    for (const d of detailDibuka) d.open = false;
+    detailDibuka = [];
   });
 }
 
@@ -911,6 +953,7 @@ function ulangiPercakapan() {
   for (const el of document.querySelectorAll("nw-tanya:not([data-dalam])")) el.kosongkan?.();
   hapusPenutup();
   sembunyikanPotongan();
+  sembunyikanTunggu();
   st.fokusBerikut = true;
   mulaiAlur();
 }
@@ -985,6 +1028,7 @@ export async function mulaiPercakapan({ nama = document.body.dataset.percakapan 
   } catch (galat) {
     console.warn(galat);
     for (const el of document.querySelectorAll("[data-potongan][hidden]")) el.removeAttribute("hidden");
+    tandaiGagal();
     return;
   }
   st.peta = new Map(st.naskah.kartu.map((k) => [k.id, k]));
@@ -996,8 +1040,10 @@ export async function mulaiPercakapan({ nama = document.body.dataset.percakapan 
   if (!adaYangTampil) {
     bukaSemua(); // S3.2 butir 3: tanpa kartu, semua potongan terbuka
     tampilkanPenutup();
+    tandaiGagal();
     return;
   }
   sembunyikanPotongan();
+  sembunyikanTunggu();
   mulaiAlur();
 }

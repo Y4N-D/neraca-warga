@@ -1713,10 +1713,13 @@
       accent-color: var(--warna-seimbang);
     }
 
+    /* Terpilih: garis dan latar toska serta garis luar 2 px; tebal huruf tetap agar lebar chip tidak berubah
+       (catatan masalah no. 16; MWG card). Kotak centang asli menjadi tanda bukan-warna. */
     &:has(:checked) {
       border-color: var(--warna-seimbang);
       background: var(--warna-seimbang-muda);
-      font-weight: 600;
+      outline: 2px solid var(--warna-seimbang);
+      outline-offset: -1px;
     }
   }
 

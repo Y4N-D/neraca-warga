@@ -11,7 +11,6 @@ import * as penyimpanan from "./inti/penyimpanan.js";
 import * as progres from "./inti/progres.js";
 import { TEKS } from "./inti/teks.js";
 import { tampilkanPita } from "./inti/pita.js";
-import { notifikasiLencana } from "./inti/notifikasi.js";
 
 const WARNA_BILAH = { terang: "#FBF8F3", gelap: "#0F1720" };
 const ISI_SKEMA = { otomatis: "light dark", terang: "light", gelap: "dark" };
@@ -210,7 +209,10 @@ function siapkanProgres({ baruDihapus = false } = {}) {
   if (!baruDihapus) progres.tandaiKunjungan();
   document.addEventListener("nw:lencana", (peristiwa) => {
     const lencana = peristiwa.detail?.lencana;
-    if (lencana && progres.bolehTampil(lencana)) notifikasiLencana(lencana);
+    // Modul notifikasi dimuat saat lencana pertama datang (anggaran JS 04 §13; docs/spek/NW-06.md S9)
+    if (lencana && progres.bolehTampil(lencana)) {
+      import("./inti/notifikasi.js").then((m) => m.notifikasiLencana(lencana)).catch((galat) => console.warn(galat));
+    }
   });
 }
 
@@ -232,6 +234,7 @@ function siapkanPercakapan() {
       .catch((galat) => {
         console.warn(galat);
         for (const el of document.querySelectorAll("[data-potongan][hidden]")) el.removeAttribute("hidden");
+        document.documentElement.setAttribute("data-percakapan-gagal", ""); // NW-06 S5.5
       });
   };
   const ikutiAlamat = () => {

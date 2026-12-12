@@ -37,7 +37,9 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 | AU-11 | Naskah percakapan lengkap dan aman | `tests/periksa-naskah.mjs` | 0 temuan: setiap pilihan bertanggapan; tidak ada kartu buntu atau tak terjangkau; `buka` dan `<nw-tanya kartu>` merujuk elemen yang ada; variabel dan `{…}` hanya dari daftar terizinkan; setiap ingatan punya cadangan; kartu sensitif tidak menyimpan; setiap stasiun punya ingatan |
 | AU-12 | Ritme dua arah | `tests/periksa-naskah.mjs --ritme` | Tidak ada potongan > 150 kata tanpa tanda `potonganPanjang`; tidak ada teks naratif > 120 kata tanpa kartu di halaman siswa (teks kasus LKPD, tabel, dan daftar rujukan bertanda `data-ritme="rujukan"` dikecualikan) |
 
-**Uji pola C (GT-03, `tests/uji/pola-c.spec.mjs`).** Untuk halaman `<main class="halaman-babak">`: pita anak langsung `<main>`, satu `<h1>`, judul tidak melompat, dua pita bersebelahan tidak berlatar sama (tema terang dan gelap), judul League Spartan termuat dan di-*preload*; CLS ≤ 0,1 saat dimuat dengan CPU diperlambat 4 kali (HP 360 × 740 dan laptop 1440 × 900, Chromium); pita yang belum terbuka menciut tanpa disembunyikan dan fragmen teks (*Cari di halaman*) membuka potongannya; gerak dikurangi tanpa efek muncul; mode kontras tinggi: tombol utama satu kotak bergaris; 320 px dengan teks 200 % tanpa judul atau kartu yang keluar layar; kolom cari Glosarium di pembuka; status *Sudah dibaca* di kartu bagian hub. Tanda `@lintas` juga dijalankan di Firefox dan WebKit.
+**Uji pola C (GT-03, `tests/uji/pola-c.spec.mjs`).** Untuk halaman `<main class="halaman-babak">`: pita anak langsung `<main>`, satu `<h1>`, judul tidak melompat, dua pita bersebelahan tidak berlatar sama (tema terang dan gelap), judul League Spartan termuat dan di-*preload*; CLS ≤ 0,1 saat dimuat dengan CPU diperlambat 4 kali (HP 360 × 740 dan laptop 1440 × 900, Chromium); pita yang belum terbuka menciut tanpa disembunyikan dan fragmen teks (*Cari di halaman*) membuka potongannya; gerak dikurangi tanpa efek muncul; mode kontras tinggi: tombol utama satu kotak bergaris; 320 px dengan teks 200 % tanpa judul atau kartu yang keluar layar; kolom cari Glosarium di pembuka; status *Sudah dibaca* di kartu bagian hub. Tanda `@lintas` juga dijalankan di Firefox dan WebKit. Sejak NW-06 daftar ini juga mencakup `mulai.html` dan `amati.html`.
+
+**Uji stasiun (NW-06, `tests/uji/mulai.spec.mjs` dan `tests/uji/amati.spec.mjs`).** UJ-M1 s.d. UJ-M6, UJ-A1 s.d. UJ-A6, UJ-S1, UJ-S2 sesuai `docs/spek/NW-06.md` S9. Pernyataan permainan dijawab dengan mencari butir yang tampil di `hak-kewajiban.json`, jadi urutan acak tidak membuat uji goyah. Uji video memblokir semua asal luar dan mencatat setiap permintaan. `percakapan.spec.mjs` memuat UJ-D2 dan UJ-D8 di `mulai.html` asli dan uji naskah gagal dimuat (S5.5); `aksesibilitas.spec.mjs` memeriksa Mulai dan Amati di keadaan semua kartu terjawab; `tampilan.spec.mjs` memeriksa target sentuh wajah, tombol permainan, penggeser, sampul video, dan lipatan tabel data.
 
 ## 4. Skenario uji penerimaan
 
@@ -58,14 +60,23 @@ Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. S
 - **UJ-M2** 🤖 Diberikan permainan dimulai → Maka urutan tombol (kiri ke kanan) adalah Kewajiban, Keduanya, Hak.
 - **UJ-M3** 🤖 Ketika menjawab 14 pernyataan hanya dengan keyboard → Maka skor akhir tampil, neraca dalam keadaan seimbang, dan lencana *Siap Belajar* didapat.
 - **UJ-M4** 🤖 Ketika menjawab HK-04 dengan "Hak" → Maka umpan balik menyebut "Keduanya" dan Pasal 27 ayat (3).
-- **UJ-M5** Diberikan gerak berkurang → Ketika menjawab → Maka kartu berganti tanpa meluncur dan token muncul tanpa jatuh.
+- **UJ-M5** 🤖 Diberikan gerak berkurang → Ketika menjawab → Maka kartu berganti tanpa meluncur dan token muncul tanpa jatuh (diotomasi di NW-06: tidak ada transisi `translate`/`rotate`/`scale` yang berjalan).
+- **UJ-M6** 🤖 Ketika kartu pemantik N-MUL-06 s.d. N-MUL-08 tampil → Maka kolom *Catatanmu (opsional)* muncul bersamanya, tersimpan di perangkat dan pulih setelah dimuat ulang (tidak disimpan di Mode kelas); daftar misi HTML hanya tampil tanpa JavaScript (NW-06).
+- **UJ-S1 (NW-06)** 🤖 Ketika kartu penutup N-MUL-09 atau N-AMT-12 dijawab → Maka status stasiun di Beranda menjadi *Selesai*; di Mode kelas status tidak berubah.
+- **UJ-S2 (NW-06)** 🤖 Ketika memilih *Ulangi percakapan* di Mulai atau Amati → Maka wajah dan grafik kembali bertanya dan permainan tetap bisa dimainkan.
+
+Catatan: UJ-S1 dan UJ-S2 di atas adalah kode NW-06 (`docs/spek/NW-06.md` S9) dan berbeda dari UJ-S1 dan UJ-S2 Selidiki di §4.5.
 
 ### 4.3 Amati
 
 - **UJ-A1** 🤖 Ketika tebakan 600 lalu *Lihat kenyataannya* → Maka pesan "Tebakanmu sangat dekat!…" muncul. Tebakan 300 → pesan "Kenyataannya lebih banyak…". Tebakan 900 → pesan "Tebakanmu lebih tinggi…".
 - **UJ-A2** 🤖 Ketika halaman Amati dimuat → Maka tidak ada permintaan ke `youtube-nocookie.com` atau `ytimg.com` sampai tombol putar diketuk.
-- **UJ-A3** 🤖 Diberikan luring → Maka tombol putar diganti pesan luring dan ringkasan video tetap terbaca.
-- **UJ-A4** 🤖 Ketika memilih dua *chip* dan menulis tanggapan lalu memuat ulang → Maka pilihan dan teks pulih.
+- **UJ-A3** 🤖 Diberikan luring → Maka tombol putar diganti pesan luring dan ringkasan video tetap terbaca; N-AMT-04 memakai tanggapan luring.
+- **UJ-A4** 🤖 Ketika memilih dua *chip* dan menulis tanggapan lalu memuat ulang → Maka pilihan dan teks pulih, termasuk teks *Lainnya (tulis sendiri)* (NW-06).
+- **UJ-A5** 🤖 Ketika menebak B sebelum video lalu menjawab B di N-AMT-05 → Maka Nara menyebut tebakan sebelum menonton juga tepat; A lalu B → "Jawabanmu berubah".
+- **UJ-A6** 🤖 Ketika N-AMT-10 dijawab → Maka grafik PISA terbuka dengan tujuh nilai tertulis yang berjumlah 100%.
+
+Catatan UJ-A1: penggeser melangkah 10, jadi batas rentang 591 dan 691 di naskah diuji lewat nilai yang bisa dipilih siswa (590, 600, 690, 700, 0, 1000).
 
 ### 4.4 Ruang Baca dan glosarium
 

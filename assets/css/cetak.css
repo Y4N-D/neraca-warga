@@ -171,3 +171,46 @@ nw-tanya,
   border-color: #000 !important;
   background: #fff !important;
 }
+
+/* ---------- Stasiun Mulai dan Amati (NW-06 S6.4) ---------- */
+/* Kendali interaktif tidak dicetak; isi yang dibaca (grafik dengan angka, ringkasan video, misi, tabel data,
+   Butuh bantuan?) tetap tercetak. Kolom catatan pemantik dicetak sebagai kotak kosong untuk ditulis tangan. */
+nw-cek-perasaan,
+nw-hak-kewajiban,
+.tebak-kendali,
+.garis-tebakan,
+.video-sampul,
+.video-luring,
+.video-bingkai,
+.ilustrasi-stasiun,
+.tombol-berikutnya,
+.status-simpan {
+  display: none !important;
+}
+
+.misi-tanpa-js,
+.catatan-pemantik {
+  display: grid !important;
+}
+
+.kegiatan,
+.ringkasan-video,
+.yang-akan,
+.grafik-catatan,
+.rujukan-buku {
+  break-inside: avoid;
+  box-shadow: none !important;
+  background: #fff !important;
+  border-color: #000 !important;
+}
+
+.batang-isi,
+.pisa-isi {
+  background: #000 !important;
+  print-color-adjust: exact;
+  animation: none !important;
+}
+
+nw-grafik-tebak .batang:last-child .batang-isi {
+  block-size: calc(var(--nilai, 0) * 0.1%) !important;
+}

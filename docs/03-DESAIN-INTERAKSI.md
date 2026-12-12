@@ -201,15 +201,16 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 | --- | --- | --- |
 | Tombol | `<button>` untuk aksi, `<a>` untuk pindah halaman. Keadaan *hover*, tekan (`scale: 0.97`), fokus (`outline` 3px, `outline-offset` 3px) tampak berbeda. Tidak memakai `disabled` bila fokus harus tetap, gunakan `aria-disabled` | `natural-interactions`, `accessibility` |
 | Kartu stasiun/kasus | Satu tautan tujuan; seluruh kartu dapat diketuk tanpa merusak semantik; status progres berupa teks + ikon | `card` |
-| *Chip* pilihan | Kotak centang asli dalam `<label>` bergaya *chip* (`label:has(:checked)`), dikelompokkan `<fieldset>` + `<legend>` | `checkbox`, `forms` |
+| *Chip* pilihan | Kotak centang asli dalam `<label>` bergaya *chip* (`label:has(:checked)`), dikelompokkan `<fieldset>` + `<legend>`. Terpilih: garis dan latar toska ditambah garis luar 2 px; tebal huruf, *padding*, dan lebar tidak berubah (NW-06, catatan masalah no. 16) | `checkbox`, `forms`, `card` |
+| Ubin pilihan (wajah Cek Perasaan, tombol permainan) | Radio asli tersembunyi secara visual di dalam `<label>` (wajah) atau `<button>` asli (permainan). Terpilih ditandai kelas `dipilih` dari JavaScript: garis dan latar warna sisi, ditambah ikon centang di pojok sebagai tanda bukan-warna; di mode kontras tinggi garisnya `Highlight` (NW-06) | `card`, `child-state-based-styling`, `forms` |
 | Dialog | `<dialog>` + `showModal()`; tutup dengan `<form method="dialog">`; tanpa `role="dialog"`, tanpa *focus trap* buatan; `closedby="any"` sebagai peningkatan; cegah gulir latar dengan CSS panduan | `dialog`, `animate-to-from-top-layer`, `prevent-page-scroll-under-modal-dialog`, `light-dismiss-a-dialog` |
 | Definisi istilah | Tombol istilah membuka `popover="auto"` via `popovertarget`; di layar sempit tampil sebagai lembar bawah, di layar lebar sebagai kartu tengah (tanpa *anchor positioning*). Berisi istilah, definisi, tautan ke glosarium, dan tombol *Tutup*. Dibangun sebagai `<dialog popover="auto">` (non-modal); setelah istilah diaktifkan, fokus pindah ke definisi dan kembali ke istilah saat ditutup; `aria-expanded` pada tombol istilah mengikuti peristiwa `toggle` (NW-05) | `tooltip` (bagian *toggletip*; menggantikan ID lama `interest-triggered-tooltips`), `content-first-noise-reduction` |
 | Notifikasi (*toast*) | `popover="manual"`; hanya untuk lencana dan pembaruan versi; isinya juga tersedia di tempat lain; tidak muncul saat dialog modal terbuka | `persistent-toast-notifications` |
-| Status simpan | Teks kecil "Tersimpan di perangkat ini" dalam satu `role="status"` per halaman, dengan *debounce* | `accessibility` §8 |
+| Status simpan | Teks kecil "Tersimpan di perangkat ini" di bawah kolom (`.status-simpan`, terlihat), dan diumumkan sekali per sesi ketik lewat satu *live region* halaman (`#pengumuman`), dengan *debounce* (`<nw-simpan>`, NW-06) | `accessibility` §8 |
 | Akordeon | `<details>`/`<summary>`, tanpa judul di dalam `summary`; eksklusif dengan atribut `name` sebagai peningkatan; animasi buka lewat `::details-content` sebagai peningkatan | `accordion`, `animate-to-intrinsic-sizes` |
 | Bilah progres | `<progress>` bergaya kustom; label teks di dekatnya | `progress` |
 | Cincin progres | Untuk timer dan ringkasan progres; `@property` sebagai peningkatan | `progress-ring` |
-| *Slider* tebakan | `<input type="range">` asli dengan label dan nilai tampil | `slider` |
+| *Slider* tebakan | `<input type="range">` asli dengan label dan nilai tampil besar; nilai berformat di `aria-valuetext`. Jalur 0,5 rem, isi toska mengikuti nilai, pegangan 1,5 rem bertepi putih seperti contoh (gaya `::-webkit-slider-*` dan `::-moz-range-*` terpisah); tinggi kotak 2,75 rem untuk target sentuh; di mode kontras tinggi kembali ke tampilan asli peramban (NW-06) | `slider`, `brand-consistent-forms` |
 | Langkah LKPD | Daftar `<ol>` langkah + satu `<section>` aktif; fokus pindah ke judul langkah saat berganti | `html` §6, `accessibility` |
 | Kolom isian | Label di atas; petunjuk di atas kolom dan dihubungkan `aria-describedby`; validasi muncul setelah interaksi (`:user-invalid`); `field-sizing: content` sebagai peningkatan dengan cadangan `rows="4"` | `forms`, `validate-input-after-interaction`, `form-fields-automatically-fit-contents`, `accessible-error-announcement` |
 | Tabel | `<caption>`, `<th scope>`; tumpuk di layar sempit | `responsive-table`, `accessibility` |
@@ -387,6 +388,8 @@ Pita (GT-02; contoh `contoh/mulai.html`):
 5. ***Butuh bantuan?***
 6. **Penutup:** N-MUL-09 dan tombol hijau ke Amati.
 
+Dibangun di NW-06 (`docs/spek/NW-06.md` S2). Judul pita dan isi tetap selalu tampil; kartu, permainan, dan kolom catatan muncul saat dicapai (P4 = A). Wajah Cek Perasaan dipasang di dalam kartu N-MUL-01 dan ditanyakan setiap kunjungan. Daftar misi HTML 02 §2.4 hanya tampil tanpa JavaScript atau bila naskah gagal dimuat. Setiap pemantik N-MUL-06 s.d. N-MUL-08 diikuti kolom *Catatanmu (opsional)* yang tersimpan otomatis (`mulai.catatanPemantik`); N-MUL-05 tidak punya kolom. Neraca permainan memakai Nara (P5); kalimat akhir dan tombol *Main lagi*/*Lanjut* milik permainan hanya tampil bila kartu N-MUL-03 tidak berjalan (catatan masalah no. 3).
+
 ### 11.4 Amati (`amati.html`)
 
 Grafik JPPI + N-AMT-01 (*slider*) → N-AMT-02, N-AMT-03 → N-AMT-04 → Video (fasad) + ringkasan → N-AMT-05 → Rujukan Gambar 2.9 + N-AMT-06 → Tanggapan awal N-AMT-07 s.d. N-AMT-09 → N-AMT-10 → Data PISA (grafik + catatan) → N-AMT-11 → N-AMT-12 penutup.
@@ -400,6 +403,8 @@ Pita (GT-02; contoh `contoh/amati.html`):
 5. ***Bentuk perundungan***: N-AMT-10, data PISA (grafik batang mendatar dan catatan; tabel data di lipatan), dan N-AMT-11.
 6. ***Butuh bantuan?***
 7. **Penutup:** N-AMT-12 dan tombol hijau ke Selidiki.
+
+Dibangun di NW-06 (`docs/spek/NW-06.md` S3). Penggeser N-AMT-01 berada di grafik pita 2 (di atas batang, seperti contoh); jawabannya tampil di kartu pembuka. Grafik JPPI dan PISA lengkap di HTML (tanpa JavaScript tetap terbaca); kendali tebak dan sampul video disembunyikan tanpa JavaScript. Ringkasan video (YAN-01) diberi `data-ritme="rujukan"`. Sampul video berbingkai `1px solid var(--warna-garis)` (catatan masalah no. 1).
 
 ### 11.5 Ruang Baca — contoh `baca-ham.html`
 

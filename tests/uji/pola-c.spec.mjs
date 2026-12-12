@@ -2,9 +2,9 @@
 import { test, expect } from "@playwright/test";
 import { isiPenyimpanan, tungguKartu } from "./bantu.mjs";
 
-const POLA_C = ["ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html",
+const POLA_C = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html",
   "glosarium.html", "tentang.html", "offline.html", "404.html"];
-const BERKARTU = ["ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html"];
+const BERKARTU = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html"];
 
 test.describe("susunan pita (K5, K6)", () => {
   for (const berkas of POLA_C) {

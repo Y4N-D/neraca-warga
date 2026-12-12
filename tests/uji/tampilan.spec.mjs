@@ -90,11 +90,13 @@ test.describe("anggaran layar pertama untuk kartu Nara (360×740, sentuh)", () =
 
 test.describe("target sentuh ≥ 44 px pada layar sentuh", () => {
   const PEMILIH = [".logo", ".kepala-nav a", ".tombol-menu", ".bilah-bawah a", ".tombol", ".kartu-tautan", ".kaki a", ".daftar-bagian a", ".isi-halaman a",
-    ".nav-bagian a", ".hub-bagian a", ".cari-glosarium input", ".definisi a", ".tombol-gerak", ".ajak-gulir"];
+    ".nav-bagian a", ".hub-bagian a", ".cari-glosarium input", ".definisi a", ".tombol-gerak", ".ajak-gulir",
+    // NW-06: wajah, tombol permainan (.tombol), penggeser, sampul video, lipatan tabel data
+    ".wajah", ".tebak-geser", ".video-sampul", ".rincian-data summary"];
   for (const lebar of [360, 1024]) {
     test.describe(`lebar ${lebar}`, () => {
       test.use({ viewport: { width: lebar, height: 800 }, hasTouch: true, isMobile: lebar === 360 });
-      for (const berkas of ["index.html", "index.html#materi", "amati.html", "ruang-baca.html", "baca-ham.html#isi", "glosarium.html", "tentang.html", "guru.html"]) {
+      for (const berkas of ["index.html", "index.html#materi", "mulai.html", "amati.html", "ruang-baca.html", "baca-ham.html#isi", "glosarium.html", "tentang.html", "guru.html"]) {
         test(berkas, async ({ page }) => {
           await page.goto(berkas);
           const kecil = await page.evaluate((pemilih) =>
@@ -108,6 +110,24 @@ test.describe("target sentuh ≥ 44 px pada layar sentuh", () => {
           expect(kecil).toEqual([]);
         });
       }
+
+      test(`komponen stasiun Mulai dan Amati terbuka (lebar ${lebar})`, async ({ page }) => {
+        await isiPenyimpanan(page, { percakapan: { selesai: ["N-MUL-02", "N-AMT-01"] }, amati: { tebakan2025: 600 } });
+        for (const berkas of ["mulai.html", "amati.html"]) {
+          await page.goto(berkas);
+          await page.locator(".babak-pembuka nw-tanya .gelembung").first().waitFor();
+          if (berkas === "mulai.html") await page.locator("nw-hak-kewajiban .hk-pilih").first().waitFor();
+          const kecil = await page.evaluate((pemilih) =>
+            pemilih.flatMap((p) =>
+              [...document.querySelectorAll(p)]
+                .filter((el) => el.offsetParent !== null)
+                .map((el) => ({ p, r: el.getBoundingClientRect() }))
+                .filter(({ r }) => r.width > 0 && (r.height < 43.5 || r.width < 43.5))
+                .map(({ p, r }) => `${p} ${Math.round(r.width)}×${Math.round(r.height)}`),
+            ), PEMILIH);
+          expect(kecil, berkas).toEqual([]);
+        }
+      });
 
       test(`isi laci (lebar ${lebar})`, async ({ page }) => {
         await page.goto("amati.html");

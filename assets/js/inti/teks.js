@@ -3,6 +3,7 @@
    - Teks bertanda 02 §12 disalin apa adanya dari docs/02-SPESIFIKASI-KONTEN.md §12 (kode H-UMUM-02).
    - Teks H-UMUM-03 s.d. H-UMUM-07 tertulis di 02 §12 (disetujui YAN 8 Des 2026).
    - Teks H-RB-04 s.d. H-RB-07 (NW-05) tertulis di 02 §12 (disetujui YAN 11 Des 2026, GT-03 P2).
+   - Teks H-MUL-05 dan H-MUL-06 (NW-06) tertulis di 02 §12 (disetujui YAN 12 Des 2026, NW-06 P2).
    Ucapan Nara, label pilihan, dan nama lencana TIDAK pernah ditulis di sini; semuanya dari naskah/data. */
 
 export const TEKS = Object.freeze({
@@ -62,4 +63,11 @@ export const TEKS = Object.freeze({
   lihatGlosarium: "Lihat di Glosarium",
   // 02 §12 H-RB-07 · judul dan nama wilayah pita navigasi bagian
   wilayahBagian: "Bagian Ruang Baca",
+
+  // 02 §12 · Simpan otomatis dan fitur butuh JavaScript (dipakai komponen stasiun, NW-06)
+  tersimpan: "Tersimpan di perangkat ini",
+  // 02 §12 H-MUL-05 · penghitung permainan Hak atau Kewajiban? (NW-06)
+  penghitung: (n, total) => `${n}/${total}`,
+  // 02 §12 H-MUL-06 · tulisan di bawah neraca saat permainan selesai (NW-06, IM-05)
+  seimbang: "Seimbang!",
 });

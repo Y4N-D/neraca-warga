@@ -15,12 +15,15 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/stasiun.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/mulai.js"></script>
 </head>
-<body data-halaman="mulai" data-stasiun="1">
+<body data-halaman="mulai" data-stasiun="1" data-percakapan="mulai">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
   <header class="kepala">
     <div class="kepala-isi">
@@ -98,24 +101,117 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <div class="penanda">
-        <p class="penanda-teks">Stasiun 1 dari 6</p>
-        <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
-          <li aria-current="step"><span class="visually-hidden">Mulai</span></li>
-          <li><span class="visually-hidden">Amati</span></li>
-          <li><span class="visually-hidden">Selidiki</span></li>
-          <li><span class="visually-hidden">Uji</span></li>
-          <li><span class="visually-hidden">Renungkan</span></li>
-          <li><span class="visually-hidden">Berkarya</span></li>
-        </ol>
+  <main class="halaman-babak">
+    <section class="babak babak-pembuka">
+      <div class="babak-isi">
+        <div class="pembuka">
+          <div class="penanda">
+            <p class="penanda-teks">Stasiun 1 dari 6</p>
+            <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
+              <li aria-current="step"><span class="visually-hidden">Mulai</span></li>
+              <li><span class="visually-hidden">Amati</span></li>
+              <li><span class="visually-hidden">Selidiki</span></li>
+              <li><span class="visually-hidden">Uji</span></li>
+              <li><span class="visually-hidden">Renungkan</span></li>
+              <li><span class="visually-hidden">Berkarya</span></li>
+            </ol>
+          </div>
+          <h1 id="judul" class="judul-stasiun" tabindex="-1">Mulai: Siapkan diri</h1>
+          <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Berkesadaran</span><span class="chip-prinsip">Menggembirakan</span></p>
+          <p class="pengantar">Sebelum belajar, kenali dulu perasaanmu, lalu pemanasan sebentar. Siap?</p>
+        </div>
+        <nw-tanya class="kartu-nara-pertama" kartu="N-MUL-01" data-setiap-kunjungan></nw-tanya>
+        <nw-cek-perasaan data-dalam-kartu="N-MUL-01"><p class="cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p></nw-cek-perasaan>
+        <svg class="ilustrasi ilustrasi-stasiun" viewBox="0 0 360 240" aria-hidden="true"><use href="assets/gambar/mulai.svg#gambar"></use></svg>
       </div>
-      <h1 id="judul" tabindex="-1">Mulai: Siapkan diri</h1>
-      <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Berkesadaran</span><span class="chip-prinsip">Menggembirakan</span></p>
-    </div>
-    <!-- NW-04: kartu Nara pertama (<nw-tanya>) diletakkan tepat di sini, di layar pertama. Jaga anggaran layar pertama (docs/spek/NW-01.md S4.4). -->
-    <p class="sementara">Isi halaman ini sedang disiapkan.</p>
+    </section>
+
+    <section class="babak babak-permainan babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Hak atau Kewajiban?</h2>
+        <nw-tanya kartu="N-MUL-02"></nw-tanya>
+        <nw-hak-kewajiban class="kegiatan permainan-hk" data-tunggu-kartu="N-MUL-02"><p class="cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p></nw-hak-kewajiban>
+        <nw-tanya kartu="N-MUL-03"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-tujuan babak-toska" id="tujuan-belajar">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak" id="judul-tujuan" tabindex="-1">Tujuan belajar</h2>
+        <nw-tanya kartu="N-MUL-04"></nw-tanya>
+        <div class="misi-tanpa-js">
+          <p><strong>Setelah belajar di sini, kamu bisa:</strong></p>
+          <ol>
+            <li>membedah sebuah kasus: hak siapa yang terganggu, kewajiban apa yang diabaikan, dan pasal UUD NRI Tahun 1945 mana yang terkait;</li>
+            <li>mengusulkan minimal dua upaya yang adil bagi semua pihak, termasuk mendukung penegakan hukum.</li>
+          </ol>
+        </div>
+        <div class="yang-akan">
+          <p><strong>Yang akan kamu lakukan:</strong> mengamati data dan video → menyelidiki satu kasus bersama kelompok → menguji pemahaman → merenungkan pelajaran → berkarya untuk kampanye antiperundungan.</p>
+          <p><a href="tentang.html#tujuan">Lihat rumusan resmi tujuan pembelajaran</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-pemantik babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Pertanyaan pemantik</h2>
+        <nw-tanya kartu="N-MUL-05"></nw-tanya>
+        <nw-simpan kunci="mulai.catatanPemantik" class="simpan-pemantik">
+          <nw-tanya kartu="N-MUL-06"></nw-tanya>
+          <div class="formulir-tanya catatan-pemantik">
+            <label class="label-kolom" for="catatan-pemantik-1">Catatanmu (opsional)</label>
+            <p class="keterangan" id="petunjuk-catatan-1">Hanya tersimpan di perangkat ini. Jangan menulis nama orang.</p>
+            <textarea id="catatan-pemantik-1" name="1" rows="4" aria-describedby="petunjuk-catatan-1"></textarea>
+          </div>
+          <nw-tanya kartu="N-MUL-07"></nw-tanya>
+          <div class="formulir-tanya catatan-pemantik">
+            <label class="label-kolom" for="catatan-pemantik-2">Catatanmu (opsional)</label>
+            <p class="keterangan" id="petunjuk-catatan-2">Hanya tersimpan di perangkat ini. Jangan menulis nama orang.</p>
+            <textarea id="catatan-pemantik-2" name="2" rows="4" aria-describedby="petunjuk-catatan-2"></textarea>
+          </div>
+          <nw-tanya kartu="N-MUL-08"></nw-tanya>
+          <div class="formulir-tanya catatan-pemantik">
+            <label class="label-kolom" for="catatan-pemantik-3">Catatanmu (opsional)</label>
+            <p class="keterangan" id="petunjuk-catatan-3">Hanya tersimpan di perangkat ini. Jangan menulis nama orang.</p>
+            <textarea id="catatan-pemantik-3" name="3" rows="4" aria-describedby="petunjuk-catatan-3"></textarea>
+          </div>
+          <p class="status-simpan"></p>
+        </nw-simpan>
+      </div>
+    </section>
+
+    <section class="babak babak-bantuan babak-biru" id="butuh-bantuan">
+      <div class="babak-isi" data-muncul>
+        <div class="kotak-bantuan">
+          <h2 class="judul-bantuan"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-bantuan"></use></svg>Butuh bantuan?</h2>
+          <p>Jika kamu atau temanmu mengalami perundungan atau kekerasan:</p>
+          <ul>
+            <li>Ceritakan kepada guru, wali kelas, guru BK, atau orang tua yang kamu percaya.</li>
+            <li>Hubungi layanan SAPA 129 Kementerian PPPA: telepon <strong>129</strong> atau WhatsApp <strong>08111-129-129</strong>.</li>
+            <li>Dalam keadaan darurat, minta orang dewasa di dekatmu menghubungi <strong>112</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-penutup babak-toska">
+      <div class="babak-isi" data-muncul>
+        <nw-tanya kartu="N-MUL-09"></nw-tanya>
+        <ul class="kisi-kartu kisi-pintas tombol-berikutnya" role="list">
+          <li>
+            <article class="kartu kartu-tautan kartu-pintas">
+              <svg class="ikon pintas-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-stasiun-amati"></use></svg>
+              <svg class="ikon pintas-panah" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-berikutnya"></use></svg>
+              <p class="kartu-nomor" aria-hidden="true">Berikutnya</p>
+              <p class="kartu-judul"><a href="amati.html"><span class="visually-hidden">Berikutnya: </span>Amati</a></p>
+              <p>Stasiun 2 · Apa yang sedang terjadi?</p>
+            </article>
+          </li>
+        </ul>
+        <div data-alat-percakapan></div>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

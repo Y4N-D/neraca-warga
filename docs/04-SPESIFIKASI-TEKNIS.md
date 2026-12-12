@@ -149,6 +149,7 @@ Ketentuan:
 - `<meta name="text-scale" content="scale">` dipakai di semua halaman (sejak NW-01), sehingga akar dokumen sama sekali tidak boleh diberi `font-size` (MWG: `respect-os-text-scale`).
 - CSP berada sebelum `<base>` dan sebelum skrip pertama. `tema-awal.js` berada tepat setelah ketiga `<meta>` tema karena mengubah isinya.
 - Hanya `404.html` memakai `<base href="/neraca-warga/">`, agar halaman 404 tetap bergaya pada alamat salah di "subfolder" GitHub Pages. Bila nama repositori berubah, baris ini ikut diubah.
+- Halaman stasiun pola C (NW-06 dst.) memuat `<link rel="stylesheet" href="assets/css/stasiun.css">` tepat setelah `utama.css` (diperiksa AU-02; `docs/spek/NW-06.md` P1).
 - `manifest`, `icon`, `apple-touch-icon`, dan `preload` huruf dipasang sejak NW-04, setelah berkas aset NW-02 ada (urutan lengkap: docs/spek/NW-01.md S2.1). Halaman yang punya modul halaman memuatnya tepat setelah `app.js`.
 - **Huruf** (NW-02, `docs/aset/README.md` §7). Plus Jakarta Sans variabel 400–800, dengan wajah cadangan bermetrik sama dan `font-size-adjust` agar teks tidak bergeser saat huruf termuat (MWG: `visually-stable-font-fallbacks`):
 
@@ -194,6 +195,7 @@ body { font-size-adjust: 0.536; }
 - Selektor memakai `:where()` untuk *default* yang mudah ditimpa, `:has()` untuk gaya berdasarkan anak, dan *nesting* asli. Tanpa konvensi BEM.
 - Properti logis (`margin-inline`, `padding-block`) kecuali posisi hak (kanan) dan kewajiban (kiri) yang sengaja fisik.
 - *Container queries* untuk komponen; *media query* hanya untuk `pointer`, `prefers-*`, `forced-colors`, `print`.
+- `stasiun.css` (NW-06, P1) hanya dimuat di halaman stasiun pola C. Berkas ini tidak mendeklarasikan lapisan baru; aturannya masuk lapisan `komponen` (wajah, permainan, grafik, video, catatan berikon, gerak IM-03 s.d. IM-07), `pola-c` (penanda jalur bernama, panggung `.kegiatan`, tombol hijau penutup), dan satu aturan `utilitas` (nama stasiun di penanda lebar). Batas 16 KB terkompresi (§13).
 - `guru.css` hanya dimuat di `guru*.html`. `cetak.css` dengan `media="print"`.
 - Cadangan *pseudo-class* yang mungkin belum didukung memakai `:is()`/`:where()`, misalnya `[popover]:is(:popover-open, .\:popover-open)`.
 
@@ -204,7 +206,7 @@ body { font-size-adjust: 0.536; }
 | Berkas | Tanggung jawab |
 | --- | --- |
 | `tema-awal.js` | Skrip klasik kecil di `<head>` (< 1 KB terkompresi): memasang atribut `data-js` pada `<html>`; di `index.html` dengan jangkar selain `#judul` (misalnya `#materi` dari tautan Beranda) juga `data-tampilan-awal="materi"`, agar Beranda tampil sejak gambar pertama tanpa geser tata letak (GT-01); membaca preferensi tema dari `localStorage`, lalu mengisi `<meta name="color-scheme">` (`light`/`dark`) dan kedua `theme-color` sebelum render (tanpa kedip). CSS memetakan isi `<meta>` itu ke properti `color-scheme` (MWG: `dark-mode-toggle`). Dibungkus `try/catch` |
-| `app.js` | Dijalankan di setiap halaman: menu laci, sakelar tema, penanda stasiun, bilah bawah, status luring, pendaftaran *service worker*, notifikasi pembaruan, lencana, istilah glosarium, pemuat polifil, dan pemuat mesin percakapan bila ada `body[data-percakapan]`. Di halaman depan `index.html` mesin itu baru dimuat saat Beranda akan tampil: peristiwa `nw:siapkan-beranda` dari `sambut.js` atau alamat yang berpindah ke Beranda (GT-01) |
+| `app.js` | Dijalankan di setiap halaman: menu laci, sakelar tema, penanda stasiun, bilah bawah, status luring, pendaftaran *service worker*, notifikasi pembaruan, lencana (`inti/notifikasi.js` dimuat dengan `import()` saat lencana pertama datang, NW-06 S11), istilah glosarium, pemuat polifil, dan pemuat mesin percakapan bila ada `body[data-percakapan]`. Di halaman depan `index.html` mesin itu baru dimuat saat Beranda akan tampil: peristiwa `nw:siapkan-beranda` dari `sambut.js` atau alamat yang berpindah ke Beranda (GT-01) |
 | `inti/penyimpanan.js` | Pembungkus `localStorage` (§8): `baca(jalur)`, `tulis(jalur, nilai)`, `hapusSemua()`, `tersedia()`; cadangan di memori bila penyimpanan diblokir |
 | `inti/pengumuman.js` | Satu *live region* `polite` per halaman: `umumkan(teks, {tunda})` dengan *debounce* dan jeda kecil agar tidak bertabrakan dengan pengumuman fokus; menahan pengumuman saat dialog modal terbuka |
 | `inti/gerak.js` | `gerakDikurangi()` (`matchMedia`), `setelahAnimasi(el)` yang langsung selesai bila `el.getAnimations()` kosong |
@@ -230,13 +232,13 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 
 | Elemen | Halaman | Data | Peristiwa keluar |
 | --- | --- | --- | --- |
-| `<nw-neraca>` | Mulai, Ruang Baca 2 | — (SVG logo bernama: `#lengan`, `#piring-kiri`, `#piring-kanan`, serta `#logo` dan `#tiang`) | — ; metode `miring(arah)`, `tambahToken(sisi)`, `seimbangkan()` |
-| `<nw-cek-perasaan>` | Mulai | `perasaan.json` | `nw:dipilih` `{id}` (agar N-MUL-01 tahu pilihan siswa; tidak menyimpan apa pun) |
-| `<nw-hak-kewajiban>` | Mulai, Mode Guru (`mode="proyektor"`) | `hak-kewajiban.json` | `nw:selesai` `{benar, total}`; metode `mulai()` untuk *Main lagi* |
-| `<nw-grafik-tebak>` | Amati | `jppi.json` | `nw:terungkap` `{tebakan}` |
-| `<nw-grafik-batang>` | Amati, Ruang Baca 1 | `pisa.json` | — |
-| `<nw-video>` | Amati | atribut `id-video`, `judul`, `sampul` | — |
-| `<nw-simpan>` | Amati, Mulai, Renungkan, Berkarya | atribut `kunci` (jalur penyimpanan) | `nw:tersimpan`; menyimpan otomatis semua kontrol formulir di dalamnya kecuali yang bertanda `data-jangan-simpan` |
+| `<nw-neraca>` | Mulai, Ruang Baca 2 | — (memakai `<nw-nara>` sebagai neraca: pose `bertanya`, `miring`, `seimbang` dan `gerak()`; NW-06 P5) | — ; metode `miring(arah)`, `tambahToken(sisi)`, `seimbangkan()`, `kosongkan()`; seluruhnya hiasan (`aria-hidden`) |
+| `<nw-cek-perasaan>` | Mulai | `perasaan.json` | `nw:dipilih` `{id}` (agar N-MUL-01 tahu pilihan siswa; tidak menyimpan apa pun); metode `siapkanTanya()`. Dipasang di dalam kartu N-MUL-01 (`data-dalam-kartu`, NW-06 S5.1) |
+| `<nw-hak-kewajiban>` | Mulai, Mode Guru (`mode="proyektor"`) | `hak-kewajiban.json` | `nw:selesai` `{benar, total}` (menyusul ±0,6 detik setelah hasil diumumkan); metode `mulai()` untuk *Main lagi*; skor terbaik dan jumlah main ke `mulai.hakKewajiban` `{terbaik, dimainkan}` kecuali di Mode kelas |
+| `<nw-grafik-tebak>` | Amati | Batang, penggeser, dan tombol sudah lengkap di HTML (angka dari `jppi.json`, dicek AU-04); atribut `label-nilai` | `nw:terungkap` `{tebakan}`; metode `siapkanTanya()`, `pulihkan(n)` |
+| `<nw-grafik-batang>` | Ruang Baca 1 (rencana) | `pisa.json` | — . Di Amati tidak dipakai: grafik PISA ditulis statis di HTML dan digerakkan CSS (IM-07), agar JS Amati tetap di bawah anggaran (NW-06, Catatan Bangun) |
+| `<nw-video>` | Amati | atribut `id-video`, `judul`; sampul `<img>` dan tombol fasad di HTML | — ; *iframe* `youtube-nocookie.com` dibuat setelah diketuk, fokus ke *iframe*; pesan luring mengikuti `online`/`offline` |
+| `<nw-simpan>` | Mulai, Renungkan, Berkarya | atribut `kunci` (jalur penyimpanan) | `nw:tersimpan`; menyimpan otomatis kontrol bernama di dalamnya ke `{kunci}.{name}` (jeda 600 md, langsung saat `change` dan `pagehide`), kecuali yang bertanda `data-jangan-simpan` atau berada di dalam `<nw-tanya>`; status *Tersimpan di perangkat ini*; tidak menyimpan di Mode kelas |
 | `<nw-pasangan>` | Ruang Baca 2 | `pasangan.json` | `nw:selesai` |
 | `<nw-peta-pasal>` | Ruang Baca 3, LKPD (`mode="pilih"`) | `pasal.json` | `nw:pasal-dipilih` |
 | `<nw-siapa>` | Ruang Baca 4 | `skenario.json` | `nw:selesai` |
@@ -591,6 +593,7 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | Berat halaman kunjungan pertama (terkompresi, tanpa video) | ≤ 250 KB |
 | HTML per halaman | ≤ 30 KB |
 | `utama.css` terkompresi | ≤ 32 KB (dinaikkan dari 25 KB atas keputusan YAN di GT-03, P1; ditinjau lagi di NW-12) |
+| `stasiun.css` terkompresi (halaman stasiun pola C) | ≤ 16 KB (NW-06, P1) |
 | JS per halaman (app + komponen) terkompresi | ≤ 40 KB |
 | Font WOFF2 | ≤ 90 KB, paling banyak dua berkas di-*preload*: huruf isi (variabel) dan huruf judul (League Spartan, di `index.html` dan halaman pola C; GT-01, G2-1; GT-03) |
 | Gambar per halaman | ≤ 60 KB; SVG ilustrasi ≤ 30 KB per berkas |
@@ -610,6 +613,15 @@ JS per halaman dihitung dari semua skrip yang dimuat halaman itu, termasuk modul
 | Beranda | mesin percakapan | 36,0 KB |
 
 Siswa yang berpindah dari halaman depan ke Beranda memuat keduanya (MWG: `performance`, pemecahan kode).
+
+Halaman stasiun diukur dua kali: saat dimuat, dan setelah semua kartu dijawab (termasuk modul yang menyusul dengan `import()`, misalnya `inti/notifikasi.js` saat lencana pertama datang). Angka tanpa `tema-awal.js` (skrip klasik `<head>`, 0,8 KB):
+
+| Halaman | JS saat dimuat | JS setelah semua kartu | Terukur |
+| --- | --- | --- | --- |
+| `mulai.html` | 37,7 KB | 39,5 KB | NW-06, gzip -9 |
+| `amati.html` | 33,9 KB | 35,7 KB | NW-06, gzip -9 |
+
+Mulai paling dekat ke batas; komponen stasiun berikutnya tidak boleh menambah modul inti yang dimuat di semua halaman berkartu tanpa pengukuran ulang.
 
 ## 14. Ketentuan aksesibilitas (ringkas)
 

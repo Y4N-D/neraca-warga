@@ -162,3 +162,30 @@ test.describe("GT-01", () => {
     });
   }
 });
+
+// NW-06 S9: Mulai dan Amati di keadaan semua kartu terjawab (kartu ringkas, permainan, grafik terungkap, PISA terbuka)
+test.describe("NW-06 semua kartu terjawab", () => {
+  test.use({ reducedMotion: "reduce" });
+  for (const tema of ["light", "dark"]) {
+    for (const [berkas, awalan] of [["mulai.html", "N-MUL-"], ["amati.html", "N-AMT-"]]) {
+      test(`axe ${berkas} tema ${tema}`, async ({ page }, testInfo) => {
+        const { readFileSync } = await import("node:fs");
+        const nama = berkas.replace(".html", "");
+        const naskah = JSON.parse(readFileSync(new URL(`../../assets/data/percakapan/${nama}.json`, import.meta.url), "utf8"));
+        await isiPenyimpanan(page, {
+          percakapan: { selesai: naskah.kartu.map((k) => k.id).filter((id) => id !== "N-MUL-01"), ingat: { misiMenantang: "keduanya", ideKampanye: "poster" } },
+          mulai: { catatanPemantik: { 1: "Catatan." } },
+          amati: { tebakan2025: 600, tanggapan: { hak: ["rasa-aman"], kewajiban: ["menaati-hukum"], teks: "Tanggapan." } },
+        });
+        await page.emulateMedia({ colorScheme: tema });
+        await page.goto(berkas);
+        const pertama = await tungguKartu(page, `${awalan}01`);
+        if (berkas === "mulai.html") {
+          await pertama.locator(".wajah").first().click();
+          await tungguTanggapan(page);
+        }
+        await periksa(page, testInfo, `${berkas} ${tema} terjawab`);
+      });
+    }
+  }
+});

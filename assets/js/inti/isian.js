@@ -88,7 +88,7 @@ export function isiTeks(teks, cari) {
 /* ------------------------------ ucapan ------------------------------ */
 
 /** Menambahkan teks ber-*miring* dan **tebal** ke induk sebagai simpul teks dan elemen. */
-function tambahPenekanan(induk, teks) {
+export function tambahPenekanan(induk, teks) {
   for (const bagian of teks.split(POLA_PENEKANAN)) {
     if (!bagian) continue;
     if (bagian.startsWith("**") && bagian.endsWith("**") && bagian.length > 4) {
@@ -213,9 +213,14 @@ export function bangunUcapan(daftarSegmen, konteks) {
         if (teks === null) continue;
         const li = document.createElement("li");
         if (butir.label) {
+          // Label butir tampil sebagai pil (NW-06 S6.2); titik dua tetap terbaca pembaca layar
           const s = document.createElement("strong");
+          s.className = "label-butir";
           s.textContent = butir.label;
-          li.append(s, document.createTextNode(": "));
+          const titikDua = document.createElement("span");
+          titikDua.className = "visually-hidden";
+          titikDua.textContent = ":";
+          li.append(s, titikDua, document.createTextNode(" "));
         }
         tambahPenekanan(li, teks);
         butirTampil.push(li);

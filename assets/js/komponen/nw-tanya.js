@@ -24,6 +24,7 @@ class NwTanya extends HTMLElement {
   #alur = null;
   #avatar = null;
   #kontrol = null;
+  #komponen = [];
   #pengendali = null;
 
   get alur() {
@@ -46,7 +47,27 @@ class NwTanya extends HTMLElement {
     this.dataset.keadaan = ringkas ? "ringkas" : "aktif";
   }
 
+  /**
+   * Komponen di dalam kartu (NW-06 S5.1): komponen dipindah ke alur kartu, dan tempat asalnya diingat agar
+   * kosongkan() (Ulangi percakapan) mengembalikannya, bukan ikut menghapusnya.
+   */
+  pasangKomponen(komp) {
+    if (!this.#alur || komp.parentNode === this.#alur) return;
+    this.#komponen.push({ komp, induk: komp.parentNode, berikut: komp.nextSibling });
+    this.#alur.append(komp);
+    komp.setAttribute("data-terpasang", "");
+  }
+
+  #kembalikanKomponen() {
+    for (const { komp, induk, berikut } of this.#komponen.splice(0)) {
+      komp.removeAttribute("data-terpasang");
+      if (!induk) continue;
+      induk.insertBefore(komp, berikut && berikut.parentNode === induk ? berikut : null);
+    }
+  }
+
   kosongkan() {
+    this.#kembalikanKomponen();
     this.#pengendali?.abort();
     this.#pengendali = null;
     this.#kontrol = null;

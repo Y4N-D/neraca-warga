@@ -15,12 +15,15 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/stasiun.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/amati.js"></script>
 </head>
-<body data-halaman="amati" data-stasiun="2">
+<body data-halaman="amati" data-stasiun="2" data-percakapan="amati">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
   <header class="kepala">
     <div class="kepala-isi">
@@ -98,24 +101,188 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <div class="penanda">
-        <p class="penanda-teks">Stasiun 2 dari 6</p>
-        <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
-          <li><span class="visually-hidden">Mulai</span></li>
-          <li aria-current="step"><span class="visually-hidden">Amati</span></li>
-          <li><span class="visually-hidden">Selidiki</span></li>
-          <li><span class="visually-hidden">Uji</span></li>
-          <li><span class="visually-hidden">Renungkan</span></li>
-          <li><span class="visually-hidden">Berkarya</span></li>
-        </ol>
+  <main class="halaman-babak">
+    <section class="babak babak-pembuka">
+      <div class="babak-isi">
+        <div class="pembuka">
+          <div class="penanda">
+            <p class="penanda-teks">Stasiun 2 dari 6</p>
+            <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
+              <li><span class="visually-hidden">Mulai</span></li>
+              <li aria-current="step"><span class="visually-hidden">Amati</span></li>
+              <li><span class="visually-hidden">Selidiki</span></li>
+              <li><span class="visually-hidden">Uji</span></li>
+              <li><span class="visually-hidden">Renungkan</span></li>
+              <li><span class="visually-hidden">Berkarya</span></li>
+            </ol>
+          </div>
+          <h1 id="judul" class="judul-stasiun" tabindex="-1">Amati: Apa yang sedang terjadi?</h1>
+          <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Berkesadaran</span></p>
+          <p class="pengantar">Masalah hak dan kewajiban bukan cerita jauh. Amati data dan video berikut, lalu tuliskan tanggapan awalmu.</p>
+        </div>
+        <nw-tanya class="kartu-nara-pertama" kartu="N-AMT-01"></nw-tanya>
+        <svg class="ilustrasi ilustrasi-stasiun" viewBox="0 0 360 240" aria-hidden="true"><use href="assets/gambar/amati.svg#gambar"></use></svg>
       </div>
-      <h1 id="judul" tabindex="-1">Amati: Apa yang sedang terjadi?</h1>
-      <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Berkesadaran</span></p>
-    </div>
-    <!-- NW-04: kartu Nara pertama (<nw-tanya>) diletakkan tepat di sini, di layar pertama. Jaga anggaran layar pertama (docs/spek/NW-01.md S4.4). -->
-    <p class="sementara">Isi halaman ini sedang disiapkan.</p>
+    </section>
+
+    <section class="babak babak-grafik babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Tebak dulu!</h2>
+        <figure class="kegiatan grafik grafik-tebak">
+          <figcaption class="grafik-judul" id="judul-grafik-jppi">Jumlah seluruh kasus kekerasan di satuan pendidikan, 2020–2025</figcaption>
+          <nw-grafik-tebak label-nilai="Tebakanku: {n} kasus">
+            <div class="batang-bidang">
+              <ol class="batang-daftar" role="list">
+                <li class="batang jppi-2020"><span class="batang-nilai">91</span><span class="batang-isi"></span><span class="batang-tahun">2020</span></li>
+                <li class="batang jppi-2021"><span class="batang-nilai">142</span><span class="batang-isi"></span><span class="batang-tahun">2021</span></li>
+                <li class="batang jppi-2022"><span class="batang-nilai">194</span><span class="batang-isi"></span><span class="batang-tahun">2022</span></li>
+                <li class="batang jppi-2023"><span class="batang-nilai">285</span><span class="batang-isi"></span><span class="batang-tahun">2023</span></li>
+                <li class="batang jppi-2024"><span class="batang-nilai">573</span><span class="batang-isi"></span><span class="batang-tahun">2024</span></li>
+                <li class="batang jppi-2025"><span class="batang-nilai">641</span><span class="batang-isi"></span><span class="batang-tahun">2025</span></li>
+              </ol>
+              <p class="garis-tebakan" aria-hidden="true"><span>Tebakanku: 100 kasus</span></p>
+            </div>
+            <div class="tebak-kendali">
+              <label class="visually-hidden" for="tebakan-2025">Pada 2020 tercatat 91 kasus. Menurutmu, berapa kasus pada 2025?</label>
+              <p class="tebak-nilai" aria-hidden="true">Tebakanku: <strong>100</strong> kasus</p>
+              <input class="tebak-geser" id="tebakan-2025" type="range" min="0" max="1000" step="10" value="100" aria-valuetext="Tebakanku: 100 kasus">
+              <button type="button" class="tombol tombol-utama" data-ungkap>Lihat kenyataannya</button>
+            </div>
+          </nw-grafik-tebak>
+          <p class="grafik-catatan"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-info"></use></svg><span>Data mencakup seluruh kasus kekerasan di satuan pendidikan, <strong>tidak hanya perundungan</strong>.</span></p>
+          <p class="keterangan">Sumber: Jaringan Pemantau Pendidikan Indonesia (JPPI) dalam detikEdu (2025, 30 Desember). <i>Miris! Kasus kekerasan di satuan pendidikan naik 600% dalam 6 tahun.</i> <a href="https://www.detik.com/edu/sekolah/d-8284613/miris-kasus-kekerasan-di-satuan-pendidikan-naik-600-dalam-6-tahun" data-alamat>https://www.detik.com/edu/sekolah/d-8284613/miris-kasus-kekerasan-di-satuan-pendidikan-naik-600-dalam-6-tahun</a></p>
+          <details class="rincian-data">
+            <summary>Lihat tabel data</summary>
+            <section class="tabel-responsif" tabindex="0" aria-labelledby="judul-grafik-jppi">
+              <table class="tabel">
+                <thead>
+                  <tr><th scope="col">Tahun</th><th scope="col">Jumlah kasus</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row" data-asal="modul">2020</th><td data-asal="modul">91</td></tr>
+                    <tr><th scope="row" data-asal="modul">2021</th><td data-asal="modul">142</td></tr>
+                    <tr><th scope="row" data-asal="modul">2022</th><td data-asal="modul">194</td></tr>
+                    <tr><th scope="row" data-asal="modul">2023</th><td data-asal="modul">285</td></tr>
+                    <tr><th scope="row" data-asal="modul">2024</th><td data-asal="modul">573</td></tr>
+                    <tr><th scope="row" data-asal="modul">2025</th><td data-asal="modul">641</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </details>
+        </figure>
+        <nw-tanya kartu="N-AMT-02"></nw-tanya>
+        <nw-tanya kartu="N-AMT-03"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-video babak-toska">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Video materi</h2>
+        <nw-tanya kartu="N-AMT-04"></nw-tanya>
+        <figure class="kegiatan video-fasad">
+          <figcaption class="video-judul" data-asal="modul">Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara</figcaption>
+          <nw-video id-video="uG8lYTLmUBk" judul="Video materi Tantangan Pemenuhan Hak dan Kewajiban Warga Negara">
+            <p class="cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p>
+            <button type="button" class="video-sampul">
+              <img src="assets/gambar/sampul-video.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+              <span class="video-ajak"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-putar"></use></svg><span>Ketuk untuk memutar video (memerlukan internet; video dimuat dari YouTube).</span></span>
+            </button>
+            <p class="video-luring" hidden><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-luring"></use></svg><span>Video tidak bisa diputar karena kamu sedang luring. Baca ringkasannya di bawah.</span></p>
+          </nw-video>
+        </figure>
+        <section class="ringkasan-video" data-ritme="rujukan" aria-labelledby="judul-ringkasan-video">
+          <h3 id="judul-ringkasan-video">Ringkasan isi video</h3>
+          <p>Video dari kanal Indra Edu ini membahas materi Pendidikan Pancasila Kelas IX Bab 2 mengenai tantangan pemenuhan hak dan kewajiban warga negara secara seimbang guna mencegah konflik, permusuhan, dan kekerasan. Berbagai permasalahan yang menjadi tantangan tersebut meliputi pelanggaran etika kebebasan berekspresi di media sosial, tindak kekerasan seperti tawuran dan perundungan (<i lang="en">bullying</i>), ketidakpatuhan terhadap aturan lalu lintas, serta alih fungsi lahan hutan lindung. Untuk mengatasinya, warga negara perlu menerapkan keseimbangan hak dan kewajiban dalam kehidupan sehari-hari, seperti menjaga lingkungan, belajar giat, menaati peraturan, dan bertoleransi antarumat beragama, yang sejalan dengan jaminan hak asasi manusia dalam UUD NRI Tahun 1945. Selain kesadaran masyarakat, pemenuhan hak dan kewajiban ini juga diperkuat melalui penegakan hukum oleh kepolisian, kejaksaan, hakim, dan advokat, serta didukung oleh lembaga peradilan umum, peradilan agama, peradilan militer, dan peradilan tata usaha negara.</p>
+        </section>
+        <nw-tanya kartu="N-AMT-05"></nw-tanya>
+        <p class="rujukan-buku"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-ruang-baca"></use></svg><span>Lihat juga Gambar 2.9 <i>Kampanye Antiperundungan</i> pada Buku Siswa hlm. 50.</span></p>
+        <nw-tanya kartu="N-AMT-06"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-tanggapan babak-permukaan" id="tanggapan-awal">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Tanggapan awal</h2>
+        <nw-tanya kartu="N-AMT-07"></nw-tanya>
+        <nw-tanya kartu="N-AMT-08"></nw-tanya>
+        <nw-tanya kartu="N-AMT-09"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-pisa">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Bentuk perundungan</h2>
+        <nw-tanya kartu="N-AMT-10"></nw-tanya>
+        <div class="potongan-grafik" data-potongan="amt-pisa">
+          <figure class="kegiatan grafik grafik-pisa">
+            <figcaption class="grafik-judul" id="judul-grafik-pisa">Bentuk perundungan menurut riset PISA 2018</figcaption>
+            <ol class="pisa-daftar" role="list">
+                <li class="pisa-20"><span class="pisa-label" data-asal="modul">Dihina atau diolok-olok</span><span class="pisa-jalur"><span class="pisa-isi"></span><span class="pisa-nilai" data-asal="modul">20%</span></span></li>
+                <li class="pisa-20"><span class="pisa-label" data-asal="modul">Barang dicuri dan dirusak</span><span class="pisa-jalur"><span class="pisa-isi"></span><span class="pisa-nilai" data-asal="modul">20%</span></span></li>
+                <li class="pisa-18"><span class="pisa-label" data-asal="modul">Rumor buruk disebarkan</span><span class="pisa-jalur"><span class="pisa-isi"></span><span class="pisa-nilai" data-asal="modul">18%</span></span></li>
+                <li class="pisa-15"><span class="pisa-label" data-asal="modul">Dipukul dan didorong</span><span class="pisa-jalur"><span class="pisa-isi"></span><span class="pisa-nilai" data-asal="modul">15%</span></span></li>
+                <li class="pisa-13"><span class="pisa-label" data-asal="modul">Dikucilkan</span><span class="pisa-jalur"><span class="pisa-isi"></span><span class="pisa-nilai" data-asal="modul">13%</span></span></li>
+                <li class="pisa-8"><span class="pisa-label" data-asal="modul">Diintimidasi</span><span class="pisa-jalur"><span class="pisa-isi"></span><span class="pisa-nilai" data-asal="modul">8%</span></span></li>
+                <li class="pisa-6"><span class="pisa-label" data-asal="modul">Diancam</span><span class="pisa-jalur"><span class="pisa-isi"></span><span class="pisa-nilai" data-asal="modul">6%</span></span></li>
+            </ol>
+            <p class="grafik-catatan" data-asal="modul"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-info"></use></svg><span>Ketujuh angka berjumlah 100% sehingga menunjukkan proporsi antarbentuk perundungan, bukan persentase peserta didik yang mengalami setiap bentuk perundungan.</span></p>
+            <p class="keterangan">Sumber: <span data-asal="modul">OECD/Kompas (2019) dalam Prahara dkk. (2023, hlm. 59).</span></p>
+            <details class="rincian-data">
+              <summary>Lihat tabel data</summary>
+              <section class="tabel-responsif" tabindex="0" aria-labelledby="judul-grafik-pisa">
+                <table class="tabel">
+                  <thead>
+                    <tr><th scope="col">Bentuk perundungan</th><th scope="col">Proporsi</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row" data-asal="modul">Dihina atau diolok-olok</th><td data-asal="modul">20%</td></tr>
+                    <tr><th scope="row" data-asal="modul">Barang dicuri dan dirusak</th><td data-asal="modul">20%</td></tr>
+                    <tr><th scope="row" data-asal="modul">Rumor buruk disebarkan</th><td data-asal="modul">18%</td></tr>
+                    <tr><th scope="row" data-asal="modul">Dipukul dan didorong</th><td data-asal="modul">15%</td></tr>
+                    <tr><th scope="row" data-asal="modul">Dikucilkan</th><td data-asal="modul">13%</td></tr>
+                    <tr><th scope="row" data-asal="modul">Diintimidasi</th><td data-asal="modul">8%</td></tr>
+                    <tr><th scope="row" data-asal="modul">Diancam</th><td data-asal="modul">6%</td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </details>
+          </figure>
+        </div>
+        <nw-tanya kartu="N-AMT-11"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-bantuan babak-biru" id="butuh-bantuan">
+      <div class="babak-isi" data-muncul>
+        <div class="kotak-bantuan">
+          <h2 class="judul-bantuan"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-bantuan"></use></svg>Butuh bantuan?</h2>
+          <p>Jika kamu atau temanmu mengalami perundungan atau kekerasan:</p>
+          <ul>
+            <li>Ceritakan kepada guru, wali kelas, guru BK, atau orang tua yang kamu percaya.</li>
+            <li>Hubungi layanan SAPA 129 Kementerian PPPA: telepon <strong>129</strong> atau WhatsApp <strong>08111-129-129</strong>.</li>
+            <li>Dalam keadaan darurat, minta orang dewasa di dekatmu menghubungi <strong>112</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-penutup babak-toska">
+      <div class="babak-isi" data-muncul>
+        <nw-tanya kartu="N-AMT-12"></nw-tanya>
+        <ul class="kisi-kartu kisi-pintas tombol-berikutnya" role="list">
+          <li>
+            <article class="kartu kartu-tautan kartu-pintas">
+              <svg class="ikon pintas-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-stasiun-selidiki"></use></svg>
+              <svg class="ikon pintas-panah" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-berikutnya"></use></svg>
+              <p class="kartu-nomor" aria-hidden="true">Berikutnya</p>
+              <p class="kartu-judul"><a href="selidiki.html"><span class="visually-hidden">Berikutnya: </span>Selidiki</a></p>
+              <p>Stasiun 3 · Bedah kasus bersama kelompokmu</p>
+            </article>
+          </li>
+        </ul>
+        <div data-alat-percakapan></div>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

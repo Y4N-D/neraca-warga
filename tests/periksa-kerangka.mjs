@@ -122,6 +122,15 @@ for (const h of HALAMAN) {
   } else if (tanpaBase.includes(PRELOAD_JUDUL)) {
     catat(b, "preload huruf judul League Spartan hanya untuk index.html dan halaman pola C (docs/spek/GT-01.md S7, GT-03 S8)");
   }
+  // NW-06 P1: halaman stasiun pola C memuat stasiun.css tepat setelah utama.css; halaman lain tidak.
+  const CSS_STASIUN = '<link rel="stylesheet" href="assets/css/stasiun.css">';
+  const barisUtama = tanpaBase.indexOf('<link rel="stylesheet" href="assets/css/utama.css">');
+  if (polaC && h.stasiun) {
+    if (tanpaBase[barisUtama + 1] !== CSS_STASIUN) catat(b, "halaman stasiun pola C harus memuat stasiun.css tepat setelah utama.css (docs/spek/NW-06.md P1)");
+    else tanpaBase = tanpaBase.toSpliced(barisUtama + 1, 1);
+  } else if (tanpaBase.includes(CSS_STASIUN)) {
+    catat(b, "stasiun.css hanya untuk halaman stasiun pola C (docs/spek/NW-06.md P1)");
+  }
   // Modul halaman (docs/spek/NW-04.md S2.1): boleh satu baris tepat setelah app.js.
   const modulHalaman = `<script type="module" src="assets/js/halaman/${h.dataHalaman}.js"></script>`;
   const adaModul = tanpaBase.length === URUTAN_HEAD.length + 1 && tanpaBase.at(-1) === modulHalaman;

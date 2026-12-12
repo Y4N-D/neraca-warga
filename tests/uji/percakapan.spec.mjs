@@ -380,3 +380,58 @@ test.describe("halaman uji", () => {
     await context.setOffline(false);
   });
 });
+
+// NW-06 S9: UJ-D2 dan UJ-D8 di mulai.html asli; S5.5 mesin gagal dimuat
+test.describe("mulai.html asli (NW-06)", () => {
+  const MULAI = naskah("mulai");
+  const sebelum = (id) => MULAI.kartu.map((k) => k.id).slice(0, MULAI.kartu.findIndex((k) => k.id === id)).filter((x) => x !== "N-MUL-01");
+
+  test("UJ-D2: N-MUL-07 memberi tiga tanggapan berbeda dan kutipan modul persis", async ({ browser }) => {
+    const L = kartu(MULAI, "N-MUL-07").langkah[0];
+    const dilihat = [];
+    for (const p of L.pilihan) {
+      const konteks = await browser.newContext({ reducedMotion: "reduce" });
+      const page = await konteks.newPage();
+      await isiPenyimpanan(page, { percakapan: { selesai: sebelum("N-MUL-07") } });
+      await page.goto("mulai.html");
+      await (await tungguKartu(page, "N-MUL-01")).locator(".wajah").first().click();
+      const el = await tungguKartu(page, "N-MUL-07");
+      await el.getByRole("button", { name: p.label }).click();
+      await expect(el.locator("q.kutipan-modul")).toHaveText(L.tanggapanBersama[0].teks);
+      dilihat.push(await el.locator(".gelembung-nara").nth(1).innerText());
+      await konteks.close();
+    }
+    expect(new Set(dilihat).size).toBe(3);
+  });
+
+  test("UJ-D8: kartu Mulai dijawab dengan keyboard; fokus tidak hilang @lintas", async ({ page, browserName }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await isiPenyimpanan(page, { percakapan: { selesai: ["N-MUL-02", "N-MUL-03"] } });
+    await page.goto("mulai.html");
+    const tab = tombolTab(browserName);
+    const k1 = await tungguKartu(page, "N-MUL-01");
+    await page.locator("#judul").focus();
+    let n = 0;
+    while (!(await k1.locator("input[type=radio]").first().evaluate((b) => b === document.activeElement)) && n++ < 25) await page.keyboard.press(tab);
+    await page.keyboard.press("Space");
+    await expect(k1.locator(".wajah.dipilih")).toHaveCount(1);
+    for (const id of ["N-MUL-04", "N-MUL-05", "N-MUL-06", "N-MUL-07"]) {
+      const el = await tungguKartu(page, id);
+      n = 0;
+      while (!(await el.locator(".tombol-pilihan").first().evaluate((b) => b === document.activeElement)) && n++ < 40) await page.keyboard.press(tab);
+      await page.keyboard.press("Enter");
+      await page.waitForFunction((k) => document.activeElement?.closest(`nw-tanya[kartu="${k}"]`) && document.activeElement.classList.contains("gelembung-nara"), id);
+      expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
+    }
+  });
+
+  test("S5.5: naskah gagal dimuat, misi dan komponen tampil di tempat asalnya", async ({ page }) => {
+    await page.route(/\/assets\/data\/percakapan\/mulai\.json$/, (r) => r.abort());
+    await page.goto("mulai.html");
+    await expect(page.locator("html")).toHaveAttribute("data-percakapan-gagal", "");
+    await expect(page.locator(".misi-tanpa-js")).toBeVisible();
+    await expect(page.locator("nw-cek-perasaan .wajah")).toHaveCount(6);
+    await expect(page.locator("nw-cek-perasaan")).toBeVisible();
+    await expect(page.locator(".catatan-pemantik").first()).toBeVisible();
+  });
+});
