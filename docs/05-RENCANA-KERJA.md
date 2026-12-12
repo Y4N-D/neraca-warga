@@ -120,7 +120,7 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 
 ### NW-07 — Interaktif Ruang Baca · Jalur A · L
 
-- **Status:** Gerbang 1 (Rencana) diserahkan 12 Desember 2026, menunggu persetujuan YAN. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Catatan masalah no. 12 dan bagian Beranda no. 26 dikerjakan di fitur ini. Rincian: `docs/spek/NW-07.md`.
+- **Status:** Gerbang 1 (Rencana) disetujui YAN 12 Desember 2026 dengan usul P1 s.d. P6. Gerbang 2 (Spesifikasi, beserta purwarupa empat kegiatan tanpa contoh) diserahkan 12 Desember 2026, menunggu persetujuan YAN. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Catatan masalah no. 12 dan bagian Beranda no. 26 dikerjakan di fitur ini. Rincian: `docs/spek/NW-07.md`.
 - **Cakupan:** Kartu Masalah, `<nw-pasangan>`, `<nw-peta-pasal mode="jelajah">`, Pohon Peradilan, `<nw-siapa>`; kartu percakapan yang menunggu atau membuka widget (N-RB1-06, N-RB2-05, N-RB2-06, N-RB3-05, N-RB4-04, N-RB4-05); interaksi IM-10 s.d. IM-14.
 - **Kriteria terima:** kartu yang menunggu widget baru muncul setelah peristiwa `nw:selesai`; Pasangan Seimbang 7 pasangan, petunjuk muncul setelah 2 kali keliru pada hak yang sama; Peta Pasal memuat 17 entri (28A–28J, 27 ayat (1)–(3), 30 ayat (1), 31 ayat (1)–(2), 24 ayat (2)), pencarian menyaring, dialog menampilkan pokok pengaturan dan jenis; Siapa yang Menangani? 10 situasi dalam 2 babak; semua dapat dipakai dengan keyboard dan pembaca layar.
 - **MWG utama:** `dialog`, `animate-to-from-top-layer`, `accordion`, `animate-to-intrinsic-sizes`, `html` (`<search>`), `physics-based-easing`.
