@@ -78,6 +78,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **Perapian gaya.** Delapan belas kartu naskah dirapikan menurut §0.4 dengan persetujuan YAN, tanpa mengubah makna dan tanpa menyentuh kutipan `[MODUL]`: N-BER-01, N-MUL-03, N-MUL-08, N-AMT-02, N-AMT-07, N-AMT-10, N-AMT-11, N-RB1-04, N-RB1-05, N-RB2-01, N-RB2-06, N-RB3-02, N-RB3-03, N-RB3-04, N-RB3-06, N-RB3-07, N-RB4-01, N-BRK-03. Teks di §15 sudah teks barunya.
 - **Tambahan 8 Desember 2026 (sesi Jalur B kedua).** YAN menyetujui teks antarmuka buatan JavaScript H-UMUM-03 s.d. H-UMUM-07 (§12, dari `docs/spek/NW-04.md` S10), penjelasan privasi H-TTG-01 untuk `tentang.html` (§1.10), dan ringkasan video YAN-01 beserta perapian ejaannya (§3.3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
 - **Tambahan 11 Desember 2026 (GT-03).** YAN menyetujui teks antarmuka Ruang Baca H-RB-04 s.d. H-RB-07 (§12) dengan kata-kata persis seperti yang sudah tampil di situs (GT-03 P2). H-RB-07 *Bagian Ruang Baca* kini tampil sebagai judul pita navigasi bagian (teks [DRAF] contoh pola C yang disetujui di GT-02 Tahap 2, T3). Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
+- **Tambahan 12 Desember 2026 (NW-06).** YAN menyetujui teks antarmuka contoh Mulai dan Amati (GT-02 R7 dan T3) sebagai H-UMUM-08, H-MUL-04 s.d. H-MUL-07, dan H-AMT-04 s.d. H-AMT-07 (§12), dengan kata-kata persis seperti di contoh pola C (`docs/spek/NW-06.md` P2). Ringkasan video (§3.3) diberi tanda `data-ritme="rujukan"` di HTML karena ia pengganti video yang dibaca utuh, sehingga tidak dihitung batas ritme R1. Jalur A menyalinnya apa adanya. Keputusan dicatat di `docs/laporan/verifikasi-konten.md`.
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
 - **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
@@ -1093,6 +1094,20 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-RB-05 | Kolom cari Glosarium | Label: Cari istilah · pengumuman dan baris hasil: {n} istilah ditemukan. · Tidak ada istilah yang cocok. |
 | H-RB-06 | Definisi istilah bertitik | Tautan: Lihat di Glosarium · tombol: Tutup (sama dengan H-UMUM-06) |
 | H-RB-07 | Pita navigasi bagian di hub dan di akhir halaman bagian (judul dan nama wilayah) | Bagian Ruang Baca |
+
+**Stasiun Mulai dan Amati (NW-06)** (teks [DRAF] contoh pola C dari `docs/spek/GT-02.md` R7 dan T3; dimasukkan ke sini di NW-06 atas keputusan YAN, 12 Desember 2026, P2). Teksnya persis seperti di `contoh/mulai.html` dan `contoh/amati.html`.
+
+| Kode | Konteks | Teks |
+| --- | --- | --- |
+| H-UMUM-08 | Label kecil tombol hijau penutup halaman stasiun | Berikutnya |
+| H-MUL-04 | Judul pita Mulai | Hak atau Kewajiban? · Tujuan belajar · Pertanyaan pemantik |
+| H-MUL-05 | Penghitung permainan *Hak atau Kewajiban?* | {n}/14 (contoh: 2/14) |
+| H-MUL-06 | Tulisan di bawah neraca saat 14 pernyataan selesai (IM-05) | Seimbang! |
+| H-MUL-07 | Keterangan tombol hijau penutup Mulai | Stasiun 2 · Apa yang sedang terjadi? |
+| H-AMT-04 | Judul pita Amati | Tebak dulu! · Video materi · Tanggapan awal · Bentuk perundungan |
+| H-AMT-05 | Judul ringkasan video (§3.3) | Ringkasan isi video |
+| H-AMT-06 | Lipatan tabel data grafik JPPI dan PISA | Lihat tabel data |
+| H-AMT-07 | Keterangan tombol hijau penutup Amati | Stasiun 3 · Bedah kasus bersama kelompokmu |
 
 **Halaman depan dan Beranda (GT-01)** (diusulkan di Gerbang 1 GT-01, 8 Desember 2026; lihat `docs/spek/GT-01.md` P6). **H-BER-02 s.d. H-BER-05 disetujui YAN** (8 Desember 2026) dan dipasang saat GT-01 dibangun; H-BER-01 dihapus atas permintaan YAN; H-BER-06 disetujui YAN di Gerbang 2 (G2-3, 9 Desember 2026). Tombol *Mulai Belajar / Lanjutkan* tidak ada lagi: siswa yang kembali ditawari *Lanjutkan: {stasiunTerakhir}* oleh Nara (N-BER-02). Judul halaman depan adalah nama subbab yang sudah ada; label *Hak*/*Kewajiban* di balon memakai H-UMUM-07; isi balon memakai PS-1 s.d. PS-7 (§4.2). Jadi tidak ada teks baru di judul dan balon.
 

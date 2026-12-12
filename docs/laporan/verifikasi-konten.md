@@ -22,6 +22,8 @@ Laporan ini disusun dari isi berkas JSON dan dijaga pemeriksa otomatis: setiap b
 
 **Tambahan 11 Desember 2026 (GT-03).** Empat teks antarmuka Ruang Baca yang sudah tampil sejak NW-05 (H-RB-04 s.d. H-RB-07) ditambahkan ke 02 §12 dan ke bagian C laporan ini dengan status **Setuju**, atas keputusan YAN di Gerbang 1 GT-03 (P2: *"ya usulan mu dapat saya terima"*). Kata-katanya tidak berubah. H-RB-07 *Bagian Ruang Baca* kini juga judul pita yang terlihat; teks itu adalah satu-satunya teks [DRAF] dari contoh pola C yang dipakai GT-03, dan sudah disetujui di GT-02 Tahap 2 (T3). Catatan masalah no. 8 ditutup.
 
+**Tambahan 12 Desember 2026 (NW-06).** Sembilan teks antarmuka contoh Mulai dan Amati ditambahkan ke 02 §12 dan ke bagian C laporan ini dengan status **Setuju**: H-UMUM-08, H-MUL-04 s.d. H-MUL-07, dan H-AMT-04 s.d. H-AMT-07. Teks Amati dan label *Berikutnya* sudah disetujui YAN di GT-02 Tahap 2 (T3). Teks Mulai (GT-02 R7) dan keterangan tombol hijau Amati disetujui YAN di Gerbang 1 NW-06 (12 Desember 2026, usul P2 dipakai karena YAN melanjutkan tanpa keberatan). Ringkasan video YAN-01 diberi tanda `data-ritme="rujukan"` (P2). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
+
 | Bagian | Jumlah baris | Setuju | Ubah | Hapus | Belum diputuskan |
 | --- | --- | --- | --- | --- | --- |
 | A. Diisi YAN | 5 | 4 (YAN-01, YAN-03 s.d. YAN-05) | — | — | YAN-02 ditunda |
@@ -82,6 +84,7 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 | `H-UMUM-05` | Beranda, daftar lencana (Jalur A, teks.js) · 02 §12 | Judul daftar lencana: "Lencanamu" | Setuju | Dari NW-04 S10. Teks yang kini dipakai di teks.js. |
 | `H-UMUM-06` | Notifikasi lencana, semua halaman (Jalur A, teks.js) · 02 §12 | "Lencana baru: **{nama}**" lalu syarat lencana dari lencana.json · tombol **Tutup** · nama wilayah bagi pembaca layar: "Notifikasi" | Setuju | Dari NW-04 S10. Teks yang kini dipakai di teks.js. Nama dan syarat lencana tetap dari lencana.json (sudah disetujui). |
 | `H-UMUM-07` | Beranda, Nara IM-02 (Jalur A, teks.js) · 02 §12 | Nama tombol: "Miringkan ke hak" · "Miringkan ke kewajiban" · label di bawah piringan: "Hak" · "Kewajiban" | Setuju | Dari NW-04 S10 (asal: 03 §10 IM-02). Teks yang kini dipakai di teks.js. |
+| `H-UMUM-08` | Halaman stasiun, tombol hijau penutup (Jalur A, HTML) · 02 §12 | "Berikutnya" | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-06 (12 Des 2026). |
 | `H-BER-01` | Halaman depan dan Beranda, label di atas judul (GT-01) · 02 §12 | "Pendidikan Pancasila Kelas IX" | Hapus | Usulan GT-01 Gerbang 1 (8 Des 2026). Dihapus atas permintaan YAN (revisi 8 Des 2026): halaman depan dan Beranda tidak memakai label di atas judul. Subjudul lama tetap tidak dipakai. |
 | `H-BER-02` | Halaman depan, paragraf pengantar (GT-01) · 02 §12 | **Opsi A (usulan):** "Kenali hakmu, kewajiban yang menyertainya, dan tantangan dalam memenuhi keduanya. Di Neraca Warga, kamu belajar bersama Nara lewat enam stasiun, dari Mulai sampai Berkarya." (24 kata) · **Opsi B:** "Kenali hakmu, kewajiban yang menyertainya, dan tantangan dalam memenuhi keduanya. Belajar bersama Nara lewat enam stasiun, dari Mulai sampai Berkarya." (21 kata) | Setuju (Opsi A) | Usulan baru. Opsi A memuat nama situs, karena halaman depan tidak punya kepala. Tanpa rujukan pasal. |
 | `H-BER-03` | Halaman depan, dua tombol (GT-01) · 02 §12 | "Masuk ke materi" · "Pilih permainan" | Setuju | Usulan baru (kata kerja + benda). |
@@ -106,6 +109,10 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 | `H-MUL-01` | mulai.html (Jalur A) · 02 §2.1 | **Judul:** "Mulai: Siapkan diri" · **Pengantar:** "Sebelum belajar, kenali dulu perasaanmu, lalu pemanasan sebentar. Siap?" | Setuju |  |
 | `H-MUL-02` | mulai.html (Jalur A) · 02 §2.4 | Tujuan belajar ramah siswa: *Setelah belajar di sini, kamu bisa:* dua butir misi; *Yang akan kamu lakukan: …*; tautan *Lihat rumusan resmi tujuan pembelajaran*. | Setuju | Dua butir misi juga dikutip kartu N-MUL-04. |
 | `H-MUL-03` | mulai.html (Jalur A) · 02 §2.5 | Kolom catatan pemantik: label "Catatanmu (opsional)"; petunjuk "Hanya tersimpan di perangkat ini. Jangan menulis nama orang." | Setuju |  |
+| `H-MUL-04` | mulai.html (Jalur A, HTML) · 02 §12 | Judul pita: "Hak atau Kewajiban?" · "Tujuan belajar" · "Pertanyaan pemantik" | Setuju | Contoh pola C (GT-02 R7); disetujui di NW-06 P2 (12 Des 2026). |
+| `H-MUL-05` | mulai.html, `<nw-hak-kewajiban>` (Jalur A, teks.js) · 02 §12 | Penghitung "{n}/14" | Setuju | Contoh pola C (GT-02 R7); disetujui di NW-06 P2 (12 Des 2026). |
+| `H-MUL-06` | mulai.html, `<nw-neraca>` (Jalur A, teks.js) · 02 §12 | "Seimbang!" di bawah neraca saat permainan selesai | Setuju | IM-05 dan keadaan akhir contoh pola C; disetujui di NW-06 P2 (12 Des 2026). |
+| `H-MUL-07` | mulai.html (Jalur A, HTML) · 02 §12 | Keterangan tombol hijau penutup: "Stasiun 2 · Apa yang sedang terjadi?" | Setuju | Contoh pola C (GT-02 R7); disetujui di NW-06 P2 (12 Des 2026). |
 
 ### Amati
 
@@ -115,6 +122,10 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 | `H-AMT-01` | amati.html (Jalur A) · 02 §3.1 | **Judul:** "Amati: Apa yang sedang terjadi?" · **Pengantar:** "Masalah hak dan kewajiban bukan cerita jauh. Amati data dan video berikut, lalu tuliskan tanggapan awalmu." | Setuju |  |
 | `H-AMT-02` | amati.html (Jalur A) · 02 §3.3 | **Fasad video:** "Ketuk untuk memutar video (memerlukan internet; video dimuat dari YouTube)." · **Pesan luring:** "Video tidak bisa diputar karena kamu sedang luring. Baca ringkasannya di bawah." | Setuju |  |
 | `H-AMT-03` | amati.html (Jalur A) · 02 §3.5 | **Pengantar:** "Tidak ada jawaban benar atau salah di sini. Tanggapanmu akan kamu uji lagi saat menyelidiki kasus." · Judul A, B, C dan *chip* hak serta kewajiban. | Setuju | *Chip* yang sama dipakai kartu N-AMT-07 dan N-AMT-08. |
+| `H-AMT-04` | amati.html (Jalur A, HTML) · 02 §12 | Judul pita: "Tebak dulu!" · "Video materi" · "Tanggapan awal" · "Bentuk perundungan" | Setuju | Contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-06. |
+| `H-AMT-05` | amati.html (Jalur A, HTML) · 02 §12 | Judul ringkasan video: "Ringkasan isi video" | Setuju | Contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-06. Ringkasan bertanda `data-ritme="rujukan"` (NW-06 P2). |
+| `H-AMT-06` | amati.html (Jalur A, HTML) · 02 §12 | Lipatan tabel data: "Lihat tabel data" | Setuju | Contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-06. |
+| `H-AMT-07` | amati.html (Jalur A, HTML) · 02 §12 | Keterangan tombol hijau penutup: "Stasiun 3 · Bedah kasus bersama kelompokmu" | Setuju | Disusun seperti H-MUL-07 dari teks yang sudah tampil di Beranda; disetujui di NW-06 P2 (12 Des 2026). |
 
 ### Ruang Baca
 

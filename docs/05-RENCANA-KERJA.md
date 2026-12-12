@@ -107,7 +107,7 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 
 ### NW-06 — Stasiun Mulai & Amati · Jalur A (+ ilustrasi C) · L
 
-- **Status:** Gerbang 1 (Rencana) diserahkan 11 Desember 2026, menunggu keputusan YAN. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Titik jeda video (YAN-02, K-12) masih ditunda, jadi IM-33 tidak dibuat. Rincian: `docs/spek/NW-06.md`.
+- **Status:** Gerbang 1 (Rencana) disetujui YAN 12 Desember 2026 dengan usul P1 s.d. P5. Gerbang 2 (Spesifikasi) diserahkan 12 Desember 2026, menunggu persetujuan YAN. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Titik jeda video (YAN-02, K-12) masih ditunda, jadi IM-33 tidak dibuat. Rincian: `docs/spek/NW-06.md`.
 - **Cakupan:** `<nw-neraca>`, `<nw-cek-perasaan>`, `<nw-hak-kewajiban>`, tujuan belajar ramah siswa, pemantik + `<nw-simpan>`; `<nw-grafik-tebak>`, `<nw-grafik-batang>`, `<nw-video>`, tanggapan awal (*chip*), kotak *Butuh bantuan?*; kartu percakapan N-MUL-01 s.d. N-MUL-09 dan N-AMT-01 s.d. N-AMT-12; interaksi IM-02 s.d. IM-09 (IM-33 bila K-12 diisi).
 - **Kriteria terima:**
   - Permainan: 14 butir, urutan tombol **Kewajiban | Keduanya | Hak**, umpan balik memuat dasar, neraca seimbang di akhir, *Main lagi* mengacak urutan; dapat dimainkan dengan keyboard saja; hasil diumumkan.
