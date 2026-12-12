@@ -255,7 +255,7 @@ function siapkanPercakapan() {
 
 /** Modul dimuat hanya di halaman yang membutuhkannya (anggaran JS 04 §13). */
 function siapkanRuangBaca() {
-  if (document.querySelector("span[data-istilah]")) import("./inti/istilah.js").catch((galat) => console.warn(galat));
+  if (document.querySelector("span[data-istilah]:not(nw-lkpd *)")) import("./inti/istilah.js").catch((galat) => console.warn(galat));
   if (document.querySelector("[data-tandai-dibaca]")) import("./inti/baca.js").catch((galat) => console.warn(galat));
 }
 

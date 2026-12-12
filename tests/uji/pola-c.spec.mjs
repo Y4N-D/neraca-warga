@@ -2,9 +2,10 @@
 import { test, expect } from "@playwright/test";
 import { isiPenyimpanan, tungguKartu } from "./bantu.mjs";
 
+const LKPD = ["selidiki.html", "kasus-1.html", "kasus-2.html", "kasus-3.html", "kasus-4.html"];
 const POLA_C = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html",
-  "glosarium.html", "tentang.html", "offline.html", "404.html"];
-const BERKARTU = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html"];
+  ...LKPD, "glosarium.html", "tentang.html", "offline.html", "404.html"];
+const BERKARTU = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html", ...LKPD];
 
 test.describe("susunan pita (K5, K6)", () => {
   for (const berkas of POLA_C) {
@@ -135,7 +136,7 @@ test.describe("320 px dengan teks 200 % (K10)", () => {
         document.documentElement.style.fontSize = "200%";
       });
       const keluar = await page.evaluate(() =>
-        [...document.querySelectorAll("main :is(h1, h2, h3, .kartu, .kartu-bagian, .kartu-info, .kartu-privasi, .pembuka, .tombol, .kotak-bantuan, .glosarium-butir)")]
+        [...document.querySelectorAll("main :is(h1, h2, h3, .kartu, .kartu-bagian, .kartu-info, .kartu-privasi, .pembuka, .tombol, .kotak-bantuan, .glosarium-butir, .kartu-kasus, .langkah-panel, .isian-lkpd)")]
           .filter((el) => {
             const k = el.getBoundingClientRect();
             return k.width > 0 && (k.left < -0.5 || k.right > 320.5) && !el.closest(".tabel-responsif");

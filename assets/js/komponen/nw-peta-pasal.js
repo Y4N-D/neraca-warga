@@ -1,5 +1,5 @@
 /* Neraca Warga · komponen/nw-peta-pasal.js · Peta Pasal mode jelajah (docs/spek/NW-07.md S4.2; IM-12).
-   Mode pilih untuk LKPD menyusul di NW-08. */
+   Mode pilih (LKPD L4) memakai kait `kelompok` dan `isiKotak` yang diisi komponen/lkpd-pasal.js (NW-08 S6). */
 
 import { ambilData } from "../inti/data.js";
 import { ikon } from "../inti/ikon.js";
@@ -9,7 +9,7 @@ import { TEKS_BACA } from "../inti/teks-baca.js";
 import * as penyimpanan from "../inti/penyimpanan.js";
 import { modeKelas } from "../inti/progres.js";
 
-const JENIS = {
+export const JENIS = {
   hak: ["ikon-hak", "Hak"],
   kewajiban: ["ikon-kewajiban", "Kewajiban"],
   keduanya: ["ikon-neraca", "Keduanya"],
@@ -31,7 +31,7 @@ function buat(tag, kelas, teks) {
 /** Huruf kecil; kata "pasal" dan "ayat" serta tanda baca dibuang (NW-07 S4.2). */
 const rapikan = (t) => t.toLowerCase().replace(/\b(pasal|ayat)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 
-function labelJenis(jenis) {
+export function labelJenis(jenis) {
   const [i, nama] = JENIS[jenis];
   const s = buat("span", "pasal-jenis");
   s.dataset.jenis = jenis;
@@ -47,6 +47,8 @@ class NwPetaPasal extends HTMLElement {
   #ac = null;
   #pewaktu = 0;
   #umumLalu = "";
+  kelompok = KELOMPOK;
+  isiKotak = null;
 
   connectedCallback() {
     if (this.#ac) return;
@@ -85,29 +87,36 @@ class NwPetaPasal extends HTMLElement {
     cari.append(label, kolom);
 
     const isi = [cari];
-    for (const [kode, judul, cocok] of KELOMPOK) {
+    for (const [kode, judul, cocok] of this.kelompok) {
       const daftar = this.#pasal.filter(cocok);
       if (!daftar.length) continue;
-      const bagian = buat("section", "kelompok-pasal");
-      bagian.setAttribute("aria-labelledby", `kelompok-pasal-${kode}`);
-      const h = buat("h3", "judul-kisi-pasal", `${judul} · `);
-      h.id = `kelompok-pasal-${kode}`;
+      const bagian = buat(judul ? "section" : "div", "kelompok-pasal");
       const jumlah = buat("span", "", TEKS_BACA.jumlahPasal(daftar.length));
-      h.append(jumlah);
+      if (judul) {
+        bagian.setAttribute("aria-labelledby", `kelompok-pasal-${kode}`);
+        const h = buat("h3", "judul-kisi-pasal", `${judul} · `);
+        h.id = `kelompok-pasal-${kode}`;
+        h.append(jumlah);
+        bagian.append(h);
+      }
       const ul = buat("ul", "kisi-pasal");
       ul.setAttribute("role", "list");
       for (const p of daftar) {
         const li = buat("li");
-        const b = buat("button", "kotak-pasal");
-        b.type = "button";
-        b.append(buat("span", "pasal-label", p.label), labelJenis(p.jenis));
-        b.addEventListener("click", () => this.#buka(p, b), sinyal);
-        li.append(b);
+        let b;
+        if (this.isiKotak) b = this.isiKotak(li, p, () => this.#buka(p, b), sinyal);
+        else {
+          b = buat("button", "kotak-pasal");
+          b.type = "button";
+          b.append(buat("span", "pasal-label", p.label), labelJenis(p.jenis));
+          b.addEventListener("click", () => this.#buka(p, b), sinyal);
+          li.append(b);
+          if (dibuka.has(p.id)) this.#tandai(b);
+        }
         ul.append(li);
         this.#kotak.set(p.id, { li, b, cari: rapikan(`${p.label} ${p.pokok.teks} ${JENIS[p.jenis][1]}`) });
-        if (dibuka.has(p.id)) this.#tandai(b);
       }
-      bagian.append(h, ul);
+      bagian.append(ul);
       this.#kelompok.push({ bagian, jumlah, daftar });
       isi.push(bagian);
     }
@@ -168,6 +177,7 @@ class NwPetaPasal extends HTMLElement {
     el.jenis = jenis;
     el.pokok.textContent = p.pokok.teks;
     el.dialog.showModal();
+    if (this.isiKotak) return;
     this.#tandai(b);
     if (!modeKelas()) {
       const lama = penyimpanan.baca(JALUR) ?? [];

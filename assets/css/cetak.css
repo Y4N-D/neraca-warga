@@ -251,3 +251,35 @@ nw-siapa,
   background: #fff !important;
   color: #000 !important;
 }
+
+/* LKPD (NW-08, 03 §9): hanya panel langkah yang tercetak; navigasi langkah, tombol, kartu Nara, petunjuk, dan
+   status tidak. Di langkah Ringkasan yang tercetak lembar A4. */
+@page {
+  size: A4;
+  margin: 2cm;
+}
+
+nw-lkpd {
+  :is(.langkah-daftar, .langkah-tombol, .aksi-ringkasan, .petunjuk-lkpd, .tautan-terkait, .status-simpan, .kartu-tempat, .langkah-ke) {
+    display: none !important;
+  }
+
+  .lembar-ringkasan {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  .lembar-bagian {
+    break-inside: auto;
+  }
+
+  :is(h3, h4) {
+    break-after: avoid;
+  }
+}
+
+body[data-halaman^="kasus-"] :is(.babak-pembuka, .babak-bantuan, .babak-penutup) {
+  display: none !important;
+}

@@ -4,6 +4,81 @@
    komponen < halaman < pola-c < utilitas. Gaya diambil dari contoh/contoh.css tanpa aturan tiruan. */
 
 @layer komponen {
+
+  /* ---------- Selidiki: kartu kasus dan peran (NW-08; contoh/selidiki.html) ---------- */
+  /* 2 × 2 di panggung lebar (tidak pernah 3 + 1), satu kolom di HP; seluruh kartu dapat diketuk (.kartu-tautan) */
+  .kisi-kasus {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .kartu-kasus {
+    gap: 0;
+    padding: 0;
+    overflow: clip;
+
+    .ilustrasi-kasus {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border-block-end: 1px solid var(--warna-garis-halus);
+      background: var(--warna-seimbang-muda);
+    }
+
+    .kartu-teks {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ruang-1);
+      padding: var(--ruang-3) var(--ruang-4) var(--ruang-4);
+    }
+  }
+
+  @container kisi-kartu (width < 40rem) {
+    .kartu-kasus {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      align-items: center;
+
+      .ilustrasi-kasus {
+        align-self: stretch;
+        block-size: 100%;
+        border-block-end: 0;
+        border-inline-end: 1px solid var(--warna-garis-halus);
+      }
+
+      .kartu-judul {
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  @container kisi-kartu (width < 17rem) {
+    .kartu-kasus {
+      grid-template-columns: minmax(0, 1fr);
+
+      .ilustrasi-kasus {
+        block-size: auto;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--warna-garis-halus);
+      }
+    }
+  }
+
+  .peran-wadah {
+    display: grid;
+    gap: var(--ruang-4);
+
+    > * {
+      margin: 0;
+    }
+  }
+
+  .kisi-peran .kartu {
+    gap: var(--ruang-1);
+    padding: var(--ruang-4);
+  }
+
+  .kisi-peran .kartu-judul {
+    font-weight: 700;
+  }
   /* ---------- Cadangan tanpa JavaScript ---------- */
   .cadangan {
     margin: 0;

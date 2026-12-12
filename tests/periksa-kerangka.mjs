@@ -139,15 +139,27 @@ for (const h of HALAMAN) {
   } else if (tanpaBase.includes(CSS_BACA)) {
     catat(b, "baca.css hanya untuk halaman bagian Ruang Baca (docs/spek/NW-07.md P2)");
   }
-  // Modul halaman (docs/spek/NW-04.md S2.1): boleh satu baris tepat setelah app.js.
-  const modulHalaman = `<script type="module" src="assets/js/halaman/${h.dataHalaman}.js"></script>`;
+  // NW-08 P4: pasal.css tepat setelah baca.css (Bagian 3) atau setelah stasiun.css (LKPD); lkpd.css tepat setelah
+  // pasal.css hanya di kasus-1…4.html; halaman lain tidak memuat keduanya.
+  const lkpd = /^kasus-[1-4]\.html$/.test(b);
+  for (const [css, boleh] of [["pasal", b === "baca-ham.html" || lkpd], ["lkpd", lkpd]]) {
+    const baris = `<link rel="stylesheet" href="assets/css/${css}.css">`;
+    if (boleh) {
+      if (tanpaBase[barisUtama + 1] !== baris) catat(b, `${css}.css harus dimuat tepat setelah ${css === "lkpd" ? "pasal.css" : b === "baca-ham.html" ? "baca.css" : "stasiun.css"} (docs/spek/NW-08.md S7)`);
+      else tanpaBase = tanpaBase.toSpliced(barisUtama + 1, 1);
+    } else if (tanpaBase.includes(baris)) {
+      catat(b, `${css}.css hanya untuk ${css === "lkpd" ? "kasus-1…4.html" : "baca-ham.html dan kasus-1…4.html"} (docs/spek/NW-08.md S7)`);
+    }
+  }
+  // Modul halaman (docs/spek/NW-04.md S2.1): boleh satu baris tepat setelah app.js. Keempat LKPD berbagi halaman/kasus.js (NW-08).
+  const modulHalaman = `<script type="module" src="assets/js/halaman/${lkpd ? "kasus" : h.dataHalaman}.js"></script>`;
   const adaModul = tanpaBase.length === URUTAN_HEAD.length + 1 && tanpaBase.at(-1) === modulHalaman;
   const intiHead = adaModul ? tanpaBase.slice(0, -1) : tanpaBase;
   if (intiHead.length !== URUTAN_HEAD.length || !intiHead.every((l, i) => URUTAN_HEAD[i].test(l))) {
     catat(b, "urutan atau isi <head> tidak sesuai S2.1 (dan docs/spek/NW-04.md S2.1)");
   }
-  if (adaModul && !(await ada(join(AKAR, "assets/js/halaman", `${h.dataHalaman}.js`)))) {
-    catat(b, `modul halaman assets/js/halaman/${h.dataHalaman}.js tidak ada`);
+  if (adaModul && !(await ada(join(AKAR, "assets/js/halaman", `${lkpd ? "kasus" : h.dataHalaman}.js`)))) {
+    catat(b, `modul halaman assets/js/halaman/${lkpd ? "kasus" : h.dataHalaman}.js tidak ada`);
   }
   const base = barisHead.filter((l) => l.startsWith("<base "));
   if (b === "404.html") {

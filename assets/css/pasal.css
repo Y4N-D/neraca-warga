@@ -1,0 +1,226 @@
+/* Neraca Warga · pasal.css
+   Gaya dasar Peta Pasal (IM-12): kolom cari, kisi kotak pasal berikon jenis, dan dialog pokok pengaturan.
+   Dipindah dari baca.css (NW-07) di NW-08 (keputusan YAN P4 = A) agar satu sumber dipakai bersama oleh
+   baca-ham.html (mode jelajah) dan kasus-1…4.html (mode pilih). Lapisan sudah dinyatakan utama.css. */
+
+@layer komponen {
+  /* ---------- Peta Pasal (IM-12), dari contoh Bagian 3 ---------- */
+  .cari-pasal {
+    display: grid;
+    gap: var(--ruang-1);
+    max-inline-size: 24rem;
+
+    label {
+      font-weight: 700;
+    }
+
+    .cari-kolom {
+      position: relative;
+
+      > .ikon {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: var(--ruang-3);
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        translate: 0 -50%;
+        color: var(--warna-tinta-lembut);
+        pointer-events: none;
+      }
+    }
+
+    input {
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: 2.75rem;
+      padding-inline: 2.5rem var(--ruang-3);
+      border: 1px solid var(--warna-garis);
+      border-radius: var(--sudut-pil);
+      background: var(--warna-permukaan);
+      color: var(--warna-tinta);
+      font: inherit;
+    }
+  }
+
+  .kelompok-pasal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-2);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .judul-kisi-pasal {
+    font-size: var(--teks-isi);
+    font-weight: 700;
+
+    span {
+      color: var(--warna-tinta-lembut);
+      font-weight: 400;
+    }
+  }
+
+  .kisi-pasal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: var(--ruang-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li[hidden] {
+      display: none;
+    }
+  }
+
+  .kotak-pasal {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: start;
+    row-gap: 0.125rem;
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+    padding: var(--ruang-2) var(--ruang-6) var(--ruang-2) var(--ruang-3);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+    color: var(--warna-tinta);
+    text-align: start;
+
+    .pasal-label {
+      font-weight: 700;
+    }
+
+    .tanda-dibuka {
+      position: absolute;
+      inset-block-start: var(--ruang-2);
+      inset-inline-end: var(--ruang-2);
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      color: var(--warna-seimbang);
+    }
+
+    &.dibuka {
+      border-color: var(--warna-seimbang);
+    }
+  }
+
+  .pasal-jenis {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ruang-1);
+    color: var(--warna-tinta-lembut);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    .ikon {
+      flex: none;
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    &[data-jenis="hak"] .ikon { color: var(--warna-hak); }
+    &[data-jenis="kewajiban"] .ikon { color: var(--warna-kewajiban); }
+    &[data-jenis="keduanya"] .ikon { color: var(--warna-seimbang); }
+    &[data-jenis="kelembagaan"] .ikon { color: var(--warna-tinta-lembut); }
+  }
+
+  .kosong-pasal[hidden] {
+    display: none;
+  }
+
+  /* Dialog pasal (MWG dialog, animate-to-from-top-layer, prevent-page-scroll-under-modal-dialog) */
+  .dialog-pasal {
+    box-sizing: border-box;
+    inline-size: min(30rem, calc(100vw - 2 * var(--ruang-4)));
+    padding: var(--ruang-5);
+    border: 2px solid var(--warna-seimbang);
+    border-radius: var(--sudut-besar);
+    background: var(--warna-permukaan);
+    color: var(--warna-tinta);
+    box-shadow: var(--bayangan-2);
+
+    form {
+      display: grid;
+      gap: var(--ruang-3);
+    }
+
+    :where(p, h2) {
+      margin: 0;
+    }
+
+    .pasal-jenis {
+      font-size: var(--teks-kecil);
+      font-weight: 700;
+
+      .ikon {
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+      }
+    }
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0.5);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+  }
+
+  .dialog-pasal:modal {
+    overscroll-behavior: contain;
+  }
+
+  .dialog-pasal-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ruang-2);
+  }
+
+  .dialog-pasal-judul {
+    font-size: var(--judul-3);
+  }
+
+  .dialog-pasal,
+  .dialog-pasal::backdrop {
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: var(--durasi);
+    transition-timing-function: var(--ease-keluar);
+    transition-behavior: allow-discrete;
+  }
+
+  .dialog-pasal[open],
+  .dialog-pasal[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .dialog-pasal[open],
+    .dialog-pasal[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dialog-pasal {
+      scale: 0.96;
+      transition-property: opacity, scale, overlay, display;
+    }
+
+    .dialog-pasal[open] {
+      scale: 1;
+    }
+
+    @starting-style {
+      .dialog-pasal[open] {
+        scale: 0.96;
+      }
+    }
+  }
+}

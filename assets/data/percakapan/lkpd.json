@@ -3,8 +3,7 @@
   "dipakai": ["kasus-1", "kasus-2", "kasus-3", "kasus-4"], "potongan": [],
   "kartu": [
     {
-      "id": "N-LK-01", "judul": "Peran di kelompok", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",
-      "pemicu": { "lkpd": "L0", "saat": "masuk" },
+      "id": "N-LK-01", "judul": "Peran di kelompok", "p": 0, "status": "disetujui",
       "isian": { "n": "lkpd.id", "tema": "lkpd.tema" },
       "langkah": [
         {
@@ -31,7 +30,7 @@
         }
       ],
       "simpan": "peran", "buka": [],
-      "lanjut": { "lkpd": "L1" }
+      "lanjut": null
     },
     {
       "id": "N-LK-02", "judul": "Setelah membaca kasus", "p": 0, "status": "disetujui", "dalam": "nw-lkpd",

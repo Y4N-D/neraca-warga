@@ -279,7 +279,7 @@ function pastikanAlat() {
 }
 
 function adaKartuAktif() {
-  return st.sedangBerjalan.size > 0;
+  return [...st.sedangBerjalan].some((id) => !st.peta.get(id)?.dalam);
 }
 
 function adaKartuMenunggu() {
@@ -431,12 +431,12 @@ function selesaiRantai() {
   perbaruiAlat();
 }
 
-async function jalankanKartu(k, el) {
+async function jalankanKartu(k, el, opsi = {}) {
   const gen = st.generasi;
   st.sedangBerjalan.add(k.id);
   perbaruiAlat();
   el.siapkan({ draf: k.status === "draf" });
-  const ctx = { kartu: k, jumlahTepat: 0, nilaiLangkah: [], nilaiAkhir: null };
+  const ctx = { kartu: k, jumlahTepat: 0, nilaiLangkah: [], nilaiAkhir: null, kejujuran: opsi.kejujuran === true, tindakan: null };
   for (let i = 0; i < k.langkah.length; i++) {
     let L = k.langkah[i];
     if (st.modeKelas && L.modeKelas === "lewati") continue;
@@ -472,6 +472,7 @@ async function jalankanKartu(k, el) {
   }
   if (tombolLanjut < 0) telusuri(berikut(k));
   else perbaruiAlat();
+  return ctx;
 }
 
 function simpanKartu(k, ctx) {
@@ -748,6 +749,10 @@ async function langkahTunggu(k, L, i, el, ctx) {
 
 async function langkahPeriksa(k, L, i, el, ctx) {
   if (st.modeKelas) return null; // 02 §15.10 butir 4
+  if (ctx.kejujuran && Array.isArray(k.kejujuran)) {
+    const { blok } = ucapan(k, k.kejujuran, ctx);
+    if (blok.length) el.tambahNara(blok);
+  }
   let terpilih = null;
   for (const a of L.aturan ?? []) {
     if (a.syarat === "lainnya") {
@@ -780,6 +785,7 @@ async function langkahPeriksa(k, L, i, el, ctx) {
 
 async function jalankanTindakan(t, ctx, el) {
   if (!t || typeof t !== "object") return null;
+  ctx.tindakan = t.jenis;
   switch (t.jenis) {
     case "lanjut":
       return null;
@@ -934,7 +940,7 @@ function ulangiPercakapan() {
   const idHalaman = new Set(kartuHalaman.map((k) => k.id));
   if (!st.modeKelas) {
     penyimpanan.tulis("percakapan.selesai", daftarSelesaiTersimpan().filter((id) => !idHalaman.has(id)));
-    for (const k of kartuHalaman) {
+    for (const k of st.naskah?.kartu ?? []) {
       if (!k.simpan || k.simpan.startsWith("halaman.")) continue;
       const i = langkahSumber(k);
       const jenis = k.langkah[i]?.jenis;
@@ -959,6 +965,7 @@ function ulangiPercakapan() {
   hapusPenutup();
   sembunyikanPotongan();
   sembunyikanTunggu();
+  document.dispatchEvent(new CustomEvent("nw:percakapan-diulang", { detail: { halaman: st.nama } }));
   st.fokusBerikut = true;
   mulaiAlur();
 }
@@ -993,16 +1000,29 @@ export function pemicu(objek) {
   }
 }
 
-/** Untuk kartu `dalam` (nw-lkpd, nw-kuis): menjalankan kartu di dalam wadah milik komponen. */
-export async function tampilkanKartu(id, wadah) {
+/** Kartu `dalam` (nw-lkpd, nw-kuis) di wadah komponen; opsi dan hasil: 04 §7.6. */
+export async function tampilkanKartu(id, wadah, opsi = {}) {
   const k = st.peta.get(id);
-  if (!k || !bolehTampil(k)) return null;
+  if (!k || !bolehTampil(k) || (k.syarat && !syarat(k.syarat, {}))) return null;
   const el = document.createElement("nw-tanya");
   el.setAttribute("kartu", id);
   el.dataset.dalam = "";
   wadah.append(el);
-  await jalankanKartu(k, el);
-  return el;
+  st.fokusBerikut = opsi.fokus === true;
+  const ctx = await jalankanKartu(k, el, opsi);
+  return { el, tindakan: ctx?.tindakan ?? null };
+}
+
+/** Kartu `dalam` yang sudah selesai, ringkas (02 §15.0). */
+export function tampilkanKartuRingkas(id, wadah) {
+  const k = st.peta.get(id);
+  if (!k || !bolehTampil(k)) return;
+  const el = document.createElement("nw-tanya");
+  el.setAttribute("kartu", id);
+  el.dataset.dalam = "";
+  wadah.append(el);
+  tampilkanRingkas(k, el);
+  if (!el.childElementCount) el.remove();
 }
 
 function pasangModeKelas() {

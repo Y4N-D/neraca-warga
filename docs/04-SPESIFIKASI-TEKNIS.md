@@ -151,6 +151,7 @@ Ketentuan:
 - CSP berada sebelum `<base>` dan sebelum skrip pertama. `tema-awal.js` berada tepat setelah ketiga `<meta>` tema karena mengubah isinya.
 - Hanya `404.html` memakai `<base href="/neraca-warga/">`, agar halaman 404 tetap bergaya pada alamat salah di "subfolder" GitHub Pages. Bila nama repositori berubah, baris ini ikut diubah.
 - Halaman stasiun pola C (NW-06 dst.) memuat `<link rel="stylesheet" href="assets/css/stasiun.css">` tepat setelah `utama.css` (diperiksa AU-02; `docs/spek/NW-06.md` P1).
+- Urutan gaya di `kasus-1…4.html` (NW-08): `utama.css`, `stasiun.css`, `pasal.css`, `lkpd.css`, lalu `cetak.css` (`media="print"`); modul halamannya `halaman/kasus.js`. Di `baca-ham.html`: `utama.css`, `baca.css`, `pasal.css`, `cetak.css` (diperiksa AU-02).
 - `manifest`, `icon`, `apple-touch-icon`, dan `preload` huruf dipasang sejak NW-04, setelah berkas aset NW-02 ada (urutan lengkap: docs/spek/NW-01.md S2.1). Halaman yang punya modul halaman memuatnya tepat setelah `app.js`.
 - **Huruf** (NW-02, `docs/aset/README.md` §7). Plus Jakarta Sans variabel 400–800, dengan wajah cadangan bermetrik sama dan `font-size-adjust` agar teks tidak bergeser saat huruf termuat (MWG: `visually-stable-font-fallbacks`):
 
@@ -223,7 +224,8 @@ body { font-size-adjust: 0.536; }
 | `inti/teks.js` | Satu tempat untuk teks antarmuka yang dibuat JavaScript (02 §12 dan butir `H-` di laporan verifikasi), agar mudah diperiksa |
 | `inti/teks-baca.js` | Teks antarmuka kegiatan Ruang Baca (02 §12 H-RB-08 s.d. H-RB-17, NW-07). Dipisah dari `teks.js` agar hanya dimuat komponen Ruang Baca, bukan oleh `app.js` di semua halaman (anggaran §13) |
 | `inti/percakapan.js` | Mesin percakapan: memuat `percakapan/{nama}.json` sesuai `data-percakapan`; menentukan kartu aktif dari daftar kartu selesai; menyembunyikan dan membuka potongan (`hidden="until-found"` bila didukung, `hidden` bila tidak; `beforematch` menandai potongan terbuka); menunggu peristiwa widget (`nw:selesai`, `nw:terungkap`); mengisi teks `{…}` dari variabel terizinkan atau detail peristiwa, dengan cadangan; *Tampilkan semua teks*, *Ulangi percakapan*, Mode kelas, pratinjau draf (`?pratinjau=draf`); membuka semua potongan bila alamat memuat jangkar; memancarkan `nw:kartu-selesai`; sejak NW-07 juga memindah barisan tombol kartu ke `[data-tombol-kartu]`, membuka `buka` milik langkah `tanya-pilih`, dan membuka lipatan Kartu Masalah serta Pohon Peradilan saat mencetak |
-| `inti/periksa-lkpd.js` | Fungsi pemeriksaan bernama untuk kartu `periksa` (02 §15.6): `kolomKosong`, `isianTambahanKosong`, `pasalKosong`, `alasanKosong`, `tanpaPasalHak`, `tanpaPasalKewajiban`, `satuPasal`, `pihakDampakKosong`, `pihakUpayaBelum`, `tanpaPenegakanHukum`. Fungsi hanya mengembalikan hasil dan data pengisi (misalnya daftar pihak); teks tanggapan diambil dari naskah |
+| `inti/teks-lkpd.js` | Teks antarmuka LKPD (02 §12 H-SEL-04 s.d. H-SEL-18 dan teks 02 §5 yang dibuat JavaScript), juga *Disalin!*/*Gagal menyalin…* untuk `<nw-salin>`. Dipisah dari `teks.js` agar hanya dimuat halaman LKPD (§13). Bila `<nw-salin>` dipakai Berkarya atau Renungkan (NW-10), kedua teks salin dipindah ke berkas teks bersama |
+| `inti/periksa-lkpd.js` | Fungsi pemeriksaan bernama untuk kartu `periksa` (02 §15.6): `kolomKosong`, `isianTambahanKosong`, `pasalKosong`, `alasanKosong`, `tanpaPasalHak`, `tanpaPasalKewajiban`, `satuPasal`, `pihakDampakKosong`, `pihakUpayaBelum`, `tanpaPenegakanHukum`. Fungsi hanya mengembalikan hasil dan data pengisi (misalnya daftar pihak); teks tanggapan diambil dari naskah. Dimuat `nw-lkpd` dengan `import()` saat *Lanjut* pertama di langkah berpemeriksaan (NW-08) |
 
 Modul halaman (`halaman/{nama}.js`) dimuat tepat setelah `app.js` (§4). `halaman/beranda.js` memuat `halaman/sambut.js` dengan `import()` hanya bila halaman depan tampil, yaitu alamat tanpa jangkar atau `#judul`. Beranda yang dibuka langsung (`index.html#materi`) tidak memuatnya; `beranda.js` sendiri memasang `body[data-tampilan="materi"]` (GT-01, `docs/spek/GT-01.md` R5, S8, dan Catatan Bangun butir 15). Bila jangkarnya berada di bawah pembuka (misalnya `#jalur`) dan halaman dibuka dari tautan atau alamat (bukan dimuat ulang atau lewat Kembali/Maju), `beranda.js` juga memasang penjaga jangkar `jagaJangkar()` di semua peramban (§11; Catatan Bangun butir 16 dan 20). `sambut.js` mengatur dua tampilan `index.html` (`body[data-tampilan]`, `pushState`/`popstate`, *View Transitions* dengan cadangan `@starting-style`), kerumunan warga dari `assets/gambar/kerumunan.svg` beserta balon PS-1 s.d. PS-7 dari `pasangan.json` (isi lewat `textContent`), tombol jeda dengan tiga alasan berhenti, dan panel permainan (`popover`). Gerak kerumunan sepenuhnya animasi CSS; skrip hanya mengatur awal dan akhir urutan. Saat siswa mengarahkan penunjuk ke, memfokuskan, atau menekan *Masuk ke materi*, `sambut.js` memancarkan `nw:siapkan-beranda`, dan `app.js` mulai memuat mesin percakapan (anggaran JS §13).
 
@@ -245,12 +247,12 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 | `<nw-video>` | Amati | atribut `id-video`, `judul`; sampul `<img>` dan tombol fasad di HTML | — ; *iframe* `youtube-nocookie.com` dibuat setelah diketuk, fokus ke *iframe*; pesan luring mengikuti `online`/`offline` |
 | `<nw-simpan>` | Mulai, Renungkan, Berkarya | atribut `kunci` (jalur penyimpanan) | `nw:tersimpan`; menyimpan otomatis kontrol bernama di dalamnya ke `{kunci}.{name}` (jeda 600 md, langsung saat `change` dan `pagehide`), kecuali yang bertanda `data-jangan-simpan` atau berada di dalam `<nw-tanya>`; status *Tersimpan di perangkat ini*; tidak menyimpan di Mode kelas |
 | `<nw-pasangan>` | Ruang Baca 2 | `pasangan.json` | `nw:selesai` `{pasangan}` (menyusul 0,6 detik setelah hasil diumumkan); metode `mulai()` (*Main lagi*); kewajiban diacak; petunjuk setelah 2 kali keliru pada hak yang sama; `ruangBaca.pasanganSelesai` kecuali Mode kelas (`docs/spek/NW-07.md` S4.1) |
-| `<nw-peta-pasal>` | Ruang Baca 3 (`mode="jelajah"`, NW-07), LKPD (`mode="pilih"`, NW-08) | `pasal.json` (17 entri; mode `pilih` tanpa `kelembagaan`) | Jelajah: `nw:pasal-dibuka` `{id}`; kotak yang dibuka dicatat di `ruangBaca.pasalDibuka` kecuali Mode kelas; pencarian `<search>`, dialog modal. Pilih: `nw:pasal-dipilih` (NW-08). Tabel Bab XA di HTML adalah cadangan tanpa JS dan diganti kisi saat data siap (`docs/spek/NW-07.md` S4.2) |
+| `<nw-peta-pasal>` | Ruang Baca 3 (`mode="jelajah"`, NW-07), LKPD (`mode="pilih"`, NW-08) | `pasal.json` (17 entri; mode `pilih` tanpa `kelembagaan`) | Jelajah: `nw:pasal-dibuka` `{id}`; kotak yang dibuka dicatat di `ruangBaca.pasalDibuka` kecuali Mode kelas; pencarian `<search>`, dialog modal. Pilih: `nw:pasal-dipilih` `{id, dipilih}`; kotak pilih dibuat `komponen/lkpd-pasal.js` lewat dua kait, `kelompok` (satu kisi tanpa judul) dan `isiKotak(li, pasal, buka, sinyal)`, agar kode LKPD tidak ikut dimuat Bagian 3; membuka pasal di mode pilih tidak dicatat ke `ruangBaca.pasalDibuka` (NW-08 S6). Tabel Bab XA di HTML adalah cadangan tanpa JS dan diganti kisi saat data siap (`docs/spek/NW-07.md` S4.2) |
 | `<nw-siapa>` | Ruang Baca 4 | `skenario.json` | `nw:selesai` `{benar, total}` (menyusul 0,6 detik setelah hasil); metode `mulai()` (*Main lagi*); `ruangBaca.siapaSkor` (hasil terakhir) kecuali Mode kelas (`docs/spek/NW-07.md` S4.3) |
-| `<nw-lkpd>` | `kasus-n.html` (atribut `kasus="n"`) | `lkpd.json`, `pasal.json` | `nw:selesai` |
+| `<nw-lkpd>` | `kasus-n.html` (atribut `kasus="n"`) | `lkpd.json`, `pasal.json` | `nw:selesai` saat L10 dicapai (`halaman/kasus.js` lalu menandai Selidiki *Selesai* kecuali Mode kelas; lencana *Detektif Kasus*, K3); `nw:tersimpan`; metode `pindah(L)`, `simpan(status)`. L0–L10 satu langkah sekaligus; isi L2–L9 dari `komponen/lkpd-langkah.js`, L4 `lkpd-pasal.js`, L6 `lkpd-upaya.js`, L10 `lkpd-ringkasan.js`, semuanya `import()` saat langkah itu dicapai. Kartu `dalam` N-LK-02 s.d. N-LK-11 dijalankan lewat `tampilkanKartu` (§7.6); N-LK-01 ada di pembuka halaman sebagai `<nw-tanya>` biasa. Isian L0 hanya di memori (`data-jangan-simpan`, `autocomplete="off"`). Rincian: `docs/spek/NW-08.md` S2 s.d. S5 |
 | `<nw-kuis>` | Uji | `kuis.json` | `nw:selesai` `{skor, tp1, tp2}`, ditambah `{ulang: true, jumlah, tepat}` setelah mengulang soal yang belum tepat; metode `mulai({ mode })` (`mode: "belum-tepat"`); menampilkan kartu N-UJI-02 dengan `penandaSoal` |
 | `<nw-napas>` | Renungkan | — | `nw:selesai` setelah tiga siklus; metode `mulai()` |
-| `<nw-salin>` | Berkarya, Ringkasan LKPD, Renungkan | atribut `untuk="#id"` atau teks anak | — |
+| `<nw-salin>` | Ringkasan LKPD (NW-08); Berkarya dan Renungkan menyusul | atribut `untuk="#id"` (salin `innerText` elemen itu), `label` | — ; gelembung `role="status"` di luar tombol, tombol tidak pernah dinonaktifkan, pesan cadangan bila *clipboard* gagal |
 | `<nw-timer>` | Mode Guru (NW-11). Timer diskusi LKPD (FR-57) ditunda dari NW-08 ke NW-11 (keputusan YAN K2, 12 Desember 2026) | atribut `menit` | `nw:habis` |
 | `<nw-alur-guru>` | Mode Guru | `alur-guru.json` | — |
 | `<nw-roda>` | Mode Guru (P2) | — | — |
@@ -426,6 +428,8 @@ Ketentuan:
 | Tindakan | `lanjut`; `buka-halaman` (`href`, atau `dari: "progres.terakhir"`); `gulir` (`ke`); `mulai` (`elemen`, `mode`); `kembali-ke-isian`; `buka-peta-pasal`; `pakai-ingatan`; `akhiri-kartu` |
 | Pemicu | `{ "progres": "kosong" \| "ada" }`; `{ "lkpd": "L0", "saat": "masuk" \| "sudah-dibaca" \| "lanjut" }`; `{ "ceklis": "lengkap" }` |
 
+**Kartu `dalam` (NW-08).** Komponen menampilkan kartu `dalam` dengan `tampilkanKartu(id, wadah, { kejujuran, fokus })` dari `inti/percakapan.js`. Fungsi itu menghormati `syarat` kartu (misalnya N-LK-09 hanya bila judul poster terisi) dan mengembalikan `{ el, tindakan }`, dengan `tindakan` jenis tindakan terakhir yang dipilih siswa (`lanjut`, `kembali-ke-isian`, `buka-peta-pasal`), atau `null` bila kartu tidak tampil. `kejujuran: true` menampilkan kalimat `kejujuran` naskah sekali sebelum hasil pemeriksaan (`nw-lkpd` mencatat di `lkpd.{n}.kejujuran` agar kalimat itu muncul sekali per LKPD); `fokus: true` memberi fokus ke gelembung pertama, hanya untuk kartu yang muncul karena tindakan siswa. `tampilkanKartuRingkas(id, wadah)` menampilkan kartu yang sudah selesai secara ringkas (02 §15.0). Kartu `dalam` yang sedang menunggu tidak menyembunyikan *Ulangi percakapan*. *Ulangi percakapan* juga menghapus jawaban pilihan kartu `dalam` dan memancarkan `nw:percakapan-diulang` `{halaman}` di `document`, agar komponen mengosongkan kartunya dan menampilkan kartu langkah aktif lagi.
+
 ## 8. Penyimpanan di perangkat
 
 Satu kunci: **`neraca-warga:v1`** berisi objek JSON:
@@ -444,7 +448,8 @@ Satu kunci: **`neraca-warga:v1`** berisi objek JSON:
   "mulai": { "hakKewajiban": { "terbaik": 12, "dimainkan": 2 }, "catatanPemantik": { "1": "…" } },
   "amati": { "tebakan2025": 400, "tanggapan": { "hak": ["rasa-aman"], "kewajiban": [], "teks": "…", "hakLainnya": "…", "kewajibanLainnya": "…" } },
   "ruangBaca": { "pasanganSelesai": true, "pasalDibuka": ["28A", "28J"], "siapaSkor": 8 },
-  "lkpd": { "1": { "langkah": "L4", "jawaban": { "L2": "…", "L3": "…", "L4": { "pasal": ["28G"], "alasan": { "28G": "…" } } }, "diperbarui": "2026-11-24T09:00:00+08:00" } },
+  "lkpd": { "1": { "langkah": "L4", "jauh": "L6", "jawaban": { "L2": "…", "L3": "…", "L4": { "pasal": ["28G"], "alasan": { "28G": "…" } } },
+                   "kartu": ["N-LK-02", "N-LK-03"], "kejujuran": true, "diperbarui": "2026-11-24T09:00:00+08:00" } },
   "kuis": { "terbaik": 90, "riwayat": [{ "tanggal": "2026-11-24", "skor": 80, "tp1": 80, "tp2": 80 }] },
   "renungkan": { "a": "…", "b": "…", "c": "…", "d": "…", "e": "…" },
   "berkarya": { "bentuk": "poster", "ceklis": [true, true, false, false, false, false] },
@@ -465,7 +470,8 @@ Aturan:
 5. Perubahan skema menaikkan `versi` dan menambah fungsi migrasi. Data yang tidak dikenali dibuang dengan aman.
 6. Penulisan memakai *debounce* ±800 md agar tidak membebani *main thread*.
 7. Percakapan hanya menyimpan daftar ID kartu selesai dan variabel di daftar terizinkan (02 §15.1). Kartu yang jawabannya tersimpan ditampilkan ulang dari variabel itu; kartu lain tidak ditampilkan lagi setelah selesai. Variabel yang sudah punya tempat (`amati.tebakan2025`, `amati.tanggapan`, `renungkan.*`, `berkarya.bentuk`) dibaca dari tempat itu, tidak disalin. *Ulangi percakapan* menghapus daftar kartu selesai dan jawaban pilihan halaman itu, tetapi tidak menghapus isian teks.
-8. `progres.peristiwa` berisi kode peristiwa komponen yang pernah terjadi (`selesai:<elemen>`, `terungkap:<elemen>`), hanya untuk pemicu lencana. Tidak memuat jawaban. `progres.terakhir` hanya diisi halaman stasiun (termasuk `kasus-n.html`). Teks pilihan *Lainnya (tulis sendiri)* di Tanggapan awal disimpan di `amati.tanggapan.hakLainnya` dan `amati.tanggapan.kewajibanLainnya`. Lencana tercatat saat syaratnya terpenuhi walaupun lencananya masih berstatus `draf`; yang ditunda hanya tampilannya.
+8. `lkpd.{n}` (NW-08): `langkah` (langkah aktif), `jauh` (langkah terjauh yang pernah dicapai; langkah sampai di sini dapat diketuk di daftar langkah), `jawaban` (`L1` sudah dibaca `true`; `L2`, `L2tambahan` (LKPD 3 dan 4), `L3` teks; `L4` `{pasal: [id], alasan: {id: teks}}`; `L5` `{pihak: teks}`; `L6` `[{teks, pihak: [nama], hukum}]`, 2 s.d. 6 butir; `L7` `[boolean]`; `L8` dan `L9` `[teks]`), `kartu` (ID kartu `dalam` yang sudah tampil, agar tidak diulang saat langkah dibuka lagi), `kejujuran` (kalimat kejujuran sudah tampil), `diperbarui`. Isian L0 tidak pernah ikut. Mode kelas tidak menulis `lkpd` sama sekali.
+9. `progres.peristiwa` berisi kode peristiwa komponen yang pernah terjadi (`selesai:<elemen>`, `terungkap:<elemen>`), hanya untuk pemicu lencana. Tidak memuat jawaban. `progres.terakhir` hanya diisi halaman stasiun (termasuk `kasus-n.html`). Teks pilihan *Lainnya (tulis sendiri)* di Tanggapan awal disimpan di `amati.tanggapan.hakLainnya` dan `amati.tanggapan.kewajibanLainnya`. Lencana tercatat saat syaratnya terpenuhi walaupun lencananya masih berstatus `draf`; yang ditunda hanya tampilannya.
 
 ## 9. Service worker dan manifest
 
@@ -600,7 +606,8 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | `utama.css` terkompresi | ≤ 32 KB (dinaikkan dari 25 KB atas keputusan YAN di GT-03, P1; ditinjau lagi di NW-12) |
 | `stasiun.css` terkompresi (halaman stasiun pola C) | ≤ 16 KB (NW-06, P1) |
 | `baca.css` terkompresi (empat halaman bagian Ruang Baca) | ≤ 8 KB (NW-07, P2) |
-| JS per halaman (app + komponen) terkompresi | ≤ 40 KB |
+| JS per halaman (app + komponen) terkompresi | ≤ 40 KB. Khusus `kasus-1…4.html` (keputusan YAN G2-1 = A, NW-08): ≤ 40 KB saat dibuka pertama kali, ≤ 46 KB saat dibuka di langkah mana pun, ≤ 55 KB setelah semua langkah |
+| `lkpd.css` terkompresi (empat halaman LKPD) | ≤ 8 KB (NW-08) |
 | Font WOFF2 | ≤ 90 KB, paling banyak dua berkas di-*preload*: huruf isi (variabel) dan huruf judul (League Spartan, di `index.html` dan halaman pola C; GT-01, G2-1; GT-03) |
 | Gambar per halaman | ≤ 60 KB; SVG ilustrasi ≤ 30 KB per berkas |
 | Total *precache* | ≤ 2 MB |
@@ -624,16 +631,26 @@ Halaman stasiun diukur dua kali: saat dimuat, dan setelah semua kartu dijawab (t
 
 | Halaman | JS saat dimuat | JS setelah semua kartu | Terukur |
 | --- | --- | --- | --- |
-| `mulai.html` | 37,8 KB | 39,6 KB | NW-07, gzip -9; angka setelah semua kartu dihitung dari NW-06 (39,5 KB) ditambah 0,1 KB `percakapan.js` |
-| `amati.html` | 34,0 KB | 35,8 KB | NW-07, gzip -9; dihitung seperti Mulai |
-| `baca-permasalahan.html` | 34,8 KB | 36,2 KB | NW-07, gzip -9 |
-| `baca-upaya.html` | 38,0 KB | 39,4 KB | NW-07, gzip -9 |
-| `baca-ham.html` | 38,2 KB | 39,6 KB | NW-07, gzip -9 |
-| `baca-penegakan-hukum.html` | 37,5 KB | 38,9 KB | NW-07, gzip -9 |
+| `mulai.html` | 38,0 KB | 39,8 KB | NW-08, gzip -9; angka setelah semua kartu dihitung dari NW-07 (39,6 KB) ditambah 0,2 KB `percakapan.js` |
+| `amati.html` | 34,2 KB | 36,0 KB | NW-08, gzip -9; dihitung seperti Mulai |
+| `baca-permasalahan.html` | 35,0 KB | 36,4 KB | NW-08, gzip -9 |
+| `baca-upaya.html` | 38,2 KB | 39,6 KB | NW-08, gzip -9 |
+| `baca-ham.html` | 38,5 KB | 39,95 KB | NW-08, gzip -9 (`percakapan.js` +0,2 KB, kait mode `pilih` di `nw-peta-pasal.js` +0,1 KB) |
+| `baca-penegakan-hukum.html` | 37,7 KB | 39,1 KB | NW-08, gzip -9 |
+| `selidiki.html` | 32,2 KB | 33,6 KB | NW-08, gzip -9 |
 
 Untuk keempat halaman bagian Ruang Baca, angka "setelah semua kartu" adalah batas atas: JS saat dimuat ditambah `inti/notifikasi.js` (1,4 KB), satu-satunya modul yang masih bisa menyusul. Kode kegiatan NW-07 (`komponen/nw-pasangan.js`, `nw-peta-pasal.js`, `nw-siapa.js`, dan `inti/teks-baca.js`) hanya dimuat di halaman yang memakainya, lewat modul halaman `halaman/baca-*.js` (S11). `baca.css` terkompresi 4,6 KB (batas 8 KB).
 
-Mulai dan `baca-ham.html` paling dekat ke batas; komponen berikutnya tidak boleh menambah modul inti yang dimuat di semua halaman berkartu tanpa pengukuran ulang.
+Mulai dan `baca-ham.html` paling dekat ke batas; komponen berikutnya tidak boleh menambah modul inti yang dimuat di semua halaman berkartu tanpa pengukuran ulang. `baca-ham.html` tinggal 0,05 KB di bawah batas pada keadaan terberat (NW-08): perubahan apa pun pada `percakapan.js`, `nw-peta-pasal.js`, atau modul lain yang dimuat Bagian 3 harus dibayar dengan penghematan di berkas yang sama.
+
+Halaman LKPD (NW-08, gzip -9, tanpa `tema-awal.js`, keadaan disuntik untuk "dibuka di langkah"). Kode LKPD hanya termuat di `kasus-n.html`: inti `nw-lkpd.js` saat dibuka, modul langkah dengan `import()` saat langkah itu dicapai, `periksa-lkpd.js` saat *Lanjut* pertama di langkah berpemeriksaan, `istilah.js` saat teks kasus tampil (L1), dan `notifikasi.js` saat lencana datang:
+
+| Keadaan `kasus-1.html` (LKPD 2–4 sama) | JS terukur | Batas (G2-1 = A) |
+| --- | --- | --- |
+| Dibuka pertama kali (L0) | 38,6 KB | 40 KB |
+| Dibuka di L1 / L2, L3, L5, L7–L9 / L6 / L10 | 40,9 / 40,6 / 42,4 / 42,9 KB | 46 KB |
+| Dibuka di L4 (langkah terberat: Peta Pasal dan `pasal.json` lewat `lkpd-pasal.js`) | 45,2 KB | 46 KB |
+| Setelah semua langkah (L0 sampai L10, dengan pemeriksaan dan lencana) | 54,0 KB | 55 KB |
 
 ## 14. Ketentuan aksesibilitas (ringkas)
 

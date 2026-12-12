@@ -212,7 +212,7 @@ Rasio maksimum/minimum setiap `clamp()` ≤ 2,5 agar zoom 200% tetap berfungsi (
 | Bilah progres | `<progress>` bergaya kustom; label teks di dekatnya | `progress` |
 | Cincin progres | Untuk timer dan ringkasan progres; `@property` sebagai peningkatan | `progress-ring` |
 | *Slider* tebakan | `<input type="range">` asli dengan label dan nilai tampil besar; nilai berformat di `aria-valuetext`. Jalur 0,5 rem, isi toska mengikuti nilai, pegangan 1,5 rem bertepi putih seperti contoh (gaya `::-webkit-slider-*` dan `::-moz-range-*` terpisah); tinggi kotak 2,75 rem untuk target sentuh; di mode kontras tinggi kembali ke tampilan asli peramban (NW-06) | `slider`, `brand-consistent-forms` |
-| Langkah LKPD | Daftar `<ol>` langkah + satu `<section>` aktif; fokus pindah ke judul langkah saat berganti | `html` §6, `accessibility` |
+| Langkah LKPD | Daftar `<ol>` langkah + satu `<section>` aktif; fokus pindah ke judul langkah saat berganti karena tindakan siswa (tidak saat halaman dibuka). Langkah yang sudah dicapai menjadi tombol yang dapat diketuk; langkah aktif `aria-current="step"`; langkah selesai berikon centang dan bertulisan tersembunyi "(selesai)" (NW-08, P8) | `html` §6, `accessibility` |
 | Kolom isian | Label di atas; petunjuk di atas kolom dan dihubungkan `aria-describedby`; validasi muncul setelah interaksi (`:user-invalid`); `field-sizing: content` sebagai peningkatan dengan cadangan `rows="4"` | `forms`, `validate-input-after-interaction`, `form-fields-automatically-fit-contents`, `accessible-error-announcement` |
 | Tabel | `<caption>`, `<th scope>`; tumpuk di layar sempit | `responsive-table`, `accessibility` |
 | Grafik batang | HTML/CSS (bukan *canvas*), dalam `<figure>` + `<figcaption>` + tabel data alternatif di `<details>` | `accessibility` §6 |
@@ -441,13 +441,13 @@ Kegiatan NW-07 (`docs/spek/NW-07.md`; rancangan keempat kegiatan tanpa contoh di
 
 ### 11.6 Selidiki — `selidiki.html` dan `kasus-n.html`
 
-Judul LKPD + tema → daftar langkah (horizontal bergulir di layar sempit, vertikal di samping pada layar lebar) → langkah aktif (judul, kartu Nara bila ada, pertanyaan, kolom, *Butuh petunjuk?*, tautan Ruang Baca terkait) → *Sebelumnya / Lanjut* (kartu pemeriksaan Nara muncul di atas tombol saat *Lanjut* ditekan) → status tersimpan → (opsional) timer diskusi. Ringkasan: N-LK-11 + dokumen siap cetak + *Cetak/Simpan PDF* + *Salin teks*.
+Judul LKPD + tema → daftar langkah (horizontal bergulir di layar sempit, vertikal di samping pada layar lebar) → langkah aktif (judul, kartu Nara bila ada, pertanyaan, kolom, *Butuh petunjuk?*, tautan Ruang Baca terkait) → *Sebelumnya / Lanjut* (kartu pemeriksaan Nara muncul di atas tombol saat *Lanjut* ditekan; pemeriksaan hanya menanggapi, tidak pernah menghalangi, kecuali syarat minimal dua upaya di L6) → status tersimpan. Timer diskusi tidak ada di LKPD siswa; ditunda ke Mode Guru NW-11 (keputusan YAN K2). Ringkasan: N-LK-11 + dokumen siap cetak + *Cetak/Simpan PDF* + *Salin teks*.
 
 Pita `kasus-n.html` (GT-02; contoh `contoh/kasus-1.html`, mewakili LKPD 1–4):
 
-1. **Pembuka:** judul LKPD dan tema, *chip* prinsip, dan ilustrasi kasus di kanan pada layar lebar.
-2. Lipatan *Petunjuk pengerjaan* (02 §5.3) tepat di bawah pembuka, tertutup.
-3. **Panggung LKPD** dalam satu pita. Daftar langkah bergulir mendatar di HP, dan daftar itu digeser agar langkah aktif terlihat (IM-16). Bila panggung ≥ 46rem, daftar itu tegak di samping panel. Isian kelompok, kelas, dan nama hanya untuk lembar cetak dan tidak disimpan (aturan mutlak 9). Langkah terakhir menampilkan pratinjau lembar cetak A4.
+1. **Pembuka:** judul LKPD dan tema, *chip* prinsip, kartu N-LK-01 (pertanyaan peran) di bawah judul dan *chip*, dan ilustrasi kasus di kanan pada layar lebar (keputusan YAN K1 dan P1, NW-08). Memilih peran tidak memindah LKPD: LKPD tetap di Langkah 1.
+2. Lipatan *Petunjuk pengerjaan* (02 §5.3) di bawah kartu N-LK-01, tertutup. Lipatan dan ilustrasi baru terlihat setelah kartu tergambar, agar tidak tergeser.
+3. **Panggung LKPD** dalam satu pita. L4 memakai Peta Pasal mode `pilih`: satu kisi tanpa judul kelompok dan tanpa Pasal 24 ayat (2); setiap kotak berisi kotak centang asli untuk memilih dan tombol nama pasal untuk membuka pokok pengaturannya (IM-12); kolom alasan muncul untuk setiap pasal terpilih. Daftar langkah bergulir mendatar di HP, dan daftar itu digeser agar langkah aktif terlihat (IM-16). Bila panggung ≥ 46rem, daftar itu tegak di samping panel. Isian kelompok, kelas, dan nama hanya untuk lembar cetak dan tidak disimpan (aturan mutlak 9). Langkah terakhir menampilkan pratinjau lembar cetak A4.
 4. ***Butuh bantuan?***
 5. **Penutup:** tombol hijau ke Uji.
 

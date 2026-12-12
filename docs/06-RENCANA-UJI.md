@@ -43,6 +43,8 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 
 **Uji kegiatan Ruang Baca (NW-07, `tests/uji/baca-interaktif.spec.mjs`, pembantu `tests/uji/bantu-baca.mjs`).** UJ-R3 s.d. UJ-R5 dan UJ-R7 s.d. UJ-R11 sesuai `docs/spek/NW-07.md` S9, ditambah axe tema terang dan gelap untuk kegiatan selesai dan dialog pasal terbuka. Kartu pasangan dicari lewat teks dari `pasangan.json`, jadi urutan acak tidak membuat uji goyah. `ruang-baca.spec.mjs` kini memainkan kegiatan dalam alur penuh, dan UJ-D4 memeriksa 17 kotak Peta Pasal.
 
+**Uji LKPD (NW-08, `tests/uji/lkpd.spec.mjs`).** UJ-S1 s.d. UJ-S7, UJ-D7, UJ-D7b, UJ-D8 s.d. UJ-D10, UJ-V1, UJ-V4, dan K3 sesuai `docs/spek/NW-08.md` S10, ditambah pemulihan langkah setelah muat ulang, *Ulangi percakapan*, tampilan tanpa JavaScript, kesetiaan teks modul dan kotak *Butuh bantuan?* hanya di LKPD 1 dan 2, axe tema terang dan gelap (L0, L4 dengan dialog pasal, L6 dengan pesan galat, L10 dengan notifikasi lencana), CLS ≤ 0,1 saat berganti langkah dan saat langkah dipulihkan setelah muat ulang dalam keadaan tergulir (360 × 740 dan 1440 × 900), target sentuh ≥ 44 px di setiap langkah LKPD 1 dan L2 LKPD 3 (360 dan 1024 px), dan Selidiki (N-SEL-01, ingatan, kisi 2 × 2 dan satu kolom). Sejak NW-08 uji pola C juga mencakup `selidiki.html` dan `kasus-1…4.html`.
+
 ## 4. Skenario uji penerimaan
 
 Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. Skenario bertanda 🤖 diotomasi dengan Playwright.
@@ -102,7 +104,7 @@ Catatan UJ-A1: penggeser melangkah 10, jadi batas rentang 591 dan 691 di naskah 
 - **UJ-S4** 🤖 Ketika hanya satu upaya diisi lalu menekan *Lanjut* → Maka pesan minimal dua upaya muncul, terhubung dengan `aria-describedby`, dan fokus ke kolom yang bermasalah.
 - **UJ-S5** 🤖 Ketika berpindah langkah → Maka fokus berada di judul langkah baru.
 - **UJ-S6** 🤖 Ringkasan dicetak ke PDF (Playwright `page.pdf`) → Maka muat dalam A4, navigasi dan tombol tidak ikut tercetak.
-- **UJ-S7** Tombol *Salin teks* → teks ringkasan masuk *clipboard* dan umpan balik "Disalin!" dibacakan.
+- **UJ-S7** 🤖 Tombol *Salin teks* → teks ringkasan masuk *clipboard* dan umpan balik "Disalin!" dibacakan (isi *clipboard* diperiksa di Chromium; Firefox dan WebKit memeriksa umpan baliknya).
 
 ### 4.6 Uji (kuis)
 
