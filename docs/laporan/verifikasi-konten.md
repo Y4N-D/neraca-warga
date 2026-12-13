@@ -32,12 +32,14 @@ Laporan ini disusun dari isi berkas JSON dan dijaga pemeriksa otomatis: setiap b
 
 **Tambahan 12 Desember 2026 (NW-08, keputusan Gerbang 1).** YAN menyetujui Rencana NW-08 (*"disetujui"*) tanpa keberatan atas usulan, sehingga H-SEL-12 s.d. H-SEL-18 **Setuju** apa adanya (usul P7). Letak kartu N-LK-01 pindah ke pembuka halaman LKPD dan LKPD tetap di L0 setelah peran dipilih (P1, P2); kata-kata Nara tidak berubah, jadi status kartu tetap.
 
+**Tambahan 13 Desember 2026 (NW-09, Gerbang 1).** Sepuluh teks antarmuka Uji ditambahkan ke 02 §12 dan ke bagian C *Uji* laporan ini. H-UJI-02 s.d. H-UJI-07 adalah teks [DRAF] contoh Uji (GT-02 T3) yang sudah disetujui YAN di GT-02 Tahap 2, disalin persis, jadi langsung **Setuju**. H-UJI-08 dan H-UJI-09 (tertulis di contoh tanpa tanda [DRAF]) serta H-UJI-10 dan H-UJI-11 (kata-kata yang sudah disetujui, dipakai sebagai tombol baru) ditambahkan dengan kolom *Keputusan YAN* kosong; teks ini belum tampil di situs sampai disetujui (`docs/spek/NW-09.md` P3, P4, P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
+
 | Bagian | Jumlah baris | Setuju | Ubah | Hapus | Belum diputuskan |
 | --- | --- | --- | --- | --- | --- |
 | A. Diisi YAN | 5 | 4 (YAN-01, YAN-03 s.d. YAN-05) | — | — | YAN-02 ditunda |
 | B. Rambu jawaban LKPD dan verifikasi pasal | 19 | 19 | 0 | 0 | 0 |
 | C. Teks [DRAF] di luar naskah (berkas JSON) | 50 | 50 | 0 | 0 | 0 |
-| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 69 | 68 | 0 | 1 (H-BER-01, GT-01) | 0 |
+| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 79 | 74 | 0 | 1 (H-BER-01, GT-01) | 4 (H-UJI-08 s.d. H-UJI-11, NW-09) |
 | D. Naskah Nara (76 kartu + penutup Ruang Baca) | 77 | 59 | 18 | 0 | 0 |
 | E. Teks tanpa tanda asal (untuk diketahui) | 7 | 7 | 0 | 0 | 0 |
 | F. Temuan kesetiaan modul dan pengecualian AU-04 (untuk diketahui) | 10 | 10 | 0 | 0 | 0 |
@@ -210,6 +212,16 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 | Kode | Lokasi | Isi usulan | Keputusan YAN | Catatan |
 | --- | --- | --- | --- | --- |
 | `H-UJI-01` | uji.html (Jalur A) · 02 §6.1 | **Judul:** "Uji: Seberapa paham kamu?" · **Pengantar:** "Sepuluh soal pilihan ganda. Setelah memilih, kamu langsung melihat pembahasannya." | Setuju |  |
+| `H-UJI-02` | uji.html, judul pita (Jalur A, HTML, NW-09) · 02 §12 | "Kuis" · "Hasil" | Setuju | Teks [DRAF] contoh Uji (GT-02 T3), disetujui YAN di GT-02 Tahap 2; disalin persis |
+| `H-UJI-03` | uji.html, nomor soal (Jalur A, NW-09) · 02 §12 | "Soal {n} dari 10" (contoh: "Soal 2 dari 10") | Setuju | Teks [DRAF] contoh Uji (GT-02 T3), disetujui YAN di GT-02 Tahap 2 |
+| `H-UJI-04` | uji.html, tombol setelah pembahasan (Jalur A, NW-09) · 02 §12 | "Soal berikutnya" | Setuju | Teks [DRAF] contoh Uji (GT-02 T3), disetujui YAN di GT-02 Tahap 2 |
+| `H-UJI-05` | uji.html, pita Hasil (Jalur A, NW-09) · 02 §12 | "Nilai latihan" · "dari 100" (juga pengumuman hasil "Nilai latihan {n} dari 100.") | Setuju | Teks [DRAF] contoh Uji (GT-02 T3), disetujui YAN di GT-02 Tahap 2 |
+| `H-UJI-06` | uji.html, pita Hasil (Jalur A, NW-09) · 02 §12 | "Bacaan yang disarankan" | Setuju | Teks [DRAF] contoh Uji (GT-02 T3), disetujui YAN di GT-02 Tahap 2 |
+| `H-UJI-07` | uji.html, label batang TP (Jalur A, NW-09) · 02 §12 | "TP 1 · soal 1–5" · "TP 2 · soal 6–10" | Setuju | Teks [DRAF] contoh Uji (GT-02 T3), disetujui YAN di GT-02 Tahap 2 |
+| `H-UJI-08` | uji.html, tombol hijau penutup (Jalur A, HTML, NW-09) · 02 §12 | "Stasiun 5 · Apa yang kamu pelajari hari ini?" |  | Tertulis di contoh Uji tanpa tanda [DRAF], tetapi belum ada di 02. Pola sama dengan H-MUL-07, H-AMT-07, dan H-SEL-12; kalimatnya judul Renungkan. Usulan Gerbang 1 NW-09 (P7): disetujui apa adanya |
+| `H-UJI-09` | uji.html, opsi terkunci dan daftar bacaan (Jalur A, NW-09) · 02 §12 | Keterangan tersembunyi: "(jawabanmu, tepat)" · "(jawabanmu, belum tepat)" · "(jawaban yang tepat)" · baris bacaan: "Bagian {n} — {judul bagian}" (untuk soal 1: "Pengantar bahan bacaan") |  | Tertulis di contoh Uji tanpa tanda [DRAF], tetapi belum ada di 02. Judul bagian dari `kuis.json`. Usulan Gerbang 1 NW-09 (P7): disetujui apa adanya |
+| `H-UJI-10` | uji.html, tombol setelah soal ke-10 (Jalur A, NW-09) · 02 §12 | "Lihat hasil" |  | Kata-kata sama dengan H-RB-16 (sudah disetujui). Contoh hanya menggambar *Soal berikutnya*. Usulan Gerbang 1 NW-09 (P4, P7) |
+| `H-UJI-11` | uji.html, pita Hasil, hanya bila nilai < 100 (Jalur A, NW-09) · 02 §12 | "Ulangi kuis" |  | Kata-kata sama dengan pilihan N-UJI-03 (02 §15.7, sudah disetujui). FR-62 meminta *Ulangi kuis*, sedangkan naskah hanya menawarkannya bila nilai 100. Usulan Gerbang 1 NW-09 (P3, P7) |
 | `KUIS-KET` | kuis.json · 02 §6.1 | "Kuis ini latihan. Post-test resmi mengikuti petunjuk gurumu." | Setuju | K-06: kuis sebagai latihan. |
 | `KUIS-PB-01` | kuis.json · soal 1 · 02 §6.2 | Bahan bacaan menegaskan bahwa hak dan kewajiban yang tidak seimbang dapat menyebabkan pertikaian, konflik, permusuhan, dan kekerasan. Pilihan lain justru merupakan hasil dari hak dan kewajiban yang seimbang.<br>*Rujukan:* Ruang Baca: pengantar (ruang-baca.html#pengantar) | Setuju | Soal dan kunci (C) `[MODUL]` tetap tampil; hanya pembahasan yang menunggu keputusan. |
 | `KUIS-PB-02` | kuis.json · soal 2 · 02 §6.2 | Kebebasan mengeluarkan pendapat dijamin Pasal 28E, tetapi tidak mutlak. Pasal 28J mewajibkan setiap orang menghormati HAM orang lain. Menghina berarti berekspresi tanpa menghormati hak dan martabat orang lain.<br>*Rujukan:* Ruang Baca bagian 1 (a) (baca-permasalahan.html#masalah-a); Ruang Baca bagian 3 (baca-ham.html) | Setuju | Soal dan kunci (A) `[MODUL]` tetap tampil; hanya pembahasan yang menunggu keputusan. |
