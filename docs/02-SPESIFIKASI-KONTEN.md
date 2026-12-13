@@ -83,6 +83,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **NW-07, keputusan Gerbang 1 (12 Desember 2026).** YAN menyetujui Rencana tanpa keberatan atas usulan, sehingga H-RB-10 s.d. H-RB-17 disetujui apa adanya (`docs/spek/NW-07.md`, Keputusan YAN di Gerbang 1, P6).
 - **NW-08, Gerbang 1 (12 Desember 2026).** Teks antarmuka Selidiki dan LKPD H-SEL-02 s.d. H-SEL-18 (§12) dicatat. H-SEL-02 s.d. H-SEL-11 adalah teks [DRAF] contoh Selidiki dan LKPD 1 yang sudah disetujui YAN di GT-02 Tahap 2 (T3), disalin persis, jadi berstatus disetujui. H-SEL-12 dan H-SEL-13 tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini; H-SEL-14 s.d. H-SEL-18 teks baru. Keduanya diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-08.md` R7, P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru. "Letak" N-LK-01 (§15.6) diperbarui setelah YAN memilih letaknya (keputusan K1, `docs/spek/NW-08.md` P1 dan P2).
 - **NW-08, keputusan Gerbang 1 (12 Desember 2026).** YAN menyetujui Rencana ("disetujui") tanpa keberatan atas usulan, sehingga H-SEL-12 s.d. H-SEL-18 disetujui apa adanya (P7). Letak N-LK-01 (§15.6) dipindah ke pembuka halaman LKPD, di bawah judul dan di atas *Petunjuk pengerjaan*, tetap sebelum isian L0 (K1, P1 = A); setelah peran dipilih LKPD tetap di L0 (P2 = A). Kata-kata Nara tidak berubah.
+- **NW-09, Gerbang 2 (13 Desember 2026).** YAN menyetujui usul Gerbang 1 P1 s.d. P7: H-UJI-08 s.d. H-UJI-11 (§12) disetujui apa adanya. Catatan letak N-UJI-01 (setiap kunjungan) dan N-UJI-03 (ditampilkan `<nw-kuis>` di pita Hasil) ditambahkan di §15.7; kata-kata Nara tidak berubah.
 - **NW-09, Gerbang 1 (13 Desember 2026).** Teks antarmuka Uji H-UJI-02 s.d. H-UJI-11 (§12) dicatat. H-UJI-02 s.d. H-UJI-07 adalah teks [DRAF] contoh Uji yang sudah disetujui YAN di GT-02 Tahap 2 (T3), disalin persis, jadi berstatus disetujui. H-UJI-08 dan H-UJI-09 tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini; H-UJI-10 dan H-UJI-11 memakai kata-kata yang sudah ada (H-RB-16 dan pilihan N-UJI-03) sebagai tombol baru. Keempatnya diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-09.md` R7, P3, P4, P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
@@ -1151,7 +1152,7 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-SEL-17 | Penghitung upaya setelah syarat terpenuhi (IM-17) | {n} upaya · minimal terpenuhi (contoh: 2 upaya · minimal terpenuhi) |
 | H-SEL-18 | Pesan galat L6 setelah *Lanjut* | Upaya {n} masih kosong. Tulis minimal dua upaya. (contoh: Upaya 2 masih kosong. Tulis minimal dua upaya.) |
 
-**Uji (NW-09)** `[DRAF]` (dicatat di Gerbang 1 NW-09, 13 Desember 2026; `docs/spek/NW-09.md` R7). **H-UJI-02 s.d. H-UJI-07** adalah teks [DRAF] contoh Uji (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-UJI-08 dan H-UJI-09** tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini; **H-UJI-10 dan H-UJI-11** kata-katanya sudah ada di dokumen ini (H-RB-16 dan pilihan N-UJI-03 §15.7), tetapi baru sebagai tombol antarmuka Uji. Keempatnya diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-09.md` P3, P4, P7). Judul, pengantar, dan keterangan latihan dari §6.1 (H-UJI-01); soal, opsi, kunci, pembahasan, rujukan, pesan hasil, dan catatan kecil dari §6.2–§6.3 dan `kuis.json`; *Berikutnya* dari H-UMUM-08, jadi tidak tercantum di sini.
+**Uji (NW-09)** (dicatat di Gerbang 1 NW-09, 13 Desember 2026; `docs/spek/NW-09.md` R7; semuanya disetujui YAN, H-UJI-08 s.d. H-UJI-11 pada 13 Desember 2026 lewat usul P7). **H-UJI-02 s.d. H-UJI-07** adalah teks [DRAF] contoh Uji (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-UJI-08 dan H-UJI-09** tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini; **H-UJI-10 dan H-UJI-11** kata-katanya sudah ada di dokumen ini (H-RB-16 dan pilihan N-UJI-03 §15.7), tetapi baru sebagai tombol antarmuka Uji. Keempatnya diusulkan di Gerbang 1 dan disetujui YAN apa adanya (`docs/spek/NW-09.md` P3, P4, P7). Judul, pengantar, dan keterangan latihan dari §6.1 (H-UJI-01); soal, opsi, kunci, pembahasan, rujukan, pesan hasil, dan catatan kecil dari §6.2–§6.3 dan `kuis.json`; *Berikutnya* dari H-UMUM-08, jadi tidak tercantum di sini.
 
 | Kode | Konteks | Teks |
 | --- | --- | --- |
@@ -2052,6 +2053,7 @@ Buka: `rb4-tutup`.
 
 #### N-UJI-01 · Pembuka · P0
 
+- **Letak (NW-09 P1):** kartu pertama di pembuka, tampil di **setiap kunjungan** (`data-setiap-kunjungan`, sama dengan N-SEL-01), jadi tombol *Ulangi percakapan* tidak muncul di Uji. Apa pun pilihannya, pita *Kuis* terbuka saat pilihan diketuk (P2).
 - **Ingat:** "Di stasiun Mulai, kamu memilih {misi} sebagai misi paling menantang. Soal 1–5 melatih Misi 1, soal 6–10 melatih Misi 2." · **Cadangan:** "Soal 1–5 melatih Misi 1, soal 6–10 melatih Misi 2."
 - **Jenis:** tanya-pilih.
 - **Nara:** "Ada sepuluh soal, dan aku akan menanggapi setiap jawabanmu. Siap?" Keterangan latihan §6.1 tetap tampil.
@@ -2069,7 +2071,7 @@ Buka: `rb4-tutup`.
 
 #### N-UJI-03 · Hasil · P0 (pilihan ulang: P1)
 
-- **Letak:** halaman hasil, setelah skor dan pesan §6.3.
+- **Letak:** halaman hasil, setelah skor dan pesan §6.3. Kartu `dalam` (NW-09): ditampilkan `<nw-kuis>` di pita *Hasil* setelah hasil percobaan lengkap, bukan oleh rantai kartu halaman.
 - **Ingat:** bila `misiMenantang` = misi1 atau misi2: "Misi yang kamu anggap paling menantang adalah {misi}. Di soal misi itu, kamu menjawab {n} dari 5 dengan tepat." · **Cadangan** (keduanya, belum tahu, atau tidak ada): "Misi 1: {a} dari 5 tepat. Misi 2: {b} dari 5 tepat."
 - **Jenis:** tanya-pilih (tanggapan berupa tindakan).
 - **Nara** (bila ada soal yang belum tepat): "Mau mengulangi soal yang belum tepat?"
