@@ -63,6 +63,7 @@ class NwLkpd extends HTMLElement {
   #ac = null;
   #pewaktu = 0;
   #diumumkan = false;
+  #pernah = false;
 
   get jawaban() {
     return this.keadaan.jawaban;
@@ -76,6 +77,7 @@ class NwLkpd extends HTMLElement {
     this.cadangan = { kasus: this.querySelector(".teks-kasus"), tanya: [...this.querySelectorAll(".pertanyaan-lkpd")] };
     const lama = modeKelas() ? null : penyimpanan.baca(`lkpd.${this.n}`);
     if (lama && typeof lama === "object") Object.assign(this.keadaan, lama, { jawaban: { ...lama.jawaban } });
+    this.#pernah = !!lama;
     for (const k of ["langkah", "jauh"]) if (!LANGKAH.includes(this.keadaan[k])) this.keadaan[k] = "L0";
     if (!Array.isArray(this.keadaan.kartu)) this.keadaan.kartu = [];
     ambilData("lkpd").then((d) => {
@@ -84,7 +86,8 @@ class NwLkpd extends HTMLElement {
       this.data = d.kasus.find((k) => k.id === this.n);
       if (this.data) this.#bangun();
     }).catch((g) => console.warn(g));
-    addEventListener("pagehide", () => this.simpan(), sinyal);
+    // Setelah Hapus data, jangan tulis ulang (catatan masalah no. 28).
+    addEventListener("pagehide", () => (!this.#pernah || penyimpanan.baca(`lkpd.${this.n}`)) && this.simpan(), sinyal);
     document.addEventListener("nw:percakapan-diulang", () => this.#ulangi(), sinyal);
   }
 
@@ -318,6 +321,7 @@ class NwLkpd extends HTMLElement {
     const { diperbarui, ...lama } = penyimpanan.baca(`lkpd.${this.n}`) ?? {};
     if (JSON.stringify(lama) === JSON.stringify(baru)) return;
     penyimpanan.tulis(`lkpd.${this.n}`, { ...baru, diperbarui: new Date().toISOString() });
+    this.#pernah = true;
     if (!status) return;
     const s = this.#el.tempat?.querySelector("[data-status-simpan]");
     if (s) {

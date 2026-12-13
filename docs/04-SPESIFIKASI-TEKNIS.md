@@ -652,6 +652,8 @@ Halaman LKPD (NW-08, gzip -9, tanpa `tema-awal.js`, keadaan disuntik untuk "dibu
 | Dibuka di L4 (langkah terberat: Peta Pasal dan `pasal.json` lewat `lkpd-pasal.js`) | 45,2 KB | 46 KB |
 | Setelah semua langkah (L0 sampai L10, dengan pemeriksaan dan lencana) | 54,0 KB | 55 KB |
 
+Perbaikan catatan masalah no. 28 (13 Desember 2026) menambah 0,08 KB pada `nw-lkpd.js`, jadi setiap baris tabel di atas naik paling banyak 0,1 KB (terukur: dibuka pertama kali 38,7 KB). Semua tetap di bawah batasnya.
+
 ## 14. Ketentuan aksesibilitas (ringkas)
 
 Target WCAG 2.2 AA. Ringkasan wajib dari MWG `accessibility`, `forms`, `motion`:

@@ -3,7 +3,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { isiPenyimpanan, bacaPenyimpanan, tungguKartu, tungguTanggapan, pantau, KUNCI_SIMPAN } from "./bantu.mjs";
+import { isiPenyimpanan, bacaPenyimpanan, tungguKartu, tungguTanggapan, pantau, bukaLaci, KUNCI_SIMPAN } from "./bantu.mjs";
 
 const LKPD = JSON.parse(readFileSync(new URL("../../assets/data/lkpd.json", import.meta.url), "utf8"));
 const kasus = (n) => LKPD.kasus.find((k) => k.id === n);
@@ -442,11 +442,33 @@ test.describe("NW-08 LKPD", () => {
     }
   });
 
+  test("Hapus data dari Menu di halaman LKPD menghapus jawaban LKPD; pass berikutnya mulai di L0 @lintas", async ({ page }) => {
+    // Catatan masalah no. 28 (UJ-G5 di halaman LKPD): rekaman tidak ditulis ulang saat halaman dimuat ulang.
+    await buka(page, 1);
+    await sampai(page, "L6");
+    const isian = panel(page).locator(".daftar-upaya textarea");
+    await isian.nth(0).fill("Menghapus unggahan dan meminta maaf.");
+    await expect.poll(() => bacaPenyimpanan(page).then((d) => d?.lkpd?.["1"]?.jawaban && JSON.stringify(d.lkpd["1"].jawaban))).toContain("Menghapus unggahan");
+    await bukaLaci(page);
+    await page.locator("#laci [data-hapus-data]").click();
+    await page.locator("#dialog-hapus").getByRole("button", { name: "Hapus data" }).click();
+    await expect(page.locator('.pita[data-pita="dihapus"]')).toBeVisible();
+    await page.locator("nw-lkpd[data-siap]").waitFor();
+    await diLangkah(page, "L0");
+    expect(await page.evaluate((k) => localStorage.getItem(k), KUNCI_SIMPAN)).toBeNull();
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate((k) => localStorage.getItem(k), KUNCI_SIMPAN)).toBeNull();
+  });
+
   test("axe LKPD: L0, L4 dengan dialog, L6 dengan galat, L10 (terang dan gelap)", async ({ page }) => {
     for (const tema of ["light", "dark"]) {
       await page.emulateMedia({ colorScheme: tema });
-      await page.evaluate((k) => localStorage.removeItem(k), KUNCI_SIMPAN).catch(() => {});
+      // Catatan masalah no. 28: hapus lewat penyimpanan.js (seperti Hapus data), bukan localStorage.removeItem saja.
+      // removeItem kalah oleh penulisan tertunda yang dituntaskan saat halaman ditinggalkan, sehingga pass kedua
+      // dibuka di L10 tanpa tombol Lanjut (gagal di CI 13 Desember 2026, f1f75d4).
+      if (page.url().startsWith("http")) await page.evaluate(async () => (await import("./assets/js/inti/penyimpanan.js")).hapusSemua());
       await buka(page, 1);
+      await diLangkah(page, "L0");
       const periksa = async () => {
         // Sama dengan uji aksesibilitas: ukur kontras setelah animasi masuk (kartu, dialog, notifikasi) selesai.
         await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity || (a.timeline && !(a.timeline instanceof DocumentTimeline))));
