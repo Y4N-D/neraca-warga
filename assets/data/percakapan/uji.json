@@ -62,7 +62,7 @@
       "simpan": null, "buka": [], "lanjut": "N-UJI-03"
     },
     {
-      "id": "N-UJI-03", "judul": "Hasil", "p": 0, "status": "disetujui",
+      "id": "N-UJI-03", "judul": "Hasil", "p": 0, "status": "disetujui", "dalam": "nw-kuis",
       "isian": {
         "misi": {
           "sumber": "ingat.misiMenantang",

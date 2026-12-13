@@ -15,12 +15,15 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/stasiun.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/uji.js"></script>
 </head>
-<body data-halaman="uji" data-stasiun="4">
+<body data-halaman="uji" data-stasiun="4" data-percakapan="uji">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
   <header class="kepala">
     <div class="kepala-isi">
@@ -98,24 +101,105 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <div class="penanda">
-        <p class="penanda-teks">Stasiun 4 dari 6</p>
-        <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
-          <li><span class="visually-hidden">Mulai</span></li>
-          <li><span class="visually-hidden">Amati</span></li>
-          <li><span class="visually-hidden">Selidiki</span></li>
-          <li aria-current="step"><span class="visually-hidden">Uji</span></li>
-          <li><span class="visually-hidden">Renungkan</span></li>
-          <li><span class="visually-hidden">Berkarya</span></li>
-        </ol>
+  <main class="halaman-babak">
+    <section class="babak babak-pembuka">
+      <div class="babak-isi">
+        <div class="pembuka">
+          <div class="penanda">
+            <p class="penanda-teks">Stasiun 4 dari 6</p>
+            <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
+              <li><span class="visually-hidden">Mulai</span></li>
+              <li><span class="visually-hidden">Amati</span></li>
+              <li><span class="visually-hidden">Selidiki</span></li>
+              <li aria-current="step"><span class="visually-hidden">Uji</span></li>
+              <li><span class="visually-hidden">Renungkan</span></li>
+              <li><span class="visually-hidden">Berkarya</span></li>
+            </ol>
+          </div>
+          <h1 id="judul" class="judul-stasiun" tabindex="-1">Uji: Seberapa paham kamu?</h1>
+          <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Menggembirakan</span></p>
+          <p class="pengantar">Sepuluh soal pilihan ganda. Setelah memilih, kamu langsung melihat pembahasannya.</p>
+        </div>
+        <nw-tanya class="kartu-nara-pertama" kartu="N-UJI-01" data-setiap-kunjungan></nw-tanya>
+        <p class="catatan-latihan"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-info"></use></svg><span>Kuis ini latihan. Post-test resmi mengikuti petunjuk gurumu.</span></p>
+        <svg class="ilustrasi ilustrasi-stasiun" viewBox="0 0 360 240" aria-hidden="true"><use href="assets/gambar/uji.svg#gambar"></use></svg>
       </div>
-      <h1 id="judul" tabindex="-1">Uji: Seberapa paham kamu?</h1>
-      <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Menggembirakan</span></p>
-    </div>
-    <!-- NW-04: kartu Nara pertama (<nw-tanya>) diletakkan tepat di sini, di layar pertama. Jaga anggaran layar pertama (docs/spek/NW-01.md S4.4). -->
-    <p class="sementara">Isi halaman ini sedang disiapkan.</p>
+    </section>
+
+    <section class="babak babak-kuis babak-permukaan" id="kuis">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Kuis</h2>
+        <nw-kuis class="kegiatan kuis">
+          <div class="kuis-cadangan">
+            <ol class="soal-cadangan">
+              <li><p data-asal="modul">Pelaksanaan hak dan kewajiban yang tidak seimbang dapat menyebabkan ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">meningkatnya kesejahteraan masyarakat</li><li data-asal="modul">meratanya pembangunan di daerah</li><li data-asal="modul">pertikaian, konflik, permusuhan, dan kekerasan</li><li data-asal="modul">tegaknya hukum di masyarakat</li></ol></li>
+              <li><p data-asal="modul">Seorang siswa menulis komentar yang menghina temannya di media sosial dengan alasan kebebasan berekspresi. Tindakan tersebut menunjukkan ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">kebebasan berekspresi yang tidak diimbangi kewajiban menghormati hak orang lain</li><li data-asal="modul">pemenuhan hak memperoleh informasi secara bertanggung jawab</li><li data-asal="modul">pelaksanaan kewajiban membela negara di dunia maya</li><li data-asal="modul">penggunaan hak berkomunikasi yang sesuai dengan etika</li></ol></li>
+              <li><p data-asal="modul">Pelajar SMP yang mengendarai sepeda motor ke sekolah tanpa helm dan tanpa SIM menunjukkan ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">pemenuhan hak atas pendidikan secara bertanggung jawab</li><li data-asal="modul">upaya menghormati hak pengguna jalan lain</li><li data-asal="modul">pelaksanaan kewajiban menjunjung hukum dan pemerintahan</li><li data-asal="modul">pengabaian kewajiban menaati peraturan lalu lintas</li></ol></li>
+              <li><p data-asal="modul">Seorang siswa tetap memutar musik dengan suara keras di kelas ketika teman-temannya sedang belajar, dengan alasan setiap orang bebas berekspresi. Ketentuan UUD NRI Tahun 1945 yang paling tepat untuk menunjukkan kewajiban yang diabaikan siswa tersebut adalah ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">Pasal 28A</li><li data-asal="modul">Pasal 28J ayat (1)</li><li data-asal="modul">Pasal 28E ayat (3)</li><li data-asal="modul">Pasal 28I ayat (1)</li></ol></li>
+              <li><p data-asal="modul">Alih fungsi hutan lindung menjadi perkebunan secara ilegal terutama mengganggu hak setiap orang untuk ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">memeluk agama dan beribadat menurut agamanya</li><li data-asal="modul">berserikat, berkumpul, dan mengeluarkan pendapat</li><li data-asal="modul">mendapatkan lingkungan hidup yang baik dan sehat</li><li data-asal="modul">memperoleh status kewarganegaraan</li></ol></li>
+              <li><p data-asal="modul">Sikap yang tepat untuk menghormati hak teman yang berbeda agama ketika sedang beribadah adalah ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">tidak membuat keributan agar teman dapat beribadah dengan tenang</li><li data-asal="modul">mengajak teman tersebut bermain pada waktu ibadah</li><li data-asal="modul">memutar musik dengan suara keras di dekat tempat ibadah</li><li data-asal="modul">mengomentari cara teman tersebut beribadah</li></ol></li>
+              <li><p data-asal="modul">Pengurus OSIS ingin mencegah perundungan di sekolah. Upaya yang paling tepat untuk menghormati hak dan kewajiban seluruh warga sekolah adalah ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">memberikan hukuman fisik kepada setiap pelaku perundungan</li><li data-asal="modul">meminta korban perundungan tidak melapor agar sekolah tetap tenang</li><li data-asal="modul">menyebarkan identitas pelaku di media sosial agar pelaku jera</li><li data-asal="modul">membuat kanal pelaporan yang aman dan kampanye antiperundungan bersama guru BK</li></ol></li>
+              <li><p data-asal="modul">Warga melihat puluhan pelajar berkumpul membawa batu untuk tawuran di dekat jalan raya. Pihak yang paling tepat segera dihubungi warga untuk mencegah tawuran tersebut adalah ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">kejaksaan</li><li data-asal="modul">kepolisian</li><li data-asal="modul">advokat</li><li data-asal="modul">Komisi Yudisial</li></ol></li>
+              <li><p data-asal="modul">Warga yang bersengketa dengan pejabat pemerintah akibat terbitnya suatu keputusan tata usaha negara dapat mencari keadilan melalui ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">Peradilan Tata Usaha Negara</li><li data-asal="modul">Peradilan Militer</li><li data-asal="modul">Peradilan Agama</li><li data-asal="modul">Peradilan Umum</li></ol></li>
+              <li><p data-asal="modul">Contoh sikap seimbang antara hak dan kewajiban sebagai pelajar adalah ....</p><ol class="opsi-cadangan" type="a"><li data-asal="modul">menuntut nilai yang baik tanpa mau belajar</li><li data-asal="modul">meminjam buku perpustakaan tanpa mengembalikannya</li><li data-asal="modul">menggunakan fasilitas sekolah sekaligus ikut merawatnya</li><li data-asal="modul">melaksanakan piket hanya ketika diawasi guru</li></ol></li>
+            </ol>
+            <p class="cadangan nw-cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p>
+          </div>
+          <div class="kuis-kemajuan" hidden>
+            <p class="kuis-nomor">Soal <span data-nomor>1</span> dari 10</p>
+            <ol class="kemajuan-soal" role="list" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+          </div>
+          <div class="soal" hidden>
+            <p class="soal-teks" id="soal-teks" tabindex="-1"></p>
+            <ol class="opsi-daftar" role="list" aria-labelledby="soal-teks"></ol>
+          </div>
+          <div class="kuis-nara" hidden></div>
+          <p class="kuis-tombol" hidden>
+            <button type="button" class="tombol tombol-utama" data-kuis="berikut">Soal berikutnya<svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-berikutnya"></use></svg></button>
+            <button type="button" class="tombol tombol-utama" data-kuis="hasil">Lihat hasil<svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-berikutnya"></use></svg></button>
+          </p>
+        </nw-kuis>
+      </div>
+    </section>
+
+    <section class="babak babak-hasil" id="hasil" hidden>
+      <div class="babak-isi">
+        <h2 class="judul-babak" id="judul-hasil" tabindex="-1">Hasil</h2>
+        <div class="kegiatan hasil-kuis">
+          <p class="skor-label">Nilai latihan</p>
+          <p class="skor-angka"><strong data-skor>0</strong> <span>dari 100</span></p>
+          <p class="skor-pesan" data-pesan></p>
+          <ul class="batang-tp" role="list">
+            <li><span class="tp-label">TP 1 · soal 1–5</span><span class="tp-jalur" aria-hidden="true"><span class="tp-isi"></span></span><span class="tp-nilai" data-tp="1"></span></li>
+            <li><span class="tp-label">TP 2 · soal 6–10</span><span class="tp-jalur" aria-hidden="true"><span class="tp-isi"></span></span><span class="tp-nilai" data-tp="2"></span></li>
+          </ul>
+          <p class="keterangan">Nilai ketercapaian TP ditentukan guru dengan memadukan nilai post-test dan rubrik.</p>
+        </div>
+        <div class="hasil-nara"></div>
+        <section class="saran-bacaan" id="rekomendasi" aria-labelledby="judul-saran">
+          <h3 id="judul-saran"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-ruang-baca"></use></svg><span>Bacaan yang disarankan</span></h3>
+          <ul role="list" data-saran></ul>
+        </section>
+        <p class="hasil-tombol"><button type="button" class="tombol tombol-kedua" data-kuis="ulangi"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-ulangi"></use></svg>Ulangi kuis</button></p>
+      </div>
+    </section>
+
+    <section class="babak babak-penutup babak-toska">
+      <div class="babak-isi" data-muncul>
+        <ul class="kisi-kartu kisi-pintas tombol-berikutnya" role="list">
+          <li>
+            <article class="kartu kartu-tautan kartu-pintas">
+              <svg class="ikon pintas-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-stasiun-renungkan"></use></svg>
+              <svg class="ikon pintas-panah" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-berikutnya"></use></svg>
+              <p class="kartu-nomor" aria-hidden="true">Berikutnya</p>
+              <p class="kartu-judul"><a href="renungkan.html"><span class="visually-hidden">Berikutnya: </span>Renungkan</a></p>
+              <p>Stasiun 5 · Apa yang kamu pelajari hari ini?</p>
+            </article>
+          </li>
+        </ul>
+        <div data-alat-percakapan></div>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

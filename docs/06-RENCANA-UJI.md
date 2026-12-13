@@ -45,6 +45,8 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 
 **Uji LKPD (NW-08, `tests/uji/lkpd.spec.mjs`).** UJ-S1 s.d. UJ-S7, UJ-D7, UJ-D7b, UJ-D8 s.d. UJ-D10, UJ-V1, UJ-V4, dan K3 sesuai `docs/spek/NW-08.md` S10, ditambah pemulihan langkah setelah muat ulang, *Ulangi percakapan*, tampilan tanpa JavaScript, kesetiaan teks modul dan kotak *Butuh bantuan?* hanya di LKPD 1 dan 2, axe tema terang dan gelap (L0, L4 dengan dialog pasal, L6 dengan pesan galat, L10 dengan notifikasi lencana), CLS ≤ 0,1 saat berganti langkah dan saat langkah dipulihkan setelah muat ulang dalam keadaan tergulir (360 × 740 dan 1440 × 900), target sentuh ≥ 44 px di setiap langkah LKPD 1 dan L2 LKPD 3 (360 dan 1024 px), dan Selidiki (N-SEL-01, ingatan, kisi 2 × 2 dan satu kolom). Sejak NW-08 uji pola C juga mencakup `selidiki.html` dan `kasus-1…4.html`.
 
+**Uji kuis (NW-09, `tests/uji/kuis.spec.mjs`).** UJ-U1 s.d. UJ-U5, K1, UJ-D1, UJ-D8 s.d. UJ-D10, UJ-V1, UJ-V4, IM-19, dan IM-20 sesuai `docs/spek/NW-09.md` S10, ditambah kesetiaan sepuluh soal dan opsi dengan `kuis.json`, pembahasan N-UJI-02 (penanda tebal, jawaban yang tepat, rujukan), pilihan N-UJI-03, keempat variasi ingatan `misiMenantang`, pilihan *Aku mau membaca ulang dulu*, naskah gagal dimuat, tampilan tanpa JavaScript, CLS ≤ 0,1 saat dimuat dan sepanjang kuis sampai hasil (360 × 740 dan 1440 × 900, CPU 4 kali lebih lambat), target sentuh ≥ 44 px (320, 360, dan 1024 px, termasuk opsi terpanjang soal 7), dan axe tema terang dan gelap (pembuka, soal tepat, soal belum tepat, hasil dengan notifikasi lencana, hasil ulangan). Sejak NW-09 uji pola C juga mencakup `uji.html`.
+
 ## 4. Skenario uji penerimaan
 
 Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. Skenario bertanda 🤖 diotomasi dengan Playwright.
@@ -107,6 +109,8 @@ Catatan UJ-A1: penggeser melangkah 10, jadi batas rentang 591 dan 691 di naskah 
 - **UJ-S7** 🤖 Tombol *Salin teks* → teks ringkasan masuk *clipboard* dan umpan balik "Disalin!" dibacakan (isi *clipboard* diperiksa di Chromium; Firefox dan WebKit memeriksa umpan baliknya).
 
 ### 4.6 Uji (kuis)
+
+Semua skenario di bawah ini diotomasi di `tests/uji/kuis.spec.mjs` (NW-09). UJ-U1, UJ-U2, dan UJ-U5 juga berjalan di Firefox dan WebKit.
 
 - **UJ-U1** 🤖 Menjawab sesuai kunci (C, A, D, B, C, A, D, B, A, C) → Maka nilai 100, TP 1 = 100, TP 2 = 100.
 - **UJ-U2** 🤖 Menjawab benar hanya nomor 1–5 → Maka nilai 50, TP 1 = 100, TP 2 = 0, rekomendasi menampilkan bagian Ruang Baca 2 dan 4 tanpa duplikat.
