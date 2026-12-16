@@ -147,7 +147,7 @@ Ukuran: **S** ≈ 1 sesi, **M** ≈ 2 sesi, **L** ≈ 3 sesi atau lebih. Perkira
 
 ### NW-10 — Renungkan & Berkarya · Jalur A · M
 
-- **Status:** Gerbang 1 (Rencana) diserahkan 16 Desember 2026, menunggu keputusan YAN. Acuan `main` `11f56c1`. Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Catatan masalah no. 2, 4, 6 (bagian Renungkan dan Berkarya), dan 18 dikerjakan di fitur ini; no. 9, 10, dan 11 selesai di Gerbang 1. Rincian: `docs/spek/NW-10.md`.
+- **Status:** Gerbang 1 (Rencana) disetujui YAN 16 Desember 2026 dengan usul P1 s.d. P12 (`2f87a81`). Gerbang 2 (Spesifikasi, dengan purwarupa terukur) diserahkan 16 Desember 2026, menunggu keputusan YAN. Acuan `main` `2f87a81` (Gerbang 1: `11f56c1`). Satu sesi boleh menyentuh folder semua jalur atas izin YAN. Catatan masalah no. 2, 4, 6 (bagian Renungkan dan Berkarya), dan 18 dikerjakan di fitur ini; no. 9, 10, dan 11 selesai di Gerbang 1. Rincian: `docs/spek/NW-10.md`.
 - **Cakupan:** simpulan; `<nw-napas>` (STOP); refleksi a–e + Catatan Tempel + salin/cetak; halaman Berkarya (tugas, tabel rubrik, bank data dengan `<nw-salin>`, ceklis); kartu N-REN-01 s.d. N-REN-09 dan N-BRK-01 s.d. N-BRK-04; rekap perjalanan; interaksi IM-22 s.d. IM-24 dan IM-32.
 - **Kriteria terima:** napas mulai hanya setelah diketuk, dapat dijeda, 3 siklus dengan durasi 4–2–6 detik, mode gerak berkurang hanya teks + hitung mundur; jawaban perasaan setelah STOP tidak disimpan; refleksi ditanyakan satu per satu dan tetap tersimpan; rekap hanya menampilkan baris yang datanya ada (UJ-N4); ceklis tersimpan; tombol salin memberi umpan balik yang juga dibacakan; lencana terkait terpicu.
 - **MWG utama:** `motion`, `copy-button`, `forms`, `responsive-table`.
