@@ -201,7 +201,7 @@ body { font-size-adjust: 0.536; }
 - `baca.css` (NW-07, P2) hanya dimuat di empat halaman bagian Ruang Baca, tepat setelah `utama.css` (diperiksa AU-02). Isinya gaya kegiatan Kartu Masalah, Pasangan Seimbang, Peta Pasal, Pohon Peradilan, dan *Siapa yang Menangani?*, di lapisan `komponen` dan `pola-c` yang sudah dinyatakan `utama.css`. Batas 8 KB terkompresi (§13). Sejak NW-08 gaya dasar Peta Pasal tidak lagi di sini, tetapi di `pasal.css`.
 - `pasal.css` (NW-08, P4 = A) berisi gaya dasar Peta Pasal (kolom cari, kisi kotak pasal, dialog), dipindah utuh dari `baca.css`. Dimuat `baca-ham.html` (sesudah `baca.css`) dan `kasus-1…4.html` (sesudah `stasiun.css`), lapisan `komponen` (diperiksa AU-02).
 - `lkpd.css` (NW-08, P4 = A) hanya dimuat di `kasus-1…4.html`, sesudah `pasal.css`: gaya LKPD, Peta Pasal mode `pilih`, dan `<nw-salin>`, di lapisan `komponen` dan `pola-c`. Batas 8 KB terkompresi (§13). Gaya Selidiki (kartu kasus, peran) ada di `stasiun.css`.
-- `guru.css` hanya dimuat di `guru*.html`. `cetak.css` dengan `media="print"`.
+- `guru.css` (NW-11) hanya dimuat di `guru.html` dan `guru-penilaian.html`, tepat setelah `utama.css` (diperiksa AU-02): garis alur, timer, panel segmen, *ice breaking* proyektor, roda, sakelar, kalkulator, rambu, kartu cetak, dan tampilan proyektor (`html.mode-proyektor`), di lapisan `komponen` dan `pola-c`. Aturan panggung `.kegiatan` dan tombol hijau `.tombol-berikutnya` disalin dari `stasiun.css`, karena `stasiun.css` hanya untuk halaman stasiun. Batas 8 KB terkompresi (§13). `cetak.css` dengan `media="print"`.
 - Cadangan *pseudo-class* yang mungkin belum didukung memakai `:is()`/`:where()`, misalnya `[popover]:is(:popover-open, .\:popover-open)`.
 
 ## 6. Arsitektur JavaScript
@@ -227,6 +227,8 @@ body { font-size-adjust: 0.536; }
 | `inti/teks-lkpd.js` | Teks antarmuka LKPD (02 §12 H-SEL-04 s.d. H-SEL-18 dan teks 02 §5 yang dibuat JavaScript). Dipisah dari `teks.js` agar hanya dimuat halaman LKPD (§13). Teks salin dipindah ke `teks-salin.js` di NW-10 |
 | `inti/teks-salin.js` | *Disalin!* dan *Gagal menyalin…* (02 §12) untuk `<nw-salin>`, yang dipakai LKPD, Renungkan, dan Berkarya. Hanya dimuat `nw-salin.js` (NW-10 P3) |
 | `inti/teks-renungkan.js` | Teks napas STOP yang berganti saat napas berjalan (02 §12 H-REN-05 s.d. H-REN-07). Hanya dimuat `renungkan.html` (NW-10) |
+| `inti/teks-guru.js` | Teks antarmuka Mode Guru yang dibuat JavaScript (02 §12 H-GURU-12 s.d. H-GURU-23). Hanya dimuat `guru*.html` (NW-11) |
+| `inti/cetak-guru.js` | Penyusun lembar LKPD kosong dan soal post-test (02 §5.12, §6.4). Dimuat `halaman/guru-penilaian.js` dengan `import()` saat kartu cetak pertama ditekan (NW-11) |
 | `inti/teks-uji.js` | Teks antarmuka kuis Uji yang dibuat JavaScript: pengumuman nilai (H-UJI-02), keterangan tersembunyi opsi (H-UJI-08 s.d. H-UJI-10), dan judul bacaan "Bagian n — …" (H-UJI-11). Dipisah dari `teks.js` agar hanya dimuat `uji.html` (NW-09, K2) |
 | `inti/periksa-lkpd.js` | Fungsi pemeriksaan bernama untuk kartu `periksa` (02 §15.6): `kolomKosong`, `isianTambahanKosong`, `pasalKosong`, `alasanKosong`, `tanpaPasalHak`, `tanpaPasalKewajiban`, `satuPasal`, `pihakDampakKosong`, `pihakUpayaBelum`, `tanpaPenegakanHukum`. Fungsi hanya mengembalikan hasil dan data pengisi (misalnya daftar pihak); teks tanggapan diambil dari naskah. Dimuat `nw-lkpd` dengan `import()` saat *Lanjut* pertama di langkah berpemeriksaan (NW-08) |
 
@@ -256,6 +258,11 @@ Semua elemen *light DOM*, didaftarkan sekali (`customElements.define`), membersi
 | `<nw-kuis>` | Uji (dimuat `halaman/uji.js`) | `kuis.json`; `penandaSoal` dari naskah `percakapan/uji` | `nw:selesai` `{skor, tp1, tp2}` satu giliran setelah nilai diumumkan, ditambah `{ulang: true, jumlah, tepat}` setelah mengulang soal yang belum tepat; metode `mulai({ mode })` (`mode: "belum-tepat"`; tanpa `mode` tidak memulai ulang percobaan pertama yang sedang berjalan); menjalankan kartu N-UJI-02 lewat `tampilkanKartu()` dan menulis gelembung pembahasan per soal ke dalamnya, lalu menampilkan N-UJI-03 di pita Hasil; sumber isian `kuis.*`; `kuis.terbaik` dan `kuis.riwayat` kecuali Mode kelas (`docs/spek/NW-09.md` S3) |
 | `<nw-napas>` | Renungkan (dimuat `halaman/renungkan.js`) | — (teks fase dari `inti/teks-renungkan.js`) | `nw:selesai` setelah tiga siklus 4–2–6 detik; metode `mulai()` (dipanggil `tindakan` pilihan *Mulai* N-REN-03). Atribut `data-dalam-kartu="N-REN-03"`: komponen memasang dirinya ke kartu itu lewat `pasangKomponen()` sudah pada ketukan *Mulai* (tanpa mulai menghitung), lalu `mulai()` menjalankan hitungan (NW-10 P7, B1). Tombol *Jeda*/*Lanjutkan* tanpa `aria-pressed`; dijeda otomatis saat tab tersembunyi; gerak (Web Animations API) hanya di `no-preference`. Rincian `docs/spek/NW-10.md` S4 |
 | `<nw-ceklis>` | Berkarya (dimuat `halaman/berkarya.js`) | atribut `kunci` (`berkarya.ceklis`) | `nw:tersimpan`; `nw:selesai` saat butir terakhir dicentang (modul halaman lalu memanggil `pemicu({ceklis: "lengkap"})` dan menandai Berkarya *Selesai*); properti `lengkap`. Kotak centang asli di `fieldset`; hanya jalur kunci yang ditulis; tidak menyimpan di Mode kelas (NW-10 P5, S5) |
+| `<nw-timer>` | Mode Guru (dimuat `halaman/guru.js`) | atribut `menit`, `label`, `tombol-berikutnya` | `nw:timer` (perubahan keadaan), `nw:habis`, `nw:berikutnya`; metode `setel(menit)`, `ulang()`, `alih()`, `pulihkan()`. Menghitung dari waktu berakhir (`Date.now()`), dihitung ulang saat `visibilitychange`; batang `<progress>`; pengumuman hanya sisa 5 menit, 1 menit, habis (IM-26; `docs/spek/NW-11.md` S3) |
+| `<nw-alur-guru>` | `guru.html` | daftar segmen di HTML (`alur-guru.json`) | `nw:segmen`; metode `pilih()`, `berikutnya()`, `sebelumnya()`. Segmen aktif `aria-current="step"`, panel lain `hidden` (S4) |
+| `<nw-hk-proyektor>` | `guru.html`, panel Pendahuluan (`import()` saat pertama tampil) | `hak-kewajiban.json` | Tidak menyimpan, tidak memicu lencana; satu tombol *Ungkap jawaban* / *Pernyataan berikutnya* / *Main lagi* (FR-101, S6) |
+| `<nw-roda>` | `guru.html`, panel Inti 4 (`import()`) | daftar kelompok di HTML | Mengacak urutan presentasi dengan `crypto.getRandomValues`, memindah simpul, satu pengumuman; tidak menyimpan (FR-103, IM-27) |
+| `<nw-kalkulator-tp>` | `guru-penilaian.html` | `rubrik.json` (interval) | Menghitung nilai TP dan predikat sikap langsung saat kolom berubah; tidak pernah menyimpan (FR-105, UJ-T4; S8) |
 | `<nw-salin>` | Ringkasan LKPD (NW-08), Renungkan (*Salin refleksi*), Berkarya (enam kartu bank data) (NW-10) | atribut `untuk="#id"` (salin `innerText` elemen itu), `label` (tulisan tombol), `nama` (tambahan tersembunyi agar beberapa tombol dapat dibedakan pembaca layar, misalnya "BD-1"; NW-10 P10); teks dari `inti/teks-salin.js` | — ; gelembung `role="status"` di luar tombol, tombol tidak pernah dinonaktifkan, pesan cadangan bila *clipboard* gagal |
 | `<nw-timer>` | Mode Guru (NW-11). Timer diskusi LKPD (FR-57) ditunda dari NW-08 ke NW-11 (keputusan YAN K2, 12 Desember 2026) | atribut `menit` | `nw:habis` |
 | `<nw-alur-guru>` | Mode Guru | `alur-guru.json` | — |
@@ -457,6 +464,7 @@ Satu kunci: **`neraca-warga:v1`** berisi objek JSON:
   "kuis": { "terbaik": 90, "riwayat": [{ "tanggal": "2026-11-24", "skor": 80, "tp1": 80, "tp2": 80 }] },
   "renungkan": { "a": "…", "b": "…", "c": "…", "d": "…", "e": "…" },
   "berkarya": { "bentuk": "poster", "ceklis": [true, true, false, false, false, false] },
+  "guru": { "timer": { "segmen": "inti-3", "menit": 25, "keadaan": "jalan", "berakhir": 1797408000000, "sisa": 1500000 } },
   "percakapan": {
     "selesai": ["N-BER-01", "N-MUL-01", "N-MUL-02"],
     "ingat": { "misiMenantang": "misi1", "ideKampanye": "poster", "masalahDekat": "b", "peran": "notulis",
@@ -477,6 +485,7 @@ Aturan:
 8. `lkpd.{n}` (NW-08): `langkah` (langkah aktif), `jauh` (langkah terjauh yang pernah dicapai; langkah sampai di sini dapat diketuk di daftar langkah), `jawaban` (`L1` sudah dibaca `true`; `L2`, `L2tambahan` (LKPD 3 dan 4), `L3` teks; `L4` `{pasal: [id], alasan: {id: teks}}`; `L5` `{pihak: teks}`; `L6` `[{teks, pihak: [nama], hukum}]`, 2 s.d. 6 butir; `L7` `[boolean]`; `L8` dan `L9` `[teks]`), `kartu` (ID kartu `dalam` yang sudah tampil, agar tidak diulang saat langkah dibuka lagi), `kejujuran` (kalimat kejujuran sudah tampil), `diperbarui`. Isian L0 tidak pernah ikut. Mode kelas tidak menulis `lkpd` sama sekali.
 9. `progres.peristiwa` berisi kode peristiwa komponen yang pernah terjadi (`selesai:<elemen>`, `terungkap:<elemen>`), hanya untuk pemicu lencana. Tidak memuat jawaban. `progres.terakhir` hanya diisi halaman stasiun (termasuk `kasus-n.html`). Teks pilihan *Lainnya (tulis sendiri)* di Tanggapan awal disimpan di `amati.tanggapan.hakLainnya` dan `amati.tanggapan.kewajibanLainnya`. Lencana tercatat saat syaratnya terpenuhi walaupun lencananya masih berstatus `draf`; yang ditunda hanya tampilannya.
 10. `berkarya.ceklis` (NW-10): enam *boolean* sesuai urutan 02 §8.4, ditulis `<nw-ceklis>` hanya pada jalur itu sehingga `berkarya.bentuk` (kartu N-BRK-01) tidak tertimpa. `renungkan.a` s.d. `renungkan.e` ditulis mesin percakapan dari kartu N-REN-04 s.d. N-REN-08. Mode kelas tidak menulis keduanya.
+11. `guru.timer` (NW-11, P1 = A): segmen aktif Mode Guru dan keadaan timer utama (`keadaan` `siap`/`jalan`/`jeda`/`habis`, `berakhir` waktu berakhir dalam md bila berjalan, `sisa` dalam md). Ditulis hanya saat keadaan berubah, bukan setiap detik. Bukan data siswa; tetap tercantum di penjelasan privasi (02 §1.10, H-GURU-26). Timer kegiatan, kalkulator, predikat sikap, urutan roda, *ice breaking*, dan tampilan proyektor tidak disimpan.
 
 ## 9. Service worker dan manifest
 
@@ -613,6 +622,7 @@ Bila tidak ada akses jaringan ke npm, baca berkas panduan langsung dari reposito
 | `baca.css` terkompresi (empat halaman bagian Ruang Baca) | ≤ 8 KB (NW-07, P2) |
 | JS per halaman (app + komponen) terkompresi | ≤ 40 KB. Khusus `kasus-1…4.html` (keputusan YAN G2-1 = A, NW-08): ≤ 40 KB saat dibuka pertama kali, ≤ 46 KB saat dibuka di langkah mana pun, ≤ 55 KB setelah semua langkah |
 | `lkpd.css` terkompresi (empat halaman LKPD) | ≤ 8 KB (NW-08) |
+| `guru.css` terkompresi (dua halaman Mode Guru) | ≤ 8 KB (NW-11, P12) |
 | Font WOFF2 | ≤ 90 KB, paling banyak dua berkas di-*preload*: huruf isi (variabel) dan huruf judul (League Spartan, di `index.html` dan halaman pola C; GT-01, G2-1; GT-03) |
 | Gambar per halaman | ≤ 60 KB; SVG ilustrasi ≤ 30 KB per berkas |
 | Total *precache* | ≤ 2 MB |

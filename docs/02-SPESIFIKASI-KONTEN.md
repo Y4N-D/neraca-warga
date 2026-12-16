@@ -89,6 +89,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **NW-10, keputusan Gerbang 2 (16 Desember 2026).** YAN menyetujui Spesifikasi (*"Gerbang 2 NW-10 disetujui. Lanjutkan"*) dengan usul G2-1 s.d. G2-5: sisipan `{bentuk}` N-BRK-01 berhuruf awal kecil (§15.9), rekap N-REN-09 tetap, catatan tampilan BD-2 bertanda `[ADAPTASI]` (§8.3), baris "Siklus n dari 3 · d detik" tampil di kedua mode gerak, dan tanda baca kutipan gema dicatat sebagai catatan masalah no. 29.
 - **NW-10, keputusan Gerbang 1 (16 Desember 2026).** YAN menyetujui Rencana (*"Gerbang 1 NW-10 disetujui. Lanjutkan."*) tanpa keberatan atas usulan, sehingga H-REN-04 s.d. H-REN-08, H-BRK-05, dan H-BRK-06 (§12) disetujui apa adanya (P11). Label pilihan N-BRK-02 kini berisi ringkasan isi bank data (§15.9, P8) dan sisipan `{bagianTersulit}` N-REN-08 memakai bentuk huruf awal kecil (§15.8, P9); tanggapan Nara tidak berubah. Kata-kata itu tercatat di §15.8 dan §15.9.
 - **NW-11, Gerbang 1 (16 Desember 2026).** Teks antarmuka Mode Guru H-GURU-01 s.d. H-GURU-26 (§12) dicatat; rinciannya di `docs/spek/NW-11.md` R7. H-GURU-01 s.d. H-GURU-09 adalah teks [DRAF] contoh Mode Guru (GT-02 T3) yang sudah disetujui YAN di GT-02 Tahap 2, disalin persis, jadi berstatus disetujui. H-GURU-10 dan H-GURU-11 tertulis di contoh tanpa tanda [DRAF]; H-GURU-12 s.d. H-GURU-26 teks baru. Keduanya berstatus draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-11.md` P11). H-GURU-24 dan H-GURU-25 adalah kata-kata Lampiran 1 dan 3 modul yang diusulkan masuk §5 dan §6 sebagai `[MODUL]` (P8); H-GURU-26 hanya dipakai bila timer Mode Guru disimpan di perangkat (P1). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
+- **NW-11, keputusan Gerbang 1 (16 Desember 2026).** YAN menyetujui Rencana tanpa keberatan atas usulan, sehingga H-GURU-10 s.d. H-GURU-26 (§12) disetujui apa adanya (`docs/spek/NW-11.md` P11). Timer Mode Guru disimpan di perangkat, jadi daftar privasi §1.10 mendapat butir H-GURU-26 (P1). Judul bagian lembar LKPD kosong dan lembar soal post-test kini tertulis sebagai `[MODUL]` di §5.12 dan §6.4 (P8, H-GURU-24, H-GURU-25). Predikat sikap di kalkulator memakai rentang §10.3 (P5, H-GURU-22). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
 - **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
@@ -197,6 +198,7 @@ Neraca Warga menyimpan beberapa hal di peramban perangkat yang sedang kamu pakai
 - Lencana yang sudah kamu dapat.
 - Jawaban dan isianmu: catatan pemantik, tebakan grafik, tanggapan awal, jawaban LKPD, skor kuis (lima yang terakhir), refleksi, dan rencana karya.
 - Pilihan tema tampilan.
+- Segmen dan sisa waktu timer Mode Guru. *(H-GURU-26, NW-11; hanya terisi bila guru memakai Mode Guru di perangkat ini)*
 
 **Apa yang diingat Nara?**
 
@@ -776,6 +778,22 @@ Rambu ini adalah **kemungkinan jawaban**, bukan kunci tunggal. Seluruh isi harus
 - Dampak: warga hilir kekurangan air, terkena banjir dan longsor; ekosistem dan fungsi hutan lindung rusak; hubungan warga hulu dan hilir memanas.
 - Contoh upaya: warga bermusyawarah, menghentikan pembukaan lahan, dan menanam kembali; pemerintah menegakkan aturan kehutanan dan membantu mencari sumber penghidupan lain; pelajar berkampanye menjaga hutan dan menyampaikan aspirasi secara santun.
 
+
+### 5.12 Lembar LKPD kosong untuk dicetak (Mode Guru) `[MODUL]`
+
+Kode laporan: **H-GURU-24** (disetujui YAN, NW-11 P8 dan P11). Susunan Lampiran 1 modul (`docs/sumber/modul-ajar.txt` baris 866–1160). Lembar disusun `guru-penilaian.html` saat tombol *Cetak* ditekan; isinya diambil dari sumber yang sudah ada, jadi tidak ada teks kasus atau pertanyaan kedua.
+
+| Bagian lembar | Teks | Sumber isi |
+| --- | --- | --- |
+| Kepala cetak | Neraca Warga · LKPD {n} · Kelompok … | H-SEL-11 |
+| Judul | LEMBAR KERJA PESERTA DIDIK (LKPD) | Modul |
+| Tema | Tema kasus: {tema} | Tema §5.2 |
+| Petunjuk | A. Petunjuk Pengerjaan | Lima langkah §5.3; tautan Ruang Baca dicetak sebagai "bahan bacaan pada Lampiran 2", seperti modul |
+| Kasus | Kasus | Teks kasus §5.4 (diambil dari `kasus-n.html`) |
+| Pertanyaan | B. Pertanyaan | Tiga pertanyaan §5.5 (`lkpd.json`) |
+| Kolom jawaban (halaman baru) | Kolom jawaban LKPD {n} · Kelompok: · Kelas: · Nama anggota: | Tiga label kolom jawaban §5.6 dengan garis tulis |
+
+Modul menulis judul kolom jawaban dan isiannya dengan huruf kapital semua ("KOLOM JAWABAN LKPD 1", "KELOMPOK :"); lembar memakai huruf kapital di awal saja agar sama dengan isian kelompok H-SEL-06. Kata-katanya tetap.
 ---
 
 ## 6. Stasiun 4 — Uji (`uji.html`)
@@ -847,6 +865,19 @@ Pembahasan: Setiap warga berhak menggunakan fasilitas umum sekaligus berkewajiba
 - Catatan kecil: "Nilai ketercapaian TP ditentukan guru dengan memadukan nilai post-test dan rubrik."
 - **Ulangi yang belum tepat** (P1): hanya soal yang belum tepat ditampilkan lagi sebagai latihan. Hasilnya ditampilkan terpisah dan **tidak** mengubah nilai terbaik maupun riwayat kuis (lihat N-UJI-03).
 
+
+### 6.4 Lembar soal post-test untuk dicetak (Mode Guru) `[MODUL]`
+
+Kode laporan: **H-GURU-25** dan **H-GURU-23** (disetujui YAN, NW-11 P8 dan P11). Susunan Lampiran 3 modul (`docs/sumber/modul-ajar.txt` baris 1767 dan 1872). Soal, opsi, dan kunci dari §6.2 (`kuis.json`); pembahasan tidak dicetak.
+
+| Bagian lembar | Teks |
+| --- | --- |
+| Kepala cetak | Neraca Warga · Soal post-test |
+| Judul dan isian | Soal post-test · Nama: · Kelas: |
+| Petunjuk `[MODUL]` | Petunjuk: pilihlah satu jawaban yang paling tepat! |
+| Kunci (hanya lembar *Dengan kunci*) `[MODUL]` | Kunci Jawaban, tabel *Nomor* 1–10 dan *Kunci* A–D; opsi kunci di setiap soal ditebalkan dan bertanda centang |
+
+Kalimat kedua petunjuk modul ("Butir soal ini dapat dimasukkan guru ke Quizizz/Wayground…") ditujukan kepada guru, jadi tidak dicetak.
 ---
 
 ## 7. Stasiun 5 — Renungkan (`renungkan.html`)
@@ -1187,7 +1218,7 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-BRK-05 | Nama kedua daftar kartu bagi pembaca layar | Bank data · Bank pasal |
 | H-BRK-06 | Keterangan tersembunyi pada keenam tombol salin, agar namanya dapat dibedakan pembaca layar (MWG `copy-button`) | Salin BD-1 … Salin BD-6 |
 
-**Mode Guru (NW-11)** `[DRAF]` (dicatat di Gerbang 1 NW-11, 16 Desember 2026; `docs/spek/NW-11.md` R7). **H-GURU-01 s.d. H-GURU-09** adalah teks [DRAF] contoh Mode Guru (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-GURU-10 dan H-GURU-11** tertulis di contoh tanpa tanda [DRAF]; **H-GURU-12 s.d. H-GURU-26** teks baru. Keduanya menunggu keputusan YAN dan belum tampil di situs. Nama segmen, menit, prinsip, dan kegiatan dari §10.1 (`alur-guru.json`); kelompok dan peran dari §10.2 dan §5.2; rubrik, KKTP, interval, remedial, pengayaan, dan refleksi guru dari §10.3–§10.7; rambu dari §5.11; pernyataan *ice breaking* dari §2.3; pemantik dari §2.5; pertanyaan penuntun dari §5.7; soal dan kunci dari §6.2; sakelar dan pita Mode kelas dari tabel di awal bagian ini. Label tab *Hak atau Kewajiban?* dan *Pertanyaan pemantik* (H-MUL-04), penghitung *n/14* (H-MUL-05), *Seimbang!* (H-MUL-06), "(selesai)" (H-SEL-13), kepala lembar LKPD (H-SEL-11), label isian kelompok (H-SEL-06), dan *Berikutnya* (H-UMUM-08) dipakai ulang, jadi tidak tercantum di sini.
+**Mode Guru (NW-11)** `[DRAF]` (dicatat di Gerbang 1 NW-11, 16 Desember 2026; `docs/spek/NW-11.md` R7). **H-GURU-01 s.d. H-GURU-09** adalah teks [DRAF] contoh Mode Guru (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-GURU-10 dan H-GURU-11** tertulis di contoh tanpa tanda [DRAF]; **H-GURU-12 s.d. H-GURU-26** teks baru. Keduanya disetujui YAN apa adanya di Gerbang 1 NW-11, 16 Desember 2026 (`docs/spek/NW-11.md` P11). Nama segmen, menit, prinsip, dan kegiatan dari §10.1 (`alur-guru.json`); kelompok dan peran dari §10.2 dan §5.2; rubrik, KKTP, interval, remedial, pengayaan, dan refleksi guru dari §10.3–§10.7; rambu dari §5.11; pernyataan *ice breaking* dari §2.3; pemantik dari §2.5; pertanyaan penuntun dari §5.7; soal dan kunci dari §6.2; sakelar dan pita Mode kelas dari tabel di awal bagian ini. Label tab *Hak atau Kewajiban?* dan *Pertanyaan pemantik* (H-MUL-04), penghitung *n/14* (H-MUL-05), *Seimbang!* (H-MUL-06), "(selesai)" (H-SEL-13), kepala lembar LKPD (H-SEL-11), label isian kelompok (H-SEL-06), dan *Berikutnya* (H-UMUM-08) dipakai ulang, jadi tidak tercantum di sini.
 
 | Kode | Konteks | Teks |
 | --- | --- | --- |
@@ -1212,11 +1243,11 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-GURU-19 | Roda giliran presentasi | Urutan presentasi · Acak urutan · pengumuman: Urutan presentasi: {daftar}. |
 | H-GURU-20 | Kalkulator: petunjuk kolom, pesan galat, keadaan awal, catatan | Jumlah benar, 0–5 · Skor 1–4 · Isi angka 0 sampai 5. · Isi angka 1 sampai 4. · Isi kelima kolom untuk melihat nilai TP. · Angka di kalkulator ini tidak disimpan. |
 | H-GURU-21 | Keterangan hasil kalkulator ({n}: 1, 2, atau "1 dan TP 2"; bagian remedial digabung titik koma) | Pengayaan, karena kedua TP tercapai dan TP {n} ≥ 86 · Kedua TP tercapai. Tidak perlu remedial. · Penjelasan ulang seluruh materi TP {n} · Bimbingan tutor sebaya pada TP {n} · Pengayaan belum diberikan karena TP {n} belum tercapai. |
-| H-GURU-22 | Predikat sikap di kalkulator (bila disetujui, `docs/spek/NW-11.md` P5) | Predikat sikap · Rata-rata {x} · Isi keempat kolom untuk melihat predikat. |
+| H-GURU-22 | Predikat sikap di kalkulator (`docs/spek/NW-11.md` P5 = A; rentang §10.3) | Predikat sikap · Rata-rata {x} · Isi keempat kolom untuk melihat predikat. |
 | H-GURU-23 | Tombol kartu cetak, isian dan kepala lembar soal | Cetak · Tanpa kunci · Dengan kunci · Nama · Kelas · Neraca Warga · Soal post-test |
-| H-GURU-24 | Judul bagian lembar LKPD kosong (kata-kata Lampiran 1 modul, diusulkan `[MODUL]`) | LEMBAR KERJA PESERTA DIDIK (LKPD) · Tema kasus: · A. Petunjuk Pengerjaan · Kasus · B. Pertanyaan · Kolom jawaban LKPD {n} · Kelompok: · Kelas: · Nama anggota: |
-| H-GURU-25 | Lembar soal post-test (kata-kata Lampiran 3 modul, diusulkan `[MODUL]`) | Petunjuk: pilihlah satu jawaban yang paling tepat! · Kunci Jawaban |
-| H-GURU-26 | Butir baru "Apa yang disimpan di perangkat ini?" §1.10 (bila timer disimpan, `docs/spek/NW-11.md` P1) | Segmen dan sisa waktu timer Mode Guru. |
+| H-GURU-24 | Judul bagian lembar LKPD kosong (kata-kata Lampiran 1 modul, `[MODUL]` §5.12) | LEMBAR KERJA PESERTA DIDIK (LKPD) · Tema kasus: · A. Petunjuk Pengerjaan · Kasus · B. Pertanyaan · Kolom jawaban LKPD {n} · Kelompok: · Kelas: · Nama anggota: |
+| H-GURU-25 | Lembar soal post-test (kata-kata Lampiran 3 modul, `[MODUL]` §6.4) | Petunjuk: pilihlah satu jawaban yang paling tepat! · Kunci Jawaban |
+| H-GURU-26 | Butir baru "Apa yang disimpan di perangkat ini?" §1.10 (timer disimpan, `docs/spek/NW-11.md` P1 = A) | Segmen dan sisa waktu timer Mode Guru. |
 
 **Halaman depan dan Beranda (GT-01)** (diusulkan di Gerbang 1 GT-01, 8 Desember 2026; lihat `docs/spek/GT-01.md` P6). **H-BER-02 s.d. H-BER-05 disetujui YAN** (8 Desember 2026) dan dipasang saat GT-01 dibangun; H-BER-01 dihapus atas permintaan YAN; H-BER-06 disetujui YAN di Gerbang 2 (G2-3, 9 Desember 2026). Tombol *Mulai Belajar / Lanjutkan* tidak ada lagi: siswa yang kembali ditawari *Lanjutkan: {stasiunTerakhir}* oleh Nara (N-BER-02). Judul halaman depan adalah nama subbab yang sudah ada; label *Hak*/*Kewajiban* di balon memakai H-UMUM-07; isi balon memakai PS-1 s.d. PS-7 (§4.2). Jadi tidak ada teks baru di judul dan balon.
 
