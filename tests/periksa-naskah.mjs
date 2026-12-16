@@ -253,7 +253,10 @@ export function periksaNaskahJson(naskah, konteks) {
         const sumber = typeof s === "string" ? s : s.sumber;
         if (!sumberSah(sumber)) g(`sumber isian "${sumber}" tidak sah.`, "Pakai sumber di NW-03 S5.7.");
         if (s && typeof s === "object" && s.teks) {
-          const harap = petaHarapan(sumber, s.medan, semuaKartu, konteks);
+          let harap = petaHarapan(sumber, s.medan, semuaKartu, konteks);
+          /* NW-10 P9 (catatan masalah no. 18): bentuk "kecil" = label sumber berhuruf awal kecil, untuk sisipan di
+             tengah kalimat. Hanya huruf pertama yang boleh berbeda. */
+          if (harap && s.bentuk === "kecil") harap = Object.fromEntries(Object.entries(harap).map(([k, v]) => [k, v.charAt(0).toLocaleLowerCase("id") + v.slice(1)]));
           if (!harap) g(`peta teks untuk "${sumber}" tidak punya acuan.`);
           else if (JSON.stringify(Object.entries(s.teks).sort()) !== JSON.stringify(Object.entries(harap).sort())) {
             g(`peta teks isian {${n}} tidak sama dengan sumbernya.`, `Samakan dengan ${JSON.stringify(harap)}.`);

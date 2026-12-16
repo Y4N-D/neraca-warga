@@ -163,10 +163,10 @@
       "id": "N-REN-08", "judul": "Catatan Tempel (e)", "p": 0, "status": "disetujui",
       "isian": {
         "bagianTersulit": {
-          "sumber": "ingat.bagianTersulit",
+          "sumber": "ingat.bagianTersulit", "bentuk": "kecil",
           "teks": {
-            "hak-kewajiban": "Menemukan hak dan kewajiban", "pasal": "Memilih pasal", "dampak": "Menjelaskan dampak",
-            "upaya": "Merumuskan upaya", "kerja-sama": "Bekerja sama"
+            "hak-kewajiban": "menemukan hak dan kewajiban", "pasal": "memilih pasal", "dampak": "menjelaskan dampak",
+            "upaya": "merumuskan upaya", "kerja-sama": "bekerja sama"
           }
         },
         "gema": { "sumber": "jawaban", "ubah": "gema" }

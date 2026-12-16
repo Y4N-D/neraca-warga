@@ -283,3 +283,54 @@ nw-lkpd {
 body[data-halaman^="kasus-"] :is(.babak-pembuka, .babak-bantuan, .babak-penutup) {
   display: none !important;
 }
+
+/* ---------- Renungkan dan Berkarya (NW-10) ---------- */
+/* Renungkan: yang tercetak hanya judul dan lembar refleksi (Cetak, 02 §7.3; P6 = A). Jawaban kosong menjadi
+   ruang menulis tangan. Berkarya: tugas, rubrik, bank data, dan ceklis tercetak; tombol salin tidak. */
+nw-salin,
+nw-napas,
+[data-cetak],
+.aksi-refleksi,
+nw-ceklis .nw-cadangan {
+  display: none !important;
+}
+
+body[data-halaman="renungkan"] main > .babak:not(.babak-pembuka, .babak-tempel),
+body[data-halaman="renungkan"] .babak-pembuka :is(.label-prinsip, .penanda),
+body[data-halaman="renungkan"] .babak-tempel .judul-babak {
+  display: none !important;
+}
+
+.lembar-refleksi {
+  position: static !important;
+  inline-size: auto !important;
+  block-size: auto !important;
+  overflow: visible !important;
+  clip-path: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+
+  dt {
+    margin-block-start: 0.4cm;
+    font-weight: 700;
+    break-after: avoid;
+  }
+
+  dd {
+    min-block-size: 2.2cm;
+    margin: 0.15cm 0 0;
+    padding-block-end: 0.2cm;
+    border-block-end: 1px solid #000;
+    white-space: pre-line;
+  }
+}
+
+.tabel-rubrik,
+.kartu-bd,
+nw-ceklis .cek-butir {
+  break-inside: avoid;
+  border-color: #000 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}

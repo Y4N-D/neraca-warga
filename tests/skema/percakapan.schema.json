@@ -117,6 +117,12 @@
                       "lkpd"
                     ]
                   },
+                  "bentuk": {
+                    "description": "NW-10 P9: 'kecil' = peta teks memakai label sumber berhuruf awal kecil, karena disisipkan di tengah kalimat (catatan masalah no. 18).",
+                    "enum": [
+                      "kecil"
+                    ]
+                  },
                   "teks": {
                     "type": "object",
                     "additionalProperties": {
@@ -385,7 +391,16 @@
           "$ref": "umum.schema.json#/$defs/hrefHalaman"
         },
         "dari": {
-          "const": "progres.terakhir"
+          "description": "buka-halaman: progres.terakhir; pakai-ingatan: ingatan yang dipakai (NW-10)",
+          "anyOf": [
+            {
+              "const": "progres.terakhir"
+            },
+            {
+              "type": "string",
+              "pattern": "^ingat\\.[A-Za-z][A-Za-z0-9.]*$"
+            }
+          ]
         },
         "ke": {
           "type": "string",
@@ -1200,6 +1215,12 @@
                     "enum": [
                       "label",
                       "lkpd"
+                    ]
+                  },
+                  "bentuk": {
+                    "description": "NW-10 P9: 'kecil' = peta teks memakai label sumber berhuruf awal kecil, karena disisipkan di tengah kalimat (catatan masalah no. 18).",
+                    "enum": [
+                      "kecil"
                     ]
                   },
                   "teks": {

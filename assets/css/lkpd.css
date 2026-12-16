@@ -681,24 +681,7 @@
     background: repeating-linear-gradient(to bottom, transparent 0 calc(1lh - 1px), var(--warna-garis) calc(1lh - 1px) 1lh);
   }
 
-  nw-salin {
-    position: relative;
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--ruang-2);
-  }
-
-  .salin-tip {
-    color: var(--warna-berhasil);
-    font-size: var(--teks-kecil);
-    font-weight: 700;
-
-    &.gagal {
-      color: var(--warna-tinta-lembut);
-      font-weight: 400;
-    }
-  }
+  /* nw-salin dan .salin-tip dipindah ke stasiun.css di NW-10 (P4), karena dipakai juga Renungkan dan Berkarya. */
 
   /* ---------- Mode kontras tinggi ---------- */
   @media (forced-colors: active) {

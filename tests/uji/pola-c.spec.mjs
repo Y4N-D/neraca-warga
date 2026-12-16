@@ -4,8 +4,8 @@ import { isiPenyimpanan, tungguKartu } from "./bantu.mjs";
 
 const LKPD = ["selidiki.html", "kasus-1.html", "kasus-2.html", "kasus-3.html", "kasus-4.html"];
 const POLA_C = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html",
-  ...LKPD, "uji.html", "glosarium.html", "tentang.html", "offline.html", "404.html"];
-const BERKARTU = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html", ...LKPD, "uji.html"];
+  ...LKPD, "uji.html", "renungkan.html", "berkarya.html", "glosarium.html", "tentang.html", "offline.html", "404.html"];
+const BERKARTU = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html", ...LKPD, "uji.html", "renungkan.html", "berkarya.html"];
 
 test.describe("susunan pita (K5, K6)", () => {
   for (const berkas of POLA_C) {

@@ -3,10 +3,7 @@
    halaman LKPD (anggaran 04 §13, docs/spek/NW-08.md). Ucapan Nara tidak pernah ditulis di sini. */
 
 export const TEKS_LKPD = Object.freeze({
-  // 02 §12 · Salin berhasil/gagal (<nw-salin>). Bila Berkarya atau Renungkan memakai <nw-salin> (NW-10),
-  // kedua teks ini dipindah ke berkas teks bersama.
-  disalin: "Disalin!",
-  gagalSalin: "Gagal menyalin. Tekan lama teksnya untuk menyalin manual.",
+  // Teks salin berhasil/gagal (<nw-salin>) dipindah ke inti/teks-salin.js di NW-10 (P3).
   // H-SEL-04
   langkahKe: (n) => `Langkah ${n} dari 11`,
   // H-SEL-05, H-SEL-06

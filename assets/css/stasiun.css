@@ -93,7 +93,7 @@
 
   /* Komponen yang menunggu kartunya: tersembunyi sampai dipasang di dalam kartu (NW-06 S5.1). Bila mesin
      percakapan gagal dimuat, komponen tampil di tempat asalnya. */
-  :root[data-js]:not([data-percakapan-gagal]) :is([data-dalam-kartu]:not([data-terpasang]), .misi-tanpa-js) {
+  :root[data-js]:not([data-percakapan-gagal]) :is([data-dalam-kartu]:not([data-terpasang]), .misi-tanpa-js, .tanpa-js) {
     display: none;
   }
 
@@ -1613,5 +1613,562 @@
       overflow: visible;
       clip-path: none;
     }
+  }
+}
+
+/* ============================== NW-10: Renungkan dan Berkarya (docs/spek/NW-10.md; contoh renungkan.html, berkarya.html) ============================== */
+@layer komponen {
+  /* ---------- Tombol salin (IM-24; dipindah dari lkpd.css, P4). Gelembung = live region di luar tombol ---------- */
+  nw-salin {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ruang-2);
+  }
+
+  .salin-tip {
+    color: var(--warna-berhasil);
+    font-size: var(--teks-kecil);
+    font-weight: 700;
+
+    &.gagal {
+      color: var(--warna-tinta-lembut);
+      font-weight: 400;
+    }
+  }
+
+  :root[data-js] nw-ceklis:defined .nw-cadangan {
+    display: none;
+  }
+
+  /* ---------- Napas STOP (IM-22) ---------- */
+  nw-napas.napas {
+    gap: var(--ruang-5);
+
+    > * {
+      max-inline-size: none;
+    }
+  }
+
+  .napas-arti {
+    font-weight: 700;
+  }
+
+  .napas-tata {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-6);
+  }
+
+  @container kegiatan (width >= 40rem) {
+    .napas-tata {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+      align-items: center;
+    }
+
+    .napas-tata:has(> .napas-latihan[hidden]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .napas-langkah {
+    display: grid;
+    gap: var(--ruang-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--ruang-3);
+      align-items: start;
+      padding: var(--ruang-3);
+      border: 2px solid transparent;
+      border-radius: var(--sudut);
+      color: var(--warna-tinta-lembut);
+    }
+
+    li.kini {
+      border-color: var(--warna-seimbang);
+      background: var(--warna-seimbang-muda);
+      color: var(--warna-tinta);
+    }
+  }
+
+  .napas-nomor {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    background: var(--warna-kertas);
+    color: var(--warna-tinta);
+    font-weight: 700;
+    font-size: var(--teks-kecil);
+
+    .kini & {
+      background: var(--warna-seimbang);
+      color: var(--warna-di-atas-merek);
+    }
+  }
+
+  .napas-latihan {
+    display: grid;
+    justify-items: center;
+    gap: var(--ruang-3);
+    text-align: center;
+
+    &[hidden] {
+      display: none;
+    }
+
+    > p {
+      margin: 0;
+    }
+  }
+
+  /* Garis putus-putus = ukuran penuh saat tarik napas; lingkaran = keadaan sekarang (diam: 82 %) */
+  .napas-panggung {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 15rem);
+    aspect-ratio: 1;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .napas-batas {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border: 2px dashed var(--warna-seimbang);
+    border-radius: 50%;
+    opacity: 0.55;
+  }
+
+  .napas-lingkaran {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border: 3px solid var(--warna-seimbang);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--warna-permukaan) 30%, var(--warna-seimbang-muda) 100%);
+    scale: 0.82;
+
+    nw-nara {
+      inline-size: 45%;
+    }
+  }
+
+  .napas-aba {
+    min-block-size: 1.1em;
+    color: var(--warna-seimbang);
+    font-family: var(--huruf-judul-sambut);
+    font-size: var(--judul-2);
+    font-size-adjust: none;
+    line-height: 1.1;
+  }
+
+  .napas-hitung {
+    min-block-size: 1lh;
+    color: var(--warna-tinta-lembut);
+    font-size: var(--teks-kecil);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .napas-siklus {
+    display: flex;
+    gap: var(--ruang-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      border: 2px solid var(--warna-seimbang);
+      border-radius: 50%;
+    }
+
+    li:is(.kini, .lewat) {
+      background: var(--warna-seimbang);
+    }
+
+    li.lewat:not(.kini) {
+      opacity: 0.5;
+    }
+  }
+
+  .napas-tombol .tombol {
+    min-inline-size: 9rem;
+  }
+
+  /* Di dalam kartu N-REN-03 (P7 = A) panggung napas berada di alur kartu */
+  /* Panggung selebar panggung kegiatan pita (56rem), di tengah pita seperti contoh, walau berada di alur kartu
+     (sebelah kanan avatar 3rem + jarak). 100cqi = lebar main.halaman-babak. Di HP selebar isi pita. */
+  nw-tanya nw-napas.napas {
+    --lebar-napas: min(56rem, 100cqi - 2 * var(--ruang-4));
+    justify-self: start;
+    inline-size: var(--lebar-napas);
+    max-inline-size: none;
+    margin-block: var(--ruang-2);
+    margin-inline-start: calc((100% - 3rem - var(--ruang-3) - var(--lebar-napas)) / 2);
+  }
+
+  @media (forced-colors: active) {
+    .napas-langkah li.kini {
+      border-color: Highlight;
+    }
+
+    .napas-siklus li:is(.kini, .lewat) {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+
+    .napas-lingkaran,
+    .napas-batas {
+      border-color: CanvasText;
+    }
+  }
+
+  /* ---------- Refleksi dan Catatan Tempel (IM-23) ---------- */
+  .pengantar-refleksi {
+    color: var(--warna-tinta-lembut);
+  }
+
+  /* Kertas tempel: kolom N-REN-08 sedikit miring; lurus saat difokus dan bila gerak dikurangi */
+  .kartu-tempel .formulir-tanya textarea {
+    position: relative;
+    min-block-size: 7lh;
+    border: 0;
+    border-radius: 2px;
+    background: var(--warna-kewajiban-muda);
+    box-shadow: var(--bayangan-2);
+  }
+
+  /* Selotip di tepi atas kertas (contoh): pseudo-elemen pada formulir, karena textarea tidak punya ::before */
+  .kartu-tempel .formulir-tanya {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset-block-start: -0.6rem;
+      inset-inline-start: 50%;
+      inline-size: 4.5rem;
+      block-size: 1.2rem;
+      translate: -50% 0;
+      background: color-mix(in srgb, var(--warna-garis) 45%, transparent);
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kartu-tempel .formulir-tanya textarea {
+      rotate: -1.5deg;
+      transition: rotate var(--durasi) var(--ease-keluar);
+
+      &:focus-visible,
+      &:focus {
+        rotate: 0deg;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kartu-tempel .formulir-tanya textarea {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* Pengantar tugas di bawah kartu N-BRK-01 baru terlihat setelah kartu tergambar (cara lkpd.css, CLS). */
+  :root[data-js] .babak-pembuka:has(nw-tanya.kartu-nara-pertama:empty) .tugas-karya {
+    visibility: hidden;
+    animation: tampak-tertunda 0s 3s both;
+  }
+
+  .aksi-refleksi {
+    display: grid;
+    gap: var(--ruang-3);
+
+    > p {
+      margin: 0;
+    }
+
+    .aksi-ringkasan {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      gap: var(--ruang-2);
+    }
+
+    .tombol {
+      min-block-size: max(var(--target-size), 2.75rem);
+    }
+
+    /* Tanpa JS tombol Cetak tetap tersembunyi (atribut hidden kalah oleh display .tombol). */
+    .tombol[hidden] {
+      display: none;
+    }
+
+    nw-salin .tombol {
+      border-color: transparent;
+      background: var(--warna-seimbang);
+      color: var(--warna-di-atas-merek);
+    }
+  }
+
+  /* Lembar refleksi: sumber Salin refleksi dan Cetak (P6 = A). Tersembunyi secara visual selama mesin berjalan;
+     tanpa JavaScript atau bila naskah gagal dimuat, lembar ini tampil sebagai daftar pertanyaan a–e. */
+  .lembar-refleksi {
+    padding: var(--ruang-4) var(--ruang-5);
+    border: 1px solid var(--warna-garis);
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+
+    h3 {
+      margin: 0 0 var(--ruang-3);
+    }
+
+    dl {
+      margin: 0;
+    }
+
+    dd {
+      margin: 0 0 var(--ruang-3);
+      white-space: pre-line;
+    }
+  }
+
+  :root[data-js]:not([data-percakapan-gagal]) .lembar-refleksi {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* ---------- Rekap perjalanan (IM-32): baris muncul berurutan, jeda 80 md, paling banyak 5 ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .kartu-rekap[data-keadaan="aktif"] .gelembung-nara ol > li {
+      animation: rekap-masuk var(--durasi) var(--ease-keluar) both;
+
+      &:nth-child(2) { animation-delay: 80ms; }
+      &:nth-child(3) { animation-delay: 160ms; }
+      &:nth-child(4) { animation-delay: 240ms; }
+      &:nth-child(5) { animation-delay: 320ms; }
+    }
+  }
+
+  @keyframes rekap-masuk {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  /* ---------- Rubrik produk (02 §8.2): tabel bertumpuk di wadah sempit (MWG responsive-table) ---------- */
+  .tabel-responsif .tabel-rubrik {
+    --label-2: "4 (Sangat Baik)";
+    --label-3: "3 (Baik)";
+    --label-4: "2 (Cukup)";
+    --label-5: "1 (Perlu Bimbingan)";
+  }
+
+  @container (width >= 40rem) {
+    .tabel-rubrik {
+      thead th:not(:first-child) {
+        inline-size: 19%;
+      }
+
+      tbody th {
+        inline-size: 16%;
+      }
+    }
+  }
+
+  @container (width < 40rem) {
+    .tabel-tumpuk.tabel-rubrik {
+      td:nth-child(4)::before {
+        content: var(--label-4) ": ";
+        font-weight: 700;
+      }
+
+      td:nth-child(5)::before {
+        content: var(--label-5) ": ";
+        font-weight: 700;
+      }
+    }
+  }
+
+  .rumus-rubrik {
+    justify-self: start;
+    margin: 0;
+    padding: var(--ruang-2) var(--ruang-3);
+    border-radius: var(--sudut-besar);
+    background: var(--warna-kertas);
+    font-weight: 700;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  /* ---------- Bank data dan pasal ---------- */
+  .kisi-bd {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .kartu-bd {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ruang-3);
+    block-size: 100%;
+
+    > * {
+      margin: 0;
+    }
+  }
+
+  .bd-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ruang-2);
+  }
+
+  .bd-kode {
+    padding: 0.125rem var(--ruang-2);
+    border-radius: var(--sudut-pil);
+    background: var(--warna-seimbang-muda);
+    color: var(--warna-seimbang);
+    font-weight: 700;
+    font-size: var(--teks-kecil);
+  }
+
+  .kartu-bd .pasal-jenis {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ruang-1);
+    color: var(--warna-tinta-lembut);
+    font-size: var(--teks-kecil);
+    font-weight: 700;
+
+    .ikon {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+    }
+
+    &[data-jenis="hak"] .ikon { color: var(--warna-hak); }
+    &[data-jenis="kewajiban"] .ikon { color: var(--warna-kewajiban); }
+  }
+
+  .keterangan-bd {
+    color: var(--warna-tinta-lembut);
+    font-size: var(--teks-kecil);
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  .kartu-bd nw-salin {
+    margin-block-start: auto;
+
+    .tombol:has(use[href$="#ikon-centang"]) .ikon {
+      color: var(--warna-seimbang);
+    }
+  }
+
+  /* Gelembung "Disalin!" berbentuk pil seperti contoh; tanpa isi tidak terlihat, tetapi tetap ada (MWG copy-button) */
+  .kartu-bd .salin-tip {
+    padding: var(--ruang-1) var(--ruang-3);
+    border-radius: var(--sudut-pil);
+    background: var(--warna-tinta);
+    color: var(--warna-permukaan);
+    transition: opacity var(--durasi) var(--ease-keluar);
+
+    &:empty {
+      opacity: 0;
+    }
+
+    &.gagal {
+      background: var(--warna-kertas);
+      color: var(--warna-tinta);
+    }
+  }
+
+  /* ---------- Ceklis rencana karya: kotak centang asli (MWG checkbox); terpilih tanpa mengubah ukuran ---------- */
+  nw-ceklis.ceklis-karya {
+    gap: var(--ruang-4);
+  }
+
+  nw-ceklis .cek-daftar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ruang-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  nw-ceklis .cek-butir {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ruang-3);
+    min-block-size: max(var(--target-size), 2.75rem);
+    padding: 0.625rem var(--ruang-3);
+    border: 1px solid var(--warna-garis-halus);
+    border-radius: var(--sudut);
+    background: var(--warna-permukaan);
+    cursor: pointer;
+
+    input {
+      flex: none;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin: 0.1875rem 0 0;
+      accent-color: var(--warna-seimbang);
+    }
+
+    > span {
+      min-inline-size: 0;
+    }
+
+    &:has(:checked) {
+      border-color: var(--warna-seimbang);
+      background: var(--warna-seimbang-muda);
+    }
+  }
+
+  nw-ceklis .status-simpan {
+    min-block-size: 1lh;
+    margin: 0;
+    color: var(--warna-tinta-lembut);
+    font-size: var(--teks-kecil);
+  }
+
+  @media (forced-colors: active) {
+    nw-ceklis .cek-butir:has(:checked) {
+      border-color: Highlight;
+    }
+  }
+}
+
+@layer pola-c {
+  /* Rubrik dan kisi bank data memakai lebar panggung penuh (56rem) */
+  .babak .babak-isi > :is(.tabel-responsif, .kisi-bd) {
+    max-inline-size: none;
+  }
+
+  .babak .babak-isi > .rumus-rubrik {
+    inline-size: fit-content;
   }
 }

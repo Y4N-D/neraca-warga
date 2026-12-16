@@ -5,9 +5,9 @@
       "id": "N-BRK-01", "judul": "Bentuk karya", "p": 1, "status": "disetujui",
       "isian": {
         "bentuk": {
-          "sumber": "ingat.ideKampanye",
+          "sumber": "ingat.ideKampanye", "bentuk": "kecil",
           "teks": {
-            "poster": "Poster", "pamflet": "Pamflet atau tulisan", "video": "Video pendek", "belum-tahu": "Belum tahu"
+            "poster": "poster", "pamflet": "pamflet atau tulisan", "video": "video pendek", "belum-tahu": "belum tahu"
           }
         }
       },
@@ -16,7 +16,7 @@
           "jenis": "tanya-pilih", "syarat": "sama:ingat.ideKampanye=poster|pamflet|video",
           "nara": [{ "teks": "Di stasiun Amati, kamu ingin mencoba {bentuk}. Masih ingin?" }],
           "pilihan": [
-            { "id": "ya", "label": "Ya", "nilai": "pendapat", "tindakan": { "jenis": "pakai-ingatan" } },
+            { "id": "ya", "label": "Ya", "nilai": "pendapat", "tindakan": { "jenis": "pakai-ingatan", "dari": "ingat.ideKampanye" } },
             { "id": "ganti", "label": "Ganti bentuk", "nilai": "pendapat", "tindakan": { "jenis": "lanjut" } }
           ]
         },
@@ -49,15 +49,15 @@
           "nara": [{ "teks": "Data atau fakta apa yang ingin kamu pakai?" }],
           "pilihan": [
             {
-              "id": "BD-1", "label": "BD-1", "nilai": "pendapat",
+              "id": "BD-1", "label": "BD-1 · Kasus kekerasan di satuan pendidikan", "nilai": "pendapat",
               "tanggapan": [{ "teks": "Pilihan tepat. Ingat: angka itu mencakup seluruh kasus kekerasan di satuan pendidikan, tidak hanya perundungan. Salin teksnya dengan tombol di kartu BD-1, lengkap dengan sumbernya." }]
             },
             {
-              "id": "BD-2", "label": "BD-2", "nilai": "pendapat",
+              "id": "BD-2", "label": "BD-2 · Bentuk perundungan PISA 2018", "nilai": "pendapat",
               "tanggapan": [{ "teks": "Pilihan tepat. Ingat: angka itu proporsi antarbentuk perundungan, bukan persentase siswa. Salin teksnya dengan tombol di kartu BD-2, lengkap dengan sumbernya." }]
             },
             {
-              "id": "BD-3", "label": "BD-3", "nilai": "pendapat",
+              "id": "BD-3", "label": "BD-3 · Perundungan dan HAM", "nilai": "pendapat",
               "tanggapan": [{ "teks": "Pilihan tepat. Salin teksnya dengan tombol di kartu BD-3." }]
             }
           ]

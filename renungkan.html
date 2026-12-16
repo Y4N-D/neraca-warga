@@ -15,12 +15,15 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/stasiun.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/renungkan.js"></script>
 </head>
-<body data-halaman="renungkan" data-stasiun="5">
+<body data-halaman="renungkan" data-stasiun="5" data-percakapan="renungkan" data-jeda-berpikir="250">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
   <header class="kepala">
     <div class="kepala-isi">
@@ -98,24 +101,139 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <div class="penanda">
-        <p class="penanda-teks">Stasiun 5 dari 6</p>
-        <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
-          <li><span class="visually-hidden">Mulai</span></li>
-          <li><span class="visually-hidden">Amati</span></li>
-          <li><span class="visually-hidden">Selidiki</span></li>
-          <li><span class="visually-hidden">Uji</span></li>
-          <li aria-current="step"><span class="visually-hidden">Renungkan</span></li>
-          <li><span class="visually-hidden">Berkarya</span></li>
-        </ol>
+  <main class="halaman-babak">
+    <section class="babak babak-pembuka">
+      <div class="babak-isi">
+        <div class="pembuka">
+          <div class="penanda">
+            <p class="penanda-teks">Stasiun 5 dari 6</p>
+            <ol class="penanda-titik" role="list" aria-label="Jalur Belajar">
+              <li><span class="visually-hidden">Mulai</span></li>
+              <li><span class="visually-hidden">Amati</span></li>
+              <li><span class="visually-hidden">Selidiki</span></li>
+              <li><span class="visually-hidden">Uji</span></li>
+              <li aria-current="step"><span class="visually-hidden">Renungkan</span></li>
+              <li><span class="visually-hidden">Berkarya</span></li>
+            </ol>
+          </div>
+          <h1 id="judul" class="judul-stasiun" tabindex="-1">Renungkan: Apa yang kamu pelajari hari ini?</h1>
+          <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Berkesadaran</span></p>
+        </div>
+        <nw-tanya class="kartu-nara-pertama" kartu="N-REN-01" data-setiap-kunjungan></nw-tanya>
+        <svg class="ilustrasi ilustrasi-stasiun" viewBox="0 0 360 240" aria-hidden="true"><use href="assets/gambar/renungkan.svg#gambar"></use></svg>
       </div>
-      <h1 id="judul" tabindex="-1">Renungkan: Apa yang kamu pelajari hari ini?</h1>
-      <p class="label-prinsip"><span class="visually-hidden">Prinsip: </span><span class="chip-prinsip">Berkesadaran</span></p>
-    </div>
-    <!-- NW-04: kartu Nara pertama (<nw-tanya>) diletakkan tepat di sini, di layar pertama. Jaga anggaran layar pertama (docs/spek/NW-01.md S4.4). -->
-    <p class="sementara">Isi halaman ini sedang disiapkan.</p>
+    </section>
+
+    <section class="babak babak-simpulan babak-permukaan" id="simpulan">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Satu kata</h2>
+        <nw-tanya kartu="N-REN-02"></nw-tanya>
+        <p class="tanpa-js" data-asal="adaptasi">Hak dan kewajiban harus dilaksanakan secara seimbang, dan setiap warga negara berperan menghormati hak orang lain serta menaati hukum.</p>
+      </div>
+    </section>
+
+    <section class="babak babak-stop babak-toska" id="stop">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Teknik STOP</h2>
+        <nw-tanya kartu="N-REN-03" data-setiap-kunjungan></nw-tanya>
+        <nw-napas class="kegiatan napas" data-dalam-kartu="N-REN-03">
+          <p class="napas-arti"><span data-asal="modul">STOP = <em lang="en">Stop, Take a breath, Observe, Proceed</em></span>.</p>
+          <div class="napas-tata">
+            <ol class="napas-langkah" role="list">
+              <li><span class="napas-nomor" aria-hidden="true">1</span><span><strong>Berhenti.</strong> Letakkan gawaimu sejenak. Duduk dengan nyaman.</span></li>
+              <li><span class="napas-nomor" aria-hidden="true">2</span><span><strong>Tarik napas.</strong> Ikuti lingkaran: tarik napas saat lingkaran membesar, hembuskan saat mengecil. Ulangi tiga kali.</span></li>
+              <li><span class="napas-nomor" aria-hidden="true">3</span><span><strong>Amati.</strong> Apa yang kamu rasakan dan pikirkan sekarang?</span></li>
+              <li><span class="napas-nomor" aria-hidden="true">4</span><span><strong>Lanjutkan.</strong> Kembali belajar dengan lebih tenang.</span></li>
+            </ol>
+            <div class="napas-latihan" hidden>
+              <div class="napas-panggung" aria-hidden="true">
+                <span class="napas-batas"></span>
+                <span class="napas-lingkaran"><nw-nara pose="seimbang" ukuran="besar"></nw-nara></span>
+              </div>
+              <p class="napas-aba"></p>
+              <p class="napas-hitung"></p>
+              <ol class="napas-siklus" role="list" aria-hidden="true"><li></li><li></li><li></li></ol>
+              <p class="napas-tombol"><button type="button" class="tombol tombol-kedua"></button></p>
+            </div>
+          </div>
+        </nw-napas>
+      </div>
+    </section>
+
+    <section class="babak babak-refleksi babak-permukaan" id="refleksi">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Refleksi 4P</h2>
+        <p class="pengantar-refleksi" data-asal="modul">Pertanyaan a sampai d disusun mengikuti urutan model 4P, yaitu peristiwa, perasaan, pembelajaran, dan penerapan, sedangkan pertanyaan e menjadi bahan tindak lanjut.</p>
+        <nw-tanya kartu="N-REN-04"></nw-tanya>
+        <nw-tanya kartu="N-REN-05"></nw-tanya>
+        <nw-tanya kartu="N-REN-06"></nw-tanya>
+        <nw-tanya kartu="N-REN-07"></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-tempel babak-toska" id="catatan-tempel">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Catatan Tempel</h2>
+        <nw-tanya class="kartu-tempel" kartu="N-REN-08"></nw-tanya>
+        <div class="aksi-refleksi">
+          <p>Jawabanmu hanya tersimpan di perangkat ini. Salin atau tunjukkan Catatan Tempel kepada gurumu.</p>
+          <p class="aksi-ringkasan"><nw-salin untuk="#lembar-refleksi" label="Salin refleksi"></nw-salin><button type="button" class="tombol tombol-kedua" data-cetak hidden><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-cetak"></use></svg>Cetak</button></p>
+        </div>
+        <section class="lembar-refleksi" id="lembar-refleksi" aria-labelledby="judul-lembar-refleksi">
+          <h3 id="judul-lembar-refleksi">Lembar refleksi</h3>
+          <dl>
+            <dt>a. Peristiwa — <span data-asal="modul">Kegiatan apa yang paling kamu ingat dari pembelajaran hari ini?</span></dt>
+            <dd data-jawaban="a"></dd>
+            <dt>b. Perasaan — <span data-asal="modul">Bagaimana perasaanmu selama mengikuti kegiatan tersebut?</span></dt>
+            <dd data-jawaban="b"></dd>
+            <dt>c. Pembelajaran — <span data-asal="modul">Pengetahuan, nilai, atau keterampilan apa yang kamu peroleh tentang hak dan kewajiban warga negara?</span></dt>
+            <dd data-jawaban="c"></dd>
+            <dt>d. Penerapan — <span data-asal="modul">Bagaimana kamu akan menerapkan hasil pembelajaran hari ini dalam kehidupan sehari-hari?</span></dt>
+            <dd data-jawaban="d"></dd>
+            <dt>e. Catatan Tempel — <span data-asal="modul">Bagian materi mana yang masih sulit kamu pahami dan bantuan apa yang kamu perlukan?</span></dt>
+            <dd data-jawaban="e"></dd>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="babak babak-rekap babak-permukaan" id="rekap">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak" id="judul-rekap" tabindex="-1">Rekap perjalanan</h2>
+        <nw-tanya class="kartu-rekap" kartu="N-REN-09" data-setiap-kunjungan></nw-tanya>
+      </div>
+    </section>
+
+    <section class="babak babak-bantuan babak-biru" id="butuh-bantuan">
+      <div class="babak-isi" data-muncul>
+        <div class="kotak-bantuan">
+          <h2 class="judul-bantuan"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-bantuan"></use></svg>Butuh bantuan?</h2>
+          <p>Jika kamu atau temanmu mengalami perundungan atau kekerasan:</p>
+          <ul>
+            <li>Ceritakan kepada guru, wali kelas, guru BK, atau orang tua yang kamu percaya.</li>
+            <li>Hubungi layanan SAPA 129 Kementerian PPPA: telepon <strong>129</strong> atau WhatsApp <strong>08111-129-129</strong>.</li>
+            <li>Dalam keadaan darurat, minta orang dewasa di dekatmu menghubungi <strong>112</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-penutup babak-toska">
+      <div class="babak-isi" data-muncul>
+        <ul class="kisi-kartu kisi-pintas tombol-berikutnya" role="list">
+          <li>
+            <article class="kartu kartu-tautan kartu-pintas">
+              <svg class="ikon pintas-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-stasiun-berkarya"></use></svg>
+              <svg class="ikon pintas-panah" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-berikutnya"></use></svg>
+              <p class="kartu-nomor" aria-hidden="true">Berikutnya</p>
+              <p class="kartu-judul"><a href="berkarya.html"><span class="visually-hidden">Berikutnya: </span>Berkarya</a></p>
+              <p>Stasiun 6 · Buat kampanye antiperundungan</p>
+            </article>
+          </li>
+        </ul>
+        <div data-alat-percakapan></div>
+      </div>
+    </section>
   </main>
   <nav class="bilah-bawah" aria-label="Halaman sebelumnya dan berikutnya">
     <div class="bilah-bawah-isi">

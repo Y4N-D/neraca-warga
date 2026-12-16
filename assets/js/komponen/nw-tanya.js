@@ -356,7 +356,8 @@ class NwTanya extends HTMLElement {
       titik.setAttribute("aria-hidden", "true");
       titik.append(buat("span"), buat("span"), buat("span"));
       this.#alur.append(titik);
-      await tunggu(JEDA_BERPIKIR);
+      const md = +document.body.dataset.jedaBerpikir;
+      await tunggu(md < JEDA_BERPIKIR ? md : JEDA_BERPIKIR);
       titik.remove();
     }
     if (!this.#alur) return null;

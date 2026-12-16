@@ -47,6 +47,8 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 
 **Uji kuis (NW-09, `tests/uji/kuis.spec.mjs`).** UJ-U1 s.d. UJ-U5, K1, UJ-D1, UJ-D8 s.d. UJ-D10, UJ-V1, UJ-V4, IM-19, dan IM-20 sesuai `docs/spek/NW-09.md` S10, ditambah kesetiaan sepuluh soal dan opsi dengan `kuis.json`, pembahasan N-UJI-02 (penanda tebal, jawaban yang tepat, rujukan), pilihan N-UJI-03, keempat variasi ingatan `misiMenantang`, pilihan *Aku mau membaca ulang dulu*, naskah gagal dimuat, tampilan tanpa JavaScript, CLS ≤ 0,1 saat dimuat dan sepanjang kuis sampai hasil (360 × 740 dan 1440 × 900, CPU 4 kali lebih lambat), target sentuh ≥ 44 px (320, 360, dan 1024 px, termasuk opsi terpanjang soal 7), dan axe tema terang dan gelap (pembuka, soal tepat, soal belum tepat, hasil dengan notifikasi lencana, hasil ulangan). Sejak NW-09 uji pola C juga mencakup `uji.html`.
 
+**Uji Renungkan dan Berkarya (NW-10, `tests/uji/renungkan.spec.mjs`, `tests/uji/berkarya.spec.mjs`).** UJ-N1 s.d. UJ-N4, UJ-K1 s.d. UJ-K3 (termasuk UJ-K2b kunjungan ulang), UJ-D1, UJ-D5 (ingatan N-REN-01, N-REN-08, N-BRK-01, *Ganti bentuk*), UJ-D6, UJ-D7 (kombinasi pasal N-BRK-03), UJ-D8, UJ-D10, UJ-V1, UJ-V4, dan IM-22 sesuai `docs/spek/NW-10.md` S10, ditambah *Salin refleksi* (papan klip), cetak (`emulateMedia` dan PDF), rubrik bertumpuk di HP, *Ulangi percakapan* mengembalikan napas ke tempatnya, naskah gagal dimuat, tampilan tanpa JavaScript, CLS ≤ 0,1 (jendela sesi, tanpa 500 md setelah masukan) saat dimuat dan sepanjang alur (360 × 740 dan 1440 × 900, CPU 4 kali lebih lambat), target sentuh ≥ 44 px (320, 360, 1024 px), dan axe tema terang dan gelap (pembuka, napas berjalan dan dijeda, refleksi, Catatan Tempel, rekap; bank data setelah disalin, pasal, ceklis lengkap dengan notifikasi lencana). Waktu napas diuji dengan jam palsu Playwright. Sejak NW-10 uji pola C juga mencakup `renungkan.html` dan `berkarya.html`.
+
 ## 4. Skenario uji penerimaan
 
 Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. Skenario bertanda 🤖 diotomasi dengan Playwright.
@@ -119,6 +121,8 @@ Semua skenario di bawah ini diotomasi di `tests/uji/kuis.spec.mjs` (NW-09). UJ-U
 - **UJ-U5** 🤖 Diberikan 3 soal belum tepat → Ketika memilih *Ulangi yang belum tepat* → Maka hanya 3 soal itu yang muncul, hasil ulangan tampil terpisah, dan nilai terbaik serta riwayat tidak berubah.
 
 ### 4.7 Renungkan dan Berkarya
+
+Semua skenario di bawah ini diotomasi di `tests/uji/renungkan.spec.mjs` dan `tests/uji/berkarya.spec.mjs` (NW-10). UJ-N1, UJ-N3, UJ-N4, UJ-K2, UJ-K2b, UJ-D8, UJ-D10, dan UJ-V juga berjalan di Firefox dan WebKit (`@lintas`).
 
 - **UJ-N1** 🤖 Ketika halaman dimuat → Maka lingkaran napas diam; setelah *Mulai*, fase berganti 4 dtk → 2 dtk → 6 dtk; *Jeda* menghentikan hitungan.
 - **UJ-N2** 🤖 Diberikan gerak berkurang → Maka lingkaran tidak berubah ukuran; aba-aba dan hitung mundur tetap berjalan.

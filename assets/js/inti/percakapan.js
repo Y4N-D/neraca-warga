@@ -816,7 +816,7 @@ async function jalankanTindakan(t, ctx, el) {
       return null;
     case "pakai-ingatan": {
       const k = ctx.kartu;
-      const sumber = k?.simpan ? bacaIngat(k.simpan) : undefined;
+      const sumber = t.dari ? nilaiSumber(t.dari, ctx) : k?.simpan ? bacaIngat(k.simpan) : undefined;
       if (nilaiAda(sumber)) ctx.pakaiIngatan = String(sumber);
       return null;
     }
