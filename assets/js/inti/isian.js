@@ -23,7 +23,7 @@ export function nilaiAda(nilai) {
 
 /** 80 karakter pertama, dipotong di batas kata, diberi "…" (02 §0.4, IM-30). */
 export function gema(teks) {
-  const bersih = String(teks ?? "").replace(/\s+/g, " ").trim();
+  const bersih = String(teks ?? "").replace(/\s+/g, " ").trim().replace(/\.+$/, "");
   if (bersih.length <= 80) return bersih;
   const potong = bersih.slice(0, 80);
   const spasi = potong.lastIndexOf(" ");

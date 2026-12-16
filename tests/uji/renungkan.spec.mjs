@@ -182,6 +182,18 @@ test.describe("NW-10 Renungkan", () => {
     }
   });
 
+  test("no. 29: gema tanpa titik ganda; tanda tanya dan seru tetap @lintas", async ({ page }) => {
+    await sampaiRefleksi(page);
+    await isi(page, "N-REN-04", "Diskusi kasus kelompok.");
+    await expect(kartu(page, "N-REN-04")).toContainText('Kamu menulis: "Diskusi kasus kelompok". Kenangan itu');
+    await expect(kartu(page, "N-REN-04")).not.toContainText('.".');
+    const hasil = await page.evaluate(async () => {
+      const { gema } = await import("./assets/js/inti/isian.js");
+      return [gema("Hak dan kewajiban harus seimbang."), gema("Kenapa harus antre?"), gema("Seru sekali!"), gema("Tiga titik...")];
+    });
+    expect(hasil).toEqual(["Hak dan kewajiban harus seimbang", "Kenapa harus antre?", "Seru sekali!", "Tiga titik"]);
+  });
+
   test("UJ-N3: refleksi a–d satu per satu, tersimpan, pulih; lembar refleksi; Renungkan Selesai; Perenung Bijak @lintas", async ({ page }) => {
     await sampaiRefleksi(page);
     const jawab = ["Diskusi kasus kelompok.", "Senang dan sedikit tegang.", "Hak harus seimbang dengan kewajiban.", "Antre dengan tertib."];

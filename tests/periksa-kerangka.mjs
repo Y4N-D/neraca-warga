@@ -139,6 +139,14 @@ for (const h of HALAMAN) {
   } else if (tanpaBase.includes(CSS_BACA)) {
     catat(b, "baca.css hanya untuk halaman bagian Ruang Baca (docs/spek/NW-07.md P2)");
   }
+  // NW-11 S2: dua halaman Mode Guru memuat guru.css tepat setelah utama.css; halaman lain tidak.
+  const CSS_GURU = '<link rel="stylesheet" href="assets/css/guru.css">';
+  if (/^guru(-penilaian)?\.html$/.test(b)) {
+    if (tanpaBase[barisUtama + 1] !== CSS_GURU) catat(b, "halaman Mode Guru harus memuat guru.css tepat setelah utama.css (docs/spek/NW-11.md S2)");
+    else tanpaBase = tanpaBase.toSpliced(barisUtama + 1, 1);
+  } else if (tanpaBase.includes(CSS_GURU)) {
+    catat(b, "guru.css hanya untuk guru.html dan guru-penilaian.html (docs/spek/NW-11.md S2)");
+  }
   // NW-08 P4: pasal.css tepat setelah baca.css (Bagian 3) atau setelah stasiun.css (LKPD); lkpd.css tepat setelah
   // pasal.css hanya di kasus-1…4.html; halaman lain tidak memuat keduanya.
   const lkpd = /^kasus-[1-4]\.html$/.test(b);

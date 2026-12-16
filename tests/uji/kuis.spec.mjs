@@ -109,9 +109,13 @@ test.describe("NW-09 kuis", () => {
     await kerjakan(page, [1, 6, 7]);
     await expect(hasilN03(page)).toContainText("Misi 1: 4 dari 5 tepat. Misi 2: 3 dari 5 tepat.");
     expect(await page.locator("main").innerText()).not.toMatch(/[{}]/);
-    await page.evaluate((kunci) => localStorage.removeItem(kunci), KUNCI_SIMPAN);
-    await page.context().clearCookies();
-    const p2 = await page.context().newPage();
+    // no. 32: tutup halaman pertama dulu agar tulisan tertundanya (pagehide) tidak mengisi lagi
+    // penyimpanan sesudah dihapus; penghapusan dilakukan dari halaman yang tidak menulis apa pun.
+    const konteks = page.context();
+    await page.close();
+    const p2 = await konteks.newPage();
+    await p2.goto("tentang.html");
+    await p2.evaluate((kunci) => localStorage.removeItem(kunci), KUNCI_SIMPAN);
     await p2.goto("uji.html");
     k = await tungguKartu(p2, "N-UJI-01");
     await expect(k).toContainText("Soal 1–5 melatih Misi 1, soal 6–10 melatih Misi 2.");

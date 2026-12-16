@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Mode Guru: Alur 120 menit | Neraca Warga</title>
-  <meta name="description" content="Mode Guru: alur pembelajaran 120 menit dengan timer.">
+  <meta name="description" content="Mode Guru: alur pembelajaran 120 menit dengan timer per segmen, tampilan proyektor, dan Mode kelas.">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
@@ -15,10 +15,13 @@
   <link rel="icon" href="assets/ikon/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ikon/apple-touch-icon.png">
   <link rel="preload" href="assets/font/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/font/league-spartan-judul-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/tema-awal.js"></script>
   <link rel="stylesheet" href="assets/css/utama.css">
+  <link rel="stylesheet" href="assets/css/guru.css">
   <link rel="stylesheet" href="assets/css/cetak.css" media="print">
   <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/halaman/guru.js"></script>
 </head>
 <body data-halaman="guru">
   <a class="lewati" href="#judul">Lewati ke konten utama</a>
@@ -98,13 +101,285 @@
       </form>
     </dialog>
   </header>
-  <main class="wadah">
-    <div class="pembuka">
-      <h1 id="judul" tabindex="-1">Mode Guru: Alur 120 menit</h1>
-    </div>
-    <p class="sementara">Isi halaman ini sedang disiapkan.</p>
-    <p><a href="guru-penilaian.html">Mode Guru: Penilaian</a></p>
+  <main class="halaman-babak">
+    <section class="babak babak-pembuka babak-pembuka-baca">
+      <div class="babak-isi">
+        <div class="pembuka">
+          <h1 id="judul" class="judul-baca" tabindex="-1">Mode Guru: Alur 120 menit</h1>
+        </div>
+        <div class="alat-guru">
+          <button type="button" class="tombol tombol-kedua tombol-proyektor" aria-pressed="false" data-proyektor><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-guru"></use></svg>Tampilan proyektor</button>
+          <div class="sakelar-kelas">
+            <input type="checkbox" id="mode-kelas" class="sakelar" role="switch" aria-describedby="ket-mode-kelas">
+            <div>
+              <label for="mode-kelas" class="label-sakelar">Mode kelas</label>
+              <p class="keterangan" id="ket-mode-kelas">Untuk proyektor. Kelas menjawab bersama, guru mengetuk jawaban. Jawaban tidak disimpan. <span class="keterangan-tambahan">Berlaku saat halaman siswa dibuka atau dimuat ulang.</span></p>
+            </div>
+          </div>
+          <p class="bantuan-pintasan"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-info"></use></svg><span>Pintasan papan ketik: <kbd>Spasi</kbd> mulai atau jeda · <kbd>→</kbd> segmen berikutnya · <kbd>←</kbd> segmen sebelumnya · <kbd>Esc</kbd> keluar dari tampilan proyektor</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-segmen babak-permukaan" id="segmen">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak" id="judul-segmen">Segmen pembelajaran</h2>
+        <nw-alur-guru class="kegiatan alur-guru">
+          <div class="garis-alur" aria-hidden="true"><span class="ruas"></span><span class="ruas"></span><span class="ruas"></span><span class="ruas"></span><span class="ruas"></span><span class="ruas"></span><span class="ruas"></span></div>
+          <ol class="daftar-segmen" role="list" aria-labelledby="judul-segmen">
+            <li class="segmen" data-segmen="pendahuluan" data-menit="15">
+              <span class="segmen-nomor" aria-hidden="true">1</span>
+              <span class="segmen-nama">Pendahuluan</span>
+              <span class="segmen-menit" data-asal="modul">15 menit</span>
+              <span class="segmen-prinsip"><span class="chip-prinsip chip-segmen">Berkesadaran</span><span class="chip-prinsip chip-segmen">Menggembirakan</span></span>
+            </li>
+            <li class="segmen" data-segmen="inti-1" data-menit="10">
+              <span class="segmen-nomor" aria-hidden="true">2</span>
+              <span class="segmen-nama">Inti 1. Orientasi pada masalah</span>
+              <span class="segmen-menit" data-asal="modul">±10 menit</span>
+              <span class="segmen-prinsip"><span class="chip-prinsip chip-segmen">Berkesadaran</span></span>
+            </li>
+            <li class="segmen" data-segmen="inti-2" data-menit="5">
+              <span class="segmen-nomor" aria-hidden="true">3</span>
+              <span class="segmen-nama">Inti 2. Mengorganisasikan belajar</span>
+              <span class="segmen-menit" data-asal="modul">±5 menit</span>
+              <span class="segmen-prinsip"></span>
+            </li>
+            <li class="segmen" data-segmen="inti-3" data-menit="25">
+              <span class="segmen-nomor" aria-hidden="true">4</span>
+              <span class="segmen-nama">Inti 3. Membimbing penyelidikan</span>
+              <span class="segmen-menit" data-asal="modul">±25 menit</span>
+              <span class="segmen-prinsip"><span class="chip-prinsip chip-segmen">Bermakna</span></span>
+            </li>
+            <li class="segmen" data-segmen="inti-4" data-menit="35">
+              <span class="segmen-nomor" aria-hidden="true">5</span>
+              <span class="segmen-nama">Inti 4. Mengembangkan dan menyajikan karya</span>
+              <span class="segmen-menit" data-asal="modul">±35 menit</span>
+              <span class="segmen-prinsip"><span class="chip-prinsip chip-segmen">Bermakna</span><span class="chip-prinsip chip-segmen">Menggembirakan</span></span>
+            </li>
+            <li class="segmen" data-segmen="inti-5" data-menit="10">
+              <span class="segmen-nomor" aria-hidden="true">6</span>
+              <span class="segmen-nama">Inti 5. Menganalisis dan mengevaluasi</span>
+              <span class="segmen-menit" data-asal="modul">±10 menit</span>
+              <span class="segmen-prinsip"><span class="chip-prinsip chip-segmen">Berkesadaran</span></span>
+            </li>
+            <li class="segmen" data-segmen="penutup" data-menit="20">
+              <span class="segmen-nomor" aria-hidden="true">7</span>
+              <span class="segmen-nama">Penutup</span>
+              <span class="segmen-menit" data-asal="modul">20 menit</span>
+              <span class="segmen-prinsip"><span class="chip-prinsip chip-segmen">Berkesadaran</span><span class="chip-prinsip chip-segmen">Menggembirakan</span><span class="chip-prinsip chip-segmen">Bermakna</span></span>
+            </li>
+          </ol>
+        </nw-alur-guru>
+      </div>
+    </section>
+
+    <section class="babak babak-timer babak-toska" id="segmen-aktif">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak" id="judul-segmen-aktif">Segmen yang berjalan</h2>
+        <div class="kegiatan panggung-timer">
+          <div class="timer-tata">
+            <nw-timer class="timer-guru" data-timer-utama menit="15" tombol-berikutnya>
+              <p class="cadangan nw-cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p>
+            </nw-timer>
+            <div class="daftar-panel">
+              <section class="panel-segmen" data-panel="pendahuluan" aria-labelledby="panel-pendahuluan">
+                <p class="kartu-nomor">Segmen 1 dari 7</p>
+                <h3 class="panel-judul" id="panel-pendahuluan">Pendahuluan</h3>
+                <p class="panel-meta"><span class="chip-prinsip chip-menit"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-timer"></use></svg><span data-asal="modul">15 menit</span></span><span class="chip-prinsip chip-segmen">Berkesadaran</span><span class="chip-prinsip chip-segmen">Menggembirakan</span></p>
+                <p class="panel-kegiatan">Salam, doa, presensi, kelas bersih; emoticon perasaan (KSE); <i lang="en">ice breaking</i> "Hak atau Kewajiban?"; apersepsi; penyampaian TP; pertanyaan pemantik</p>
+                <div class="tab-panel">
+                  <div class="daftar-tab" role="tablist" aria-label="Pendahuluan">
+                    <button type="button" role="tab" id="tab-hk" aria-selected="true" aria-controls="isi-tab-hk">Hak atau Kewajiban?</button>
+                    <button type="button" role="tab" id="tab-pemantik" aria-selected="false" aria-controls="isi-tab-pemantik" tabindex="-1">Pertanyaan pemantik</button>
+                  </div>
+                  <div class="isi-tab" id="isi-tab-hk" role="tabpanel" aria-labelledby="tab-hk">
+                    <h4 class="judul-isi-tab">Hak atau Kewajiban?</h4>
+                    <nw-hk-proyektor class="hk-proyektor">
+                      <p class="cadangan nw-cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p>
+                    </nw-hk-proyektor>
+                  </div>
+                  <div class="isi-tab" id="isi-tab-pemantik" role="tabpanel" aria-labelledby="tab-pemantik">
+                    <h4 class="judul-isi-tab">Pertanyaan pemantik</h4>
+                    <p class="catatan-keselamatan">Kamu tidak perlu menceritakan pengalaman pribadi sebagai korban, baik di sini maupun di depan kelas. Jika ingin bercerita, sampaikan secara pribadi kepada guru atau guru BK.</p>
+                    <ol class="daftar-pemantik">
+                      <li data-asal="modul">Pernahkah kamu melihat atau mendengar peristiwa perundungan, baik di sekolah maupun di media sosial? Hak siapa yang terganggu dalam peristiwa itu?</li>
+                      <li data-asal="modul">Apa yang akan terjadi apabila setiap orang hanya menuntut haknya tanpa melaksanakan kewajibannya?</li>
+                      <li data-asal="modul">Siapa saja yang berperan agar hak setiap warga negara dapat terpenuhi?</li>
+                    </ol>
+                  </div>
+                </div>
+                <p class="halaman-siswa">Halaman siswa: <a href="mulai.html">Mulai</a></p>
+              </section>
+              <section class="panel-segmen" data-panel="inti-1" aria-labelledby="panel-inti-1">
+                <p class="kartu-nomor">Segmen 2 dari 7</p>
+                <h3 class="panel-judul" id="panel-inti-1">Inti 1. Orientasi pada masalah</h3>
+                <p class="panel-meta"><span class="chip-prinsip chip-menit"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-timer"></use></svg><span data-asal="modul">±10 menit</span></span><span class="chip-prinsip chip-segmen">Berkesadaran</span></p>
+                <p class="panel-kegiatan">Grafik kasus kekerasan 2020–2025 dan Gambar 2.9 Buku Siswa hlm. 50; video materi; tanggapan awal</p>
+                <p class="halaman-siswa">Halaman siswa: <a href="amati.html">Amati</a></p>
+              </section>
+              <section class="panel-segmen" data-panel="inti-2" aria-labelledby="panel-inti-2">
+                <p class="kartu-nomor">Segmen 3 dari 7</p>
+                <h3 class="panel-judul" id="panel-inti-2">Inti 2. Mengorganisasikan belajar</h3>
+                <p class="panel-meta"><span class="chip-prinsip chip-menit"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-timer"></use></svg><span data-asal="modul">±5 menit</span></span></p>
+                <p class="panel-kegiatan">4 kelompok heterogen (tutor sebaya); pembagian LKPD 1–4; penetapan peran</p>
+                <ul class="ringkas-kelompok" role="list">
+                  <li><strong>Kelompok 1</strong> → LKPD 1 <span data-asal="modul">kebebasan berekspresi di media sosial</span></li>
+                  <li><strong>Kelompok 2</strong> → LKPD 2 <span data-asal="modul">perundungan dan tawuran pelajar</span></li>
+                  <li><strong>Kelompok 3</strong> → LKPD 3 <span data-asal="modul">pelanggaran lalu lintas oleh pelajar</span></li>
+                  <li><strong>Kelompok 4</strong> → LKPD 4 <span data-asal="modul">alih fungsi hutan lindung</span></li>
+                </ul>
+                <p class="panel-tautan"><a href="#kelompok">Kelompok, LKPD, dan peran</a></p>
+                <p class="halaman-siswa">Halaman siswa: <a href="selidiki.html">Selidiki</a></p>
+              </section>
+              <section class="panel-segmen" data-panel="inti-3" aria-labelledby="panel-inti-3">
+                <p class="kartu-nomor">Segmen 4 dari 7</p>
+                <h3 class="panel-judul" id="panel-inti-3">Inti 3. Membimbing penyelidikan</h3>
+                <p class="panel-meta"><span class="chip-prinsip chip-menit"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-timer"></use></svg><span data-asal="modul">±25 menit</span></span><span class="chip-prinsip chip-segmen">Bermakna</span></p>
+                <p class="panel-kegiatan">Membaca kasus, bahan bacaan, Buku Siswa; diskusi; guru berkeliling memberi pertanyaan penuntun</p>
+                <h4 class="panel-subjudul">Pertanyaan penuntun</h4>
+                <div class="daftar-penuntun-langkah">
+                  <details name="penuntun" open>
+                    <summary>Pertanyaan 1a: Hak yang terganggu</summary>
+                    <ol class="daftar-penuntun"><li>Siapa saja pihak yang dirugikan dalam kasus ini?</li><li>Apa yang mereka alami atau rasakan?</li><li>Hak apa yang seharusnya tetap mereka nikmati? Cari di Peta Pasal 28A–28J.</li></ol>
+                  </details>
+                  <details name="penuntun">
+                    <summary>Pertanyaan 1b: Kewajiban yang diabaikan</summary>
+                    <ol class="daftar-penuntun"><li>Siapa yang menyebabkan kerugian itu?</li><li>Apa yang seharusnya ia lakukan agar hak orang lain tetap terjaga?</li><li>Adakah aturan (sekolah, lalu lintas, adat, atau undang-undang) yang dilanggar?</li></ol>
+                  </details>
+                  <details name="penuntun">
+                    <summary>Pertanyaan 1c: Pasal UUD NRI Tahun 1945</summary>
+                    <ol class="daftar-penuntun"><li>Pasal mana yang menjamin hak pihak yang dirugikan?</li><li>Pasal mana yang mengatur kewajiban menghormati hak orang lain? Petunjuk: baca lagi Pasal 28J.</li><li>Untuk hak dan kewajiban di luar Bab XA, periksa Pasal 27, 30, dan 31.</li></ol>
+                  </details>
+                  <details name="penuntun">
+                    <summary>Pertanyaan 2: Dampak</summary>
+                    <ol class="daftar-penuntun"><li>Apa akibatnya bagi setiap pihak yang disebut dalam pertanyaan?</li><li>Apa yang terjadi jika masalah ini dibiarkan?</li><li>Ingat: hak dan kewajiban yang tidak seimbang dapat memicu pertikaian, konflik, permusuhan, dan kekerasan.</li></ol>
+                  </details>
+                  <details name="penuntun">
+                    <summary>Pertanyaan 3: Upaya</summary>
+                    <ol class="daftar-penuntun"><li>Apa yang bisa dilakukan setiap pihak yang ditanyakan?</li><li>Apakah upayamu adil bagi semua pihak, termasuk pelaku dan korban?</li><li>Bagian mana dari upayamu yang mendukung penegakan hukum? Lihat peran lembaga dan aparat di Ruang Baca bagian 4.</li></ol>
+                  </details>
+                </div>
+                <p class="halaman-siswa">Halaman siswa: <a href="selidiki.html">Selidiki</a></p>
+              </section>
+              <section class="panel-segmen" data-panel="inti-4" aria-labelledby="panel-inti-4">
+                <p class="kartu-nomor">Segmen 5 dari 7</p>
+                <h3 class="panel-judul" id="panel-inti-4">Inti 4. Mengembangkan dan menyajikan karya</h3>
+                <p class="panel-meta"><span class="chip-prinsip chip-menit"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-timer"></use></svg><span data-asal="modul">±35 menit</span></span><span class="chip-prinsip chip-segmen">Bermakna</span><span class="chip-prinsip chip-segmen">Menggembirakan</span></p>
+                <p class="panel-kegiatan">Poster ±10 menit; presentasi ≤ 4 menit dan tanggapan 2 menit per kelompok</p>
+                <div class="timer-kegiatan">
+                  <fieldset class="pilih-kegiatan">
+                    <legend>Timer kegiatan</legend>
+                    <label class="chip"><input type="radio" name="timer-kegiatan" value="10" checked> Poster 10 menit</label>
+                    <label class="chip"><input type="radio" name="timer-kegiatan" value="4"> Presentasi 4 menit</label>
+                    <label class="chip"><input type="radio" name="timer-kegiatan" value="2"> Tanggapan 2 menit</label>
+                  </fieldset>
+                  <nw-timer class="timer-guru timer-kecil" menit="10" label="Timer kegiatan">
+                    <p class="cadangan nw-cadangan">Fitur interaktif ini membutuhkan JavaScript. Kamu tetap bisa membaca isi halaman.</p>
+                  </nw-timer>
+                </div>
+                <nw-roda class="roda">
+                  <h4 class="panel-subjudul" id="judul-roda">Urutan presentasi</h4>
+                  <ol class="roda-daftar" role="list" aria-labelledby="judul-roda">
+                    <li class="roda-kartu">Kelompok 1</li>
+                    <li class="roda-kartu">Kelompok 2</li>
+                    <li class="roda-kartu">Kelompok 3</li>
+                    <li class="roda-kartu">Kelompok 4</li>
+                  </ol>
+                </nw-roda>
+              </section>
+              <section class="panel-segmen" data-panel="inti-5" aria-labelledby="panel-inti-5">
+                <p class="kartu-nomor">Segmen 6 dari 7</p>
+                <h3 class="panel-judul" id="panel-inti-5">Inti 5. Menganalisis dan mengevaluasi</h3>
+                <p class="panel-meta"><span class="chip-prinsip chip-menit"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-timer"></use></svg><span data-asal="modul">±10 menit</span></span><span class="chip-prinsip chip-segmen">Berkesadaran</span></p>
+                <p class="panel-kegiatan">Evaluasi proses kelompok; umpan balik guru; menghubungkan empat kasus dengan HAM, aparat, dan peradilan; apresiasi</p>
+              </section>
+              <section class="panel-segmen" data-panel="penutup" aria-labelledby="panel-penutup">
+                <p class="kartu-nomor">Segmen 7 dari 7</p>
+                <h3 class="panel-judul" id="panel-penutup">Penutup</h3>
+                <p class="panel-meta"><span class="chip-prinsip chip-menit"><svg class="ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-timer"></use></svg><span data-asal="modul">20 menit</span></span><span class="chip-prinsip chip-segmen">Berkesadaran</span><span class="chip-prinsip chip-segmen">Menggembirakan</span><span class="chip-prinsip chip-segmen">Bermakna</span></p>
+                <p class="panel-kegiatan">Simpulan; teknik STOP; post-test; refleksi 4P; kertas tempel; tugas produk kampanye; doa dan salam</p>
+                <p class="halaman-siswa">Halaman siswa: <a href="uji.html">Uji</a>, <a href="renungkan.html">Renungkan</a>, <a href="berkarya.html">Berkarya</a></p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-kelompok babak-permukaan" id="kelompok">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Kelompok, LKPD, dan peran</h2>
+        <ul class="kisi-kelompok" role="list">
+          <li class="kartu-kelompok">
+            <svg class="ikon kelompok-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-kelompok"></use></svg>
+            <p class="kartu-nomor">Kelompok 1</p>
+            <p class="kelompok-lkpd">LKPD 1</p>
+            <p class="kelompok-tema" data-asal="modul">kebebasan berekspresi di media sosial</p>
+          </li>
+          <li class="kartu-kelompok">
+            <svg class="ikon kelompok-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-kelompok"></use></svg>
+            <p class="kartu-nomor">Kelompok 2</p>
+            <p class="kelompok-lkpd">LKPD 2</p>
+            <p class="kelompok-tema" data-asal="modul">perundungan dan tawuran pelajar</p>
+          </li>
+          <li class="kartu-kelompok">
+            <svg class="ikon kelompok-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-kelompok"></use></svg>
+            <p class="kartu-nomor">Kelompok 3</p>
+            <p class="kelompok-lkpd">LKPD 3</p>
+            <p class="kelompok-tema" data-asal="modul">pelanggaran lalu lintas oleh pelajar</p>
+          </li>
+          <li class="kartu-kelompok">
+            <svg class="ikon kelompok-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-kelompok"></use></svg>
+            <p class="kartu-nomor">Kelompok 4</p>
+            <p class="kelompok-lkpd">LKPD 4</p>
+            <p class="kelompok-tema" data-asal="modul">alih fungsi hutan lindung</p>
+          </li>
+        </ul>
+        <div class="potongan-baca">
+          <p>Peran: ketua, notulis, penyaji, pencari informasi.</p>
+          <ul class="daftar-peran" role="list">
+            <li><strong data-asal="modul">Ketua</strong> <span>Memimpin diskusi, membagi tugas, dan menjaga waktu</span></li>
+            <li><strong data-asal="modul">Notulis</strong> <span>Menuliskan jawaban kelompok di LKPD</span></li>
+            <li><strong data-asal="modul">Penyaji</strong> <span>Mempresentasikan poster dan hasil diskusi</span></li>
+            <li><strong data-asal="modul">Pencari informasi</strong> <span>Mencari bahan di Ruang Baca dan Buku Siswa</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-refleksi-guru babak-toska" id="refleksi-guru">
+      <div class="babak-isi" data-muncul>
+        <h2 class="judul-babak">Refleksi guru</h2>
+        <div class="potongan-baca">
+          <ol class="daftar-refleksi-guru" type="a">
+            <li data-asal="modul">Kegiatan apa yang berjalan sesuai rencana dan kegiatan apa yang belum?</li>
+            <li data-asal="modul">Bagaimana perasaan saya selama proses pembelajaran berlangsung?</li>
+            <li data-asal="modul">Pelajaran apa yang saya peroleh sebagai guru dari kegiatan mengajar ini?</li>
+            <li data-asal="modul">Bagaimana rencana saya untuk menerapkan hasil refleksi ini agar pembelajaran berikutnya lebih baik?</li>
+            <li data-asal="modul">Kesulitan apa yang dialami peserta didik dan tindak lanjut apa yang perlu saya lakukan?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="babak babak-penutup babak-permukaan">
+      <div class="babak-isi" data-muncul>
+        <ul class="kisi-kartu kisi-pintas tombol-berikutnya" role="list">
+          <li>
+            <article class="kartu kartu-tautan kartu-pintas">
+              <svg class="ikon pintas-ikon" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-guru"></use></svg>
+              <svg class="ikon pintas-panah" aria-hidden="true"><use href="assets/ikon/sprite.svg#ikon-berikutnya"></use></svg>
+              <p class="kartu-nomor" aria-hidden="true">Berikutnya</p>
+              <p class="kartu-judul"><a href="guru-penilaian.html"><span class="visually-hidden">Berikutnya: </span>Mode Guru: Penilaian</a></p>
+              <p>Rubrik, kalkulator nilai TP, rambu jawaban LKPD, dan cetak</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
+
   <footer class="kaki">
     <div class="wadah">
       <p>Neraca Warga · Versi <span data-versi>0.1.0</span></p>

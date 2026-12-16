@@ -240,7 +240,7 @@ test.describe("NW-08 LKPD", () => {
     await expect(panel(page).locator(".periksa-tempat")).toContainText("Isian Hak yang ingin dipenuhi siswa dan orang tua masih kosong.");
     await panel(page).getByRole("textbox", { name: "Hak yang ingin dipenuhi siswa dan orang tua" }).fill("Hak atas pendidikan.");
     await tombolLanjut(page).click();
-    await expect(panel(page).locator(".periksa-tempat")).toContainText('Kalian menulis: "Hak lansia atas rasa aman."');
+    await expect(panel(page).locator(".periksa-tempat")).toContainText('Kalian menulis: "Hak lansia atas rasa aman". Sudahkah'); // no. 29: tanpa titik ganda
     await panel(page).locator(".periksa-tempat").getByRole("button", { name: "Sudah", exact: true }).click();
     await expect(panel(page).locator(".periksa-tempat")).toContainText("Bagus! Lanjut ke kewajiban.");
     await tombolLanjut(page).click();

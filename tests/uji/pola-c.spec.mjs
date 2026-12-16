@@ -4,7 +4,7 @@ import { isiPenyimpanan, tungguKartu } from "./bantu.mjs";
 
 const LKPD = ["selidiki.html", "kasus-1.html", "kasus-2.html", "kasus-3.html", "kasus-4.html"];
 const POLA_C = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html",
-  ...LKPD, "uji.html", "renungkan.html", "berkarya.html", "glosarium.html", "tentang.html", "offline.html", "404.html"];
+  ...LKPD, "uji.html", "renungkan.html", "berkarya.html", "glosarium.html", "tentang.html", "offline.html", "404.html", "guru.html", "guru-penilaian.html"];
 const BERKARTU = ["mulai.html", "amati.html", "ruang-baca.html", "baca-permasalahan.html", "baca-upaya.html", "baca-ham.html", "baca-penegakan-hukum.html", ...LKPD, "uji.html", "renungkan.html", "berkarya.html"];
 
 test.describe("susunan pita (K5, K6)", () => {
@@ -41,7 +41,7 @@ test.describe("susunan pita (K5, K6)", () => {
 
 test.describe("geser tata letak saat dimuat (K4)", () => {
   for (const [lebar, tinggi] of [[360, 740], [1440, 900]]) {
-    for (const berkas of [...BERKARTU, "glosarium.html"]) {
+    for (const berkas of [...BERKARTU, "glosarium.html", "guru.html", "guru-penilaian.html"]) {
       test(`${berkas} ${lebar}×${tinggi}: CLS ≤ 0,1`, async ({ page, browserName }) => {
         test.skip(browserName !== "chromium", "PerformanceObserver layout-shift hanya di Chromium");
         await page.setViewportSize({ width: lebar, height: tinggi });

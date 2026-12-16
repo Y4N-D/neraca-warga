@@ -49,6 +49,8 @@ Emulasi yang wajib dicoba agen: `prefers-reduced-motion: reduce`, `prefers-color
 
 **Uji Renungkan dan Berkarya (NW-10, `tests/uji/renungkan.spec.mjs`, `tests/uji/berkarya.spec.mjs`).** UJ-N1 s.d. UJ-N4, UJ-K1 s.d. UJ-K3 (termasuk UJ-K2b kunjungan ulang), UJ-D1, UJ-D5 (ingatan N-REN-01, N-REN-08, N-BRK-01, *Ganti bentuk*), UJ-D6, UJ-D7 (kombinasi pasal N-BRK-03), UJ-D8, UJ-D10, UJ-V1, UJ-V4, dan IM-22 sesuai `docs/spek/NW-10.md` S10, ditambah *Salin refleksi* (papan klip), cetak (`emulateMedia` dan PDF), rubrik bertumpuk di HP, *Ulangi percakapan* mengembalikan napas ke tempatnya, naskah gagal dimuat, tampilan tanpa JavaScript, CLS ≤ 0,1 (jendela sesi, tanpa 500 md setelah masukan) saat dimuat dan sepanjang alur (360 × 740 dan 1440 × 900, CPU 4 kali lebih lambat), target sentuh ≥ 44 px (320, 360, 1024 px), dan axe tema terang dan gelap (pembuka, napas berjalan dan dijeda, refleksi, Catatan Tempel, rekap; bank data setelah disalin, pasal, ceklis lengkap dengan notifikasi lencana). Waktu napas diuji dengan jam palsu Playwright. Sejak NW-10 uji pola C juga mencakup `renungkan.html` dan `berkarya.html`.
 
+**Uji Mode Guru (NW-11, `tests/uji/guru.spec.mjs`, `tests/uji/guru-penilaian.spec.mjs`).** UJ-T1 s.d. UJ-T6 dan UJ-D10 sesuai `docs/spek/NW-11.md` S13, ditambah: pintasan proyektor (mati di tampilan biasa, di daftar tab, dan pada tombol), ketepatan timer dengan jam palsu (jeda, lanjut, ulang, tab tersembunyi 3 menit), tepat tiga pengumuman timer, pemulihan segmen dan timer setelah muat ulang dan setelah membuka halaman siswa (P1), timer kegiatan 10/4/2 menit, *ice breaking* proyektor 14 pernyataan tanpa penyimpanan, roda giliran (satu pengumuman, fokus tetap, gerak dikurangi), ketujuh panel muat tanpa gulir di tampilan proyektor 1280 × 720 dan 1920 × 1080, pita Mode kelas sejajar isi di Mulai (1440 dan 390 px), predikat sikap, galat kalkulator setelah interaksi (`aria-invalid`), pengumuman hasil kalkulator sekali, halaman penilaian tidak menulis penyimpanan, lembar cetak (teks kasus sama dengan `kasus-n.html`, tabel kunci sama dengan `kuis.json`, hanya lembar yang tampil saat dicetak, `afterprint` membersihkan), teks `[MODUL]` lembar cetak sama dengan 02 §5.12 dan §6.4, tampilan tanpa JavaScript, target sentuh ≥ 44 px (320, 360, 1024 px, layar sentuh), dan axe tema terang dan gelap (biasa, proyektor dengan jawaban terungkap, Inti 4; kalkulator terisi dan bergalat). Sejak NW-11 uji pola C juga mencakup `guru.html` dan `guru-penilaian.html`; `renungkan.spec.mjs` memuat uji catatan masalah no. 29 (gema tanpa titik ganda).
+
 ## 4. Skenario uji penerimaan
 
 Format: **Diberikan** keadaan awal → **Ketika** tindakan → **Maka** hasil. Skenario bertanda 🤖 diotomasi dengan Playwright.
@@ -133,7 +135,7 @@ Semua skenario di bawah ini diotomasi di `tests/uji/renungkan.spec.mjs` dan `tes
 ### 4.8 Mode Guru
 
 - **UJ-T1** 🤖 Daftar segmen menampilkan durasi 15, 10, 5, 25, 35, 10, 20 menit (total 120).
-- **UJ-T2** 🤖 Pada tampilan proyektor, `Spasi` memulai/menjeda timer, `→` pindah ke segmen berikutnya; pintasan tidak aktif ketika fokus di kolom isian.
+- **UJ-T2** 🤖 Pada tampilan proyektor, `Spasi` memulai/menjeda timer, `→` pindah ke segmen berikutnya, `Esc` keluar; pintasan tidak aktif ketika fokus di kolom isian, tombol, atau daftar tab, dan tidak aktif di tampilan biasa (NW-11 P10).
 - **UJ-T3** 🤖 Kalkulator nilai TP menghasilkan:
 
 | Kasus | Benar 1–5 | Benar 6–10 | Ind. 1 | Ind. 2 | Ind. 3 | Nilai TP 1 → kategori | Nilai TP 2 → kategori | Pengayaan? |
@@ -148,7 +150,9 @@ Semua skenario di bawah ini diotomasi di `tests/uji/renungkan.spec.mjs` dan `tes
 
 - **UJ-T4** 🤖 Setelah memakai kalkulator dan memuat ulang → tidak ada data kalkulator di `localStorage`.
 - **UJ-T5** 🤖 Rambu jawaban hanya menampilkan butir berstatus `disetujui`.
-- **UJ-T6** Cetak LKPD kosong 1–4 dan soal (tanpa kunci/dengan kunci) rapi di A4.
+- **UJ-T6** 🤖 Cetak LKPD kosong 1–4 dan soal (tanpa kunci/dengan kunci) rapi di A4. Isi lembar dan tampilan cetak diotomasi (NW-11); kerapian di kertas dilihat dari contoh PDF di laporan uji.
+
+Semua skenario 4.8 diotomasi di `tests/uji/guru.spec.mjs` dan `tests/uji/guru-penilaian.spec.mjs` (NW-11). UJ-T1 s.d. UJ-T4 dan UJ-D10 juga berjalan di Firefox dan WebKit (`@lintas`).
 
 ### 4.9 PWA dan luring
 

@@ -4236,6 +4236,32 @@
     }
   }
 
+  /* Pita Mode kelas di halaman pola C (NW-11 R4.8): selebar layar, isi sejajar tepi kiri dan kanan isi halaman,
+     tombol Matikan di kanan. Pita lain tidak berubah. */
+  main.halaman-babak > .pita[data-pita="mode-kelas"] {
+    box-sizing: border-box;
+    gap: var(--ruang-2) var(--ruang-4);
+    padding-block: var(--ruang-2);
+    padding-inline: max(var(--ruang-4), calc((100% - var(--lebar-wadah)) / 2 + var(--ruang-4)));
+    border: 0;
+    border-block-end: 2px solid var(--warna-seimbang);
+    border-radius: 0;
+    font-weight: 600;
+
+    > .ikon {
+      flex: none;
+      color: var(--warna-seimbang);
+    }
+
+    p {
+      flex: 1 1 14rem;
+    }
+
+    .tombol {
+      margin-inline-start: auto;
+    }
+  }
+
   /* ---------- Isi pita ---------- */
   /* Bacaan: jarak antarblok lewat margin anak. Elemen [data-potongan] membawa hidden="until-found", jadi tidak diberi
      display atau visibility (MWG search-hidden-content). */

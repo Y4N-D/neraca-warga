@@ -269,6 +269,7 @@ Versi 1.0 tidak memakai suara. Opsi suara (P2) bawaannya mati dan hanya untuk Mo
 - Tombol **Tampilan proyektor** menambah kelas `mode-proyektor` pada `<html>`. Huruf memakai `--proyektor`, kontras dinaikkan (teks `--warna-tinta` di atas `--warna-permukaan`), dan semua elemen dekoratif disembunyikan.
 - Timer terbaca dari belakang kelas: angka minimal setinggi `--proyektor`.
 - Dapat dikendalikan dengan keyboard: `Spasi` mulai/jeda timer, `→` segmen berikutnya, `←` segmen sebelumnya. Pintasan hanya aktif saat fokus tidak berada di kolom isian dan diumumkan di bantuan layar.
+- **Sejak NW-11** (`docs/spek/NW-11.md` S5, keputusan YAN P10 dan G2-2): pintasan hanya berlaku di tampilan proyektor; `Esc` keluar dari tampilan proyektor dan fokus kembali ke tombolnya. Pintasan tidak berlaku saat fokus di tombol, tautan, ringkasan lipatan, kolom isian, daftar tab, atau dialog, dan tidak dengan tombol pengubah. Barisnya tampil di pembuka ringkas sebagai `<kbd>`. Tampilan proyektor menyembunyikan kepala, kaki, pita selain *Segmen yang berjalan*, dan teks keterangan yang tidak dibaca kelas (keterangan sakelar, kalimat kegiatan panel, petunjuk *ice breaking*, tautan halaman siswa), sehingga ketujuh panel muat tanpa gulir di 1280 × 720 dan 1920 × 1080.
 - **Mode kelas** (sakelar di `guru.html`, disimpan di pengaturan) mengubah perilaku kartu percakapan di halaman siswa sesuai 02 §15.10: guru mengetuk jawaban kelas, kartu isian memakai tombol *Ungkap*, dan tidak ada jawaban yang disimpan. Halaman siswa menampilkan pita kecil "Mode kelas aktif: jawaban tidak disimpan" dengan tombol *Matikan*.
 
 ## 9. Cetak
@@ -530,7 +531,17 @@ Pita `guru.html` (GT-02; contoh `contoh/guru.html`):
 5. ***Refleksi guru***.
 6. **Penutup:** tombol hijau ke penilaian.
 
-Roda giliran (P2) belum digambar di contoh.
+Roda giliran (P2) belum digambar di contoh; di halaman asli ada di panel Inti 4 sebagai *Urutan presentasi* (NW-11).
+
+Perbedaan halaman asli dengan contoh (NW-11, `docs/spek/NW-11.md` S1):
+
+- Tidak ada pita CONTOH, label *tiruan*, tanda [DRAF], atau sakelar pola.
+- Sakelar *Mode kelas* punya kalimat kedua (H-GURU-14).
+- Timer punya *Mulai*/*Jeda*/*Lanjutkan* dan *Ulang*; batangnya `<progress>` yang terisi sesuai waktu berjalan (IM-26).
+- Panel Pendahuluan punya dua tab: *Hak atau Kewajiban?* (*ice breaking* proyektor) dan *Pertanyaan pemantik*.
+- Panel Inti 4 punya timer kegiatan (10, 4, 2 menit) dan *Urutan presentasi*.
+- Kalkulator punya bagian *Predikat sikap*; kartu soal post-test punya tombol *Tanpa kunci* dan *Dengan kunci*.
+- Tampilan proyektor (§8).
 
 Pita `guru-penilaian.html` (GT-02; contoh `contoh/guru-penilaian.html`). Bagian halaman berupa pita berurutan dengan daftar isi berupa pil di pembuka, bukan tab:
 

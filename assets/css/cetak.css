@@ -334,3 +334,164 @@ nw-ceklis .cek-butir {
   background: #fff !important;
   box-shadow: none !important;
 }
+
+/* ---------- Mode Guru (NW-11; docs/spek/NW-11.md R4.11) ---------- */
+/* Halaman Mode Guru dicetak tanpa kontrol; rubrik dan tabel tetap utuh */
+/* Dibatasi ke dua halaman Mode Guru agar cetak halaman lain (mis. .kegiatan di stasiun) tidak berubah */
+:is([data-halaman="guru"], [data-halaman="guru-penilaian"]) {
+  :is(.alat-guru, .timer-tombol, .daftar-tab, .roda-tombol, .pilih-kegiatan, .cetak-tombol, .catatan-privasi, progress.timer-batang) {
+    display: none !important;
+  }
+
+  :is(.kegiatan, .kartu-kelompok, .kartu-cetak, .hasil-tp, .rambu-lkpd, .timer-guru) {
+    break-inside: avoid;
+    border: 1px solid #000 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  :is(.panel-segmen, .isi-tab)[hidden] {
+    display: grid !important;
+  }
+}
+
+/* Lembar LKPD kosong dan soal post-test: hanya lembar itu yang dicetak */
+html[data-lembar] body > :not(.lembar-cetak) {
+  display: none !important;
+}
+
+html[data-lembar] .lembar-cetak {
+  display: block !important;
+}
+
+.lembar-cetak {
+  font-size: 11.5pt;
+  line-height: 1.45;
+
+  h2 {
+    margin: 0.2cm 0 0.3cm;
+    font-size: 14pt;
+    text-align: center;
+  }
+
+  h3 {
+    margin: 0.45cm 0 0.15cm;
+    font-size: 12pt;
+    break-after: avoid;
+  }
+
+  p,
+  ol {
+    margin: 0 0 0.2cm;
+  }
+
+  ol {
+    padding-inline-start: 0.7cm;
+  }
+
+  .ikon {
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    margin-inline-start: 0.2em;
+    vertical-align: -0.1em;
+  }
+}
+
+.lembar-kepala {
+  padding-block-end: 0.15cm;
+  border-block-end: 1px solid #000;
+  font-size: 9.5pt;
+}
+
+.lembar-tema {
+  text-align: center;
+}
+
+.lembar-kasus {
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+.lembar-kolom {
+  break-before: page;
+}
+
+.lembar-isian {
+  display: grid;
+  grid-template-columns: 3.2cm 1fr;
+  align-items: end;
+  margin-block-end: 0.25cm;
+  break-inside: avoid;
+
+  /* Label isian berlapis (Nama anggota) sejajar dengan garis pertamanya */
+  &:has(.lembar-garis span + span) .lembar-isian-label {
+    align-self: start;
+    padding-block-start: 0.45cm;
+  }
+}
+
+.lembar-garis {
+  display: grid;
+
+  span {
+    display: block;
+    block-size: 0.75cm;
+    border-block-end: 1px solid #000;
+  }
+}
+
+.lembar-jawaban {
+  margin-block-start: 0.4cm;
+  break-inside: avoid;
+}
+
+.lembar-jawaban-label {
+  font-weight: 700;
+}
+
+.lembar-identitas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.8cm;
+
+  .lembar-isian {
+    grid-template-columns: 1.6cm 1fr;
+  }
+}
+
+.lembar-petunjuk {
+  font-style: italic;
+}
+
+.lembar-butir {
+  break-inside: avoid;
+  margin-block-end: 0.3cm;
+
+  p {
+    margin: 0 0 0.1cm;
+  }
+}
+
+.lembar-opsi {
+  margin: 0;
+}
+
+.lembar-kunci {
+  font-weight: 700;
+}
+
+.lembar-kunci-tabel {
+  break-inside: avoid;
+
+  table {
+    border-collapse: collapse;
+    inline-size: 100%;
+  }
+
+  th,
+  td {
+    padding: 0.12cm;
+    border: 1px solid #000;
+    text-align: center;
+  }
+}
