@@ -36,7 +36,7 @@ Buku Siswa yang dimaksud adalah Prahara, Y. D., Khoiriyaningsih, & Afriansyah, A
 
 | ID | Aturan |
 | --- | --- |
-| R1 | **Ritme.** Tidak ada lebih dari ±120 kata teks naratif tanpa satu pertanyaan. Pengecualian: teks kasus LKPD dan tabel rujukan yang memang dibaca utuh |
+| R1 | **Ritme.** Tidak ada lebih dari ±120 kata teks naratif tanpa satu pertanyaan. Pengecualian: teks kasus LKPD, serta tabel dan **daftar rujukan** yang memang dibaca utuh, yaitu daftar bagian, daftar sumber, kotak pengayaan, kartu rujukan, ringkasan pengganti video, dan tabel acuan seperti rubrik penilaian. Di HTML, blok seperti itu diberi tanda `data-ritme="rujukan"` (teks kasus: `data-ritme="kasus"`) dan tidak dihitung oleh AU-12 (06 §3); tandanya tidak boleh dipakai pada paparan materi yang seharusnya diselingi pertanyaan (ditegaskan di NW-10, catatan masalah no. 11) |
 | R2 | **Satu pertanyaan per gelembung**, diletakkan di akhir gelembung |
 | R3 | **Setiap pilihan punya tanggapan.** Pertanyaan yang punya jawaban tepat tidak boleh ditanggapi dengan kalimat umum seperti "Terima kasih" |
 | R4 | **Tanggapan belum tepat** selalu berisi penanda netral, jawaban yang tepat atau penunjuk ke teks, dan alasan singkat. Tidak memakai kata *salah* |
@@ -85,6 +85,7 @@ Tanda di §0.1 menyatakan **asal** teks dan tetap ditulis. **Status** setiap but
 - **NW-08, keputusan Gerbang 1 (12 Desember 2026).** YAN menyetujui Rencana ("disetujui") tanpa keberatan atas usulan, sehingga H-SEL-12 s.d. H-SEL-18 disetujui apa adanya (P7). Letak N-LK-01 (§15.6) dipindah ke pembuka halaman LKPD, di bawah judul dan di atas *Petunjuk pengerjaan*, tetap sebelum isian L0 (K1, P1 = A); setelah peran dipilih LKPD tetap di L0 (P2 = A). Kata-kata Nara tidak berubah.
 - **NW-09, Gerbang 2 (13 Desember 2026).** YAN menyetujui usul Gerbang 1 P1 s.d. P7: H-UJI-08 s.d. H-UJI-11 (§12) disetujui apa adanya. Catatan letak N-UJI-01 (setiap kunjungan) dan N-UJI-03 (ditampilkan `<nw-kuis>` di pita Hasil) ditambahkan di §15.7; kata-kata Nara tidak berubah.
 - **NW-09, Gerbang 1 (13 Desember 2026).** Teks antarmuka Uji H-UJI-02 s.d. H-UJI-11 (§12) dicatat. H-UJI-02 s.d. H-UJI-07 adalah teks [DRAF] contoh Uji yang sudah disetujui YAN di GT-02 Tahap 2 (T3), disalin persis, jadi berstatus disetujui. H-UJI-08 dan H-UJI-09 tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini; H-UJI-10 dan H-UJI-11 memakai kata-kata yang sudah ada (H-RB-16 dan pilihan N-UJI-03) sebagai tombol baru. Keempatnya diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-09.md` R7, P3, P4, P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
+- **NW-10, Gerbang 1 (16 Desember 2026).** Teks antarmuka Renungkan dan Berkarya H-REN-03 s.d. H-REN-08 dan H-BRK-02 s.d. H-BRK-06 (§12) dicatat; rinciannya di `docs/spek/NW-10.md` R7. Tiga perbaikan dokumen atas keputusan YAN dan catatan masalah ikut dikerjakan: kolom *HAM dalam demokrasi Pancasila* pada Perbandingan §4.3 kini bertanda `[ADAPTASI]` (no. 9), catatan Jalur A di §1.10 menyebut **empat** judul tebal (no. 10), dan aturan ritme R1 di §0.4 menyebut daftar rujukan secara tersurat (no. 11). Dua usul perubahan label naskah menunggu keputusan YAN: ringkasan isi pada pilihan N-BRK-02 (§15.9, catatan masalah no. 4) dan bentuk huruf kecil untuk label yang disisipkan di tengah kalimat N-REN-08 (§15.8, catatan masalah no. 18). Kata-kata Nara tidak berubah.
 - **GT-01, Gerbang 1 (8 Desember 2026).** Teks antarmuka halaman depan H-BER-01 s.d. H-BER-05 (§12) diusulkan dengan status draf. Teks ini belum tampil di situs sampai disetujui YAN.
 - **GT-01, keputusan Gerbang 1 dan revisi YAN (8 Desember 2026).** H-BER-02 (Opsi A), H-BER-03, H-BER-04, dan H-BER-05 disetujui. H-BER-01 dihapus atas permintaan YAN (tanpa label di atas judul). Tombol *Mulai Belajar* di Beranda diganti ajakan menggulir H-BER-06 `[DRAF]`, yang menunggu keputusan YAN. Baris *Tombol utama Beranda* di tabel §12 dihapus saat GT-01 dibangun. Tanggapan bersama N-BER-01 (§15.2) masih menyebut *Mulai Belajar* dan baru diubah setelah YAN memutuskan usulan di `docs/spek/GT-01.md` (G2-2).
 - **GT-01, keputusan Gerbang 2 dan Bangun (9 Desember 2026).** H-BER-06 disetujui (G2-3). Tanggapan bersama N-BER-01 (§15.2) diubah menjadi "… Kalau siap, gulir ke bawah dan mulai dari stasiun *Mulai*." (G2-2). Kalimat lisensi huruf judul H-TTG-02 (§1.9) disetujui bersama huruf League Spartan (G2-1). Baris *Tombol utama Beranda* di tabel §12 dihapus karena tombolnya tidak ada lagi.
@@ -223,7 +224,7 @@ Nara bukan kecerdasan buatan. Semua ucapannya sudah ditulis lebih dulu, dan jawa
 - Memakai perangkat sekolah atau perangkat bersama? Hapus data setelah selesai belajar agar jawabanmu tidak dibaca orang lain.
 - Data juga terhapus bila data situs atau riwayat peramban di perangkat ini dihapus.
 
-Catatan untuk Jalur A: tiga judul tebal dipasang sebagai `<h3>` di dalam `#privasi`. Teks ini tidak bertanda `data-asal="modul"`. Bila kelak ada data baru yang disimpan (04 §8), teks ini wajib diperbarui lebih dulu lewat Jalur B.
+Catatan untuk Jalur A: empat judul tebal dipasang sebagai `<h3>` di dalam `#privasi` (diperbaiki di NW-10, catatan masalah no. 10). Teks ini tidak bertanda `data-asal="modul"`. Bila kelak ada data baru yang disimpan (04 §8), teks ini wajib diperbarui lebih dulu lewat Jalur B.
 
 ---
 
@@ -512,7 +513,7 @@ Paragraf lanjutan `[MODUL]`: UUD NRI Tahun 1945 juga mengatur hak dan kewajiban 
 
 Total entri `pasal.json`: **17**.
 
-**Perbandingan** (tampilan dua kolom, isi `[MODUL]`, judul kolom `[DRAF]`): *HAM dalam demokrasi liberal*: lebih mementingkan kepentingan individu. *HAM dalam demokrasi Pancasila*: menyeimbangkan hak individu dengan hak masyarakat, mengedepankan musyawarah, dan berciri gotong royong.
+**Perbandingan** (tampilan dua kolom, judul kolom `[DRAF]`): *HAM dalam demokrasi liberal* `[MODUL]`: lebih mementingkan kepentingan individu. *HAM dalam demokrasi Pancasila* `[ADAPTASI]`: menyeimbangkan hak individu dengan hak masyarakat, mengedepankan musyawarah, dan berciri gotong royong. Kolom kedua adalah ringkasan paragraf di atas, bukan kutipan persis, jadi tandanya `[ADAPTASI]` dan selnya tidak diberi `data-asal="modul"` di HTML (keputusan YAN 16 Desember 2026; catatan masalah no. 9).
 
 ### 4.4 Bagian 4 — Penegakan Hukum sebagai Upaya Pemenuhan Hak dan Kewajiban Warga Negara `[MODUL]`
 
@@ -1166,6 +1167,22 @@ Catatan untuk agen: nomor layanan diperiksa ulang oleh YAN sebelum setiap rilis.
 | H-UJI-09 | Keterangan tersembunyi pada opsi yang terkunci, bagi pembaca layar · baris daftar *Bacaan yang disarankan* | (jawabanmu, tepat) · (jawabanmu, belum tepat) · (jawaban yang tepat) · Bagian {n} — {judul bagian} (contoh: Bagian 3 — Penghargaan dan Penghormatan terhadap Hak Asasi Manusia di Indonesia; untuk soal 1: Pengantar bahan bacaan) |
 | H-UJI-10 | Tombol setelah pembahasan soal ke-10 (juga soal terakhir *Ulangi yang belum tepat*) | Lihat hasil |
 | H-UJI-11 | Tombol kedua di pita Hasil, di bawah *Bacaan yang disarankan*, hanya bila nilai < 100 | Ulangi kuis |
+
+**Renungkan dan Berkarya (NW-10)** `[DRAF]` (dicatat di Gerbang 1 NW-10, 16 Desember 2026; `docs/spek/NW-10.md` R7). **H-REN-03, H-BRK-02 s.d. H-BRK-04** adalah teks [DRAF] contoh Renungkan dan Berkarya (GT-02 T3) yang disetujui YAN di GT-02 Tahap 2 dan disalin persis. **H-REN-04, H-REN-05, dan H-BRK-05** tertulis di contoh tanpa tanda [DRAF] tetapi belum ada di dokumen ini. **H-REN-06 s.d. H-REN-08 dan H-BRK-06** teks baru untuk keadaan yang tidak digambar di contoh. Kelompok kedua dan ketiga diusulkan dengan status draf dan belum tampil di situs sampai disetujui YAN (`docs/spek/NW-10.md` P11). Tidak ada ucapan Nara, materi, atau rujukan pasal baru. Simpulan, naskah STOP, pengantar dan pertanyaan 4P, keterangan dan tombol refleksi, tugas, rubrik, rumus, bank data, dan ceklis diambil dari §7 dan §8 (H-REN-01, H-REN-02, H-BRK-01); label *Hak* dan *Kewajiban* dari H-UMUM-07; *Berikutnya* dari H-UMUM-08; *Disalin!* dan *Tersimpan di perangkat ini* dari tabel di awal bagian ini, jadi tidak tercantum di sini.
+
+| Kode | Konteks | Teks |
+| --- | --- | --- |
+| H-REN-03 | Judul pita `renungkan.html` | Satu kata · Teknik STOP · Refleksi 4P · Catatan Tempel · Rekap perjalanan |
+| H-REN-04 | Keterangan tombol hijau penutup Renungkan | Stasiun 6 · Buat kampanye antiperundungan |
+| H-REN-05 | Aba-aba dan tombol jeda napas STOP (§7.2) | Tarik napas · Tahan · Hembuskan · Jeda |
+| H-REN-06 | Tombol napas sebelum dimulai dan sesudah dijeda | Mulai · Lanjutkan |
+| H-REN-07 | Penanda siklus dan hitung mundur napas, terutama saat gerak dikurangi | Siklus {n} dari 3 · {n} detik (contoh: Siklus 2 dari 3 · 4 detik) |
+| H-REN-08 | Judul lembar refleksi yang disalin dan dicetak (isinya pertanyaan a–e §7.3 beserta jawaban siswa) | Lembar refleksi |
+| H-BRK-02 | Judul pita `berkarya.html` | Kriteria penilaian · Bank data dan pasal · Ceklis rencana karya |
+| H-BRK-03 | Tombol salin pada kartu bank data dan bank pasal | Salin |
+| H-BRK-04 | Label kecil dan keterangan tombol hijau penutup Berkarya | Kembali ke · Lihat lencana dan Jalur Belajarmu |
+| H-BRK-05 | Nama kedua daftar kartu bagi pembaca layar | Bank data · Bank pasal |
+| H-BRK-06 | Keterangan tersembunyi pada keenam tombol salin, agar namanya dapat dibedakan pembaca layar (MWG `copy-button`) | Salin BD-1 … Salin BD-6 |
 
 **Halaman depan dan Beranda (GT-01)** (diusulkan di Gerbang 1 GT-01, 8 Desember 2026; lihat `docs/spek/GT-01.md` P6). **H-BER-02 s.d. H-BER-05 disetujui YAN** (8 Desember 2026) dan dipasang saat GT-01 dibangun; H-BER-01 dihapus atas permintaan YAN; H-BER-06 disetujui YAN di Gerbang 2 (G2-3, 9 Desember 2026). Tombol *Mulai Belajar / Lanjutkan* tidak ada lagi: siswa yang kembali ditawari *Lanjutkan: {stasiunTerakhir}* oleh Nara (N-BER-02). Judul halaman depan adalah nama subbab yang sudah ada; label *Hak*/*Kewajiban* di balon memakai H-UMUM-07; isi balon memakai PS-1 s.d. PS-7 (§4.2). Jadi tidak ada teks baru di judul dan balon.
 

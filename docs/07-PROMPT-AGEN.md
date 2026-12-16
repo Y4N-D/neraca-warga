@@ -104,24 +104,66 @@ ATURAN PENTING:
 
 ## 7. Templat prompt fitur berikutnya (NW-04 s.d. NW-12)
 
+Templat ini mengikuti bentuk prompt yang benar-benar dipakai sejak NW-06, termasuk blok SKILL DESAIN, MODERN WEB GUIDANCE, ATURAN PENTING, dan CARA MENYERAHKAN HASIL. Ganti setiap bagian `{…}`, hapus baris yang tidak berlaku, lalu kirim.
+
 ```text
-Kamu adalah agen Jalur {A/B/C} untuk proyek Neraca Warga. Saya YAN, pemilik proyek.
+Kamu adalah agen Jalur {A/B/C} ({Mesin/Konten/Visual}) untuk proyek Neraca Warga, website media ajar interaktif Pendidikan Pancasila Kelas IX. Saya YAN, pemilik proyek. Saya bukan programmer.
 
-Ambil isi repositori langsung dari GitHub (Y4N-D/neraca-warga, cabang main) di awal sesi; jika repositori tidak bisa diakses, beri tahu saya agar saya melampirkan ZIP. Fitur yang sudah selesai: {NW-01, NW-02, …}. Baca AGENTS.md dan dokumen docs/ yang relevan, terutama {bagian dokumen}.
+Ambil isi repositori langsung dari GitHub (Y4N-D/neraca-warga, cabang main) di awal sesi; jika repositori tidak bisa diakses, beri tahu saya agar saya melampirkan ZIP. Commit terbaru paling tidak "{judul commit terakhir}". Yang berlaku adalah dokumen di repositori; abaikan salinan dokumen lama yang mungkin ada di Project. Fitur yang sudah selesai: {NW-01 s.d. NW-xx, GT-01 s.d. GT-0x}. {Hanya sesi ini yang berjalan, jadi kamu boleh menyentuh folder semua jalur bila perlu.} Aturan AGENTS.md lainnya tetap berlaku.
 
-TUGAS: kerjakan NW-{xx} {nama fitur} sesuai 05-RENCANA-KERJA §4, termasuk kriteria terimanya dan interaksi kecil {IM-xx} di 03-DESAIN-INTERAKSI §10.
+BACAAN WAJIB
+1. AGENTS.md sampai habis, lalu docs/01 s.d. docs/07. Yang terpenting: {daftar bagian dokumen, misalnya "02 §8 dan naskah §15.9; 03 §10 (IM-22 s.d. IM-24) dan §11.9; 04 §6 dan §13; 06 untuk {nama halaman} dan Dua arah (termasuk UJ-xx)"}.
+2. Acuan tampilan: {contoh/{halaman}.html}, serta docs/spek/GT-02.md (keputusan Tahap 1 dan 2, teks [DRAF] T3).
+3. docs/spek/GT-03.md (kelas dasar pola C), docs/spek/NW-04.md (kartu Nara, ingatan, lencana, status stasiun), serta spek dan laporan {NW-0x s.d. NW-0y} (cara stasiun sebelumnya dibangun, termasuk Mode kelas).
+4. docs/laporan/catatan-masalah.md, terutama no. {daftar nomor}.
 
-ALUR: Gerbang 1 (Rencana) → BERHENTI. Gerbang 2 (Spesifikasi + hasil search/retrieve Modern Web Guidance untuk panduan: {daftar ID dari 05 §4}) → BERHENTI. Lalu bangun, uji sesuai 06-RENCANA-UJI, tulis laporan, dan serahkan.
+TUGAS: kerjakan NW-{xx} {nama fitur} sesuai 05-RENCANA-KERJA §4, termasuk semua kriteria terimanya: {daftar singkat kriteria terima}.
 
-ATURAN PENTING: patuhi AGENTS.md, terutama aturan konten, rujukan pasal, privasi, aksesibilitas, kebijakan peramban, kepemilikan folder, dan pola dua arah. Untuk halaman siswa, pasang kartu percakapan Nara sesuai 02 §15 dan jalankan uji UJ-D yang relevan (06 §4.10).
+PEKERJAAN KECIL TAMBAHAN
+- Catatan masalah no. {…} selesai di NW-{xx}. Ubah statusnya.
+- {Keputusan saya atas temuan terbuka, misalnya: "Catatan masalah no. 9: keputusan saya, kolom X ditandai [ADAPTASI]".}
+- Perbaiki baris Status di docs/spek/NW-{xx-1}.md bila fitur sebelumnya sudah selesai dan di-commit.
+- {Pekerjaan dokumen lain, misalnya memperbarui templat di docs/07-PROMPT-AGEN.md §7.}
+
+TEKS [DRAF]
+Teks [DRAF] dari contoh {nama halaman}, serta teks antarmuka baru, masuk ke 02 dan docs/laporan/verifikasi-konten.md. Tunjukkan daftarnya di Gerbang 1 agar saya putuskan. Jangan mengarang materi atau rujukan pasal.
+
+SKILL DESAIN
+Ambil skill design-taste-frontend dari repositori GitHub leonxlnx/taste-skill (folder skills/taste-skill), atau pakai yang sudah terpasang di akun ini bila ada. Pakai untuk mutu tampilan dan pemeriksaannya di beberapa lebar layar. Jangan mengundi tata letak, palet, atau huruf baru; gaya sudah ditetapkan di GT-01 s.d. GT-03. Tanpa foto, WebGL, atau shader. Situs tetap HTML, CSS, dan JS biasa. Berkas kerja skill jangan ikut ZIP.
+
+MODERN WEB GUIDANCE
+- Skill taste memutuskan rasa tampilan; Modern Web Guidance (MWG) memutuskan cara membangunnya di peramban. Bila keduanya bertentangan soal teknis, ikuti MWG. AGENTS.md tetap di atas keduanya.
+- Pakai perintah dan versi yang tercatat di AGENTS.md. Panduan yang wajib di-retrieve: {daftar ID dari 05 §4 "MWG utama" fitur ini}. Tambahkan panduan lain bila hasil search menunjukkan perlu.
+- Tutup laporan dengan bagian "### Modern Web Guidance".
+
+ATURAN PENTING
+- Halaman yang sudah jadi tidak boleh berubah tampilannya: {daftar halaman}.
+- Patuhi anggaran 04 §13: JavaScript ≤ 40 KB per halaman (muat kode hanya di halaman yang memakainya), utama.css ≤ 32 KB terkompresi, berat halaman ≤ 250 KB.
+- {Aturan khusus fitur, misalnya: "Napas STOP hanya mulai setelah diketuk, bisa dijeda, dan tanpa gerak spasial saat gerak berkurang aktif."}
+- Ingat pelajaran GT-01: teks di GitHub Actions (Linux) tergambar lebih lebar. Baris yang hampir penuh perlu sisa ruang minimal 32 px, dan target sentuh diberi ukuran yang tegas.
+- Kartu Nara pertama tetap di layar pertama HP 360 × 740 (UJ-D1). CLS ≤ 0,1.
+- npm run periksa dan semua uji Playwright harus lulus.
+
+ALUR: Gerbang 1 (Rencana di docs/spek/NW-{xx}.md) → BERHENTI. Gerbang 2 (Spesifikasi + hasil search/retrieve MWG) → BERHENTI. Lalu bangun, uji sesuai 06-RENCANA-UJI, tulis docs/laporan/NW-{xx}-uji.md, dan serahkan.
 
 {TEMPEL BLOK "CARA MENYERAHKAN HASIL" DARI §2}
 ```
 
-Urutan fitur setelah NW-03: **NW-04** Mesin percakapan, progres & lencana → **NW-05** Ruang Baca & Glosarium → NW-06 s.d. NW-12. Contoh isian templat untuk NW-04:
+Catatan isi templat:
 
-- Jalur: A
-- Fitur yang sudah selesai: NW-01, NW-02, NW-03
-- Bagian dokumen: 02 §0.4, §15.0–§15.2; 03 §2.7, §5 (kartu percakapan, potongan teks), §10 (IM-28 s.d. IM-31); 04 ADR-09, §6, §7.6, §8, §11; 06 §4.10
-- Interaksi kecil: IM-28, IM-29, IM-30, IM-31
-- Panduan MWG: daftar *MWG utama* NW-04 di 05 §4
+- **Baris "Commit terbaru"** membantu agen memastikan repositori yang diambilnya sudah memuat hasil terakhir (AGENTS.md §6 butir 2).
+- **Izin menyentuh folder semua jalur** hanya ditulis bila memang hanya satu sesi yang berjalan (05 §3).
+- **BACAAN WAJIB** sengaja menyebut nomor bagian, bukan hanya nama dokumen, agar agen tidak membaca sepintas.
+- **PEKERJAAN KECIL TAMBAHAN** adalah tempat keputusan YAN atas temuan di `docs/laporan/catatan-masalah.md`, termasuk temuan yang menunggu jawaban.
+- **ATURAN PENTING** mengulang batas yang paling sering terlewat: halaman lama tidak berubah, anggaran, lebar teks Linux, layar pertama HP, dan CLS.
+
+Urutan fitur: NW-01 s.d. NW-05 → GT-01 → GT-02 → GT-03 → NW-06 s.d. NW-12. Contoh isian templat untuk **NW-11 Mode Guru**, fitur berikutnya setelah NW-10:
+
+- Jalur: A (satu sesi, boleh menyentuh folder semua jalur bila hanya sesi itu yang berjalan)
+- Fitur yang sudah selesai: NW-01 s.d. NW-10, GT-01 s.d. GT-03
+- Bagian dokumen: 02 §10 (alur, rubrik, KKTP, remedial), §12 (Mode kelas), §15.10; 03 §8 (mode proyektor), §9 (cetak), §10 (IM-26, IM-27), §11.10; 04 §6, §8, §13; 06 §4.8
+- Acuan tampilan: `contoh/guru.html` dan `contoh/guru-penilaian.html`
+- Interaksi kecil: IM-26, IM-27
+- Catatan masalah: lihat baris yang fitur tujuannya NW-11
+- Panduan MWG: daftar *MWG utama* NW-11 di 05 §4 (`progress-ring`, `motion`, `forms`, `responsive-table`, `accessibility`)
+- Pekerjaan kecil: `<nw-timer>` dan timer diskusi LKPD (FR-57) yang ditunda dari NW-08 (keputusan YAN K2)

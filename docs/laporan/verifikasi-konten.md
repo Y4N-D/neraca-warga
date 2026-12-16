@@ -36,12 +36,16 @@ Laporan ini disusun dari isi berkas JSON dan dijaga pemeriksa otomatis: setiap b
 
 **Tambahan 13 Desember 2026 (NW-09, Gerbang 1).** Sepuluh teks antarmuka Uji ditambahkan ke 02 §12 dan ke bagian C *Uji* laporan ini. H-UJI-02 s.d. H-UJI-07 adalah teks [DRAF] contoh Uji (GT-02 T3) yang sudah disetujui YAN di GT-02 Tahap 2, disalin persis, jadi langsung **Setuju**. H-UJI-08 dan H-UJI-09 (tertulis di contoh tanpa tanda [DRAF]) serta H-UJI-10 dan H-UJI-11 (kata-kata yang sudah disetujui, dipakai sebagai tombol baru) ditambahkan dengan kolom *Keputusan YAN* kosong; teks ini belum tampil di situs sampai disetujui (`docs/spek/NW-09.md` P3, P4, P7). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
 
+**Tambahan 16 Desember 2026 (NW-10, Gerbang 1).** Sebelas teks antarmuka Renungkan dan Berkarya ditambahkan ke 02 §12 dan ke bagian C *Renungkan dan Berkarya* laporan ini. H-REN-03 dan H-BRK-02 s.d. H-BRK-04 adalah teks [DRAF] contoh Renungkan dan Berkarya (GT-02 T3) yang sudah disetujui YAN di GT-02 Tahap 2, disalin persis, jadi langsung **Setuju**. H-REN-04, H-REN-05, dan H-BRK-05 (tertulis di contoh tanpa tanda [DRAF]) serta H-REN-06 s.d. H-REN-08 dan H-BRK-06 (teks baru untuk keadaan yang tidak digambar di contoh) ditambahkan dengan kolom *Keputusan YAN* kosong; teks ini belum tampil di situs sampai disetujui (`docs/spek/NW-10.md` P10 dan P11). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
+
+**Tambahan 16 Desember 2026 (NW-10, usul perubahan label naskah).** Dua catatan masalah lama menyentuh label di naskah, bukan ucapan Nara: no. 4 (pilihan N-BRK-02 hanya berbunyi "BD-1" s.d. "BD-3", sehingga isinya tidak terlihat sebelum dipilih) dan no. 18 (label `bagianTersulit` tampil berhuruf besar di tengah kalimat N-REN-08). Usul perubahannya ada di `docs/spek/NW-10.md` P8 dan P9; status kartu N-BRK-02 dan N-REN-08 **tidak** diubah sebelum YAN memutuskan. Selain itu, catatan masalah no. 9 diselesaikan: kolom *HAM dalam demokrasi Pancasila* pada Perbandingan 02 §4.3 kini bertanda `[ADAPTASI]`, sesuai keadaan HTML `baca-ham.html` yang memang sudah tanpa `data-asal="modul"` di sel itu (baris `F-07` di bagian F tetap berlaku).
+
 | Bagian | Jumlah baris | Setuju | Ubah | Hapus | Belum diputuskan |
 | --- | --- | --- | --- | --- | --- |
 | A. Diisi YAN | 5 | 4 (YAN-01, YAN-03 s.d. YAN-05) | — | — | YAN-02 ditunda |
 | B. Rambu jawaban LKPD dan verifikasi pasal | 19 | 19 | 0 | 0 | 0 |
 | C. Teks [DRAF] di luar naskah (berkas JSON) | 50 | 50 | 0 | 0 | 0 |
-| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 79 | 78 | 0 | 1 (H-BER-01, GT-01) | 0 |
+| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 90 | 82 | 0 | 1 (H-BER-01, GT-01) | 7 (H-REN-04 s.d. H-REN-08, H-BRK-05, H-BRK-06; NW-10) |
 | D. Naskah Nara (76 kartu + penutup Ruang Baca) | 77 | 59 | 18 | 0 | 0 |
 | E. Teks tanpa tanda asal (untuk diketahui) | 7 | 7 | 0 | 0 | 0 |
 | F. Temuan kesetiaan modul dan pengecualian AU-04 (untuk diketahui) | 10 | 10 | 0 | 0 | 0 |
@@ -244,6 +248,17 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 | `H-REN-01` | renungkan.html (Jalur A) · 02 §7.2 | Naskah layar Teknik STOP: **Berhenti.** … **Tarik napas.** … **Amati.** … **Lanjutkan.** … (empat langkah 02 §7.2) | Setuju | Istilah STOP `[MODUL]`; naskah layar `[DRAF]`. |
 | `H-REN-02` | renungkan.html (Jalur A) · 02 §7.3 | **Keterangan:** "Jawabanmu hanya tersimpan di perangkat ini. Salin atau tunjukkan Catatan Tempel kepada gurumu." · **Tombol:** Salin refleksi · Cetak | Setuju |  |
 | `H-BRK-01` | berkarya.html (Jalur A) · 02 §8.4 | Ceklis rencana karya, enam butir: *Aku sudah memilih bentuk karya.* … *Karyaku tidak menampilkan wajah atau nama asli korban.* | Setuju |  |
+| `H-REN-03` | renungkan.html (Jalur A) · 02 §12 | Judul pita: Satu kata · Teknik STOP · Refleksi 4P · Catatan Tempel · Rekap perjalanan | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-10 (16 Des 2026). |
+| `H-REN-04` | renungkan.html (Jalur A) · 02 §12 | Keterangan tombol hijau penutup: "Stasiun 6 · Buat kampanye antiperundungan" |  | Tertulis di contoh tanpa tanda [DRAF]; pola sama dengan H-MUL-07, H-AMT-07, H-SEL-12, H-UJI-08. Usul NW-10 P11: setujui apa adanya. |
+| `H-REN-05` | renungkan.html (Jalur A) · 02 §12 | Aba-aba dan tombol napas STOP: Tarik napas · Tahan · Hembuskan · Jeda |  | Nama fase dan durasinya dari 02 §7.2; "Jeda" tertulis di contoh. Usul NW-10 P11: setujui apa adanya. |
+| `H-REN-06` | renungkan.html (Jalur A) · 02 §12 | Tombol napas: Mulai · Lanjutkan |  | *Mulai* sudah menjadi label pilihan N-REN-03. *Lanjutkan* baru; MWG `copy-button`/`motion` melarang `aria-pressed` pada tombol yang labelnya berganti. Usul NW-10 P11. |
+| `H-REN-07` | renungkan.html (Jalur A) · 02 §12 | Penanda siklus dan hitung mundur: "Siklus {n} dari 3" · "{n} detik" |  | Dibutuhkan kriteria terima 05 §4 ("gerak berkurang hanya teks + hitung mundur"). Angka 3 siklus dan 4–2–6 detik dari 02 §7.2. Usul NW-10 P11. |
+| `H-REN-08` | renungkan.html (Jalur A) · 02 §12 | Judul lembar yang disalin dan dicetak: "Lembar refleksi" |  | Isi lembar hanya pertanyaan a–e 02 §7.3 dan jawaban siswa. Usul NW-10 P11. |
+| `H-BRK-02` | berkarya.html (Jalur A) · 02 §12 | Judul pita: Kriteria penilaian · Bank data dan pasal · Ceklis rencana karya | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-10. |
+| `H-BRK-03` | berkarya.html (Jalur A) · 02 §12 | Tombol salin kartu bank data dan bank pasal: "Salin" | Setuju | Sama, GT-02 Tahap 2 (T3). |
+| `H-BRK-04` | berkarya.html (Jalur A) · 02 §12 | Tombol hijau penutup: label kecil "Kembali ke" · keterangan "Lihat lencana dan Jalur Belajarmu" | Setuju | Sama, GT-02 Tahap 2 (T3). |
+| `H-BRK-05` | berkarya.html (Jalur A) · 02 §12 | Nama daftar kartu bagi pembaca layar: Bank data · Bank pasal |  | Tertulis di contoh sebagai `aria-label` tanpa tanda [DRAF]. Usul NW-10 P11: setujui apa adanya. |
+| `H-BRK-06` | berkarya.html (Jalur A) · 02 §12 | Keterangan tersembunyi tombol salin: "Salin BD-1" … "Salin BD-6" |  | MWG `copy-button`: enam tombol bernama "Salin" tidak dapat dibedakan pembaca layar. Tulisan yang terlihat tetap "Salin". Usul NW-10 P10 dan P11. |
 
 ### Mode Guru dan lencana
 
