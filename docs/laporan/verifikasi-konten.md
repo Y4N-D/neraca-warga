@@ -42,12 +42,14 @@ Laporan ini disusun dari isi berkas JSON dan dijaga pemeriksa otomatis: setiap b
 
 **Tambahan 16 Desember 2026 (NW-10, keputusan Gerbang 1).** YAN menyetujui Rencana NW-10 (*"Gerbang 1 NW-10 disetujui. Lanjutkan."*) tanpa keberatan atas usulan, sehingga H-REN-04 s.d. H-REN-08, H-BRK-05, dan H-BRK-06 **Setuju** apa adanya (P10, P11). Usul label naskah juga disetujui: pilihan N-BRK-02 berisi ringkasan isi bank data (P8) dan sisipan `{bagianTersulit}` N-REN-08 berhuruf awal kecil (P9). Keduanya hanya label, bukan ucapan Nara baru, jadi status kartu tetap **Setuju**; kata-katanya kini tertulis di 02 §15.8 dan §15.9.
 
+**Tambahan 16 Desember 2026 (NW-11, Gerbang 1).** Dua puluh enam teks antarmuka Mode Guru ditambahkan ke 02 §12 dan ke bagian C *Mode Guru dan lencana* laporan ini. H-GURU-01 s.d. H-GURU-09 adalah teks [DRAF] contoh Mode Guru (GT-02 T3) yang sudah disetujui YAN di GT-02 Tahap 2, disalin persis, jadi langsung **Setuju**. H-GURU-10 dan H-GURU-11 (tertulis di contoh tanpa tanda [DRAF]) serta H-GURU-12 s.d. H-GURU-26 (teks baru) ditambahkan dengan kolom *Keputusan YAN* kosong; teks ini belum tampil di situs sampai disetujui (`docs/spek/NW-11.md` P11). H-GURU-24 dan H-GURU-25 adalah kata-kata Lampiran 1 dan 3 modul yang diusulkan masuk 02 §5 dan §6 sebagai `[MODUL]` (P8). Tidak ada ucapan Nara, materi, atau rujukan pasal baru.
+
 | Bagian | Jumlah baris | Setuju | Ubah | Hapus | Belum diputuskan |
 | --- | --- | --- | --- | --- | --- |
 | A. Diisi YAN | 5 | 4 (YAN-01, YAN-03 s.d. YAN-05) | — | — | YAN-02 ditunda |
 | B. Rambu jawaban LKPD dan verifikasi pasal | 19 | 19 | 0 | 0 | 0 |
 | C. Teks [DRAF] di luar naskah (berkas JSON) | 50 | 50 | 0 | 0 | 0 |
-| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 90 | 89 | 0 | 1 (H-BER-01, GT-01) | 0 |
+| C. Teks [DRAF] yang ditulis Jalur A di HTML atau JavaScript (kode H-) | 116 | 98 | 0 | 1 (H-BER-01, GT-01) | 17 (H-GURU-10 s.d. H-GURU-26, NW-11) |
 | D. Naskah Nara (76 kartu + penutup Ruang Baca) | 77 | 59 | 18 | 0 | 0 |
 | E. Teks tanpa tanda asal (untuk diketahui) | 7 | 7 | 0 | 0 | 0 |
 | F. Temuan kesetiaan modul dan pengecualian AU-04 (untuk diketahui) | 10 | 10 | 0 | 0 | 0 |
@@ -266,6 +268,32 @@ Rambu adalah kemungkinan jawaban untuk Mode Guru, bukan kunci tunggal (K-07). Ha
 
 | Kode | Lokasi | Isi usulan | Keputusan YAN | Catatan |
 | --- | --- | --- | --- | --- |
+| `H-GURU-01` | guru.html (Jalur A) · 02 §12 | Tombol: "Tampilan proyektor" | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-02` | guru.html (Jalur A) · 02 §12 | Judul pita: Segmen pembelajaran · Segmen yang berjalan · Kelompok, LKPD, dan peran · Refleksi guru | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-03` | guru.html (Jalur A) · 02 §12 | Status segmen aktif dan penanda panel: Sedang berjalan · Segmen {n} dari 7 | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-04` | guru.html (Jalur A) · 02 §12 | Timer: Sisa waktu · Jeda · Segmen berikutnya | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-05` | guru.html (Jalur A) · 02 §12 | Judul di panel Inti 3: Pertanyaan penuntun | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-06` | guru.html (Jalur A) · 02 §12 | Keterangan tombol hijau penutup: "Rubrik, kalkulator nilai TP, rambu jawaban LKPD, dan cetak" | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-07` | guru-penilaian.html (Jalur A) · 02 §12 | Daftar isi dan judul pita: Rubrik sikap · Rubrik keterampilan · Kalkulator nilai TP · Remedial dan pengayaan · Rambu jawaban LKPD · Cetak | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-08` | guru-penilaian.html (Jalur A) · 02 §12 | Kartu cetak: "Soal post-test" | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-09` | guru-penilaian.html (Jalur A) · 02 §12 | Tombol hijau penutup: label kecil "Kembali ke" · keterangan "Daftar segmen, timer, dan panel segmen aktif" | Setuju | Teks [DRAF] contoh pola C, disetujui YAN di GT-02 Tahap 2 (T3); masuk 02 di NW-11 (16 Des 2026). |
+| `H-GURU-10` | guru.html (Jalur A) · 02 §12 | Kartu kelompok: Kelompok {n} · LKPD {n} (diikuti tema [MODUL]) |  | Tertulis di contoh tanpa tanda [DRAF]; dari 02 §10.2. Usul NW-11 P11: setujui apa adanya. |
+| `H-GURU-11` | guru-penilaian.html (Jalur A) · 02 §12 | Uraian kartu nilai TP: ({a}×{b} + {c}) : 3 = {d} → **{e}** · {kategori} · {tindak lanjut} · Keterangan: |  | Tertulis di contoh tanpa tanda [DRAF]; bentuk tabel contoh hitungan dan tabel interval 02 §10.5. Usul NW-11 P11. |
+| `H-GURU-12` | guru.html (Jalur A) · 02 §12 | Tombol timer: Mulai · Lanjutkan · Ulang |  | 03 IM-26 dan 05 §4 (dimulai, dijeda, diulang, dilanjutkan); sama dengan tombol napas H-REN-06. Usul NW-11 P11. |
+| `H-GURU-13` | guru.html (Jalur A) · 02 §12 | Timer habis: "Waktu habis" · pengumuman "Sisa 5 menit." · "Sisa 1 menit." · "Waktu habis." |  | 03 IM-26. Usul NW-11 P11. |
+| `H-GURU-14` | guru.html (Jalur A) · 02 §12 | Di bawah sakelar Mode kelas: "Berlaku saat halaman siswa dibuka atau dimuat ulang." |  | Mesin membaca pengaturan saat halaman dimuat (NW-04 S3.12). Usul NW-11 P11. |
+| `H-GURU-15` | guru.html (Jalur A) · 02 §12 | Bantuan tampilan proyektor: "Pintasan papan ketik: Spasi mulai atau jeda · → segmen berikutnya · ← segmen sebelumnya · Esc keluar dari tampilan proyektor" |  | 03 §8 ("diumumkan di bantuan layar"). Usul NW-11 P10, P11. |
+| `H-GURU-16` | guru.html (Jalur A) · 02 §12 | Label tautan di panel segmen: "Halaman siswa:" (diikuti nama halaman yang sudah ada) |  | Usul NW-11 P9, P11. |
+| `H-GURU-17` | guru.html (Jalur A) · 02 §12 | Ice breaking proyektor: tangan kiri · kedua tangan · tangan kanan · Ungkap jawaban · Pernyataan berikutnya · "*{pernyataan}* termasuk **{jawaban}**. {dasar}." |  | Aturan tangan dari petunjuk [ADAPTASI] 02 §2.3; kalimat jawaban = umpan balik 02 §2.3 tanpa penanda nilai. Usul NW-11 P11. |
+| `H-GURU-18` | guru.html (Jalur A) · 02 §12 | Timer kedua panel Inti 4: Timer kegiatan · Poster 10 menit · Presentasi 4 menit · Tanggapan 2 menit |  | Durasi [MODUL] 02 §5.3 dan §10.1; FR-57. Usul NW-11 P3, P11. |
+| `H-GURU-19` | guru.html (Jalur A) · 02 §12 | Roda giliran: Urutan presentasi · Acak urutan · pengumuman "Urutan presentasi: {daftar}." |  | 03 IM-27, FR-103. Usul NW-11 P11. |
+| `H-GURU-20` | guru-penilaian.html (Jalur A) · 02 §12 | Kalkulator: Jumlah benar, 0–5 · Skor 1–4 · Isi angka 0 sampai 5. · Isi angka 1 sampai 4. · Isi kelima kolom untuk melihat nilai TP. · Angka di kalkulator ini tidak disimpan. |  | Rentang dari 02 §10.4–§10.5; privasi FR-105. Usul NW-11 P11. |
+| `H-GURU-21` | guru-penilaian.html (Jalur A) · 02 §12 | Keterangan kalkulator: Pengayaan, karena kedua TP tercapai dan TP {n} ≥ 86 · Kedua TP tercapai. Tidak perlu remedial. · Penjelasan ulang seluruh materi TP {n} · Bimbingan tutor sebaya pada TP {n} · Pengayaan belum diberikan karena TP {n} belum tercapai. |  | Aturan 02 §10.6 [MODUL]; bentuk kalimat contoh 02 §10.5. Usul NW-11 P4, P11. |
+| `H-GURU-22` | guru-penilaian.html (Jalur A) · 02 §12 | Predikat sikap: Predikat sikap · Rata-rata {x} · Isi keempat kolom untuk melihat predikat. |  | Hanya bila NW-11 P5 = A (FR-105). |
+| `H-GURU-23` | guru-penilaian.html (Jalur A) · 02 §12 | Cetak: Cetak · Tanpa kunci · Dengan kunci · isian Nama · Kelas · kepala "Neraca Warga · Soal post-test" |  | 03 §9; kepala mengikuti H-SEL-11. Usul NW-11 P11. |
+| `H-GURU-24` | guru-penilaian.html (Jalur A) · 02 §12 | [MODUL] Lembar LKPD kosong: LEMBAR KERJA PESERTA DIDIK (LKPD) · Tema kasus: · A. Petunjuk Pengerjaan · Kasus · B. Pertanyaan · Kolom jawaban LKPD {n} · Kelompok: · Kelas: · Nama anggota: |  | Kata-kata Lampiran 1 modul; diusulkan masuk 02 §5 sebagai [MODUL] dan diperiksa AU-04 (NW-11 P8). |
+| `H-GURU-25` | guru-penilaian.html (Jalur A) · 02 §12 | [MODUL] Lembar soal: Petunjuk: pilihlah satu jawaban yang paling tepat! · Kunci Jawaban |  | Kata-kata Lampiran 3 modul; diusulkan masuk 02 §6 sebagai [MODUL] (NW-11 P8). |
+| `H-GURU-26` | tentang.html (Jalur A) · 02 §1.10 | Butir privasi baru: "Segmen dan sisa waktu timer Mode Guru." |  | Hanya bila timer disimpan di perangkat (NW-11 P1 = A). |
 | `RUB-CONTOH` | rubrik.json · 02 §10.5 | • Kasus A: TP 1 (2×80 + 75) : 3 = 78,33 → **78** (sudah mencapai); TP 2 (2×100 + 100) : 3 = **100** (pengayaan); Pengayaan, karena kedua TP tercapai dan TP 2 ≥ 86<br>• Kasus B: TP 1 (2×60 + 37,5) : 3 = 52,5 → **53** (remedial sebagian); TP 2 (2×40 + 50) : 3 = 43,33 → **43** (remedial sebagian); Bimbingan tutor sebaya pada TP 1 dan TP 2<br>• Kasus C: TP 1 (2×20 + 25) : 3 = 21,67 → **22** (remedial seluruh); TP 2 (2×40 + 25) : 3 = **35** (remedial seluruh); Penjelasan ulang seluruh materi TP | Setuju | Dihitung ulang otomatis oleh periksa-data (UJ-T3): ketiga kasus cocok dengan rumus 02 §10.5. |
 | `LCN-siap-belajar` | lencana.json · 02 §12 | **Siap Belajar:** Menyelesaikan permainan Hak atau Kewajiban? | Setuju | Pemicu mesin: selesai:nw-hak-kewajiban |
 | `LCN-pengamat-jeli` | lencana.json · 02 §12 | **Pengamat Jeli:** Mengungkap grafik dan mengisi tanggapan awal | Setuju | Pemicu mesin: terungkap:nw-grafik-tebak, isi:amati.tanggapan |
